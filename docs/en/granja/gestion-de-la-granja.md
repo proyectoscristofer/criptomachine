@@ -1,6 +1,6 @@
 # Farm management
 
-<figure><img src="../.gitbook/assets/ui/tab-farm.png" alt="Farm tab"><figcaption>The **Farm** with active ASICs, empty slots, and the action bar (claim / energy).</figcaption></figure>
+<figure><img src="https://criptomachine.com/docs/gitbook/ui/tab-farm.png" alt="Farm tab"><figcaption>The **Farm** with active ASICs, empty slots, and the action bar (claim / energy).</figcaption></figure>
 
 The **farm** is the operational center of Cripto Machine. This is where you live the daily mining cycle.
 

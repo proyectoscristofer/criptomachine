@@ -1,16 +1,16 @@
 # Game navigation and interface
 
-<figure><img src="../.gitbook/assets/ui/tab-farm.png" alt="Cripto Machine main UI"><figcaption>Main game view: tab bar, balance HUD, and active panel.</figcaption></figure>
+<figure><img src="https://criptomachine.com/docs/gitbook/ui/tab-farm.png" alt="Cripto Machine main UI"><figcaption>Main game view: tab bar, balance HUD, and active panel.</figcaption></figure>
 
 ## Main tabs
 
 | Tab | Function | Screenshot |
 |-----|----------|------------|
-| **Farm** | Machines, energy, claim, repair, Meta Bot, visits | ![Farm](../.gitbook/assets/ui/tab-farm.png) |
-| **Shop** | Buy machines and surprise boxes | ![Shop](../.gitbook/assets/ui/tab-shop.png) |
-| **Fusion** | Evolve two units + fragments | ![Fusion](../.gitbook/assets/ui/tab-fusion.png) |
-| **Marketplace** | List, buy, sell ASICs | ![Marketplace](../.gitbook/assets/ui/tab-marketplace.png) |
-| **Bank** | Balance, deposits, withdrawals, referrals, history | ![Bank](../.gitbook/assets/ui/tab-bank.png) |
+| **Farm** | Machines, energy, claim, repair, Meta Bot, visits | ![Farm](https://criptomachine.com/docs/gitbook/ui/tab-farm.png) |
+| **Shop** | Buy machines and surprise boxes | ![Shop](https://criptomachine.com/docs/gitbook/ui/tab-shop.png) |
+| **Fusion** | Evolve two units + fragments | ![Fusion](https://criptomachine.com/docs/gitbook/ui/tab-fusion.png) |
+| **Marketplace** | List, buy, sell ASICs | ![Marketplace](https://criptomachine.com/docs/gitbook/ui/tab-marketplace.png) |
+| **Bank** | Balance, deposits, withdrawals, referrals, history | ![Bank](https://criptomachine.com/docs/gitbook/ui/tab-bank.png) |
 
 {% hint style="info" %}
 On **mobile**, the same tabs appear in the bottom bar. On **tablet/desktop**, they sit horizontally under the header.
@@ -23,7 +23,7 @@ On **mobile**, the same tabs appear in the bottom bar. On **tablet/desktop**, th
 - **Pay energy** — prepay 24 h  
 - **Meta Bot** — enable/disable automation  
 
-<figure><img src="../.gitbook/assets/ui/tab-farm.png" alt="Farm action bar" width="720"><figcaption>Quick farm actions: claim, energy, and grid columns.</figcaption></figure>
+<figure><img src="https://criptomachine.com/docs/gitbook/ui/tab-farm.png" alt="Farm action bar" width="720"><figcaption>Quick farm actions: claim, energy, and grid columns.</figcaption></figure>
 
 ## Profile panel
 

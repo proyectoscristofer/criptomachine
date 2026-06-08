@@ -1,6 +1,6 @@
 # Meta Bot
 
-<figure><img src="../.gitbook/assets/meta-bot.png" alt="Meta Bot" width="260"><figcaption>El **Meta Bot** — operador autónomo licenciado por MCM Ultima.</figcaption></figure>
+<figure><img src="https://criptomachine.com/docs/gitbook/meta-bot.png" alt="Meta Bot" width="260"><figcaption>El **Meta Bot** — operador autónomo licenciado por MCM Ultima.</figcaption></figure>
 
 El **Meta Bot** automatiza tareas diarias de granja a cambio de una comisión.
 

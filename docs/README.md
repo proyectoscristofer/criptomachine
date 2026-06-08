@@ -1,6 +1,6 @@
 # Manual oficial de Cripto Machine
 
-<figure><img src=".gitbook/assets/logo.png" alt="Cripto Machine"><figcaption><strong>Cripto Machine</strong> · Protocolo MCM · Est. 2024</figcaption></figure>
+<figure><img src="https://criptomachine.com/docs/gitbook/logo.png" alt="Cripto Machine"><figcaption><strong>Cripto Machine</strong> · Protocolo MCM · Est. 2024</figcaption></figure>
 
 **Versión del manual:** 1.1  
 **Juego:** [Cripto Machine](https://criptomachine.com)  
@@ -16,7 +16,7 @@
 
 **Cripto Machine** es un juego de estrategia y gestión de granjas mineras ASIC en la nube. Compras máquinas, pagas energía, reparas equipos, evolucionas tiers, operas en el marketplace y gestionas una economía real basada en **MCM** (Meta Crypto Machine).
 
-<figure><img src=".gitbook/assets/machines/spark/entry.png" alt="Spark V1"><img src=".gitbook/assets/machines/genesis-prime/max.png" alt="Genesis-Prime V5"><figcaption>De **SPARK** (entrada) a **GENESIS-PRIME** (élite) — seis generaciones de hardware ASIC.</figcaption></figure>
+<figure><img src="https://criptomachine.com/docs/gitbook/machines/spark/entry.png" alt="Spark V1"><img src="https://criptomachine.com/docs/gitbook/machines/genesis-prime/max.png" alt="Genesis-Prime V5"><figcaption>De **SPARK** (entrada) a **GENESIS-PRIME** (élite) — seis generaciones de hardware ASIC.</figcaption></figure>
 
 Todas las operaciones que afectan al balance, a la granja o al marketplace se validan en **servidor** mediante Cloud Functions de Firebase. El cliente muestra el estado; no puede alterar la economía directamente.
 
@@ -49,12 +49,12 @@ Todas las operaciones que afectan al balance, a la granja o al marketplace se va
 ## Las seis series
 
 <p align="center">
-<img src=".gitbook/assets/series/icons/spark.png" width="72" alt="SPARK">
-<img src=".gitbook/assets/series/icons/andromeda.png" width="72" alt="ANDROMEDA">
-<img src=".gitbook/assets/series/icons/nebula.png" width="72" alt="NEBULA">
-<img src=".gitbook/assets/series/icons/titangrid.png" width="72" alt="TITAN-GRID">
-<img src=".gitbook/assets/series/icons/voidrunner.png" width="72" alt="VOID-RUNNER">
-<img src=".gitbook/assets/series/icons/genesisprime.png" width="72" alt="GENESIS-PRIME">
+<img src="https://criptomachine.com/docs/gitbook/series/icons/spark.png" width="72" alt="SPARK">
+<img src="https://criptomachine.com/docs/gitbook/series/icons/andromeda.png" width="72" alt="ANDROMEDA">
+<img src="https://criptomachine.com/docs/gitbook/series/icons/nebula.png" width="72" alt="NEBULA">
+<img src="https://criptomachine.com/docs/gitbook/series/icons/titangrid.png" width="72" alt="TITAN-GRID">
+<img src="https://criptomachine.com/docs/gitbook/series/icons/voidrunner.png" width="72" alt="VOID-RUNNER">
+<img src="https://criptomachine.com/docs/gitbook/series/icons/genesisprime.png" width="72" alt="GENESIS-PRIME">
 </p>
 
 | Gen | Serie | Rol |
