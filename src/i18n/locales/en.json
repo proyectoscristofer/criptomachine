@@ -80,6 +80,40 @@
       "rotateTitle": "Rotate your device",
       "rotateBody": "The game only works in landscape. Put your phone in landscape mode."
     },
+    "serverSelection": {
+      "step": "Server selection",
+      "title": "Choose your server",
+      "hint": "Select the server closest to your location for the best gameplay experience.",
+      "notice": "Choose the server nearest to your location for the best gameplay experience. The bar shows simulated regional node load.",
+      "recommended": "Recommended",
+      "loadLabel": "Population",
+      "loadTier": {
+        "low": "Smooth",
+        "medium": "Moderate",
+        "high": "High demand"
+      },
+      "continue": "Enter {{server}}",
+      "servers": {
+        "asia": {
+          "name": "Asia",
+          "region": "Pacific & East"
+        },
+        "europe": {
+          "name": "Europe",
+          "region": "Europe & Africa"
+        },
+        "latam": {
+          "name": "Latam",
+          "region": "Americas"
+        }
+      }
+    },
+    "serverConnecting": {
+      "step": "Node connection",
+      "title": "Connecting to {{server}}…",
+      "subtitle": "Syncing your farm with the regional MCM protocol node.",
+      "progressLabel": "Connection progress"
+    },
     "update": {
       "checkingTitle": "Checking for update",
       "checkingSubtitle": "Checking if there is a new version of the game…",
@@ -634,6 +668,11 @@
       "nationality": "Nationality",
       "selectNationality": "Select…",
       "continue": "Continue to game",
+      "registerComplete": "Registration complete",
+      "manualRecommendTitle": "You're all set!",
+      "manualRecommendBody": "We recommend reading the player manual before you start: farm, energy, machine evolution, and the MCM economy.",
+      "viewManual": "View manual",
+      "continueToGame": "Continue to game",
       "sessionExpired": "Your session expired. Sign out and sign in again with your email.",
       "saveFailed": "Could not save profile",
       "saveError": "Error saving",
@@ -747,7 +786,12 @@
     "tabs": {
       "audio": "Audio",
       "language": "Language",
-      "graphics": "Graphics"
+      "graphics": "Graphics",
+      "server": "Server"
+    },
+    "server": {
+      "hint": "Regional server you are connected to. Change it if you experience latency.",
+      "change": "Change server"
     },
     "language": {
       "hint": "Choose the interface language"
@@ -766,6 +810,15 @@
         }
       }
     }
+  },
+  "manual": {
+    "title": "Player Manual",
+    "shortLabel": "Manual",
+    "openAria": "Open player manual",
+    "openInBrowser": "Open in browser",
+    "contents": "Contents",
+    "selectChapter": "Select a section",
+    "notFound": "Section not found."
   },
   "ui": {
     "common": {

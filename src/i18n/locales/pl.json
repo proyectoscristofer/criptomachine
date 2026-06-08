@@ -80,6 +80,31 @@
       "rotateTitle": "Obróć urządzenie",
       "rotateBody": "Gra działa tylko w orientacji poziomej. Ustaw telefon poziomo."
     },
+    "serverSelection": {
+      "step": "Wybór serwera",
+      "title": "Wybierz serwer",
+      "hint": "Wybierz serwer najbliżej Twojej lokalizacji, aby zapewnić najlepsze wrażenia z gry.",
+      "notice": "Wybierz serwer najbliżej Twojej lokalizacji, aby zapewnić najlepsze wrażenia z gry. Pasek pokazuje symulowane obciążenie regionalnego węzła.",
+      "recommended": "Polecany",
+      "loadLabel": "Obłożenie",
+      "loadTier": {
+        "low": "Płynnie",
+        "medium": "Umiarkowanie",
+        "high": "Wysoki popyt"
+      },
+      "continue": "Wejdź na {{server}}",
+      "servers": {
+        "asia": { "name": "Azja", "region": "Pacyfik i Wschód" },
+        "europe": { "name": "Europa", "region": "Europa i Afryka" },
+        "latam": { "name": "Latam", "region": "Ameryki" }
+      }
+    },
+    "serverConnecting": {
+      "step": "Połączenie z węzłem",
+      "title": "Łączenie z {{server}}…",
+      "subtitle": "Synchronizacja farmy z regionalnym węzłem protokołu MCM.",
+      "progressLabel": "Postęp połączenia"
+    },
     "update": {
       "checkingTitle": "Sprawdzanie aktualizacji",
       "checkingSubtitle": "Sprawdzanie, czy jest nowa wersja gry…",
@@ -544,6 +569,11 @@
       "nationality": "Narodowość",
       "selectNationality": "Wybierz…",
       "continue": "Przejdź do gry",
+      "registerComplete": "Rejestracja zakończona",
+      "manualRecommendTitle": "Konto gotowe!",
+      "manualRecommendBody": "Zalecamy przeczytanie podręcznika gracza przed startem: farma, energia, ewolucja maszyn i ekonomia MCM.",
+      "viewManual": "Zobacz manual",
+      "continueToGame": "Przejdź do gry",
       "sessionExpired": "Sesja wygasła. Wyloguj się i zaloguj ponownie emailem.",
       "saveFailed": "Nie udało się zapisać profilu",
       "saveError": "Błąd zapisu",
@@ -657,7 +687,12 @@
     "tabs": {
       "audio": "Audio",
       "language": "Język",
-      "graphics": "Grafika"
+      "graphics": "Grafika",
+      "server": "Serwer"
+    },
+    "server": {
+      "hint": "Serwer regionalny, z którym jesteś połączony. Zmień go, jeśli występuje opóźnienie.",
+      "change": "Zmień serwer"
     },
     "language": {
       "hint": "Wybierz język interfejsu"
@@ -676,6 +711,15 @@
         }
       }
     }
+  },
+  "manual": {
+    "title": "Podręcznik gracza",
+    "shortLabel": "Manual",
+    "openAria": "Otwórz podręcznik gracza",
+    "openInBrowser": "Otwórz w przeglądarce",
+    "contents": "Spis treści",
+    "selectChapter": "Wybierz sekcję",
+    "notFound": "Nie znaleziono sekcji."
   },
   "ui": {
     "common": {

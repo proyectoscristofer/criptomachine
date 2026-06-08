@@ -6,3 +6,4 @@ if (!admin.apps.length) {
 
 export { admin };
 export const db = admin.firestore();
+db.settings({ ignoreUndefinedProperties: true });

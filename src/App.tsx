@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from './context/AuthContext'
+import { useGameServer } from './context/GameServerContext'
 import { LoginPage } from './pages/LoginPage'
+import { ServerSelectionPage } from './pages/ServerSelectionPage'
+import { ServerConnectingPage } from './pages/ServerConnectingPage'
 import { Dashboard } from './pages/Dashboard'
 import { AdminDashboard } from './pages/AdminDashboard'
 import { LoadingScreen } from './components/LoadingScreen'
@@ -22,9 +25,12 @@ function usePathname() {
 
 function App() {
   const { t } = useTranslation()
-  const { currentUser, loading } = useAuth()
+  const { currentUser, loading: authLoading } = useAuth()
+  const { selectedServer, ready: serverReady, isConnecting } = useGameServer()
   const pathname = usePathname()
   const isAdminRoute = pathname === '/admin' || pathname.startsWith('/admin/')
+
+  const loading = authLoading || (Boolean(currentUser) && !serverReady)
 
   const content = loading ? (
     <LoadingScreen message={t('app.loading.session')} />
@@ -32,6 +38,10 @@ function App() {
     <LoginPage />
   ) : isAdminRoute ? (
     <AdminDashboard />
+  ) : isConnecting ? (
+    <ServerConnectingPage />
+  ) : !selectedServer ? (
+    <ServerSelectionPage />
   ) : (
     <Dashboard />
   )

@@ -80,6 +80,31 @@
       "rotateTitle": "旋转设备",
       "rotateBody": "游戏仅支持横屏。请将手机转为横向模式。"
     },
+    "serverSelection": {
+      "step": "选择服务器",
+      "title": "选择你的服务器",
+      "hint": "请选择离你最近的服务器，以获得最佳游戏体验。",
+      "notice": "请选择离你最近的服务器，以获得最佳游戏体验。进度条显示区域节点的模拟负载。",
+      "recommended": "推荐",
+      "loadLabel": "负载",
+      "loadTier": {
+        "low": "流畅",
+        "medium": "适中",
+        "high": "高负载"
+      },
+      "continue": "进入 {{server}}",
+      "servers": {
+        "asia": { "name": "亚洲", "region": "太平洋与东亚" },
+        "europe": { "name": "欧洲", "region": "欧洲与非洲" },
+        "latam": { "name": "拉美", "region": "美洲" }
+      }
+    },
+    "serverConnecting": {
+      "step": "连接节点",
+      "title": "正在连接 {{server}}…",
+      "subtitle": "正在将你的矿场与区域 MCM 协议节点同步。",
+      "progressLabel": "连接进度"
+    },
     "update": {
       "checkingTitle": "正在检查更新",
       "checkingSubtitle": "正在检查是否有新版本…",
@@ -544,6 +569,11 @@
       "nationality": "国籍",
       "selectNationality": "请选择…",
       "continue": "进入游戏",
+      "registerComplete": "注册完成",
+      "manualRecommendTitle": "账号已就绪！",
+      "manualRecommendBody": "建议开始游戏前先阅读玩家手册：农场、能源、机器进化与 MCM 经济。",
+      "viewManual": "查看 Manual",
+      "continueToGame": "进入游戏",
       "sessionExpired": "会话已过期。请退出并使用邮箱重新登录。",
       "saveFailed": "无法保存个人资料",
       "saveError": "保存出错",
@@ -657,7 +687,12 @@
     "tabs": {
       "audio": "音频",
       "language": "语言",
-      "graphics": "图形"
+      "graphics": "图形",
+      "server": "服务器"
+    },
+    "server": {
+      "hint": "你当前连接的区域服务器。如有延迟可在设置中更换。",
+      "change": "更换服务器"
     },
     "language": {
       "hint": "选择界面语言"
@@ -676,6 +711,15 @@
         }
       }
     }
+  },
+  "manual": {
+    "title": "玩家手册",
+    "shortLabel": "Manual",
+    "openAria": "打开玩家手册",
+    "openInBrowser": "在浏览器中打开",
+    "contents": "目录",
+    "selectChapter": "选择章节",
+    "notFound": "未找到该章节。"
   },
   "ui": {
     "common": {

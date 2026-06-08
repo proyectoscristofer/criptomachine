@@ -40,4 +40,5 @@ if (!admin.apps.length) {
     admin.initializeApp();
 }
 exports.db = admin.firestore();
+exports.db.settings({ ignoreUndefinedProperties: true });
 //# sourceMappingURL=firebaseAdmin.js.map

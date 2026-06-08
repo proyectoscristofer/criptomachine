@@ -80,6 +80,40 @@
       "rotateTitle": "Gira tu dispositivo",
       "rotateBody": "El juego solo funciona en horizontal. Pon el teléfono en modo apaisado."
     },
+    "serverSelection": {
+      "step": "Selección de servidor",
+      "title": "Elige tu servidor",
+      "hint": "Selecciona el servidor más cercano a tu ubicación para garantizar la mejor experiencia de juego.",
+      "notice": "Selecciona el servidor que esté más cercano a tu ubicación para garantizar la mejor experiencia de juego. La barra indica la ocupación simulada del nodo regional.",
+      "recommended": "Recomendado",
+      "loadLabel": "Ocupación",
+      "loadTier": {
+        "low": "Fluido",
+        "medium": "Moderado",
+        "high": "Alta demanda"
+      },
+      "continue": "Entrar a {{server}}",
+      "servers": {
+        "asia": {
+          "name": "Asia",
+          "region": "Pacífico y Oriente"
+        },
+        "europe": {
+          "name": "Europa",
+          "region": "Europa y África"
+        },
+        "latam": {
+          "name": "Latam",
+          "region": "Américas"
+        }
+      }
+    },
+    "serverConnecting": {
+      "step": "Conexión al nodo",
+      "title": "Conectando a {{server}}…",
+      "subtitle": "Sincronizando tu granja con el protocolo MCM del servidor regional.",
+      "progressLabel": "Progreso de conexión"
+    },
     "update": {
       "checkingTitle": "Verificando actualización",
       "checkingSubtitle": "Comprobando si hay una nueva versión del juego…",
@@ -634,6 +668,11 @@
       "nationality": "Nationality",
       "selectNationality": "Selecciona…",
       "continue": "Continuar al juego",
+      "registerComplete": "Registro completado",
+      "manualRecommendTitle": "¡Cuenta lista!",
+      "manualRecommendBody": "Te recomendamos leer el manual del jugador antes de empezar: granja, energía, evolución de máquinas y economía MCM.",
+      "viewManual": "Ver manual",
+      "continueToGame": "Continuar al juego",
       "sessionExpired": "Your session expired. Sign out and sign in again with your email.",
       "saveFailed": "Could not save profile",
       "saveError": "Error saving",
@@ -747,7 +786,12 @@
     "tabs": {
       "audio": "Audio",
       "language": "Idioma",
-      "graphics": "Gráficos"
+      "graphics": "Gráficos",
+      "server": "Servidor"
+    },
+    "server": {
+      "hint": "Servidor regional al que estás conectado. Puedes cambiarlo si experimentas latencia.",
+      "change": "Cambiar servidor"
     },
     "language": {
       "hint": "Elige el idioma de la interfaz"
@@ -766,6 +810,15 @@
         }
       }
     }
+  },
+  "manual": {
+    "title": "Manual del jugador",
+    "shortLabel": "Manual",
+    "openAria": "Abrir manual del jugador",
+    "openInBrowser": "Abrir en navegador",
+    "contents": "Contenido",
+    "selectChapter": "Seleccionar sección",
+    "notFound": "Sección no encontrada."
   },
   "ui": {
     "common": {

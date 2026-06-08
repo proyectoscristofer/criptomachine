@@ -7,11 +7,14 @@ import { PerformanceModeToggle } from '../ui/PerformanceModeToggle';
 import { AudioSettingsPanel } from './AudioSettingsPanel';
 import { LanguageSettingsPanel } from './LanguageSettingsPanel';
 
-type SettingsTab = 'audio' | 'language' | 'graphics';
+import { ServerSettingsPanel } from './ServerSettingsPanel';
+
+type SettingsTab = 'audio' | 'language' | 'graphics' | 'server';
 
 const TABS: { id: SettingsTab; labelKey: string; icon: string }[] = [
   { id: 'audio', labelKey: 'settings.tabs.audio', icon: '🔊' },
   { id: 'language', labelKey: 'settings.tabs.language', icon: '🌐' },
+  { id: 'server', labelKey: 'settings.tabs.server', icon: '🛰️' },
   { id: 'graphics', labelKey: 'settings.tabs.graphics', icon: '✨' },
 ];
 
@@ -132,6 +135,9 @@ export const SettingsMenu: React.FC = () => {
                 <div className="mcm-modal-panel-scroll flex-1 min-h-0 px-4 sm:px-5 pb-4" role="tabpanel">
                   {tab === 'audio' && <AudioSettingsPanel />}
                   {tab === 'language' && <LanguageSettingsPanel compact />}
+                  {tab === 'server' && (
+                    <ServerSettingsPanel onChangeRequested={() => setOpen(false)} />
+                  )}
                   {tab === 'graphics' && (
                     <div className="space-y-3">
                       <p className="text-[11px] text-slate-500">{t('settings.graphics.hint')}</p>

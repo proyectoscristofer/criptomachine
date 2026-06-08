@@ -16,6 +16,7 @@ import { ErrorBoundary } from './components/ErrorBoundary'
 import { DeviceModeProvider } from './context/DeviceModeProvider'
 import { PerformanceModeProvider } from './context/PerformanceModeProvider'
 import { AuthProvider } from './context/AuthContext'
+import { GameServerProvider } from './context/GameServerContext'
 import { ToastProvider } from './context/ToastContext'
 import { SoundProvider } from './context/SoundContext'
 import { DeviceModeGate } from './components/DeviceModeGate'
@@ -32,6 +33,7 @@ createRoot(document.getElementById('root')!).render(
       <DeviceModeProvider>
       <PerformanceModeProvider>
       <AuthProvider>
+          <GameServerProvider>
           <ToastProvider>
             <AppUpdateGate>
               <MobileLandscapePreview>
@@ -43,6 +45,7 @@ createRoot(document.getElementById('root')!).render(
               </MobileLandscapePreview>
             </AppUpdateGate>
           </ToastProvider>
+          </GameServerProvider>
       </AuthProvider>
       </PerformanceModeProvider>
       </DeviceModeProvider>

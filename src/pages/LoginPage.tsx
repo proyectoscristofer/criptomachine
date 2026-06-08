@@ -16,6 +16,7 @@ import {
   readReferralFromUrl,
   setStoredReferralNickname,
 } from '../utils/referralStorage';
+import { PlayerManualModal, PlayerManualTrigger } from '../components/manual/PlayerManualModal';
 
 const MIN_PASSWORD_LENGTH = 6;
 
@@ -39,6 +40,7 @@ export const LoginPage: React.FC = () => {
   );
   const [emailLoading, setEmailLoading] = useState(false);
   const [localError, setLocalError] = useState<string | null>(null);
+  const [manualOpen, setManualOpen] = useState(false);
 
   const firebaseReady = isFirebaseConfigured();
   const showCloud = firebaseReady;
@@ -206,6 +208,7 @@ export const LoginPage: React.FC = () => {
               <div className="mcm-login-settings">
                 <DeviceModeToggle compact />
                 <PerformanceModeToggle compact />
+                <PlayerManualTrigger onClick={() => setManualOpen(true)} />
               </div>
 
               <div className="mcm-login-actions">
@@ -305,6 +308,8 @@ export const LoginPage: React.FC = () => {
           </motion.section>
         </div>
       </div>
+
+      <PlayerManualModal open={manualOpen} onClose={() => setManualOpen(false)} />
     </GameShell>
   );
 };

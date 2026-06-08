@@ -10,6 +10,7 @@ import {
   disableLocalSession,
 } from '../config/devMode';
 import { ensureDevGame, resetDevGame } from '../dev/devGameStore';
+import { prepareServerSelectionAfterLogin, clearServerSessionConfirmation, confirmServerForSession, getStoredGameServer, isServerConfirmedForSession } from '../utils/gameServerStorage';
 import {
   registerWithEmailPassword,
   signInWithEmailPassword,
@@ -133,10 +134,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (!cancelled) setLoading(false);
     };
 
-    if (SKIP_AUTH || isLocalSession()) {
+    if (isLocalSession() && !SKIP_AUTH) {
       applyLocalSession(setCurrentUser, setUserData, setIsLocalMode);
       finishLoading();
-      if (SKIP_AUTH || !isFirebaseConfigured()) {
+      if (!isFirebaseConfigured()) {
         return;
       }
     }
@@ -154,6 +155,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       await initAppCheckIfConfigured();
       const { auth } = await import('../config/firebase');
       const { onAuthStateChanged } = await import('firebase/auth');
+
+      let initialAuthEvent = true;
 
       unsubscribe = onAuthStateChanged(auth, async (user) => {
         if (cancelled) return;
@@ -174,6 +177,13 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
             if (!cancelled) {
               await applyProfileOrBlock(user.uid, setUserData, setAuthError);
             }
+            if (
+              initialAuthEvent &&
+              !isServerConfirmedForSession(user.uid) &&
+              getStoredGameServer(user.uid)
+            ) {
+              confirmServerForSession(user.uid);
+            }
           } catch (error) {
             console.error('Error loading user profile:', error);
           }
@@ -181,6 +191,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           setUserData(null);
         }
 
+        initialAuthEvent = false;
         finishLoading();
       });
     };
@@ -211,6 +222,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         }
       }
     })();
+    prepareServerSelectionAfterLogin(DEV_PLAYER_UID);
     applyLocalSession(setCurrentUser, setUserData, setIsLocalMode);
     setAuthError(null);
     setLoading(false);
@@ -223,6 +235,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     disableLocalSession();
     setAuthError(null);
     await signInWithEmailPassword(email, password);
+    const { auth } = await import('../config/firebase');
+    if (auth.currentUser) {
+      prepareServerSelectionAfterLogin(auth.currentUser.uid);
+    }
     await syncFirebaseUserToState(
       setCurrentUser,
       setUserData,
@@ -239,6 +255,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     disableLocalSession();
     setAuthError(null);
     await registerWithEmailPassword(email, password);
+    const { auth } = await import('../config/firebase');
+    if (auth.currentUser) {
+      prepareServerSelectionAfterLogin(auth.currentUser.uid);
+    }
     await syncFirebaseUserToState(
       setCurrentUser,
       setUserData,
@@ -251,9 +271,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const logout = async () => {
     const { resetCloudFunctionsApi } = await import('../services/cloudFunctionsService');
     resetCloudFunctionsApi();
+    const uidBeforeLogout = currentUser?.uid;
+
     if (isLocalMode || isLocalSession()) {
       disableLocalSession();
       resetDevGame();
+      clearServerSessionConfirmation(uidBeforeLogout ?? DEV_PLAYER_UID);
       setCurrentUser(null);
       setUserData(null);
       setIsLocalMode(false);
@@ -261,7 +284,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }
     const { auth } = await import('../config/firebase');
     const { signOut } = await import('firebase/auth');
+    if (uidBeforeLogout) {
+      clearServerSessionConfirmation(uidBeforeLogout);
+    }
     await signOut(auth);
+    setCurrentUser(null);
     setUserData(null);
     setIsLocalMode(false);
   };

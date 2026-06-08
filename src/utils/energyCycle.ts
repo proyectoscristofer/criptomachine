@@ -47,7 +47,7 @@ export function resumeOfflinePause(asic: OfflinePausableAsic, now = Date.now()):
   if (asic.nextRepairDue != null) {
     asic.nextRepairDue += pausedMs;
   }
-  asic.offlineSince = undefined;
+  delete asic.offlineSince;
 }
 
 /** Días de energía prepagada (0 = vence hoy o ya venció) */

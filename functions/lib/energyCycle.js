@@ -36,7 +36,7 @@ function resumeOfflinePause(asic, now = Date.now()) {
     if (asic.nextRepairDue != null) {
         asic.nextRepairDue += pausedMs;
     }
-    asic.offlineSince = undefined;
+    delete asic.offlineSince;
 }
 function applyEnergyShutdown(asics, now = Date.now()) {
     for (const asic of asics) {
