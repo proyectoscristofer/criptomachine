@@ -1,6 +1,12 @@
 # Meta Bot
 
-The **Meta Bot** is the autonomous operator licensed by MCM Ultima. It automates daily farm tasks in exchange for a commission.
+<figure><img src="../assets/meta-bot.png" alt="Meta Bot" width="260"><figcaption>The **Meta Bot** — autonomous operator licensed by MCM Ultima.</figcaption></figure>
+
+The **Meta Bot** automates daily farm tasks in exchange for a commission.
+
+{% hint style="success" %}
+**Free activation:** purchase at **0 MCM**, permanent license. Best for farms with 5+ active ASICs.
+{% endhint %}
 
 ## Activation
 

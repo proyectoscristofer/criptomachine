@@ -1,8 +1,14 @@
 # Manual oficial de Cripto Machine
 
-**Versión del manual:** 1.0  
+<figure><img src="assets/logo.png" alt="Cripto Machine"><figcaption><strong>Cripto Machine</strong> · Protocolo MCM · Est. 2024</figcaption></figure>
+
+**Versión del manual:** 1.1  
 **Juego:** [Cripto Machine](https://criptomachine.com)  
 **Última revisión:** junio 2026
+
+{% hint style="success" %}
+**Jugar ahora:** [criptomachine.com](https://criptomachine.com) — granja ASIC en la nube, economía MCM 1:1 USD, marketplace y evolución por fusiones.
+{% endhint %}
 
 ---
 
@@ -10,11 +16,26 @@
 
 **Cripto Machine** es un juego de estrategia y gestión de granjas mineras ASIC en la nube. Compras máquinas, pagas energía, reparas equipos, evolucionas tiers, operas en el marketplace y gestionas una economía real basada en **MCM** (Meta Crypto Machine).
 
+<figure><img src="assets/machines/spark/entry.png" alt="Spark V1"><img src="assets/machines/genesis-prime/max.png" alt="Genesis-Prime V5"><figcaption>De **SPARK** (entrada) a **GENESIS-PRIME** (élite) — seis generaciones de hardware ASIC.</figcaption></figure>
+
 Todas las operaciones que afectan al balance, a la granja o al marketplace se validan en **servidor** mediante Cloud Functions de Firebase. El cliente muestra el estado; no puede alterar la economía directamente.
 
 ---
 
-## A quién va dirigido este manual
+## Explora el manual
+
+| | Sección | Empieza aquí |
+|---|---------|--------------|
+| 🚀 | **Primeros pasos** | [Cuenta e instalación](primeros-pasos/cuenta-e-instalacion.md) |
+| 🏭 | **La granja** | [Gestión diaria](granja/gestion-de-la-granja.md) |
+| ⚡ | **Máquinas** | [Catálogo de series](maquinas/catalogo-de-series.md) |
+| 💰 | **Economía** | [MCM y banco](economia/mcm-banco-y-cupones.md) |
+| 🤖 | **Meta Bot** | [Automatización](automatizacion/meta-bot.md) |
+| 📖 | **Lore MCM** | [Historia del universo](introduccion/historia-del-universo-mcm.md) |
+
+---
+
+## A quién va dirigido
 
 | Perfil | Secciones recomendadas |
 |--------|------------------------|
@@ -22,6 +43,30 @@ Todas las operaciones que afectan al balance, a la granja o al marketplace se va
 | Jugador intermedio | Evolución/fusión, cajas, marketplace, referidos |
 | Jugador avanzado | Tabla de stats, Meta Bot, desastres, seguridad |
 | Community / lore | Historia del universo, patrocinadores |
+
+---
+
+## Las seis series
+
+<p align="center">
+<img src="assets/series/icons/spark.png" width="72" alt="SPARK">
+<img src="assets/series/icons/andromeda.png" width="72" alt="ANDROMEDA">
+<img src="assets/series/icons/nebula.png" width="72" alt="NEBULA">
+<img src="assets/series/icons/titangrid.png" width="72" alt="TITAN-GRID">
+<img src="assets/series/icons/voidrunner.png" width="72" alt="VOID-RUNNER">
+<img src="assets/series/icons/genesisprime.png" width="72" alt="GENESIS-PRIME">
+</p>
+
+| Gen | Serie | Rol |
+|-----|-------|-----|
+| 0 | **SPARK** | Entrada · 18 MCM |
+| 1 | **ANDROMEDA** | Red base · incluye V0 |
+| 2 | **NEBULA** | Expansión cósmica |
+| 3 | **TITAN-GRID** | Infraestructura industrial |
+| 4 | **VOID-RUNNER** | Condiciones extremas |
+| 5 | **GENESIS-PRIME** | Élite del protocolo |
+
+Detalle completo: [Catálogo de series](maquinas/catalogo-de-series.md)
 
 ---
 
@@ -38,8 +83,6 @@ Todas las operaciones que afectan al balance, a la granja o al marketplace se va
 
 ## Estructura del manual
 
-Este manual está organizado por **categorías** para publicarse en GitBook:
-
 1. **Introducción** — Lore e historia del protocolo MCM  
 2. **Primeros pasos** — Registro, PWA, interfaz  
 3. **La granja** — Ciclo diario, energía, desastres  
@@ -48,12 +91,12 @@ Este manual está organizado por **categorías** para publicarse en GitBook:
 6. **Automatización** — Meta Bot  
 7. **Ecosistema** — Patrocinadores y alianzas  
 8. **Referencia técnica** — Seguridad y servidor  
-9. **Apéndices** — FAQ y glosario
+9. **Apéndices** — FAQ y glosario  
 
 ---
 
 **English manual:** [docs/en/](../en/README.md) · [LANGUAGES.md](../LANGUAGES.md)
 
----
-
-> **Nota:** Algunas mecánicas descritas (desastres naturales en producción, consumo de fragmentos en fusión servidor) pueden estar en fase de despliegue. Cada capítulo indica el estado cuando aplica.
+{% hint style="warning" %}
+Algunas mecánicas (desastres en producción, consumo de fragmentos en fusión servidor) pueden estar en despliegue. Cada capítulo indica el estado cuando aplica.
+{% endhint %}

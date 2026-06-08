@@ -1,6 +1,19 @@
 # Series and generation catalog
 
+<p align="center">
+<img src="../assets/series/icons/spark.png" width="72" alt="SPARK">
+<img src="../assets/series/icons/andromeda.png" width="72" alt="ANDROMEDA">
+<img src="../assets/series/icons/nebula.png" width="72" alt="NEBULA">
+<img src="../assets/series/icons/titangrid.png" width="72" alt="TITAN-GRID">
+<img src="../assets/series/icons/voidrunner.png" width="72" alt="VOID-RUNNER">
+<img src="../assets/series/icons/genesisprime.png" width="72" alt="GENESIS-PRIME">
+</p>
+
 Cripto Machine has **6 series** (Generations 0–5). Each series has evolutionary tiers; you fuse **2 identical units** to advance tier.
+
+{% hint style="info" %}
+**Fusion:** 2× same tier + **10 fragments** of the correct step → higher tier with **+5%** production vs. sum of the previous tier.
+{% endhint %}
 
 ## Series summary
 
@@ -15,6 +28,8 @@ Cripto Machine has **6 series** (Generations 0–5). Each series has evolutionar
 
 ## SPARK (Gen 0)
 
+<figure><img src="../assets/machines/spark/entry.png" alt="Spark V1" width="200"><img src="../assets/machines/spark/max.png" alt="Spark V5" width="200"><figcaption>SPARK · FLARE (V1) → NOVA (V5)</figcaption></figure>
+
 Entry-level economical series.
 
 | Tier | Codename | Subtitle |
@@ -27,6 +42,8 @@ Entry-level economical series.
 
 ## ANDROMEDA (Gen 1)
 
+<figure><img src="../assets/machines/andromeda/entry.png" alt="Andromeda V0" width="200"><img src="../assets/machines/andromeda/max.png" alt="Andromeda V5" width="200"><figcaption>ANDROMEDA · V0 base → V5 max</figcaption></figure>
+
 Only series with **V0** (base unit before V1).
 
 | Tier | Notes |
@@ -36,6 +53,8 @@ Only series with **V0** (base unit before V1).
 | Legacy | `AntMiner-Alpha` → V0, `Fusion-Level2-Alpha` → V1 |
 
 ## NEBULA (Gen 2)
+
+<figure><img src="../assets/machines/nebula/entry.png" alt="Nebula V1" width="200"><img src="../assets/machines/nebula/max.png" alt="Nebula V5" width="200"><figcaption>NEBULA · AURORA → SUPERNOVA</figcaption></figure>
 
 | Tier | Codename | Subtitle |
 |------|----------|----------|
@@ -47,6 +66,8 @@ Only series with **V0** (base unit before V1).
 | Legacy | `WhatsMiner-Beta` → V1 |
 
 ## TITAN-GRID (Gen 3)
+
+<figure><img src="../assets/machines/titan-grid/entry.png" alt="Titan-Grid V1" width="200"><img src="../assets/machines/titan-grid/max.png" width="200"><figcaption>TITAN-GRID · NODE → OVERLORD</figcaption></figure>
 
 Industrial infrastructure. Base series energy: **3** (scaled).
 
@@ -60,6 +81,8 @@ Industrial infrastructure. Base series energy: **3** (scaled).
 
 ## VOID-RUNNER (Gen 4)
 
+<figure><img src="../assets/machines/void-runner/entry.png" alt="Void-Runner V1" width="200"><img src="../assets/machines/void-runner/max.png" width="200"><figcaption>VOID-RUNNER · SHADE → ABYSS</figcaption></figure>
+
 Extreme-condition operators. Base energy: **3**.
 
 | Tier | Codename |
@@ -71,6 +94,8 @@ Extreme-condition operators. Base energy: **3**.
 | V5 | ABYSS |
 
 ## GENESIS-PRIME (Gen 5)
+
+<figure><img src="../assets/machines/genesis-prime/entry.png" alt="Genesis-Prime V1" width="200"><img src="../assets/machines/genesis-prime/max.png" width="200"><figcaption>GENESIS-PRIME · primordial SPARK → OMEGA</figcaption></figure>
 
 Protocol elite. Base energy: **5**.
 

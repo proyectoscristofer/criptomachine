@@ -1,5 +1,7 @@
 # History of the MCM universe
 
+<figure><img src="../assets/logo.png" alt="MCM Ultima" width="160"><figcaption>*«MCM Ultima: Logo Perfor. (Est. 2024)»* — official protocol seal.</figcaption></figure>
+
 ## The MCM protocol
 
 In **2024**, the **MCM Ultima** consortium deployed the **MCM Protocol** (Meta Crypto Machine): a network of distributed cloud ASIC farms where production, energy, and value circulate under transparent rules audited on the server.
