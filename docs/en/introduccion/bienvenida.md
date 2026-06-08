@@ -1,6 +1,6 @@
 # Welcome to Cripto Machine
 
-<figure><img src="../assets/logo.png" alt="Cripto Machine"><figcaption>Welcome to the **MCM Protocol** — your ASIC farm awaits.</figcaption></figure>
+<figure><img src="../.gitbook/assets/logo.png" alt="Cripto Machine"><figcaption>Welcome to the **MCM Protocol** — your ASIC farm awaits.</figcaption></figure>
 
 Cripto Machine is a **persistent ASIC mining farm** where every decision matters: which machine to buy, when to pay for energy, whether to evolve or sell on the marketplace, and how to scale your **MCM** production.
 
@@ -14,7 +14,7 @@ Cripto Machine is a **persistent ASIC mining farm** where every decision matters
 
 Your farm houses the machines that mine MCM. Each unit has daily production, energy cost, durability, and status (active, offline, maintenance, broken).
 
-<figure><img src="../assets/machines/spark/entry.png" alt="Spark FLARE" width="280"><figcaption>**SPARK V1 · FLARE** — gateway to the protocol (18 MCM).</figcaption></figure>
+<figure><img src="../.gitbook/assets/machines/spark/entry.png" alt="Spark FLARE" width="280"><figcaption>**SPARK V1 · FLARE** — gateway to the protocol (18 MCM).</figcaption></figure>
 
 ### 2. Real economy 💰
 
@@ -25,21 +25,21 @@ MCM has a **1:1 USD peg** on deposits and withdrawals. Deposit crypto, withdraw 
 Six machine lines — from **SPARK** (entry) to **GENESIS-PRIME** (elite Gen 5). Evolve tier by tier by fusing two identical units.
 
 <p align="center">
-<img src="../assets/series/icons/spark.png" width="64" alt="SPARK">
-<img src="../assets/series/icons/andromeda.png" width="64" alt="ANDROMEDA">
-<img src="../assets/series/icons/nebula.png" width="64" alt="NEBULA">
-<img src="../assets/series/icons/titangrid.png" width="64" alt="TITAN-GRID">
-<img src="../assets/series/icons/voidrunner.png" width="64" alt="VOID-RUNNER">
-<img src="../assets/series/icons/genesisprime.png" width="64" alt="GENESIS-PRIME">
+<img src="../.gitbook/assets/series/icons/spark.png" width="64" alt="SPARK">
+<img src="../.gitbook/assets/series/icons/andromeda.png" width="64" alt="ANDROMEDA">
+<img src="../.gitbook/assets/series/icons/nebula.png" width="64" alt="NEBULA">
+<img src="../.gitbook/assets/series/icons/titangrid.png" width="64" alt="TITAN-GRID">
+<img src="../.gitbook/assets/series/icons/voidrunner.png" width="64" alt="VOID-RUNNER">
+<img src="../.gitbook/assets/series/icons/genesisprime.png" width="64" alt="GENESIS-PRIME">
 </p>
 
-<figure><img src="../assets/machines/genesis-prime/max.png" alt="Genesis-Prime OMEGA" width="280"><figcaption>**GENESIS-PRIME V5 · OMEGA** — peak of the MCM protocol.</figcaption></figure>
+<figure><img src="../.gitbook/assets/machines/genesis-prime/max.png" alt="Genesis-Prime OMEGA" width="280"><figcaption>**GENESIS-PRIME V5 · OMEGA** — peak of the MCM protocol.</figcaption></figure>
 
 ### 4. Social and strategy 🤝
 
 Visit farms by nickname, invite referrals, trade on the marketplace, and automate with the **Meta Bot**.
 
-<figure><img src="../assets/meta-bot.png" alt="Meta Bot" width="200"><figcaption>The **Meta Bot** keeps your farm running while you sleep (5% daily fee).</figcaption></figure>
+<figure><img src="../.gitbook/assets/meta-bot.png" alt="Meta Bot" width="200"><figcaption>The **Meta Bot** keeps your farm running while you sleep (5% daily fee).</figcaption></figure>
 
 ## Game loop summary
 
@@ -60,7 +60,7 @@ Register → Buy machine → Pay energy (24 h) → Claim MCM
 | Desktop | Modern browser; tablet mode recommended |
 | Connection | Stable internet; Firebase account |
 
-<figure><img src="../assets/app-icon.png" alt="PWA icon" width="120"><figcaption>Install the **PWA** for a native-style mobile icon.</figcaption></figure>
+<figure><img src="../.gitbook/assets/app-icon.png" alt="PWA icon" width="120"><figcaption>Install the **PWA** for a native-style mobile icon.</figcaption></figure>
 
 ## Available languages
 

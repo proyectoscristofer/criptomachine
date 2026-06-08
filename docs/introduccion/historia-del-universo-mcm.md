@@ -1,6 +1,6 @@
 # Historia del universo MCM
 
-<figure><img src="../assets/logo.png" alt="MCM Ultima" width="160"><figcaption>*«MCM Ultima: Logo Perfor. (Est. 2024)»* — sello oficial del protocolo.</figcaption></figure>
+<figure><img src="../.gitbook/assets/logo.png" alt="MCM Ultima" width="160"><figcaption>*«MCM Ultima: Logo Perfor. (Est. 2024)»* — sello oficial del protocolo.</figcaption></figure>
 
 ## El protocolo MCM
 
@@ -14,25 +14,25 @@ Cada generación de hardware responde a una era de la minería MCM:
 
 | Gen | Serie | Icono | Rol en la historia |
 |-----|-------|-------|---------------------|
-| 0 | **SPARK** | <img src="../assets/series/icons/spark.png" width="40" alt="SPARK"> | La chispa inicial. Mineros de entrada que demostraron que cualquiera puede encender su primera ASIC. |
-| 1 | **ANDROMEDA** | <img src="../assets/series/icons/andromeda.png" width="40" alt="ANDROMEDA"> | La red base. Unidades modulares que conectaron las primeras granjas en constelación. |
-| 2 | **NEBULA** | <img src="../assets/series/icons/nebula.png" width="40" alt="NEBULA"> | Expansión cósmica. Núcleos estelares AURORA → SUPERNOVA. |
-| 3 | **TITAN-GRID** | <img src="../assets/series/icons/titangrid.png" width="40" alt="TITAN-GRID"> | Infraestructura industrial. Nodos continentales NODE → OVERLORD. |
-| 4 | **VOID-RUNNER** | <img src="../assets/series/icons/voidrunner.png" width="40" alt="VOID-RUNNER"> | Operadores del vacío. SHADE → ABYSS en condiciones extremas. |
-| 5 | **GENESIS-PRIME** | <img src="../assets/series/icons/genesisprime.png" width="40" alt="GENESIS-PRIME"> | Origen y fin. SPARK primordial → **OMEGA**, tier máximo. |
+| 0 | **SPARK** | <img src="../.gitbook/assets/series/icons/spark.png" width="40" alt="SPARK"> | La chispa inicial. Mineros de entrada que demostraron que cualquiera puede encender su primera ASIC. |
+| 1 | **ANDROMEDA** | <img src="../.gitbook/assets/series/icons/andromeda.png" width="40" alt="ANDROMEDA"> | La red base. Unidades modulares que conectaron las primeras granjas en constelación. |
+| 2 | **NEBULA** | <img src="../.gitbook/assets/series/icons/nebula.png" width="40" alt="NEBULA"> | Expansión cósmica. Núcleos estelares AURORA → SUPERNOVA. |
+| 3 | **TITAN-GRID** | <img src="../.gitbook/assets/series/icons/titangrid.png" width="40" alt="TITAN-GRID"> | Infraestructura industrial. Nodos continentales NODE → OVERLORD. |
+| 4 | **VOID-RUNNER** | <img src="../.gitbook/assets/series/icons/voidrunner.png" width="40" alt="VOID-RUNNER"> | Operadores del vacío. SHADE → ABYSS en condiciones extremas. |
+| 5 | **GENESIS-PRIME** | <img src="../.gitbook/assets/series/icons/genesisprime.png" width="40" alt="GENESIS-PRIME"> | Origen y fin. SPARK primordial → **OMEGA**, tier máximo. |
 
 ### Evolución visual
 
 <table>
 <tr>
-<td align="center"><img src="../assets/machines/spark/entry.png" width="140"><br><strong>SPARK</strong><br>Gen 0</td>
-<td align="center"><img src="../assets/machines/andromeda/entry.png" width="140"><br><strong>ANDROMEDA</strong><br>Gen 1</td>
-<td align="center"><img src="../assets/machines/nebula/entry.png" width="140"><br><strong>NEBULA</strong><br>Gen 2</td>
+<td align="center"><img src="../.gitbook/assets/machines/spark/entry.png" width="140"><br><strong>SPARK</strong><br>Gen 0</td>
+<td align="center"><img src="../.gitbook/assets/machines/andromeda/entry.png" width="140"><br><strong>ANDROMEDA</strong><br>Gen 1</td>
+<td align="center"><img src="../.gitbook/assets/machines/nebula/entry.png" width="140"><br><strong>NEBULA</strong><br>Gen 2</td>
 </tr>
 <tr>
-<td align="center"><img src="../assets/machines/titan-grid/entry.png" width="140"><br><strong>TITAN-GRID</strong><br>Gen 3</td>
-<td align="center"><img src="../assets/machines/void-runner/entry.png" width="140"><br><strong>VOID-RUNNER</strong><br>Gen 4</td>
-<td align="center"><img src="../assets/machines/genesis-prime/entry.png" width="140"><br><strong>GENESIS-PRIME</strong><br>Gen 5</td>
+<td align="center"><img src="../.gitbook/assets/machines/titan-grid/entry.png" width="140"><br><strong>TITAN-GRID</strong><br>Gen 3</td>
+<td align="center"><img src="../.gitbook/assets/machines/void-runner/entry.png" width="140"><br><strong>VOID-RUNNER</strong><br>Gen 4</td>
+<td align="center"><img src="../.gitbook/assets/machines/genesis-prime/entry.png" width="140"><br><strong>GENESIS-PRIME</strong><br>Gen 5</td>
 </tr>
 </table>
 
@@ -56,7 +56,7 @@ El **Banco MCM** centraliza balance, cupones de energía, depósitos cripto y re
 
 Para granjas que superaron decenas de máquinas, MCM Ultima licenció el **Meta Bot**:
 
-<figure><img src="../assets/meta-bot.png" alt="Meta Bot" width="220"><figcaption>Agente autónomo: reclama, paga energía, repara y reanuda equipos (fee **5 %** diario).</figcaption></figure>
+<figure><img src="../.gitbook/assets/meta-bot.png" alt="Meta Bot" width="220"><figcaption>Agente autónomo: reclama, paga energía, repara y reanuda equipos (fee **5 %** diario).</figcaption></figure>
 
 ## Desastres naturales
 

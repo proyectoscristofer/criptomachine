@@ -12,7 +12,7 @@
 
 ## Pestaña Banco
 
-<figure><img src="../assets/ui/tab-bank.png" alt="Pestaña Banco"><figcaption>Balance MCM, cupones, depósitos, retiros e historial unificado.</figcaption></figure>
+<figure><img src="../.gitbook/assets/ui/tab-bank.png" alt="Pestaña Banco"><figcaption>Balance MCM, cupones, depósitos, retiros e historial unificado.</figcaption></figure>
 
 ### Balance
 Muestra MCM disponible. Todas las operaciones pasan por Cloud Functions.

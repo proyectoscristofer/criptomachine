@@ -1,6 +1,6 @@
 # Meta Bot
 
-<figure><img src="../assets/meta-bot.png" alt="Meta Bot" width="260"><figcaption>The **Meta Bot** — autonomous operator licensed by MCM Ultima.</figcaption></figure>
+<figure><img src="../.gitbook/assets/meta-bot.png" alt="Meta Bot" width="260"><figcaption>The **Meta Bot** — autonomous operator licensed by MCM Ultima.</figcaption></figure>
 
 The **Meta Bot** automates daily farm tasks in exchange for a commission.
 

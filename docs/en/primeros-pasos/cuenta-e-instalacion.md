@@ -1,6 +1,6 @@
 # Account, registration, and installation
 
-<figure><img src="../assets/app-icon.png" alt="Cripto Machine PWA" width="140"><figcaption>Install **Cripto Machine** on mobile as a native-style PWA.</figcaption></figure>
+<figure><img src="../.gitbook/assets/app-icon.png" alt="Cripto Machine PWA" width="140"><figcaption>Install **Cripto Machine** on mobile as a native-style PWA.</figcaption></figure>
 
 ## Create an account
 
@@ -62,11 +62,11 @@ After registering, the game guides you through areas:
 
 | Area | Screenshot |
 |------|------------|
-| Bank | <img src="../assets/ui/tab-bank.png" alt="Bank tab" width="480"> |
-| Shop | <img src="../assets/ui/tab-shop.png" alt="Shop tab" width="480"> |
-| Farm | <img src="../assets/ui/tab-farm.png" alt="Farm tab" width="480"> |
-| Fusion | <img src="../assets/ui/tab-fusion.png" alt="Fusion tab" width="480"> |
-| Marketplace | <img src="../assets/ui/tab-marketplace.png" alt="Marketplace tab" width="480"> |
+| Bank | <img src="../.gitbook/assets/ui/tab-bank.png" alt="Bank tab" width="480"> |
+| Shop | <img src="../.gitbook/assets/ui/tab-shop.png" alt="Shop tab" width="480"> |
+| Farm | <img src="../.gitbook/assets/ui/tab-farm.png" alt="Farm tab" width="480"> |
+| Fusion | <img src="../.gitbook/assets/ui/tab-fusion.png" alt="Fusion tab" width="480"> |
+| Marketplace | <img src="../.gitbook/assets/ui/tab-marketplace.png" alt="Marketplace tab" width="480"> |
 
 {% hint style="success" %}
 **Tip:** start in **Shop** with a **Spark-V1** (18 MCM), then **Farm** → **Pay energy** → **Claim**.

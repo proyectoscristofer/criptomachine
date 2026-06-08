@@ -1,16 +1,16 @@
 # Fragments and surprise boxes
 
-<figure><img src="../assets/box/spark-box.png" alt="SPARK box" width="320"><figcaption>**SPARK surprise box** — 3 random fragments per open.</figcaption></figure>
+<figure><img src="../.gitbook/assets/box/spark-box.png" alt="SPARK box" width="320"><figcaption>**SPARK surprise box** — 3 random fragments per open.</figcaption></figure>
 
 ## Evolution fragments
 
 <p align="center">
-<img src="../assets/fragments/spark.png" width="64" alt="Spark fragment">
-<img src="../assets/fragments/andromeda.png" width="64" alt="Andromeda fragment">
-<img src="../assets/fragments/nebula.png" width="64" alt="Nebula fragment">
-<img src="../assets/fragments/titangrid.png" width="64" alt="Titan-Grid fragment">
-<img src="../assets/fragments/voidrunner.png" width="64" alt="Void-Runner fragment">
-<img src="../assets/fragments/genesisprime.png" width="64" alt="Genesis-Prime fragment">
+<img src="../.gitbook/assets/fragments/spark.png" width="64" alt="Spark fragment">
+<img src="../.gitbook/assets/fragments/andromeda.png" width="64" alt="Andromeda fragment">
+<img src="../.gitbook/assets/fragments/nebula.png" width="64" alt="Nebula fragment">
+<img src="../.gitbook/assets/fragments/titangrid.png" width="64" alt="Titan-Grid fragment">
+<img src="../.gitbook/assets/fragments/voidrunner.png" width="64" alt="Void-Runner fragment">
+<img src="../.gitbook/assets/fragments/genesisprime.png" width="64" alt="Genesis-Prime fragment">
 </p>
 
 Each series has **5 types** of fragment (steps 1–5):
