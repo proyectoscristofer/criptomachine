@@ -1,0 +1,82 @@
+# Sync docs/ and docs/en/ to GitBook spaces via the Git Import API.
+# Prefer GitBook GitHub Sync once spaces exist (see docs/GITBOOK_SETUP.md).
+# This workflow is a CI fallback when Git Sync is not configured.
+
+name: GitBook docs sync
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/**'
+      - '.github/workflows/gitbook-sync.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: gitbook-sync-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sync-spanish:
+    name: Sync Spanish (docs/)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Import docs/ into GitBook space
+        env:
+          GITBOOK_API_TOKEN: ${{ secrets.GITBOOK_API_TOKEN }}
+          GITBOOK_SPACE_ID: ${{ secrets.GITBOOK_SPACE_ID_ES }}
+          GIT_REF: refs/heads/${{ github.ref_name }}
+          REPO_URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+        run: |
+          set -euo pipefail
+          if [ -z "${GITBOOK_API_TOKEN}" ] || [ -z "${GITBOOK_SPACE_ID}" ] || [ "${GITBOOK_SPACE_ID}" = "CHANGE_ME" ]; then
+            echo "Skipped: configure GITBOOK_API_TOKEN and GITBOOK_SPACE_ID_ES secrets."
+            exit 0
+          fi
+          payload=$(jq -n \
+            --arg url "$REPO_URL" \
+            --arg ref "$GIT_REF" \
+            --arg dir "docs" \
+            '{url: $url, ref: $ref, repoProjectDirectory: $dir, force: false}')
+          http_code=$(curl -sS -o /tmp/gitbook-response.json -w "%{http_code}" \
+            -X POST "https://api.gitbook.com/v1/spaces/${GITBOOK_SPACE_ID}/git/import" \
+            -H "Authorization: Bearer ${GITBOOK_API_TOKEN}" \
+            -H "Content-Type: application/json" \
+            -d "$payload")
+          cat /tmp/gitbook-response.json
+          if [ "$http_code" -lt 200 ] || [ "$http_code" -ge 300 ]; then
+            echo "GitBook import failed with HTTP ${http_code}"
+            exit 1
+          fi
+
+  sync-english:
+    name: Sync English (docs/en/)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Import docs/en/ into GitBook space
+        env:
+          GITBOOK_API_TOKEN: ${{ secrets.GITBOOK_API_TOKEN }}
+          GITBOOK_SPACE_ID: ${{ secrets.GITBOOK_SPACE_ID_EN }}
+          GIT_REF: refs/heads/${{ github.ref_name }}
+          REPO_URL: https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git
+        run: |
+          set -euo pipefail
+          if [ -z "${GITBOOK_API_TOKEN}" ] || [ -z "${GITBOOK_SPACE_ID}" ] || [ "${GITBOOK_SPACE_ID}" = "CHANGE_ME" ]; then
+            echo "Skipped: configure GITBOOK_API_TOKEN and GITBOOK_SPACE_ID_EN secrets."
+            exit 0
+          fi
+          payload=$(jq -n \
+            --arg url "$REPO_URL" \
+            --arg ref "$GIT_REF" \
+            --arg dir "docs/en" \
+            '{url: $url, ref: $ref, repoProjectDirectory: $dir, force: false}')
+          http_code=$(curl -sS -o /tmp/gitbook-response.json -w "%{http_code}" \
+            -X POST "https://api.gitbook.com/v1/spaces/${GITBOOK_SPACE_ID}/git/import" \
+            -H "Authorization: Bearer ${GITBOOK_API_TOKEN}" \
+            -H "Content-Type: application/json" \
+            -d "$payload")
+          cat /tmp/gitbook-response.json
+          if [ "$http_code" -lt 200 ] || [ "$http_code" -ge 300 ]; then
+            echo "GitBook import failed with HTTP ${http_code}"
+            exit 1
+          fi
