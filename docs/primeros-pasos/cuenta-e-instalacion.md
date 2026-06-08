@@ -62,6 +62,20 @@ Tras registrarte, el juego guía por áreas:
 4. **Fusión** — evolucionar  
 5. **Marketplace** — compraventa  
 
+### Vista previa por pestaña
+
+| Área | Captura |
+|------|---------|
+| Banco | <img src="../assets/ui/tab-bank.png" alt="Pestaña Banco" width="480"> |
+| Tienda | <img src="../assets/ui/tab-shop.png" alt="Pestaña Tienda" width="480"> |
+| Granja | <img src="../assets/ui/tab-farm.png" alt="Pestaña Granja" width="480"> |
+| Fusión | <img src="../assets/ui/tab-fusion.png" alt="Pestaña Fusión" width="480"> |
+| Marketplace | <img src="../assets/ui/tab-marketplace.png" alt="Pestaña Marketplace" width="480"> |
+
+{% hint style="success" %}
+**Tip:** empieza en **Tienda** comprando una **Spark-V1** (18 MCM), luego ve a **Granja** → **Pagar energía** → **Reclamar**.
+{% endhint %}
+
 ---
 
 Siguiente: [Navegación e interfaz del juego](navegacion-del-juego.md)

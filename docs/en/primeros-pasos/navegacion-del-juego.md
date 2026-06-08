@@ -1,14 +1,20 @@
 # Game navigation and interface
 
+<figure><img src="../assets/ui/tab-farm.png" alt="Cripto Machine main UI"><figcaption>Main game view: tab bar, balance HUD, and active panel.</figcaption></figure>
+
 ## Main tabs
 
-| Tab | Function |
-|-----|----------|
-| **Farm** | View machines, pay energy, claim, repair, Meta Bot, visit other farms |
-| **Shop** | Buy new machines and surprise boxes |
-| **Fusion** | Evolve two units + fragments |
-| **Marketplace** | List, buy, sell ASICs between players |
-| **Bank** | Balance, deposits, withdrawals, referrals, history |
+| Tab | Function | Screenshot |
+|-----|----------|------------|
+| **Farm** | Machines, energy, claim, repair, Meta Bot, visits | ![Farm](../assets/ui/tab-farm.png) |
+| **Shop** | Buy machines and surprise boxes | ![Shop](../assets/ui/tab-shop.png) |
+| **Fusion** | Evolve two units + fragments | ![Fusion](../assets/ui/tab-fusion.png) |
+| **Marketplace** | List, buy, sell ASICs | ![Marketplace](../assets/ui/tab-marketplace.png) |
+| **Bank** | Balance, deposits, withdrawals, referrals, history | ![Bank](../assets/ui/tab-bank.png) |
+
+{% hint style="info" %}
+On **mobile**, the same tabs appear in the bottom bar. On **tablet/desktop**, they sit horizontally under the header.
+{% endhint %}
 
 ## Top bar (Farm)
 
@@ -16,6 +22,8 @@
 - **Claim** — collect accumulated MCM  
 - **Pay energy** — prepay 24 h  
 - **Meta Bot** — enable/disable automation  
+
+<figure><img src="../assets/ui/tab-farm.png" alt="Farm action bar" width="720"><figcaption>Quick farm actions: claim, energy, and grid columns.</figcaption></figure>
 
 ## Profile panel
 

@@ -12,6 +12,8 @@
 
 ## Bank tab
 
+<figure><img src="../assets/ui/tab-bank.png" alt="Bank tab"><figcaption>MCM balance, coupons, deposits, withdrawals, and unified history.</figcaption></figure>
+
 ### Balance
 Shows available MCM. All operations go through Cloud Functions.
 

@@ -1,14 +1,20 @@
 # Navegación e interfaz del juego
 
+<figure><img src="../assets/ui/tab-farm.png" alt="Interfaz principal de Cripto Machine"><figcaption>Vista general del juego: barra de pestañas, HUD de balance y panel activo.</figcaption></figure>
+
 ## Pestañas principales
 
-| Pestaña | Función |
-|---------|---------|
-| **Granja** | Ver máquinas, pagar energía, reclamar, reparar, Meta Bot, visitar otras granjas |
-| **Tienda** | Comprar máquinas nuevas y cajas sorpresa |
-| **Fusión** | Evolucionar dos unidades + fragmentos |
-| **Marketplace** | Listar, comprar, vender ASIC entre jugadores |
-| **Banco** | Balance, depósitos, retiros, referidos, historial |
+| Pestaña | Función | Captura |
+|---------|---------|---------|
+| **Granja** | Máquinas, energía, reclamar, reparar, Meta Bot, visitas | ![Granja](../assets/ui/tab-farm.png) |
+| **Tienda** | Comprar máquinas y cajas sorpresa | ![Tienda](../assets/ui/tab-shop.png) |
+| **Fusión** | Evolucionar dos unidades + fragmentos | ![Fusión](../assets/ui/tab-fusion.png) |
+| **Marketplace** | Listar, comprar y vender ASIC | ![Marketplace](../assets/ui/tab-marketplace.png) |
+| **Banco** | Balance, depósitos, retiros, referidos, historial | ![Banco](../assets/ui/tab-bank.png) |
+
+{% hint style="info" %}
+En **móvil**, las mismas pestañas aparecen en la barra inferior. En **tablet/escritorio**, van en horizontal bajo el encabezado.
+{% endhint %}
 
 ## Barra superior (Granja)
 
@@ -16,6 +22,8 @@
 - **Reclamar** — cobrar MCM acumulado  
 - **Pagar energía** — prepagar 24 h  
 - **Meta Bot** — activar/desactivar automatización  
+
+<figure><img src="../assets/ui/tab-farm.png" alt="Barra de acciones de granja" width="720"><figcaption>Acciones rápidas de granja: reclamar, energía y columnas del grid.</figcaption></figure>
 
 ## Panel de perfil
 

@@ -11,6 +11,8 @@
 
 Cripto Machine tiene **6 series** (Generaciones 0–5). Cada serie tiene tiers evolutivos; fusionas **2 unidades iguales** para subir tier.
 
+<figure><img src="../assets/ui/tab-shop.png" alt="Tienda in-game" width="640"><figcaption>**Tienda** — compra de máquinas por serie y acceso a cajas sorpresa.</figcaption></figure>
+
 {% hint style="info" %}
 **Fusión:** 2× mismo tier + **10 fragmentos** del paso correcto → tier superior con **+5 %** de producción vs. suma del tier anterior.
 {% endhint %}

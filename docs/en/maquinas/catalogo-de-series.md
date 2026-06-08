@@ -11,6 +11,8 @@
 
 Cripto Machine has **6 series** (Generations 0–5). Each series has evolutionary tiers; you fuse **2 identical units** to advance tier.
 
+<figure><img src="../assets/ui/tab-shop.png" alt="In-game Shop" width="640"><figcaption>**Shop** — buy machines by series and open surprise boxes.</figcaption></figure>
+
 {% hint style="info" %}
 **Fusion:** 2× same tier + **10 fragments** of the correct step → higher tier with **+5%** production vs. sum of the previous tier.
 {% endhint %}

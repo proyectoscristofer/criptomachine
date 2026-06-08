@@ -58,6 +58,20 @@ After registering, the game guides you through areas:
 4. **Fusion** — evolving  
 5. **Marketplace** — buying and selling  
 
+### Tab preview
+
+| Area | Screenshot |
+|------|------------|
+| Bank | <img src="../assets/ui/tab-bank.png" alt="Bank tab" width="480"> |
+| Shop | <img src="../assets/ui/tab-shop.png" alt="Shop tab" width="480"> |
+| Farm | <img src="../assets/ui/tab-farm.png" alt="Farm tab" width="480"> |
+| Fusion | <img src="../assets/ui/tab-fusion.png" alt="Fusion tab" width="480"> |
+| Marketplace | <img src="../assets/ui/tab-marketplace.png" alt="Marketplace tab" width="480"> |
+
+{% hint style="success" %}
+**Tip:** start in **Shop** with a **Spark-V1** (18 MCM), then **Farm** → **Pay energy** → **Claim**.
+{% endhint %}
+
 ---
 
 Next: [Game navigation and interface](navegacion-del-juego.md)
