@@ -1,7 +1,5 @@
 # Complete statistics table
 
-Values calculated by the balance engine (`machineBalance.ts`). **Production** and **repair** in MCM/day; **energy** in MCM/day.
-
 ## SPARK
 
 | Tier | Price | Prod/d | Energy/d | Repair |

@@ -39,7 +39,7 @@ When **≤2 days** remain before repair is needed, the machine shows a **dirty**
 If a machine is **offline** only due to lack of energy:
 
 1. Pay energy → returns to **active**  
-2. If frozen by **blizzard** (`disasterPaused`), use **Resume mining** after paying  
+2. If frozen by **blizzard**, use **Resume mining** after paying  
 
 ## Net profit formulas (entry tier)
 
@@ -48,8 +48,6 @@ daily_net ≈ purchase_price / 35 days
 production = f(net, energy, repair)
 repair = production (1 day)
 ```
-
-Constants: `ENTRY_TIER_PAYBACK_DAYS = 35`, `REPAIR_CYCLE_DAYS = 7`.
 
 ## Operational tips
 

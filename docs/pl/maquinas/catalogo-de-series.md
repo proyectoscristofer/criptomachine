@@ -11,7 +11,6 @@ Cripto Machine ma **6 serii** (Generacje 0–5). Każda seria ma tiery ewolucyjn
 
 ![In-game Shop](https://criptomachine.com/docs/gitbook/ui/tab-shop.png)
 
-
 **Sklep** — kup maszyny według serii i otwieraj pudełka niespodzianki.
 
 {% hint style="info" %}
@@ -35,7 +34,6 @@ Cripto Machine ma **6 serii** (Generacje 0–5). Każda seria ma tiery ewolucyjn
 
 ![Spark V5](https://criptomachine.com/docs/gitbook/machines/spark/max.png)
 
-
 SPARK · FLARE (V1) → NOVA (V5)
 
 Ekonomiczna seria wejściowa.
@@ -54,7 +52,6 @@ Ekonomiczna seria wejściowa.
 
 ![Andromeda V5](https://criptomachine.com/docs/gitbook/machines/andromeda/max.png)
 
-
 ANDROMEDA · V0 base → V5 max
 
 Jedyna seria z **V0** (jednostka bazowa przed V1).
@@ -70,7 +67,6 @@ Jedyna seria z **V0** (jednostka bazowa przed V1).
 ![Nebula V1](https://criptomachine.com/docs/gitbook/machines/nebula/entry.png)
 
 ![Nebula V5](https://criptomachine.com/docs/gitbook/machines/nebula/max.png)
-
 
 NEBULA · AURORA → SUPERNOVA
 
@@ -88,7 +84,6 @@ NEBULA · AURORA → SUPERNOVA
 ![Titan-Grid V1](https://criptomachine.com/docs/gitbook/machines/titan-grid/entry.png)
 
 ![](https://criptomachine.com/docs/gitbook/machines/titan-grid/max.png)
-
 
 TITAN-GRID · NODE → OVERLORD
 
@@ -108,7 +103,6 @@ Infrastruktura przemysłowa. Bazowa energia serii: **3** (skalowana).
 
 ![](https://criptomachine.com/docs/gitbook/machines/void-runner/max.png)
 
-
 VOID-RUNNER · SHADE → ABYSS
 
 Operatorzy ekstremalnych warunków. Bazowa energia: **3**.
@@ -126,7 +120,6 @@ Operatorzy ekstremalnych warunków. Bazowa energia: **3**.
 ![Genesis-Prime V1](https://criptomachine.com/docs/gitbook/machines/genesis-prime/entry.png)
 
 ![](https://criptomachine.com/docs/gitbook/machines/genesis-prime/max.png)
-
 
 GENESIS-PRIME · pierwotny SPARK → OMEGA
 

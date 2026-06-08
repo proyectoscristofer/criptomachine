@@ -40,10 +40,6 @@ Sponsorzy pojawiają się w kodach, podtytułach tierów i materiałach promocyj
 - **Funkcja:** Faktury, webhooki, wypłaty, depozyt  
 - **Gracz:** Wpłata TRX/USDT/BTC → otrzymanie MCM  
 
-### Firebase / Google Cloud
-- **Rola:** Auth, Firestore, Cloud Functions, Hosting, App Check  
-- **Funkcja:** Autorytatywny backend, hosting PWA  
-
 ---
 
 ## Program sponsorski (społeczność)
@@ -66,8 +62,7 @@ Cztery filary marketingowe MCM mapują na realne systemy gry:
 | **Equip** | Sklep, serie, pudełka |
 | **Connect** | Polecenia, wizyty farm, marketplace |
 | **Optimize** | Fuzja, Meta Bot, zarządzanie energią |
-| **Protect** | App Check, reguły Firestore, depozyt admin |
 
 ---
 
-Dalej: [Bezpieczeństwo i ekonomia po stronie serwera](../tecnico/seguridad-y-economia-servidor.md)
+Dalej: [Często zadawane pytania](../faq/preguntas-frecuentes.md)

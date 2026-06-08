@@ -28,6 +28,8 @@ Values below were read from the GitBook API on setup. They are **not secrets**.
 |-------|-----|---------|
 | Cripto Machine Manual (ES) | `6OWftltXfFIeD32gkihm` | https://app.gitbook.com/o/XYj9POsK6WJSEwoBFXse/s/6OWftltXfFIeD32gkihm/ |
 | Cripto Machine Manual (EN) | `Q0UWxQsOXuse75xudeX9` | https://app.gitbook.com/o/XYj9POsK6WJSEwoBFXse/s/Q0UWxQsOXuse75xudeX9/ |
+| Cripto Machine Manual (PL) | `jldX2lduMxbRojHNGQKV` | https://app.gitbook.com/o/XYj9POsK6WJSEwoBFXse/s/jldX2lduMxbRojHNGQKV/ |
+| Cripto Machine Manual (RU) | `6czcFKpLaeVv2V9nilfi` | https://app.gitbook.com/o/XYj9POsK6WJSEwoBFXse/s/6czcFKpLaeVv2V9nilfi/ |
 
 ---
 
@@ -100,8 +102,8 @@ In GitHub: **Settings → Secrets and variables → Actions → New repository s
 | `GITBOOK_ORG_ID` | `XYj9POsK6WJSEwoBFXse` |
 | `GITBOOK_SPACE_ID_ES` | `6OWftltXfFIeD32gkihm` (Spanish manual) |
 | `GITBOOK_SPACE_ID_EN` | `Q0UWxQsOXuse75xudeX9` (English manual) |
-| `GITBOOK_SPACE_ID_PL` | `CHANGE_ME` until Polish space is created |
-| `GITBOOK_SPACE_ID_RU` | `CHANGE_ME` until Russian space is created |
+| `GITBOOK_SPACE_ID_PL` | `jldX2lduMxbRojHNGQKV` (Polish manual) |
+| `GITBOOK_SPACE_ID_RU` | `6czcFKpLaeVv2V9nilfi` (Russian manual) |
 | `GITBOOK_GITHUB_PAT` | *(Optional, recommended for private repos)* GitHub fine-grained or classic PAT with **read** access to `machinecripto-ui/meta-crypto-machine`. Used only so GitBook can clone the repo during API import. If omitted, the workflow falls back to the ephemeral Actions `GITHUB_TOKEN`. |
 
 Until space IDs exist, set any missing `GITBOOK_SPACE_ID_*` to `CHANGE_ME`; the workflow will skip those jobs.

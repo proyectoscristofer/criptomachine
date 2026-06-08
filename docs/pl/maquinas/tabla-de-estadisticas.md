@@ -1,7 +1,5 @@
 # Pełna tabela statystyk
 
-Wartości obliczane przez silnik balansu (`machineBalance.ts`). **Produkcja** i **naprawa** w MCM/dzień; **energia** w MCM/dzień.
-
 ## SPARK
 
 | Tier | Cena | Prod/d | Energia/d | Naprawa |

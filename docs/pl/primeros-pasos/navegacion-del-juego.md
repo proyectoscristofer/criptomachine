@@ -2,7 +2,6 @@
 
 ![Cripto Machine main UI](https://criptomachine.com/docs/gitbook/ui/tab-farm.png)
 
-
 Główny widok gry: pasek zakładek, HUD salda i aktywny panel.
 
 ## Główne zakładki
@@ -27,7 +26,6 @@ Na **mobile** te same zakładki są na dolnym pasku. Na **tablecie/desktopie** �
 - **Meta Bot** — włącz/wyłącz automatyzację  
 
 ![Farm action bar](https://criptomachine.com/docs/gitbook/ui/tab-farm.png)
-
 
 Szybkie akcje farmy: odbiór, energia i kolumny siatki.
 

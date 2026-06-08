@@ -21,11 +21,9 @@
 1. Bank → Deposit  
 2. Choose asset and amount  
 3. Pay NOWPayments invoice  
-4. `syncCryptoDeposit` credits MCM on confirmation (`finished`)  
 5. Appears in history  
 
 ### Referral on first deposit
-If you have `referrerId`, when you complete your **first deposit** the referrer receives **+2 coupons**.
 
 ## Withdrawals
 
@@ -45,7 +43,6 @@ TRC20, BEP20, BTC, TRX — configure address and network in the withdrawals pane
 1. Bank → Withdraw  
 2. Enter amount (net after commission)  
 3. Request → pending status  
-4. `syncWithdrawals` / webhook updates status  
 5. History in panel  
 
 ## Custody (admin)
@@ -55,8 +52,6 @@ The admin panel compares MCM in circulation vs NOWPayments balance (custody). Al
 ## Security
 
 - Deposits/withdrawals **server-only**  
-- Firestore does not allow direct balance writes  
-- App Check optional on callables  
 
 ---
 

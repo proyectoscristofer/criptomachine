@@ -2,7 +2,6 @@
 
 ![Cripto Machine main UI](https://criptomachine.com/docs/gitbook/ui/tab-farm.png)
 
-
 Main game view: tab bar, balance HUD, and active panel.
 
 ## Main tabs
@@ -27,7 +26,6 @@ On **mobile**, the same tabs appear in the bottom bar. On **tablet/desktop**, th
 - **Meta Bot** — enable/disable automation  
 
 ![Farm action bar](https://criptomachine.com/docs/gitbook/ui/tab-farm.png)
-
 
 Quick farm actions: claim, energy, and grid columns.
 

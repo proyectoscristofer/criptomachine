@@ -55,10 +55,10 @@ SPARK (18 MCM) o ANDROMEDA V0 (50 MCM).
 Verifica balance y conexión. Si persiste, reintenta tras unos minutos.
 
 **No veo historial marketplace**  
-Solo operaciones posteriores al despliegue de `user_transactions`.
+Comprueba que hayas realizado operaciones recientes; el historial muestra compras y ventas registradas.
 
 **Desastres no aparecen**  
-Pueden estar activos solo en modo desarrollo.
+Algunos eventos son poco frecuentes. Revisa la sección de desastres naturales para conocer sus efectos.
 
 ---
 

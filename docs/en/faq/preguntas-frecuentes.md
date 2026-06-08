@@ -55,10 +55,10 @@ SPARK (18 MCM) or ANDROMEDA V0 (50 MCM).
 Check balance and connection. If it persists, retry after a few minutes.
 
 **I don't see marketplace history**  
-Only operations after `user_transactions` deployment.
+Check that you have recent operations; history shows recorded buys and sales.
 
 **Disasters don't appear**  
-They may be active only in development mode.
+Some events are rare. See the natural disasters chapter for their effects.
 
 ---
 

@@ -21,11 +21,9 @@
 1. Bank → Wpłata  
 2. Wybierz aktywo i kwotę  
 3. Opłać fakturę NOWPayments  
-4. `syncCryptoDeposit` uznaje MCM po potwierdzeniu (`finished`)  
 5. Pojawia się w historii  
 
 ### Polecenie przy pierwszej wpłacie
-Jeśli masz `referrerId`, po **pierwszej wpłacie** polecający otrzymuje **+2 kupony**.
 
 ## Wypłaty
 
@@ -45,7 +43,6 @@ TRC20, BEP20, BTC, TRX — skonfiguruj adres i sieć w panelu wypłat.
 1. Bank → Wypłata  
 2. Wprowadź kwotę (netto po prowizji)  
 3. Złóż wniosek → status oczekujący  
-4. `syncWithdrawals` / webhook aktualizuje status  
 5. Historia w panelu  
 
 ## Depozyt (admin)
@@ -55,8 +52,6 @@ Panel admin porównuje MCM w obiegu z saldem NOWPayments (depozyt). Alerty przy 
 ## Bezpieczeństwo
 
 - Wpłaty/wypłaty **tylko serwer**  
-- Firestore nie pozwala na bezpośredni zapis salda  
-- App Check opcjonalnie na callable  
 
 ---
 

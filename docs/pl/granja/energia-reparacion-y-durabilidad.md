@@ -39,7 +39,7 @@ Gdy pozostało **≤2 dni** do naprawy, maszyna pokazuje **brudny** sprite (wizu
 Jeśli maszyna jest **offline** tylko z braku energii:
 
 1. Opłać energię → wraca do **active**  
-2. Jeśli zamrożona przez **blizzard** (`disasterPaused`), użyj **Resume mining** po opłaceniu  
+2. Jeśli zamrożona przez **blizzard**, użyj **Resume mining** po opłaceniu  
 
 ## Wzory zysku netto (tier wejściowy)
 
@@ -48,8 +48,6 @@ daily_net ≈ purchase_price / 35 days
 production = f(net, energy, repair)
 repair = production (1 day)
 ```
-
-Stałe: `ENTRY_TIER_PAYBACK_DAYS = 35`, `REPAIR_CYCLE_DAYS = 7`.
 
 ## Wskazówki operacyjne
 

@@ -2,7 +2,6 @@
 
 ![Caja SPARK](https://criptomachine.com/docs/gitbook/box/spark-box.png)
 
-
 **Caja sorpresa SPARK** — 3 fragmentos aleatorios por apertura.
 
 ## Fragmentos de evolución

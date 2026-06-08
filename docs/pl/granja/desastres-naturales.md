@@ -2,7 +2,7 @@
 
 **Katastrofy naturalne** to zdarzenia zmieniające warunki na farmie. Są częścią lore ryzyka operacyjnego protokołu MCM.
 
-> **Aktualny status:** Pełna logika działa w trybie klienta/development. W **produkcji** globalny harmonogram może jeszcze nie być aktywny. Opisane efekty to te zdefiniowane w kodzie gry.
+> **Uwaga:** Intensywność i dostępność niektórych katastrof może się różnić w zależności od wersji gry.
 
 ## Typy katastrof
 
@@ -10,16 +10,14 @@
 
 | Efekt | Szczegół |
 |-------|----------|
-| Zamrożenie | Maszyny **aktywne** przechodzą offline z flagą `disasterPaused` |
+| Zamrożenie | Maszyny **aktywne** przechodzą offline po zamrożeniu przez katastrofę |
 | Ponowne zamrożenie | Co **8 godzin** ponownie zamraża aktywne maszyny |
-| Energia | Koszt × **2** (`BLIZZARD_ENERGY_MULTIPLIER`) |
 | Odzyskanie | **Resume mining** po opłaceniu energii |
 
 ### Burza elektryczna (Storm)
 
 | Efekt | Szczegół |
 |-------|----------|
-| Produkcja | **−50%** (`STORM_PRODUCTION_MULTIPLIER = 0.5`) |
 | Trwałość | Bez bezpośredniej zmiany |
 
 ### Burza piaskowa (Sandstorm)
@@ -49,11 +47,7 @@
 1. **Rezerwa kuponów** na blizzard (podwójna energia)  
 2. **Szybka naprawa** po burzy piaskowej lub tornadzie  
 3. **Meta Bot** może wznawiać i naprawiać w Twojej nieobecności  
-4. **Nie ignoruj** maszyn w `disasterPaused`: wymagają ręcznego lub botowego wznowienia  
-
-## Wyłączenie (tryb development)
-
-W środowisku dev może być opcja wyłączenia aktywnej katastrofy do testów.
+4. **Nie ignoruj** maszyn zamrożonych przez katastrofę: wymagają ręcznego lub botowego wznowienia  
 
 ---
 

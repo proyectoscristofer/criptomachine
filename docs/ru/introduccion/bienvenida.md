@@ -2,7 +2,6 @@
 
 ![Cripto Machine](https://criptomachine.com/docs/gitbook/logo.png)
 
-
 Добро пожаловать в **Протокол MCM** — ваша ASIC-ферма ждёт.
 
 Cripto Machine — это **постоянная ASIC-ферма**, где важно каждое решение: какую машину купить, когда оплатить энергию, эволюционировать или продать на marketplace, и как масштабировать производство **MCM**.
@@ -18,7 +17,6 @@ Cripto Machine — это **постоянная ASIC-ферма**, где ва�
 На ферме размещены машины, добывающие MCM. У каждой единицы есть дневная добыча, стоимость энергии, прочность и статус (активна, offline, обслуживание, сломана).
 
 ![Spark FLARE](https://criptomachine.com/docs/gitbook/machines/spark/entry.png)
-
 
 **SPARK V1 · FLARE** — вход в протокол (18 MCM).
 
@@ -39,7 +37,6 @@ MCM имеет **привязку 1:1 к USD** при депозитах и вы
 
 ![Genesis-Prime OMEGA](https://criptomachine.com/docs/gitbook/machines/genesis-prime/max.png)
 
-
 **GENESIS-PRIME V5 · OMEGA** — вершина протокола MCM.
 
 ### 4. Социальное и стратегия 🤝
@@ -47,7 +44,6 @@ MCM имеет **привязку 1:1 к USD** при депозитах и вы
 Посещайте фермы по нику, приглашайте рефералов, торгуйте на marketplace и автоматизируйте с **Meta Bot**.
 
 ![Meta Bot](https://criptomachine.com/docs/gitbook/meta-bot.png)
-
 
 **Meta Bot** поддерживает ферму, пока вы спите (комиссия 5% в день).
 
@@ -68,10 +64,8 @@ MCM имеет **привязку 1:1 к USD** при депозитах и вы
 |-----------|------------|
 | Мобильный | Установите PWA из браузера (Android/iOS) |
 | ПК | Современный браузер; рекомендуется режим планшета |
-| Сеть | Стабильный интернет; аккаунт Firebase |
 
 ![PWA icon](https://criptomachine.com/docs/gitbook/app-icon.png)
-
 
 Установите **PWA** для иконки как у нативного приложения.
 

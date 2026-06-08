@@ -14,7 +14,6 @@ Each machine occupies **1 slot**. Without free space you cannot:
 | Concept | Value |
 |---------|-------|
 | Initial slots | **4** |
-| Additional purchase | Callable `purchaseFarmSlot` |
 
 ### Price of the next slot
 
@@ -50,11 +49,8 @@ Examples:
 
 ### Search
 - Case-insensitive by nickname  
-- Rate limit: ~30 searches/minute  
 
 ## Player-to-player transfer
-
-You can transfer an ASIC to another user (callable `transferAsic`):
 
 - Commission: **10%** of catalog price  
 - Requires free space at destination  

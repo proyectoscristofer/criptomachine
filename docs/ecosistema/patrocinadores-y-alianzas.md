@@ -40,10 +40,6 @@ Estos patrocinadores aparecen en codenames, subtítulos de tiers y material prom
 - **Función:** Invoices, webhooks, payouts, custodia  
 - **Jugador:** Deposita TRX/USDT/BTC → recibe MCM  
 
-### Firebase / Google Cloud
-- **Rol:** Auth, Firestore, Cloud Functions, Hosting, App Check  
-- **Función:** Backend autoritativo, PWA hosting  
-
 ---
 
 ## Programa de patrocinio (comunidad)
@@ -66,8 +62,7 @@ Los cuatro pilares del marketing MCM mapean a sistemas reales:
 | **Equipa** | Tienda, series, cajas |
 | **Conecta** | Referidos, visitar granjas, marketplace |
 | **Optimiza** | Fusión, Meta Bot, gestión energía |
-| **Protege** | App Check, reglas Firestore, custodia admin |
 
 ---
 
-Siguiente: [Seguridad y economía en servidor](../tecnico/seguridad-y-economia-servidor.md)
+Siguiente: [Preguntas frecuentes](../faq/preguntas-frecuentes.md)

@@ -14,11 +14,9 @@
 
 ![Bank tab](https://criptomachine.com/docs/gitbook/ui/tab-bank.png)
 
-
 MCM balance, coupons, deposits, withdrawals, and unified history.
 
 ### Balance
-Shows available MCM. All operations go through Cloud Functions.
 
 ### Energy coupons
 - **1 coupon = 1 MCM** discount when paying energy  
@@ -48,11 +46,3 @@ Unified panel with filters:
 | Withdraw | MCM → crypto wallet (10% commission) |
 | Copy referral link | `?ref=nickname` |
 | Claim Spark | 4 referral points → free Spark-V1 |
-
-## Development mode
-
-In dev there may be a test MCM recharge button (not available in production).
-
----
-
-Next: [Deposits and withdrawals](depositos-y-retiros.md)

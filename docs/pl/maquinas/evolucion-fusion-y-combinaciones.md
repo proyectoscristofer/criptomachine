@@ -24,15 +24,11 @@ new_production = 1.05 × (2 × previous_production)
 fusion_cost = 50% × new_tier_daily_production
 ```
 
-Stała: `EVOLUTION_FUSE_COST_RATE = 0.5`
-
 ## Cena katalogowa per tier
 
 ```
 tier_n_price = base_price × 1.2^n
 ```
-
-Stała: `EVOLUTION_COST_MULTIPLIER = 1.2`
 
 ## Mapa kombinacji (przykłady)
 
@@ -63,10 +59,6 @@ Ta sama logika: `getEvolutionTarget(tier)` w konfiguracji serii.
 | Spark V3 | `spark-evo-2` |
 | … | … |
 | Genesis V5 | `genesisprime-evo-5` |
-
-**Ilość:** 10 na fuzję (`FRAGMENTS_REQUIRED_FOR_EVOLUTION`)
-
-> **Uwaga serwera:** `fuseMachines` w Cloud Functions waliduje saldo i maszyny; **zużycie fragmentów na serwerze** może być w trakcie wdrożenia. Klient i tryb dev wymagają ich.
 
 ## Nieprawidłowe kombinacje
 

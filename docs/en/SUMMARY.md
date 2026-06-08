@@ -39,10 +39,6 @@
 
 * [Sponsors and MCM protocol partners](ecosistema/patrocinadores-y-alianzas.md)
 
-## Technical reference
-
-* [Security and server-side economy](tecnico/seguridad-y-economia-servidor.md)
-
 ## Appendices
 
 * [FAQ](faq/preguntas-frecuentes.md)

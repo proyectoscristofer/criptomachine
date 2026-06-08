@@ -39,7 +39,7 @@ Cuando faltan **≤2 días** para necesitar reparación, la máquina muestra spr
 Si una máquina está **offline** solo por falta de energía:
 
 1. Paga energía → vuelve a **active**  
-2. Si fue congelada por **nevada** (`disasterPaused`), usa **Reanudar minería** tras pagar  
+2. Si fue congelada por **nevada** (congeladas por el desastre), usa **Reanudar minería** tras pagar  
 
 ## Fórmulas de beneficio neto (tier entrada)
 
@@ -48,8 +48,6 @@ neto_diario ≈ precio_compra / 35 días
 producción = f(neto, energía, reparación)
 reparación = producción (1 día)
 ```
-
-Constantes: `ENTRY_TIER_PAYBACK_DAYS = 35`, `REPAIR_CYCLE_DAYS = 7`.
 
 ## Consejos operativos
 

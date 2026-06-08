@@ -14,7 +14,6 @@ Każda maszyna zajmuje **1 slot**. Bez wolnego miejsca nie możesz:
 | Pojęcie | Wartość |
 |---------|---------|
 | Początkowe sloty | **4** |
-| Dodatkowy zakup | Callable `purchaseFarmSlot` |
 
 ### Cena następnego slotu
 
@@ -53,8 +52,6 @@ Funkcja **Visit farm** na zakładce Farma:
 - Limit: ~30 wyszukiwań/minutę  
 
 ## Transfer gracz–gracz
-
-Możesz przekazać ASIC innemu użytkownikowi (callable `transferAsic`):
 
 - Prowizja: **10%** ceny katalogowej  
 - Wymaga wolnego miejsca u odbiorcy  

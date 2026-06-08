@@ -39,10 +39,6 @@
 
 * [Sponsorzy i partnerzy protokołu MCM](ecosistema/patrocinadores-y-alianzas.md)
 
-## Referencja techniczna
-
-* [Bezpieczeństwo i ekonomia po stronie serwera](tecnico/seguridad-y-economia-servidor.md)
-
 ## Dodatki
 
 * [FAQ](faq/preguntas-frecuentes.md)

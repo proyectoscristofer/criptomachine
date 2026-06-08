@@ -14,11 +14,9 @@
 
 ![Pestaña Banco](https://criptomachine.com/docs/gitbook/ui/tab-bank.png)
 
-
 Balance MCM, cupones, depósitos, retiros e historial unificado.
 
 ### Balance
-Muestra MCM disponible. Todas las operaciones pasan por Cloud Functions.
 
 ### Cupones de energía
 - **1 cupón = 1 MCM** de descuento al pagar energía  
@@ -48,11 +46,3 @@ Panel unificado con filtros:
 | Retirar | MCM → wallet cripto (comisión 10 %) |
 | Copiar enlace referido | `?ref=nickname` |
 | Reclamar Spark | 4 puntos referidos → Spark-V1 gratis |
-
-## Modo desarrollo
-
-En dev puede existir botón de recarga MCM de prueba (no disponible en producción).
-
----
-
-Siguiente: [Depósitos y retiros](depositos-y-retiros.md)

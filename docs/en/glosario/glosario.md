@@ -16,7 +16,6 @@
 | **Buyback** | Instant sale to the system |
 | **Meta Bot** | Daily farm automation (5% fee) |
 | **PWA** | Installable web app on mobile |
-| **Callable** | Firebase Cloud Function invoked from client |
 | **Nickname** | Player's public ID |
 | **Referrer** | Who invites with `?ref=` link |
 | **Custody** | NOWPayments reserve vs circulating MCM (admin) |

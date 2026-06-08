@@ -40,8 +40,6 @@ Recover the machine in your farm at no additional cost.
 
 ## Direct transfer
 
-`transferAsic` — send to another UID/nickname with **10%** catalog commission.
-
 ## Marketplace listing fees
 
 When listing, a commission of **fee %** of catalog price may apply (see UI when listing).

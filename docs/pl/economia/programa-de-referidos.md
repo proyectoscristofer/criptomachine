@@ -15,8 +15,6 @@ Udostępnij z Banku lub panelu profilu. Nick musi być **unikalny** i poprawny (
 | Kupuje **1. maszynę** (z Twoim kodem) | +1 punkt + **3 kupony** |
 | Kończy **1. wpłatę krypto** | **+2 kupony** |
 
-Tylko **raz** na poleconego (flaga `referralFirstMachineCouponRewardGranted`).
-
 ## Wymiana punktów
 
 | Pojęcie | Wartość |
@@ -25,14 +23,11 @@ Tylko **raz** na poleconego (flaga `referralFirstMachineCouponRewardGranted`).
 | Punkty do odbioru | **4** |
 | Nagroda | Darmowy **Spark-V1** |
 
-Callable: `claimReferralReward` — wymaga miejsca na farmie.
-
 ## Reguły i limity
 
 - Brak samopolecenia (ten sam nick/UID)  
 - Polecający musi istnieć w bazie  
 - Duplikat nicku → błąd  
-- Rate limit na callable ekonomii  
 
 ## Odwiedź farmę polecającego
 

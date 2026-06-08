@@ -14,11 +14,9 @@
 
 ![Bank tab](https://criptomachine.com/docs/gitbook/ui/tab-bank.png)
 
-
 Saldo MCM, kupony, wpłaty, wypłaty i ujednolicona historia.
 
 ### Saldo
-Pokazuje dostępne MCM. Wszystkie operacje przez Cloud Functions.
 
 ### Kupony energii
 - **1 kupon = 1 MCM** rabatu przy opłacie energii  

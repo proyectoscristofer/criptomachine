@@ -55,10 +55,10 @@ SPARK (18 MCM) lub ANDROMEDA V0 (50 MCM).
 Sprawdź saldo i połączenie. Jeśli trwa, spróbuj ponownie po kilku minutach.
 
 **Nie widzę historii marketplace**  
-Tylko operacje po wdrożeniu `user_transactions`.
+Sprawdź, czy masz ostatnie operacje; historia pokazuje zarejestrowane zakupy i sprzedaże.
 
 **Katastrofy się nie pojawiają**  
-Mogą być aktywne tylko w trybie development.
+Niektóre zdarzenia są rzadkie. Zobacz rozdział o katastrofach naturalnych.
 
 ---
 

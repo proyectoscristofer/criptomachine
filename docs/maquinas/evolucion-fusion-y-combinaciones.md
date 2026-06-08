@@ -24,15 +24,11 @@ La **energía** escala igual que la producción. La **reparación** = 1 día de 
 coste_fusión = 50 % × producción_diaria_tier_nuevo
 ```
 
-Constante: `EVOLUTION_FUSE_COST_RATE = 0.5`
-
 ## Precio de catálogo por tier
 
 ```
 precio_tier_n = precio_base × 1.2^n
 ```
-
-Constante: `EVOLUTION_COST_MULTIPLIER = 1.2`
 
 ## Mapa de combinaciones (ejemplos)
 
@@ -63,10 +59,6 @@ Misma lógica: `getEvolutionTarget(tier)` en configuración de serie.
 | Spark V3 | `spark-evo-2` |
 | … | … |
 | Genesis V5 | `genesisprime-evo-5` |
-
-**Cantidad:** 10 por fusión (`FRAGMENTS_REQUIRED_FOR_EVOLUTION`)
-
-> **Nota servidor:** `fuseMachines` en Cloud Functions valida balance y máquinas; el **consumo de fragmentos en servidor** puede estar pendiente de despliegue. El cliente y modo dev sí lo exigen.
 
 ## Combinaciones inválidas
 

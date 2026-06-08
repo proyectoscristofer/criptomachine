@@ -40,8 +40,6 @@ Odzyskaj maszynę na farmie bez dodatkowego kosztu.
 
 ## Transfer bezpośredni
 
-`transferAsic` — wyślij do innego UID/nicku z prowizją **10%** ceny katalogowej.
-
 ## Opłaty za wystawienie
 
 Przy wystawieniu może obowiązywać prowizja **fee %** ceny katalogowej (patrz UI przy wystawianiu).

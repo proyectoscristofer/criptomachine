@@ -2,7 +2,6 @@
 
 ![SPARK box](https://criptomachine.com/docs/gitbook/box/spark-box.png)
 
-
 **SPARK surprise box** — 3 random fragments per open.
 
 ## Evolution fragments
@@ -58,10 +57,6 @@ Allowed quantities: **1, 3, 5, 10** boxes per transaction.
 For SPARK evo-1: `40 / (40+28+18+10+4) ≈ 40%` per fragment slot.
 
 Each roll is independent; opening 10 boxes ≠ guaranteed evo-5.
-
-## Callable
-
-`buySurpriseBox` — rate limit ~30/min.
 
 ## Tips
 

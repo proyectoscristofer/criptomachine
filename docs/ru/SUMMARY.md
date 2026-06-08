@@ -39,10 +39,6 @@
 
 * [Спонсоры и партнёры протокола MCM](ecosistema/patrocinadores-y-alianzas.md)
 
-## Техническая справка
-
-* [Безопасность и серверная экономика](tecnico/seguridad-y-economia-servidor.md)
-
 ## Приложения
 
 * [FAQ](faq/preguntas-frecuentes.md)

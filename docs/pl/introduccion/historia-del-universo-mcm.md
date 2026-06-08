@@ -2,7 +2,6 @@
 
 ![MCM Ultima](https://criptomachine.com/docs/gitbook/logo.png)
 
-
 *«MCM Ultima: Logo Perfor. (Est. 2024)»* — oficjalna pieczęć protokołu.
 
 ## Protokół MCM

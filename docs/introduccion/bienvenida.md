@@ -2,7 +2,6 @@
 
 ![Cripto Machine](https://criptomachine.com/docs/gitbook/logo.png)
 
-
 Bienvenido al **Protocolo MCM** — tu granja ASIC te espera.
 
 Cripto Machine es una **granja minera ASIC persistente** donde cada decisión importa: qué máquina comprar, cuándo pagar energía, si evolucionar o vender en el marketplace, y cómo escalar tu producción de **MCM**.
@@ -18,7 +17,6 @@ Cripto Machine es una **granja minera ASIC persistente** donde cada decisión im
 Tu granja aloja las máquinas que minan MCM. Cada equipo tiene producción diaria, coste energético, durabilidad y estado (activo, apagado, mantenimiento, roto).
 
 ![Spark FLARE](https://criptomachine.com/docs/gitbook/machines/spark/entry.png)
-
 
 **SPARK V1 · FLARE** — la puerta de entrada al protocolo (18 MCM).
 
@@ -39,7 +37,6 @@ Seis líneas de máquinas — desde **SPARK** (entrada) hasta **GENESIS-PRIME** 
 
 ![Genesis-Prime OMEGA](https://criptomachine.com/docs/gitbook/machines/genesis-prime/max.png)
 
-
 **GENESIS-PRIME V5 · OMEGA** — cúspide del protocolo MCM.
 
 ### 4. Social y estrategia 🤝
@@ -47,7 +44,6 @@ Seis líneas de máquinas — desde **SPARK** (entrada) hasta **GENESIS-PRIME** 
 Visita granjas de otros jugadores por nickname, invita referidos, compra/vende en el marketplace y automatiza tareas con el **Meta Bot**.
 
 ![Meta Bot](https://criptomachine.com/docs/gitbook/meta-bot.png)
-
 
 El **Meta Bot** mantiene tu granja activa mientras duermes (comisión 5 %).
 
@@ -68,10 +64,8 @@ Registro → Compra máquina → Paga energía (24 h) → Reclama MCM
 |------------|-----------|
 | Móvil | Instalar PWA desde el navegador (Android/iOS) |
 | Escritorio | Navegador moderno; modo tablet recomendado |
-| Conexión | Internet estable; cuenta Firebase |
 
 ![Icono PWA](https://criptomachine.com/docs/gitbook/app-icon.png)
-
 
 Instala la **PWA** para jugar en móvil con icono propio.
 

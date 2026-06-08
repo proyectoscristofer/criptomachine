@@ -40,10 +40,6 @@ These sponsors appear in codenames, tier subtitles, and promotional material.
 - **Function:** Invoices, webhooks, payouts, custody  
 - **Player:** Deposit TRX/USDT/BTC → receive MCM  
 
-### Firebase / Google Cloud
-- **Role:** Auth, Firestore, Cloud Functions, Hosting, App Check  
-- **Function:** Authoritative backend, PWA hosting  
-
 ---
 
 ## Sponsorship program (community)
@@ -66,8 +62,7 @@ The four MCM marketing pillars map to real game systems:
 | **Equip** | Shop, series, boxes |
 | **Connect** | Referrals, visit farms, marketplace |
 | **Optimize** | Fusion, Meta Bot, energy management |
-| **Protect** | App Check, Firestore rules, admin custody |
 
 ---
 
-Next: [Security and server-side economy](../tecnico/seguridad-y-economia-servidor.md)
+Next: [Frequently asked questions](../faq/preguntas-frecuentes.md)

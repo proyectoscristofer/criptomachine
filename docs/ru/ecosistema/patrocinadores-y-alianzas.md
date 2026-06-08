@@ -40,10 +40,6 @@
 - **Функция:** Инвойсы, webhooks, payouts, custody  
 - **Игрок:** Депозит TRX/USDT/BTC → получение MCM  
 
-### Firebase / Google Cloud
-- **Роль:** Auth, Firestore, Cloud Functions, Hosting, App Check  
-- **Функция:** Авторитетный backend, хостинг PWA  
-
 ---
 
 ## Спонсорская программа (сообщество)
@@ -66,8 +62,7 @@
 | **Equip** | Магазин, серии, боксы |
 | **Connect** | Рефералы, визиты ферм, маркетплейс |
 | **Optimize** | Слияние, Meta Bot, управление энергией |
-| **Protect** | App Check, правила Firestore, admin custody |
 
 ---
 
-Далее: [Безопасность и серверная экономика](../tecnico/seguridad-y-economia-servidor.md)
+Далее: [Часто задаваемые вопросы](../faq/preguntas-frecuentes.md)

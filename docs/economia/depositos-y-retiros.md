@@ -21,11 +21,9 @@
 1. Banco → Depositar  
 2. Elige activo y monto  
 3. Paga invoice NOWPayments  
-4. `syncCryptoDeposit` acredita MCM al confirmar (`finished`)  
 5. Aparece en historial  
 
 ### Referido en primer depósito
-Si tienes `referrerId`, al completar tu **primer depósito** el referidor recibe **+2 cupones**.
 
 ## Retiros
 
@@ -45,7 +43,6 @@ TRC20, BEP20, BTC, TRX — configura dirección y red en panel retiros.
 1. Banco → Retirar  
 2. Indica monto (neto tras comisión)  
 3. Solicitud → estado pendiente  
-4. `syncWithdrawals` / webhook actualiza estado  
 5. Historial en panel  
 
 ## Custodia (admin)
@@ -55,8 +52,6 @@ El panel admin compara MCM en circulación vs balance NOWPayments (custodia). Al
 ## Seguridad
 
 - Depósitos/retiros **solo vía servidor**  
-- Firestore no permite escritura directa de balances  
-- App Check opcional en callables  
 
 ---
 

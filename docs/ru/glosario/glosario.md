@@ -16,7 +16,6 @@
 | **Buyback** | Мгновенная продажа системе |
 | **Meta Bot** | Автоматизация фермы (комиссия 5%) |
 | **PWA** | Устанавливаемое веб-приложение на mobile |
-| **Callable** | Cloud Function Firebase, вызываемая с клиента |
 | **Nickname** | Публичный ID игрока |
 | **Referrer** | Пригласивший по ссылке `?ref=` |
 | **Custody** | Резерв NOWPayments vs MCM в обращении (admin) |

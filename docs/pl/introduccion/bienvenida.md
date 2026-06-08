@@ -2,7 +2,6 @@
 
 ![Cripto Machine](https://criptomachine.com/docs/gitbook/logo.png)
 
-
 Witamy w **Protokole MCM** — Twoja farma ASIC czeka.
 
 Cripto Machine to **trwała farma wydobywcza ASIC**, w której każda decyzja ma znaczenie: którą maszynę kupić, kiedy opłacić energię, czy ewoluować, czy sprzedać na marketplace, i jak skalować produkcję **MCM**.
@@ -18,7 +17,6 @@ Cripto Machine to **trwała farma wydobywcza ASIC**, w której każda decyzja ma
 Twoja farma mieści maszyny wydobywające MCM. Każda jednostka ma dzienną produkcję, koszt energii, trwałość i status (aktywna, offline, konserwacja, uszkodzona).
 
 ![Spark FLARE](https://criptomachine.com/docs/gitbook/machines/spark/entry.png)
-
 
 **SPARK V1 · FLARE** — brama do protokołu (18 MCM).
 
@@ -39,7 +37,6 @@ Sześć linii maszyn — od **SPARK** (wejście) do **GENESIS-PRIME** (elita Gen
 
 ![Genesis-Prime OMEGA](https://criptomachine.com/docs/gitbook/machines/genesis-prime/max.png)
 
-
 **GENESIS-PRIME V5 · OMEGA** — szczyt protokołu MCM.
 
 ### 4. Społeczność i strategia 🤝
@@ -47,7 +44,6 @@ Sześć linii maszyn — od **SPARK** (wejście) do **GENESIS-PRIME** (elita Gen
 Odwiedzaj farmy po nicku, zapraszaj poleconych, handluj na marketplace i automatyzuj z **Meta Botem**.
 
 ![Meta Bot](https://criptomachine.com/docs/gitbook/meta-bot.png)
-
 
 **Meta Bot** utrzymuje farmę w ruchu, gdy śpisz (opłata dzienna 5%).
 
@@ -71,7 +67,6 @@ Rejestracja → Kup maszynę → Opłać energię (24 h) → Odbierz MCM
 | Połączenie | Stabilny internet; konto Firebase |
 
 ![PWA icon](https://criptomachine.com/docs/gitbook/app-icon.png)
-
 
 Zainstaluj **PWA**, aby mieć ikonę jak w natywnej aplikacji mobilnej.
 

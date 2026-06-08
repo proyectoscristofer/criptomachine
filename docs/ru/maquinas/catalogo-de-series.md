@@ -11,7 +11,6 @@
 
 ![In-game Shop](https://criptomachine.com/docs/gitbook/ui/tab-shop.png)
 
-
 **Магазин** — покупка машин по сериям и открытие сюрприз-боксов.
 
 {% hint style="info" %}
@@ -35,7 +34,6 @@
 
 ![Spark V5](https://criptomachine.com/docs/gitbook/machines/spark/max.png)
 
-
 SPARK · FLARE (V1) → NOVA (V5)
 
 Экономичная входная серия.
@@ -54,7 +52,6 @@ SPARK · FLARE (V1) → NOVA (V5)
 
 ![Andromeda V5](https://criptomachine.com/docs/gitbook/machines/andromeda/max.png)
 
-
 ANDROMEDA · V0 base → V5 max
 
 Единственная серия с **V0** (базовая единица до V1).
@@ -70,7 +67,6 @@ ANDROMEDA · V0 base → V5 max
 ![Nebula V1](https://criptomachine.com/docs/gitbook/machines/nebula/entry.png)
 
 ![Nebula V5](https://criptomachine.com/docs/gitbook/machines/nebula/max.png)
-
 
 NEBULA · AURORA → SUPERNOVA
 
@@ -88,7 +84,6 @@ NEBULA · AURORA → SUPERNOVA
 ![Titan-Grid V1](https://criptomachine.com/docs/gitbook/machines/titan-grid/entry.png)
 
 ![](https://criptomachine.com/docs/gitbook/machines/titan-grid/max.png)
-
 
 TITAN-GRID · NODE → OVERLORD
 
@@ -108,7 +103,6 @@ TITAN-GRID · NODE → OVERLORD
 
 ![](https://criptomachine.com/docs/gitbook/machines/void-runner/max.png)
 
-
 VOID-RUNNER · SHADE → ABYSS
 
 Операторы экстремальных условий. Базовая энергия: **3**.
@@ -126,7 +120,6 @@ VOID-RUNNER · SHADE → ABYSS
 ![Genesis-Prime V1](https://criptomachine.com/docs/gitbook/machines/genesis-prime/entry.png)
 
 ![](https://criptomachine.com/docs/gitbook/machines/genesis-prime/max.png)
-
 
 GENESIS-PRIME · первичный SPARK → OMEGA
 

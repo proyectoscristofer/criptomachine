@@ -2,7 +2,6 @@
 
 ![Interfaz principal de Cripto Machine](https://criptomachine.com/docs/gitbook/ui/tab-farm.png)
 
-
 Vista general del juego: barra de pestañas, HUD de balance y panel activo.
 
 ## Pestañas principales
@@ -27,7 +26,6 @@ En **móvil**, las mismas pestañas aparecen en la barra inferior. En **tablet/e
 - **Meta Bot** — activar/desactivar automatización  
 
 ![Barra de acciones de granja](https://criptomachine.com/docs/gitbook/ui/tab-farm.png)
-
 
 Acciones rápidas de granja: reclamar, energía y columnas del grid.
 

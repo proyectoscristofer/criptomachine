@@ -2,7 +2,6 @@
 
 ![Meta Bot](https://criptomachine.com/docs/gitbook/meta-bot.png)
 
-
 The **Meta Bot** — autonomous operator licensed by MCM Ultima.
 
 The **Meta Bot** automates daily farm tasks in exchange for a commission.
@@ -16,10 +15,7 @@ The **Meta Bot** automates daily farm tasks in exchange for a commission.
 | Concept | Value |
 |---------|-------|
 | Purchase cost | **0 MCM** (free activation) |
-| License | Permanent (`META_BOT_PERMANENT_EXPIRY`) |
 | Toggle | Enable/disable on Farm |
-
-Callables: `purchaseMetaBot`, `setMetaBotEnabled`, `syncMetaBot`
 
 ## Daily commission
 
@@ -27,21 +23,15 @@ Callables: `purchaseMetaBot`, `setMetaBotEnabled`, `syncMetaBot`
 fee = 5% × total_daily_production_active_machines
 ```
 
-Constant: `META_BOT_DAILY_FEE_RATE = 0.05`
-
 Deducted from balance after the cycle runs.
 
 ## Operation order (every 24 h)
 
-1. **Resume** machines frozen by disaster (`disasterPaused`)  
+1. **Resume** machines frozen by disaster  
 2. **Repair** equipment in maintenance  
 3. **Pay energy** (coupons first, then MCM)  
 4. **Claim** accumulated rewards  
 5. **Collect** service commission  
-
-## Server scheduler
-
-`processMetaBot` — scheduled function **every hour**; runs at most **1 cycle/24 h** per user.
 
 ## When it makes sense
 

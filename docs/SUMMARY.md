@@ -39,10 +39,6 @@
 
 * [Patrocinadores y alianzas del protocolo MCM](ecosistema/patrocinadores-y-alianzas.md)
 
-## Referencia técnica
-
-* [Seguridad y economía en servidor](tecnico/seguridad-y-economia-servidor.md)
-
 ## Apéndices
 
 * [Preguntas frecuentes](faq/preguntas-frecuentes.md)

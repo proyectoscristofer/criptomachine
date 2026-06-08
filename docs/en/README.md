@@ -2,7 +2,6 @@
 
 ![Cripto Machine](https://criptomachine.com/docs/gitbook/logo.png)
 
-
 **Cripto Machine** · MCM Protocol · Est. 2024
 
 **Manual version:** 1.1  
@@ -23,10 +22,7 @@
 
 ![Genesis-Prime V5](https://criptomachine.com/docs/gitbook/machines/genesis-prime/max.png)
 
-
 From **SPARK** (entry) to **GENESIS-PRIME** (elite) — six ASIC hardware generations.
-
-All operations affecting balance, farm, or marketplace are **validated on the server** via Firebase Cloud Functions.
 
 ---
 
@@ -49,7 +45,7 @@ All operations affecting balance, farm, or marketplace are **validated on the se
 |---------|---------------------|
 | New player | Getting started → Farm → Machines (Spark) → Economy |
 | Intermediate | Evolution/fusion, boxes, marketplace, referrals |
-| Advanced | Stats table, Meta Bot, disasters, security |
+| Advanced | Evolution, Meta Bot, disasters, marketplace |
 | Lore / community | MCM universe history, sponsors |
 
 ---
@@ -96,7 +92,6 @@ Full detail: [Series catalog](maquinas/catalogo-de-series.md)
 5. **Economy** — Bank, crypto, marketplace, referrals  
 6. **Automation** — Meta Bot  
 7. **Ecosystem** — Sponsors and partners  
-8. **Technical reference** — Security and server  
 9. **Appendices** — FAQ and glossary  
 
 ---

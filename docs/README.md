@@ -24,8 +24,6 @@
 
 De **SPARK** (entrada) a **GENESIS-PRIME** (élite) — seis generaciones de hardware ASIC.
 
-Todas las operaciones que afectan al balance, a la granja o al marketplace se validan en **servidor** mediante Cloud Functions de Firebase. El cliente muestra el estado; no puede alterar la economía directamente.
-
 ---
 
 ## Explora el manual
@@ -89,7 +87,6 @@ Detalle completo: [Catálogo de series](maquinas/catalogo-de-series.md)
 5. **Economía** — Banco, crypto, marketplace, referidos  
 6. **Automatización** — Meta Bot  
 7. **Ecosistema** — Patrocinadores y alianzas  
-8. **Referencia técnica** — Seguridad y servidor  
 9. **Apéndices** — FAQ y glosario  
 
 ---

@@ -2,7 +2,7 @@
 
 Los **desastres naturales** son eventos que alteran las condiciones de tu granja. Forman parte del lore de riesgo operativo del protocolo MCM.
 
-> **Estado actual:** La lógica completa está implementada en cliente/modo desarrollo. En **producción** el scheduler global puede no estar activo aún. Los efectos descritos son los definidos en el código del juego.
+> **Nota:** La intensidad y disponibilidad de algunos desastres puede variar según la versión del juego.
 
 ## Tipos de desastre
 
@@ -10,16 +10,14 @@ Los **desastres naturales** son eventos que alteran las condiciones de tu granja
 
 | Efecto | Detalle |
 |--------|---------|
-| Congelación | Máquinas **activas** pasan a offline con flag `disasterPaused` |
+| Congelación | Las máquinas **activas** pasan a offline al congelarse por el desastre |
 | Re-congelación | Cada **8 horas** vuelve a congelar activas |
-| Energía | Coste × **2** (`BLIZZARD_ENERGY_MULTIPLIER`) |
 | Recuperación | **Reanudar minería** tras pagar energía |
 
 ### Tormenta eléctrica (Storm)
 
 | Efecto | Detalle |
 |--------|---------|
-| Producción | **−50 %** (`STORM_PRODUCTION_MULTIPLIER = 0.5`) |
 | Durabilidad | Sin cambio directo |
 
 ### Tormenta de arena (Sandstorm)
@@ -49,11 +47,7 @@ Los **desastres naturales** son eventos que alteran las condiciones de tu granja
 1. **Reserva de cupones** para nevadas (doble energía)  
 2. **Repara pronto** tras tormenta de arena o tornado  
 3. **Meta Bot** puede reanudar y reparar en tu ausencia  
-4. **No ignores** máquinas en `disasterPaused`: requieren reanudación manual o bot  
-
-## Desactivar (modo desarrollo)
-
-En entorno dev puede existir opción de desactivar el desastre activo para pruebas.
+4. **No ignores** máquinas en congeladas por el desastre: requieren reanudación manual o bot  
 
 ---
 

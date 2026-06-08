@@ -24,15 +24,11 @@ new_production = 1.05 × (2 × previous_production)
 fusion_cost = 50% × new_tier_daily_production
 ```
 
-Константа: `EVOLUTION_FUSE_COST_RATE = 0.5`
-
 ## Каталожная цена по тиру
 
 ```
 tier_n_price = base_price × 1.2^n
 ```
-
-Константа: `EVOLUTION_COST_MULTIPLIER = 1.2`
 
 ## Карта комбинаций (примеры)
 
@@ -63,10 +59,6 @@ V4 + V4 → V5
 | Spark V3 | `spark-evo-2` |
 | … | … |
 | Genesis V5 | `genesisprime-evo-5` |
-
-**Количество:** 10 на слияние (`FRAGMENTS_REQUIRED_FOR_EVOLUTION`)
-
-> **Примечание сервера:** `fuseMachines` в Cloud Functions проверяет баланс и машины; **списание фрагментов на сервере** может быть в процессе внедрения. Клиент и dev требуют их.
 
 ## Недопустимые комбинации
 

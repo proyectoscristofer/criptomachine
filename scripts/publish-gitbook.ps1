@@ -18,8 +18,8 @@ if (-not $env:GITBOOK_API_TOKEN) {
 $OrgId = 'XYj9POsK6WJSEwoBFXse'
 $SpaceEs = '6OWftltXfFIeD32gkihm'
 $SpaceEn = 'Q0UWxQsOXuse75xudeX9'
-$SpacePl = 'CHANGE_ME'
-$SpaceRu = 'CHANGE_ME'
+$SpacePl = 'jldX2lduMxbRojHNGQKV'
+$SpaceRu = '6czcFKpLaeVv2V9nilfi'
 $RepoName = 'meta-crypto-machine'
 
 Write-Host 'Authenticating gh...'

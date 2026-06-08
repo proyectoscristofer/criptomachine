@@ -2,7 +2,6 @@
 
 ![Cripto Machine PWA](https://criptomachine.com/docs/gitbook/app-icon.png)
 
-
 Zainstaluj **Cripto Machine** na mobile jako PWA w stylu natywnej aplikacji.
 
 ## Utwórz konto
@@ -10,7 +9,6 @@ Zainstaluj **Cripto Machine** na mobile jako PWA w stylu natywnej aplikacji.
 1. Otwórz **https://criptomachine.com**
 2. Wybierz język (pierwsza wizyta)
 3. Wybierz tryb urządzenia: **tablet** (pełny interfejs) lub **smartphone** (kompaktowy)
-4. Zaloguj się **e-mailem** (Firebase Auth) lub lokalnie w trybie deweloperskim
 5. Uzupełnij **nick** (3–16 znaków: litery, cyfry, podkreślenie)
 
 Twój nick jest publiczny: inni gracze mogą odwiedzić Twoją farmę i użyć go jako kodu polecającego.
@@ -29,7 +27,6 @@ W produkcji gra mobilna musi być zainstalowana jako **PWA** (Progressive Web Ap
 
 ### Wyjątki
 
-- **Desktop:** gra dozwolona bez PWA (oprócz `VITE_MOBILE_ONLY`)
 - **Development:** obejście bramki PWA zmiennymi środowiskowymi
 
 ## Kod polecający przy rejestracji

@@ -2,7 +2,6 @@
 
 ![Farm tab](https://criptomachine.com/docs/gitbook/ui/tab-farm.png)
 
-
 **Farma** z aktywnymi ASIC, wolnymi slotami i paskiem akcji (odbiór / energia).
 
 **Farma** to operacyjne centrum Cripto Machine. Tu odbywa się dzienny cykl wydobycia.

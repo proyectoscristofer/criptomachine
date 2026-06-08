@@ -2,7 +2,6 @@
 
 ![MCM Ultima](https://criptomachine.com/docs/gitbook/logo.png)
 
-
 *«MCM Ultima: Logo Perfor. (Est. 2024)»* — sello oficial del protocolo.
 
 ## El protocolo MCM
@@ -56,7 +55,6 @@ El **Banco MCM** centraliza balance, cupones de energía, depósitos cripto y re
 Para granjas que superaron decenas de máquinas, MCM Ultima licenció el **Meta Bot**:
 
 ![Meta Bot](https://criptomachine.com/docs/gitbook/meta-bot.png)
-
 
 Agente autónomo: reclama, paga energía, repara y reanuda equipos (fee **5 %** diario).
 

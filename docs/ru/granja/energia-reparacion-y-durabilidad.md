@@ -39,7 +39,7 @@
 Если машина **offline** только из-за отсутствия энергии:
 
 1. Оплатите энергию → возвращается в **active**  
-2. Если заморожена **метелью** (`disasterPaused`), используйте **Resume mining** после оплаты  
+2. Если заморожена **метелью**, используйте **Resume mining** после оплаты  
 
 ## Формулы чистой прибыли (входной тир)
 
@@ -48,8 +48,6 @@ daily_net ≈ purchase_price / 35 days
 production = f(net, energy, repair)
 repair = production (1 day)
 ```
-
-Константы: `ENTRY_TIER_PAYBACK_DAYS = 35`, `REPAIR_CYCLE_DAYS = 7`.
 
 ## Операционные советы
 

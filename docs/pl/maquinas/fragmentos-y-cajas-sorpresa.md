@@ -2,7 +2,6 @@
 
 ![SPARK box](https://criptomachine.com/docs/gitbook/box/spark-box.png)
 
-
 **Pudełko niespodzianki SPARK** — 3 losowe fragmenty na otwarcie.
 
 ## Fragmenty ewolucji
@@ -58,10 +57,6 @@ Dozwolone ilości: **1, 3, 5, 10** pudełek na transakcję.
 Dla SPARK evo-1: `40 / (40+28+18+10+4) ≈ 40%` na slot fragmentu.
 
 Każde losowanie jest niezależne; 10 pudełek ≠ gwarantowane evo-5.
-
-## Callable
-
-`buySurpriseBox` — limit ~30/min.
 
 ## Wskazówki
 

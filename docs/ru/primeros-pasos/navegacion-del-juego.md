@@ -2,7 +2,6 @@
 
 ![Cripto Machine main UI](https://criptomachine.com/docs/gitbook/ui/tab-farm.png)
 
-
 Главный экран: панель вкладок, HUD баланса и активная панель.
 
 ## Основные вкладки
@@ -27,7 +26,6 @@
 - **Meta Bot** — вкл/выкл автоматизацию  
 
 ![Farm action bar](https://criptomachine.com/docs/gitbook/ui/tab-farm.png)
-
 
 Быстрые действия фермы: сбор, энергия и колонки сетки.
 

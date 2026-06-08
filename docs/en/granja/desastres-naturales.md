@@ -2,7 +2,7 @@
 
 **Natural disasters** are events that alter your farm's conditions. They are part of the MCM protocol's operational risk lore.
 
-> **Current status:** Full logic is implemented in client/development mode. In **production** the global scheduler may not be active yet. The effects described are those defined in the game code.
+> **Note:** The intensity and availability of some disasters may vary by game version.
 
 ## Disaster types
 
@@ -10,16 +10,14 @@
 
 | Effect | Detail |
 |--------|--------|
-| Freeze | **Active** machines go offline with `disasterPaused` flag |
+| Freeze | **Active** machines go offline when frozen by a disaster |
 | Re-freeze | Every **8 hours** re-freezes active machines |
-| Energy | Cost × **2** (`BLIZZARD_ENERGY_MULTIPLIER`) |
 | Recovery | **Resume mining** after paying energy |
 
 ### Electrical storm (Storm)
 
 | Effect | Detail |
 |--------|--------|
-| Production | **−50%** (`STORM_PRODUCTION_MULTIPLIER = 0.5`) |
 | Durability | No direct change |
 
 ### Sandstorm
@@ -49,11 +47,7 @@
 1. **Coupon reserve** for blizzards (double energy)  
 2. **Repair promptly** after sandstorm or tornado  
 3. **Meta Bot** can resume and repair in your absence  
-4. **Do not ignore** machines in `disasterPaused`: they require manual or bot resumption  
-
-## Disable (development mode)
-
-In dev environment there may be an option to disable the active disaster for testing.
+4. **Do not ignore** machines frozen by a disaster: they require manual or bot resumption  
 
 ---
 

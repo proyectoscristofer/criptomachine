@@ -14,7 +14,6 @@ Cada máquina ocupa **1 espacio**. Sin espacio libre no puedes:
 | Concepto | Valor |
 |----------|-------|
 | Espacios iniciales | **4** |
-| Compra adicional | Callable `purchaseFarmSlot` |
 
 ### Precio del siguiente espacio
 
@@ -50,11 +49,8 @@ Función **Visitar granja** en pestaña Granja:
 
 ### Búsqueda
 - Case-insensitive por nickname  
-- Rate limit: ~30 búsquedas/minuto  
 
 ## Transferencia entre jugadores
-
-Puedes transferir una ASIC a otro usuario (callable `transferAsic`):
 
 - Comisión: **10 %** del precio de catálogo  
 - Requiere espacio libre en destino  

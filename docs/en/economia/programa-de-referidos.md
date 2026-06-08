@@ -15,8 +15,6 @@ Share it from the Bank or profile panel. Nickname must be **unique** and valid (
 | Buys **1st machine** (with your code) | +1 point + **3 coupons** |
 | Completes **1st crypto deposit** | **+2 coupons** |
 
-Only **once** per referral (flag `referralFirstMachineCouponRewardGranted`).
-
 ## Redeem points
 
 | Concept | Value |
@@ -25,14 +23,11 @@ Only **once** per referral (flag `referralFirstMachineCouponRewardGranted`).
 | Points to claim | **4** |
 | Reward | Free **Spark-V1** |
 
-Callable: `claimReferralReward` — requires farm space.
-
 ## Rules and limits
 
 - No self-referral (same nickname/UID)  
 - Referrer must exist in database  
 - Duplicate nickname → error  
-- Rate limit on economy callables  
 
 ## Visit referrer's farm
 

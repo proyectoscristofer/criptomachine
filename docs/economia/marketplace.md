@@ -40,8 +40,6 @@ Recuperas la máquina en tu granja sin coste adicional.
 
 ## Transferencia directa
 
-`transferAsic` — envía a otro UID/nickname con comisión **10 %** catálogo.
-
 ## Comisiones marketplace (listado)
 
 Al publicar puede aplicarse comisión del **fee %** del precio catálogo (ver UI al listar).

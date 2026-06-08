@@ -2,7 +2,6 @@
 
 ![Cripto Machine PWA](https://criptomachine.com/docs/gitbook/app-icon.png)
 
-
 Instala **Cripto Machine** en tu móvil como app nativa (PWA).
 
 ## Crear cuenta
@@ -10,7 +9,6 @@ Instala **Cripto Machine** en tu móvil como app nativa (PWA).
 1. Abre **https://criptomachine.com**
 2. Elige idioma (primera visita)
 3. Elige modo de dispositivo: **tablet** (interfaz completa) o **smartphone** (interfaz compacta)
-4. Inicia sesión con **correo electrónico** (Firebase Auth) o modo local en desarrollo
 5. Completa tu **nickname** (3–16 caracteres: letras, números, guión bajo)
 
 Tu nickname es público: otros jugadores pueden visitar tu granja y usarlo como código de referido.
@@ -33,7 +31,6 @@ En producción, el juego en móvil requiere instalarse como **PWA** (Progressive
 
 ### Excepciones
 
-- **Escritorio:** juego permitido sin PWA (salvo `VITE_MOBILE_ONLY`)
 - **Desarrollo:** bypass de puerta PWA con variables de entorno
 
 ## Código de referido al registrarte

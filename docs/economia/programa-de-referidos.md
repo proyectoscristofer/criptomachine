@@ -15,8 +15,6 @@ Compártelo desde Banco o panel de perfil. El nickname debe ser **único** y vá
 | Compra **1.ª máquina** (con tu código) | +1 punto + **3 cupones** |
 | Completa **1.º depósito** cripto | **+2 cupones** |
 
-Solo **una vez** por referido (flag `referralFirstMachineCouponRewardGranted`).
-
 ## Canjear puntos
 
 | Concepto | Valor |
@@ -25,14 +23,11 @@ Solo **una vez** por referido (flag `referralFirstMachineCouponRewardGranted`).
 | Puntos para reclamar | **4** |
 | Recompensa | **Spark-V1** gratis |
 
-Callable: `claimReferralReward` — requiere espacio en granja.
-
 ## Reglas y límites
 
 - No auto-referido (mismo nickname/UID)  
 - Referidor debe existir en base de datos  
 - Nickname duplicado → error  
-- Rate limit en callables de economía  
 
 ## Visitar granja del referido
 

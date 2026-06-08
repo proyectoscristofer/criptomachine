@@ -2,7 +2,6 @@
 
 ![Cripto Machine](https://criptomachine.com/docs/gitbook/logo.png)
 
-
 **Cripto Machine** · Protokół MCM · Est. 2024
 
 **Wersja podręcznika:** 1.1  
@@ -23,10 +22,7 @@
 
 ![Genesis-Prime V5](https://criptomachine.com/docs/gitbook/machines/genesis-prime/max.png)
 
-
 Od **SPARK** (wejście) do **GENESIS-PRIME** (elita) — sześć generacji sprzętu ASIC.
-
-Wszystkie operacje wpływające na saldo, farmę lub marketplace są **walidowane na serwerze** przez Firebase Cloud Functions.
 
 ---
 
@@ -49,7 +45,7 @@ Wszystkie operacje wpływające na saldo, farmę lub marketplace są **walidowan
 |--------|----------------------|
 | Nowy gracz | Pierwsze kroki → Farma → Maszyny (Spark) → Ekonomia |
 | Średniozaawansowany | Ewolucja/fuzja, pudełka, marketplace, polecenia |
-| Zaawansowany | Tabela statystyk, Meta Bot, katastrofy, bezpieczeństwo |
+| Zaawansowany | Ewolucja, Meta Bot, katastrofy, marketplace |
 | Lore / społeczność | Historia uniwersum MCM, sponsorzy |
 
 ---
@@ -96,7 +92,6 @@ Szczegóły: [Katalog serii](maquinas/catalogo-de-series.md)
 5. **Ekonomia** — Bank, krypto, marketplace, polecenia  
 6. **Automatyzacja** — Meta Bot  
 7. **Ekosystem** — Sponsorzy i partnerzy  
-8. **Referencja techniczna** — Bezpieczeństwo i serwer  
 9. **Dodatki** — FAQ i słownik  
 
 ---

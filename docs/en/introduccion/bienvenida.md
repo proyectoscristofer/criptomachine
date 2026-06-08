@@ -2,7 +2,6 @@
 
 ![Cripto Machine](https://criptomachine.com/docs/gitbook/logo.png)
 
-
 Welcome to the **MCM Protocol** — your ASIC farm awaits.
 
 Cripto Machine is a **persistent ASIC mining farm** where every decision matters: which machine to buy, when to pay for energy, whether to evolve or sell on the marketplace, and how to scale your **MCM** production.
@@ -18,7 +17,6 @@ Cripto Machine is a **persistent ASIC mining farm** where every decision matters
 Your farm houses the machines that mine MCM. Each unit has daily production, energy cost, durability, and status (active, offline, maintenance, broken).
 
 ![Spark FLARE](https://criptomachine.com/docs/gitbook/machines/spark/entry.png)
-
 
 **SPARK V1 · FLARE** — gateway to the protocol (18 MCM).
 
@@ -39,7 +37,6 @@ Six machine lines — from **SPARK** (entry) to **GENESIS-PRIME** (elite Gen 5).
 
 ![Genesis-Prime OMEGA](https://criptomachine.com/docs/gitbook/machines/genesis-prime/max.png)
 
-
 **GENESIS-PRIME V5 · OMEGA** — peak of the MCM protocol.
 
 ### 4. Social and strategy 🤝
@@ -47,7 +44,6 @@ Six machine lines — from **SPARK** (entry) to **GENESIS-PRIME** (elite Gen 5).
 Visit farms by nickname, invite referrals, trade on the marketplace, and automate with the **Meta Bot**.
 
 ![Meta Bot](https://criptomachine.com/docs/gitbook/meta-bot.png)
-
 
 The **Meta Bot** keeps your farm running while you sleep (5% daily fee).
 
@@ -68,10 +64,8 @@ Register → Buy machine → Pay energy (24 h) → Claim MCM
 |----------|-------------|
 | Mobile | Install PWA from the browser (Android/iOS) |
 | Desktop | Modern browser; tablet mode recommended |
-| Connection | Stable internet; Firebase account |
 
 ![PWA icon](https://criptomachine.com/docs/gitbook/app-icon.png)
-
 
 Install the **PWA** for a native-style mobile icon.
 
