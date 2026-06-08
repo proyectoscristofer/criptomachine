@@ -101,7 +101,7 @@ Full detail: [Series catalog](maquinas/catalogo-de-series.md)
 
 ---
 
-**Other language:** [Manual en español](https://criptomachine.gitbook.io/criptomachine-docs/)
+**Other languages:** [Manual en español](https://criptomachine.gitbook.io/criptomachine-docs/) · [Polski](../pl/README.md) · [Русский](../ru/README.md) · [LANGUAGES.md](../LANGUAGES.md)
 
 {% hint style="warning" %}
 Some mechanics (production natural disasters, server-side fragment consumption on fusion) may still be rolling out. Each chapter flags status when relevant.

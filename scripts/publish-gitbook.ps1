@@ -1,4 +1,4 @@
-# One-shot: push repo to GitHub + import docs into GitBook (ES + EN).
+# One-shot: push repo to GitHub + import docs into GitBook (ES + EN + PL + RU).
 # Usage (PowerShell):
 #   $env:GH_TOKEN = 'ghp_...'           # GitHub PAT with repo scope
 #   $env:GITBOOK_API_TOKEN = 'gb_api_...'
@@ -18,6 +18,8 @@ if (-not $env:GITBOOK_API_TOKEN) {
 $OrgId = 'XYj9POsK6WJSEwoBFXse'
 $SpaceEs = '6OWftltXfFIeD32gkihm'
 $SpaceEn = 'Q0UWxQsOXuse75xudeX9'
+$SpacePl = 'CHANGE_ME'
+$SpaceRu = 'CHANGE_ME'
 $RepoName = 'meta-crypto-machine'
 
 Write-Host 'Authenticating gh...'
@@ -56,11 +58,19 @@ function Import-GitBookSpace {
 
 Import-GitBookSpace -SpaceId $SpaceEs -Dir 'docs' -Label 'Spanish'
 Import-GitBookSpace -SpaceId $SpaceEn -Dir 'docs/en' -Label 'English'
+if ($SpacePl -ne 'CHANGE_ME') {
+  Import-GitBookSpace -SpaceId $SpacePl -Dir 'docs/pl' -Label 'Polish'
+}
+if ($SpaceRu -ne 'CHANGE_ME') {
+  Import-GitBookSpace -SpaceId $SpaceRu -Dir 'docs/ru' -Label 'Russian'
+}
 
 Write-Host ''
 Write-Host 'Done. Open each space in GitBook and click Publish if content looks correct:'
 Write-Host "  ES: https://app.gitbook.com/o/$OrgId/s/$SpaceEs/"
 Write-Host "  EN: https://app.gitbook.com/o/$OrgId/s/$SpaceEn/"
+if ($SpacePl -ne 'CHANGE_ME') { Write-Host "  PL: https://app.gitbook.com/o/$OrgId/s/$SpacePl/" }
+if ($SpaceRu -ne 'CHANGE_ME') { Write-Host "  RU: https://app.gitbook.com/o/$OrgId/s/$SpaceRu/" }
 Write-Host ''
 Write-Host 'Optional: add GitHub repo secrets for future docs sync:'
-Write-Host '  GITBOOK_API_TOKEN, GITBOOK_ORG_ID, GITBOOK_SPACE_ID_ES, GITBOOK_SPACE_ID_EN, GITBOOK_GITHUB_PAT (private repos)'
+Write-Host '  GITBOOK_API_TOKEN, GITBOOK_ORG_ID, GITBOOK_SPACE_ID_ES, GITBOOK_SPACE_ID_EN, GITBOOK_SPACE_ID_PL, GITBOOK_SPACE_ID_RU, GITBOOK_GITHUB_PAT (private repos)'

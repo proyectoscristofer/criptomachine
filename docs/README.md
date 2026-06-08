@@ -94,7 +94,7 @@ Detalle completo: [Catálogo de series](maquinas/catalogo-de-series.md)
 
 ---
 
-**English manual:** [Cripto Machine Manual (EN)](https://criptomachine.gitbook.io/criptomachine-docs/cripto-machine-manual-en) · [LANGUAGES.md](LANGUAGES.md)
+**Manual en inglés:** [Cripto Machine Manual (EN)](https://criptomachine.gitbook.io/criptomachine-docs/cripto-machine-manual-en) · [Polski](./pl/README.md) · [Русский](./ru/README.md) · [LANGUAGES.md](LANGUAGES.md)
 
 {% hint style="warning" %}
 Algunas mecánicas (desastres en producción, consumo de fragmentos en fusión servidor) pueden estar en despliegue. Cada capítulo indica el estado cuando aplica.

@@ -1,11 +1,13 @@
 # GitBook publishing setup — Cripto Machine manual
 
-This project ships two GitBook manuals from one repository:
+This project ships four GitBook manuals from one repository:
 
 | Language | Folder | `SUMMARY.md` |
 |----------|--------|--------------|
 | **Español** | `docs/` | `docs/SUMMARY.md` |
 | **English** | `docs/en/` | `docs/en/SUMMARY.md` |
+| **Polski** | `docs/pl/` | `docs/pl/SUMMARY.md` |
+| **Русский** | `docs/ru/` | `docs/ru/SUMMARY.md` |
 
 Each locale needs its **own GitBook space** with the matching folder as the content root.
 
@@ -58,13 +60,15 @@ Replace `<your-user>` with your GitHub account or organization.
 
 ---
 
-## Step 2 — Create two GitBook spaces
+## Step 2 — Create GitBook spaces
 
 In [CriptoMachine](https://app.gitbook.com/o/XYj9POsK6WJSEwoBFXse/home):
 
 1. **Create space** → title: `Cripto Machine Manual (ES)`
 2. **Create space** → title: `Cripto Machine Manual (EN)`
-3. Note each space ID from the browser URL (`.../s/<SPACE_ID>/`)
+3. **Create space** → title: `Cripto Machine Manual (PL)`
+4. **Create space** → title: `Cripto Machine Manual (RU)`
+5. Note each space ID from the browser URL (`.../s/<SPACE_ID>/`)
 
 Optional via API (after rotating the token):
 
@@ -75,7 +79,14 @@ curl -X POST "https://api.gitbook.com/v1/orgs/XYj9POsK6WJSEwoBFXse/spaces" \
   -d '{"title":"Cripto Machine Manual (ES)"}'
 ```
 
-Repeat for the English space.
+Repeat for the English, Polish, and Russian spaces.
+
+**Spaces (PL / RU — create and note IDs):**
+
+| Space | ID | App URL |
+|-------|-----|---------|
+| Cripto Machine Manual (PL) | `CHANGE_ME` | Create in GitBook, then paste ID here |
+| Cripto Machine Manual (RU) | `CHANGE_ME` | Create in GitBook, then paste ID here |
 
 ---
 
@@ -89,9 +100,11 @@ In GitHub: **Settings → Secrets and variables → Actions → New repository s
 | `GITBOOK_ORG_ID` | `XYj9POsK6WJSEwoBFXse` |
 | `GITBOOK_SPACE_ID_ES` | `6OWftltXfFIeD32gkihm` (Spanish manual) |
 | `GITBOOK_SPACE_ID_EN` | `Q0UWxQsOXuse75xudeX9` (English manual) |
+| `GITBOOK_SPACE_ID_PL` | `CHANGE_ME` until Polish space is created |
+| `GITBOOK_SPACE_ID_RU` | `CHANGE_ME` until Russian space is created |
 | `GITBOOK_GITHUB_PAT` | *(Optional, recommended for private repos)* GitHub fine-grained or classic PAT with **read** access to `machinecripto-ui/meta-crypto-machine`. Used only so GitBook can clone the repo during API import. If omitted, the workflow falls back to the ephemeral Actions `GITHUB_TOKEN`. |
 
-Until space IDs exist, you can set `GITBOOK_SPACE_ID_ES` and `GITBOOK_SPACE_ID_EN` to `CHANGE_ME`; the workflow will skip those jobs.
+Until space IDs exist, set any missing `GITBOOK_SPACE_ID_*` to `CHANGE_ME`; the workflow will skip those jobs.
 
 Repository secrets page: https://github.com/machinecripto-ui/meta-crypto-machine/settings/secrets/actions
 
@@ -103,7 +116,7 @@ Repository secrets page: https://github.com/machinecripto-ui/meta-crypto-machine
 
 Bi-directional sync: every `git push` updates GitBook automatically. No CI token usage after setup.
 
-**Per space** (repeat for ES and EN):
+**Per space** (repeat for ES, EN, PL, and RU):
 
 1. Open the space → **Configure** (top right) → **GitHub Sync**
 2. Install the GitBook GitHub app on your account
@@ -112,8 +125,10 @@ Bi-directional sync: every `git push` updates GitBook automatically. No CI token
 5. Set the content root:
    - Spanish space → `docs/`
    - English space → `docs/en/`
+   - Polish space → `docs/pl/`
+   - Russian space → `docs/ru/`
 
-After Git Sync is active on both spaces, you can disable or ignore the GitHub Actions workflow.
+After Git Sync is active on all spaces, you can disable or ignore the GitHub Actions workflow.
 
 ### Option B — GitHub Actions (CI fallback)
 
@@ -131,7 +146,7 @@ Use this when Git Sync is not configured yet, or you want deploys gated by CI. *
 
 ## Step 5 — Verify
 
-1. Edit a page under `docs/` or `docs/en/`
+1. Edit a page under `docs/`, `docs/en/`, `docs/pl/`, or `docs/ru/`
 2. Commit and push to `main`
 3. Confirm the matching GitBook space shows the update (via Git Sync or the Actions workflow)
 4. Publish the space (or site) in GitBook when ready for public access
@@ -142,9 +157,9 @@ Use this when Git Sync is not configured yet, or you want deploys gated by CI. *
 
 | Issue | Fix |
 |-------|-----|
-| Workflow skipped | Add all four secrets; space IDs must not be `CHANGE_ME` |
+| Workflow skipped | Configure `GITBOOK_API_TOKEN` and each `GITBOOK_SPACE_ID_*`; IDs must not be `CHANGE_ME` |
 | Import 401/403 | Rotate token; confirm token has access to the org and spaces |
-| Wrong content root | ES space must use `docs/`; EN space must use `docs/en/` |
+| Wrong content root | ES → `docs/`; EN → `docs/en/`; PL → `docs/pl/`; RU → `docs/ru/` |
 | Private repo import fails (Actions) | Add optional `GITBOOK_GITHUB_PAT` (read access to the repo). See section below. |
 | Duplicate EN folders | Remove legacy `docs/en/introduction/`, `farm/`, etc. if present; canonical paths are `introduccion/`, `granja/`, … |
 
@@ -192,6 +207,8 @@ Este mensaje aparece en la **UI de GitHub Sync** de GitBook (Opción A), no en e
    - `GITBOOK_API_TOKEN` — token de https://app.gitbook.com/account/developer
    - `GITBOOK_SPACE_ID_ES` = `6OWftltXfFIeD32gkihm`
    - `GITBOOK_SPACE_ID_EN` = `Q0UWxQsOXuse75xudeX9`
+   - `GITBOOK_SPACE_ID_PL` = `CHANGE_ME` (until Polish space exists)
+   - `GITBOOK_SPACE_ID_RU` = `CHANGE_ME` (until Russian space exists)
    - `GITBOOK_GITHUB_PAT` — PAT de GitHub (recomendado para repos privados)
 3. **Disparo manual:** https://github.com/machinecripto-ui/meta-crypto-machine/actions/workflows/gitbook-sync.yml → **Run workflow** → branch `main`.
 4. **Disparo automático:** cada `push` a `main` que toque `docs/**`.
@@ -212,3 +229,5 @@ $env:GITBOOK_API_TOKEN = 'gb_api_...'
 - [`docs/LANGUAGES.md`](./LANGUAGES.md) — locale layout
 - [`docs/.gitbook.yaml`](./.gitbook.yaml) — Spanish space config
 - [`docs/en/.gitbook.yaml`](./en/.gitbook.yaml) — English space config
+- [`docs/pl/.gitbook.yaml`](./pl/.gitbook.yaml) — Polish space config
+- [`docs/ru/.gitbook.yaml`](./ru/.gitbook.yaml) — Russian space config
