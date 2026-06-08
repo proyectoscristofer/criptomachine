@@ -1,0 +1,1 @@
+{"version":3,"file":"farmSlots.d.ts","sourceRoot":"","sources":["../src/farmSlots.ts"],"names":[],"mappings":"AAWA,UAAU,QAAQ;IAChB,OAAO,EAAE,MAAM,CAAC;IAChB,cAAc,CAAC,EAAE,MAAM,CAAC;CACzB;AAED,wBAAgB,2BAA2B,CACzC,mBAAmB,EAAE,MAAM,EAC3B,IAAI,EAAE,IAAI,CAAC,QAAQ,EAAE,gBAAgB,CAAC,GACrC,IAAI,CASN;AAED,eAAO,MAAM,gBAAgB;;;YAwD3B,CAAC"}

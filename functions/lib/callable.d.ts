@@ -1,0 +1,25 @@
+import { HttpsError, type CallableRequest } from 'firebase-functions/v2/https';
+import { type EconomyAction, type PublicAction } from './security';
+export { HttpsError };
+type AuthData = NonNullable<CallableRequest['auth']>;
+type LegacyCallableHandler<T = any> = (data: T, auth: AuthData) => Promise<unknown>;
+/** Adapta handlers (data, auth) al formato CallableRequest de firebase-functions v7 */
+export declare function legacyOnCall<T = any>(handler: LegacyCallableHandler<T>, options?: {
+    secrets?: string[];
+}): import("firebase-functions/v2/https").CallableFunction<any, Promise<unknown>, unknown>;
+/** Callable de jugador: verifica que la cuenta no esté bloqueada */
+export declare function userOnCall<T = any>(handler: LegacyCallableHandler<T>, options?: {
+    secrets?: string[];
+}): import("firebase-functions/v2/https").CallableFunction<any, Promise<unknown>, unknown>;
+/** Callable de lectura pública: rate limit sin bitácora económica */
+export declare function publicOnCall<T = any>(action: PublicAction, handler: LegacyCallableHandler<T>, options?: {
+    secrets?: string[];
+}): import("firebase-functions/v2/https").CallableFunction<any, Promise<unknown>, unknown>;
+/** Callable económica: rate limit + bitácora de auditoría */
+export declare function economyOnCall<T = any>(action: EconomyAction, handler: LegacyCallableHandler<T>, options?: {
+    secrets?: string[];
+}): import("firebase-functions/v2/https").CallableFunction<any, Promise<{
+    success?: boolean;
+    data?: Record<string, unknown>;
+}>, unknown>;
+//# sourceMappingURL=callable.d.ts.map

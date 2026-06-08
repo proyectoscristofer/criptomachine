@@ -20,9 +20,12 @@ Values below were read from the GitBook API on setup. They are **not secrets**.
 | **User** | `xDC5gETAEueXBtRUiLaAltiF5Pt2` | Cripto Machine |
 | **Organization** | `XYj9POsK6WJSEwoBFXse` | CriptoMachine |
 
-**Spaces:** none created yet. After you create the ES and EN spaces, copy each **Space ID** from the URL:
+**Spaces:**
 
-`https://app.gitbook.com/o/XYj9POsK6WJSEwoBFXse/s/<SPACE_ID>/...`
+| Space | ID | App URL |
+|-------|-----|---------|
+| Cripto Machine Manual (ES) | `6OWftltXfFIeD32gkihm` | https://app.gitbook.com/o/XYj9POsK6WJSEwoBFXse/s/6OWftltXfFIeD32gkihm/ |
+| Cripto Machine Manual (EN) | `Q0UWxQsOXuse75xudeX9` | https://app.gitbook.com/o/XYj9POsK6WJSEwoBFXse/s/Q0UWxQsOXuse75xudeX9/ |
 
 ---
 
@@ -39,7 +42,7 @@ If you pasted a GitBook API token in chat or email, **revoke it now** and create
 
 ## Step 1 — Initialize Git and push to GitHub
 
-The project is not a git repository yet. Before GitBook can sync:
+A local git repository on `main` includes `docs/` and `.github/` (initial commit). Before GitBook can sync from GitHub, push to a remote:
 
 ```bash
 cd C:\Users\cristofer\Desktop\meta-crypto-machine

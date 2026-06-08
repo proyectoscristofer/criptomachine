@@ -1,0 +1,85 @@
+import { MACHINE_CONFIGS } from './machines';
+import { MACHINE_SERIES_BALANCE } from './machineBalance';
+
+/** Descuento al vender al sistema (30 % menos del coste base) */
+export const SYSTEM_BUYBACK_DISCOUNT = 0.3;
+export const SYSTEM_BUYBACK_CATALOG_CAP = 0.85;
+export const FRAGMENTS_REQUIRED_FOR_EVOLUTION = 10;
+export const FRAGMENTS_PER_BOX = 3;
+export const SYSTEM_SELL_COOLDOWN_MS = 24 * 60 * 60 * 1000;
+
+type MachineLine = 'spark' | 'andromeda' | 'nebula' | 'titangrid' | 'voidrunner' | 'genesisprime';
+type FragmentStep = 1 | 2 | 3 | 4 | 5;
+
+const SERIES_LINES: MachineLine[] = [
+  'spark',
+  'andromeda',
+  'nebula',
+  'titangrid',
+  'voidrunner',
+  'genesisprime',
+];
+
+const SURPRISE_BOXES: {
+  line: MachineLine;
+  price: number;
+  weights: [number, number, number, number, number];
+}[] = [
+  { line: 'spark', price: 1, weights: [40, 28, 18, 10, 4] },
+  { line: 'andromeda', price: 1.5, weights: [38, 28, 18, 11, 5] },
+  { line: 'nebula', price: 2.5, weights: [35, 27, 20, 12, 6] },
+  { line: 'titangrid', price: 4, weights: [34, 26, 21, 13, 6] },
+  { line: 'voidrunner', price: 6, weights: [32, 25, 22, 14, 7] },
+  { line: 'genesisprime', price: 9, weights: [30, 24, 23, 15, 8] },
+];
+
+const TYPE_META: Record<string, { line: MachineLine; tierIndex: number }> = {};
+
+for (let si = 0; si < MACHINE_SERIES_BALANCE.length; si++) {
+  const series = MACHINE_SERIES_BALANCE[si];
+  const line = SERIES_LINES[si];
+  series.types.forEach((type, tierIndex) => {
+    TYPE_META[type] = { line, tierIndex };
+  });
+}
+
+if (TYPE_META['Andromeda-V0']) {
+  TYPE_META['AntMiner-Alpha'] = TYPE_META['Andromeda-V0'];
+  TYPE_META['Fusion-Level2-Alpha'] = TYPE_META['Andromeda-V1'];
+}
+if (TYPE_META['Nebula-V2']) {
+  TYPE_META['WhatsMiner-Beta'] = TYPE_META['Nebula-V2'];
+}
+
+function round2(n: number): number {
+  return Math.round(n * 100) / 100;
+}
+
+function expectedCostForEvolutionFragments(line: MachineLine, step: FragmentStep): number {
+  const box = SURPRISE_BOXES.find((b) => b.line === line);
+  if (!box) return 0;
+
+  const weight = box.weights[step - 1];
+  const total = box.weights.reduce((a, b) => a + b, 0);
+  const expectedPerBox = (FRAGMENTS_PER_BOX * weight) / total;
+  const boxesNeeded = FRAGMENTS_REQUIRED_FOR_EVOLUTION / expectedPerBox;
+  return round2(boxesNeeded * box.price);
+}
+
+export function getSystemBuybackPrice(machineType: string): number {
+  const cfg = MACHINE_CONFIGS[machineType];
+  const meta = TYPE_META[machineType];
+  if (!cfg || !meta) return 0;
+
+  let fragmentCost = 0;
+  for (let step = 1; step <= meta.tierIndex; step++) {
+    fragmentCost += expectedCostForEvolutionFragments(meta.line, step as FragmentStep);
+  }
+  fragmentCost = round2(fragmentCost);
+
+  const catalogPrice = cfg.price;
+  const baseCost = round2(catalogPrice + fragmentCost);
+  const discountedPrice = round2(baseCost * (1 - SYSTEM_BUYBACK_DISCOUNT));
+  const catalogCap = round2(catalogPrice * SYSTEM_BUYBACK_CATALOG_CAP);
+  return round2(Math.min(discountedPrice, catalogCap));
+}

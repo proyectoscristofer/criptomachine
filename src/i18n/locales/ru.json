@@ -1,0 +1,1073 @@
+{
+  "languageGate": {
+    "title": "Выберите язык",
+    "body": "Выберите язык Cripto Machine. Позже можно изменить в настройках.",
+    "continue": "Продолжить"
+  },
+  "app": {
+    "brand": "Cripto Machine",
+    "loading": {
+      "session": "Загрузка сессии…",
+      "farm": "Загрузка фермы…",
+      "default": "Запуск майнинга…"
+    },
+    "error": {
+      "title": "Не удалось загрузить аккаунт",
+      "reload": "Вернуться к входу"
+    },
+    "footer": "Cripto Machine · Транзакции проверяются на сервере"
+  },
+  "gates": {
+    "deviceMode": {
+      "step": "Шаг 1",
+      "title": "Как вы будете играть?",
+      "body": "Выберите тип устройства для интерфейса. Можно изменить позже на экране входа.",
+      "continue": "Продолжить",
+      "tablet": {
+        "label": "Tablet",
+        "hint": "Большой экран, полный интерфейс",
+        "hintShort": "Текущий интерфейс"
+      },
+      "smartphone": {
+        "label": "Smartphone",
+        "hint": "Компактный UI, нижняя навигация",
+        "hintShort": "Компактный UI"
+      },
+      "toggleLabel": "Тип устройства"
+    },
+    "performance": {
+      "label": "Графическая производительность",
+      "normal": {
+        "label": "Нормальный",
+        "hint": "Полные эффекты"
+      },
+      "low": {
+        "label": "Низкий",
+        "hint": "Плавнее на слабых телефонах"
+      }
+    },
+    "pwa": {
+      "step": "Шаг 2 — Установка",
+      "desktopTitle": "Только мобильные",
+      "desktopBody": "Cripto Machine создан для телефона или планшета. Откройте этот адрес на устройстве и установите по инструкции для Android или iPhone.",
+      "installTitle": "Установите игру",
+      "installBody": "Cripto Machine работает как приложение на телефоне. Установите один раз; затем открывайте с иконки на главном экране в полноэкранном альбомном режиме.",
+      "installNative": "Установить ярлык",
+      "installIos": "Добавить ярлык (Safari)",
+      "installing": "Установка…",
+      "installSubNative": "Нажмите, чтобы добавить иконку на главный экран",
+      "installSubIos": "Следуйте шагам Safari ниже",
+      "installSubAndroid": "Меню ⋮ → Установить приложение",
+      "androidTitle": "Android — Chrome",
+      "iosTitle": "iPhone / iPad — Safari",
+      "iosSafariWarning": "На iPhone установка работает только в Safari. Если используете Chrome, скопируйте ссылку и откройте в Safari.",
+      "otherHint": "Используйте Chrome на Android или Safari на iPhone. В меню браузера найдите установку или добавление на главный экран.",
+      "androidSteps": {
+        "s1": "Откройте Chrome и перейдите по URL игры.",
+        "s2": "Нажмите меню ⋮ (справа вверху) и выберите Установить приложение или Добавить на главный экран.",
+        "s3": "Подтвердите имя Cripto Machine и нажмите Установить.",
+        "s4": "Откройте игру с иконки на главном экране, а не из Chrome. Поверните телефон горизонтально."
+      },
+      "iosSteps": {
+        "s1": "Откройте Safari и перейдите по URL игры.",
+        "s2": "Нажмите кнопку Поделиться (квадрат со стрелкой вверх внизу).",
+        "s3": "Прокрутите и выберите На экран «Домой».",
+        "s4": "Нажмите Добавить. Откройте игру с иконки и включите альбомную ориентацию."
+      },
+      "troubleshootNoInstall": "Не видите «Установить»? Обновите страницу, очистите данные сайта в настройках браузера или попробуйте режим инкогнито.",
+      "troubleshootWrongName": "Неверное имя при установке: удалите старое приложение, очистите данные сайта и переустановите по официальной ссылке.",
+      "appDetected": "Приложение обнаружено. Если не удаётся войти, закройте браузер и откройте с иконки на главном экране.",
+      "rotateTitle": "Поверните устройство",
+      "rotateBody": "Игра работает только в альбомной ориентации. Поверните телефон горизонтально."
+    },
+    "update": {
+      "checkingTitle": "Проверка обновления",
+      "checkingSubtitle": "Проверяем наличие новой версии игры…",
+      "downloadingTitle": "Загрузка обновления",
+      "downloadingSubtitle": "Подготовка последних изменений…",
+      "completeTitle": "Обновление завершено",
+      "completeSubtitle": "Новая версия готова. Перезапустите приложение.",
+      "bootTitle": "Cripto Machine",
+      "bootSubtitle": "Запуск…",
+      "restart": "Перезапустить приложение"
+    }
+  },
+  "auth": {
+    "login": {
+      "secureBadge": "Безопасный доступ",
+      "heroTagline": "ASIC-ферма, экономика в реальном времени и облачный прогресс.",
+      "heroBullet1": "Покупайте, эволюционируйте и сливайте машины",
+      "heroBullet2": "Энергия и ремонт каждые 24 ч",
+      "heroBullet3": "Email или локальный режим",
+      "signIn": "Войти",
+      "createAccount": "Создать аккаунт",
+      "tabLogin": "Вход",
+      "tabRegister": "Регистрация",
+      "email": "Email",
+      "password": "Пароль",
+      "confirm": "Подтвердите",
+      "emailPlaceholder": "you@email.com",
+      "passwordPlaceholder": "Мин. {{min}}",
+      "confirmPlaceholder": "Повторите",
+      "referral": "Реферал",
+      "referralPlaceholder": "Ник пригласившего (необязательно)",
+      "referralInvalid": "Ник реферала: 3–16 символов (буквы, цифры или _)",
+      "submitLogin": "Войти",
+      "submitRegister": "Создать аккаунт",
+      "or": "или",
+      "localMode": "Локальный режим",
+      "footnote": "P2E-симулятор · Не финансовый совет",
+      "firebaseHint": "Добавьте Firebase в .env.local",
+      "accessFailed": "Не удалось завершить вход"
+    },
+    "email": {
+      "emailInUse": "Аккаунт с этим email уже существует. Войдите или используйте другой email.",
+      "invalidEmail": "Некорректный адрес email.",
+      "weakPassword": "Пароль должен содержать не менее {{min}} символов.",
+      "wrongCredentials": "Неверный email или пароль.",
+      "wrongPassword": "Неверный пароль.",
+      "tooManyRequests": "Слишком много попыток. Подождите и попробуйте снова.",
+      "operationNotAllowed": "Email/пароль не включён в Firebase Authentication → Sign-in method.",
+      "networkFailed": "Нет соединения. Проверьте интернет.",
+      "generic": "Не удалось войти с email и паролем.",
+      "invalidEmailInput": "Введите корректный email.",
+      "passwordMin": "Пароль должен содержать не менее {{min}} символов.",
+      "passwordsMismatch": "Пароли не совпадают."
+    },
+    "google": {
+      "popupClosed": "Вы закрыли окно Google. Попробуйте снова.",
+      "popupBlocked": "Браузер заблокировал всплывающее окно. Будет использовано перенаправление.",
+      "cancelledPopup": "Вход уже выполняется. Подождите.",
+      "networkFailed": "Нет соединения. Проверьте интернет и попробуйте снова.",
+      "unauthorizedDomain": "Недопустимый домен. В Firebase → Authentication → Authorized domains добавьте ваш URL (localhost, .web.app, .firebaseapp.com).",
+      "operationNotAllowed": "Google не включён. В Firebase Console → Authentication → Sign-in method включите Google.",
+      "accountExists": "Аккаунт с этим email уже существует с другим способом входа.",
+      "permissionDenied": "Недостаточно прав. Войдите снова или обратитесь к администратору проекта Firebase.",
+      "insufficientPermissions": "Недостаточно прав. Проверьте авторизованные домены и активность Firestore в проекте Firebase.",
+      "generic": "Не удалось войти через Google."
+    },
+    "context": {
+      "localPlayerName": "Локальный игрок",
+      "loadProfileFailed": "Не удалось загрузить профиль",
+      "firebaseConfig": "Настройте Firebase в .env.local (см. .env.example).",
+      "authConnectFailed": "Не удалось подключиться к Firebase Auth.",
+      "firebaseNotConfigured": "Firebase не настроен. Проверьте .env.local",
+      "sessionExpired": "Сессия истекла. Выйдите и войдите снова с email."
+    }
+  },
+  "nav": {
+    "tabs": {
+      "farm": "Ферма",
+      "shop": "Магазин",
+      "fusion": "Слияние",
+      "marketplace": "Marketplace",
+      "market": "Market",
+      "bank": "Банк"
+    },
+    "mainAria": "Основная навигация",
+    "profileMenu": "Меню профиля"
+  },
+  "dashboard": {
+    "balance": "Баланс",
+    "coupons": "Купоны",
+    "logout": "Выйти",
+    "restartGame": "↺ Перезапустить игру",
+    "totalProduction": "Общая добыча",
+    "energyCost": "Стоимость энергии",
+    "activeMachines": "Активные машины",
+    "buyFirstAsic": "Купите свой первый ASIC",
+    "unitPerDay": "MCM/day"
+  },
+  "farm": {
+    "emptyTitle": "Ферма пуста",
+    "emptyDescription": "Получите бонус в Банке и купите первую ASIC-машину в Магазине, чтобы начать майнить MCM.",
+    "title": "Майнинг-ферма",
+    "subtitle": "Нажмите на карточку для деталей. Оплачивайте энергию каждые 24 ч, иначе машины отключатся.",
+    "claimAll": "Забрать всё",
+    "payEnergy": "Оплатить энергию",
+    "quickAccess": "Быстрый доступ",
+    "quickAccessHint": "Отремонтировать все машины на обслуживании и возобновить замороженный майнинг",
+    "quickAccessNothing": "Нет машин для ремонта или возобновления",
+    "quickAccessDone": "Готово: отремонтировано {{repaired}}, возобновлено {{resumed}}",
+    "quickAccessPartial": "({{repaired}} отремонтировано, {{resumed}} возобновлено до ошибки)",
+    "metaBot": {
+      "inactive": "Бесплатно · 5% добычи/день",
+      "running": "След. запуск ~{{hours}}ч · {{fee}} MCM/д",
+      "ready": "Готов к работе · {{fee}} MCM/д",
+      "paused": "На паузе · без комиссии и автоматизации"
+    },
+    "slots": {
+      "usage": "Слоты {{used}}",
+      "empty": "Пусто",
+      "buyTitle": "Расширить ферму",
+      "buyHint": "Купить слот (цена удваивается)",
+      "buyAction": "Купить слот",
+      "shortfall": "Не хватает {{amount}} MCM",
+      "full": "Ферма заполнена · купите слот во вкладке Ферма"
+    },
+    "totalHashAria": "Хеш и MCM, накопленные на ферме",
+    "totalHashRewardShort": "Награда",
+    "totalHashRewardLabel": "Ферма · общая награда",
+    "totalHashReady": "Готово"
+  },
+  "machine": {
+    "status": {
+      "active": "Активна",
+      "offline": "Выключена",
+      "maintenance": "Обслуживание",
+      "broken": "Сломана",
+      "dirty": "Грязная"
+    },
+    "card": {
+      "production": "Добыча",
+      "energy": "Энергия",
+      "durability": "Прочность",
+      "mining": "MINING",
+      "firstRewardIn": "Первая награда через ~{{hours}} ч · Нажмите на карточку",
+      "prepaidEnergy": "Предоплаченная энергия · {{days}} дн. осталось",
+      "frozenBlizzard": "Заморожена метелью · возобновите вручную",
+      "noEnergy": "Нет энергии · оплачивайте каждые 24 ч",
+      "resumeMining": "Возобновить майнинг",
+      "payEnergyButton": "Оплатить энергию · {{cost}} MCM",
+      "repair": "Ремонт",
+      "claimRewards": "Забрать награды",
+      "payEnergyFirst": "Сначала оплатите энергию",
+      "cooldown": "Перезарядка · ~{{hours}} ч",
+      "payEnergyToTurnOn": "Оплатите энергию для включения",
+      "payEnergyBeforeClaim": "Оплатите энергию перед получением"
+    },
+    "detail": {
+      "totalProduced": "Всего добыто",
+      "daysOperating": "Дней в работе",
+      "netProfitPerDay": "Чистая прибыль / день",
+      "repairPenalty": "Штраф за ремонты",
+      "maxDurability": "Макс. прочность",
+      "wearPerClaim": "Износ за получение",
+      "daysUntilMaintenance": "Дней до обслуживания",
+      "requiresRepair": "Требуется ремонт",
+      "claimsRemaining": "~{{count}} получений ({{count}} дн.)",
+      "nextReward": "Следующая награда",
+      "availableNow": "Доступно сейчас",
+      "inHours": "Через ~{{hours}} ч",
+      "prepaidEnergy": "Предоплаченная энергия",
+      "prepaidDays": "{{days}} дн. без оплаты",
+      "repairCost": "Стоимость ремонта",
+      "repairCostValue": "{{cost}} MCM (= 1 день добычи · каждые {{days}} дн.)",
+      "repairCycle": "Цикл ремонта",
+      "repairCycleRemaining": "~{{days}} дн. осталось",
+      "unitId": "ID юнита",
+      "currentDurability": "Текущая прочность",
+      "evolution": "Эволюция",
+      "available": "Доступно",
+      "notAvailable": "Недоступно",
+      "activeUnits": "Активные юниты",
+      "fragments": "Фрагменты",
+      "forEvolution": "Для эволюции",
+      "evolveButton": "Эволюционировать → {{target}}",
+      "evolutionCost": "Стоимость: {{cost}} MCM (50 % дневной добычи нового уровня)",
+      "sell": "Продать",
+      "send": "Отправить",
+      "resumeToSell": "Возобновите майнинг для продажи или отправки",
+      "close": "Закрыть",
+      "days": "дн."
+    },
+    "stats": {
+      "noEvolutionLine": "У этого юнита нет линии эволюции",
+      "maxEvolution": "Достигнута макс. эволюция ({{line}})",
+      "mustBeActive": "Машина должна быть активна для эволюции",
+      "needTwoUnits": "Нужно 2 активных {{name}} (у вас {{count}})",
+      "needFragments": "Нужно {{required}}× {{fragment}} (у вас {{owned}})",
+      "needEvolutionMcm": "Нужно {{cost}} MCM для эволюции",
+      "canFuse": "Можно слить 2× {{from}} → {{to}}",
+      "sameTierCount": "Активных юнитов одного уровня: {{count}}/2"
+    }
+  },
+  "shop": {
+    "title": "Магазин ASIC",
+    "subtitle": "Слейте 2 юнита + фрагменты: эволюция даёт на 5% больше, чем сумма 2 майнеров предыдущего уровня.",
+    "referralTitle": "Реферальная программа",
+    "referralBody": "Поделитесь ссылкой. За друга с первой покупкой машины — 1 балл и 3 купона энергии (4 балла = бесплатная Spark).",
+    "referralBadge": "+1 б. · +3 купона",
+    "copyLink": "Копировать ссылку",
+    "linkCopied": "Ссылка скопирована",
+    "referralNoNickname": "Заполните профиль с ником, чтобы получить реферальную ссылку.",
+    "metaBot": {
+      "sectionTitle": "Meta Bot",
+      "sectionSubtitle": "Бесплатная активация. Автоматизирует ежедневные задачи — 5% добычи каждые 24 ч.",
+      "badge": "АВТО",
+      "title": "Meta Bot",
+      "tagline": "Собирает награды, возобновляет майнинг, чинит и платит за энергию.",
+      "active": "Активен",
+      "paused": "На паузе",
+      "pause": "Пауза",
+      "resume": "Возобновить",
+      "pausedHint": "На паузе: без комиссии и автоматизации, пока не возобновите.",
+      "featureClaim": "Ежедневный сбор наград",
+      "featureResume": "Возобновление машин после катастроф",
+      "featureRepair": "Ремонт машин на обслуживании",
+      "featureEnergy": "Оплата энергии (сначала купоны)",
+      "feeInfo": "Дневная плата: {{percent}}% добычи ({{fee}} MCM при {{production}} MCM/день)",
+      "freeActivation": "Бесплатная активация",
+      "acquire": "Активировать"
+    },
+    "surpriseBoxesTitle": "Сюрприз-боксы",
+    "surpriseBoxesSubtitle": "Каждый бокс соответствует серии и даёт 3 фрагмента. Фрагменты продвинутых эволюций реже.",
+    "catalog": {
+      "sparkV1": "FLARE · вход от 18 MCM · эволюция до NOVA",
+      "andromedaV0": "Базовый майнер · эволюция +5% добычи",
+      "nebulaV1": "AURORA · эволюция до SUPERNOVA",
+      "titanGridV1": "NODE · промышленная сеть Gen 3",
+      "voidRunnerV1": "SHADE · скорость пустоты Gen 4",
+      "genesisPrimeV1": "SPARK · абсолютная элита Gen 5"
+    },
+    "surpriseBox": {
+      "quantity": "Количество",
+      "quantityAria": "Количество боксов",
+      "fragmentsTotal": "{{count}} фрагментов всего",
+      "price": "Цена",
+      "priceBulk": "Цена ({{qty}}×)",
+      "perUnit": "{{price}} за шт.",
+      "openBox": "Открыть бокс",
+      "openBoxes": "Открыть {{count}} боксов",
+      "shortfall": "Нужно ещё {{amount}} MCM",
+      "fragmentsPerBox": "{{count}} фраг./бокс",
+      "fragmentsPerBoxLine": "{{count}} фрагментов в боксе",
+      "anyEvolution": "Любая эволюция {{series}}",
+      "dropRates": "Эво 1 ~{{evo1}}% · Эво 5 ~{{evo5}}%",
+      "evolveRequirement": "{{count}} фрагментов одного типа для эволюции",
+      "defaultBoxName": "Сюрприз-бокс"
+    },
+    "detail": {
+      "price": "Цена",
+      "production": "Добыча",
+      "energy": "Энергия",
+      "netPerDay": "Чистый доход / день",
+      "roi": "ROI",
+      "repair": "Ремонт",
+      "perDay": "/день",
+      "roiDays": "~{{days}} дн.",
+      "buy": "Купить · {{price}} MCM",
+      "insufficientBalance": "Недостаточно средств",
+      "shortfall": "Нужно ещё {{amount}} MCM",
+      "close": "Закрыть",
+      "evolutionLine": "Линия эволюции",
+      "levels": "{{count}} уровней",
+      "fusionHint": "Слейте 2 активных юнита одного уровня + 10 фрагментов. Каждая эволюция: +5% добычи vs сумма 2 предыдущего уровня.",
+      "inShop": "В магазине",
+      "net": "чист.",
+      "fusionArrow": "2× → след.",
+      "fusionDown": "↓ слияние",
+      "mostPopular": "Популярное"
+    }
+  },
+  "fusion": {
+    "title": "Эволюция машин",
+    "subtitle": "Слейте 2 одинаковых юнита и 10 фрагментов: +5% добычи vs сумма 2 предыдущего уровня.",
+    "gen": "Gen {{n}}",
+    "machinesCount": "{{owned}}/2 машин",
+    "fragmentsCount": "{{owned}}/{{required}} фраг.",
+    "requiresFragments": "Требуется {{count}}× {{fragment}}",
+    "needTwoActive": "Нужно 2 активных юнита",
+    "missingFragments": "Не хватает {{count}} фрагментов",
+    "evolutionCost": "Стоимость: {{cost}} MCM (50 % дневной добычи нового уровня)",
+    "insufficientMcm": "Недостаточно MCM (нужно {{cost}})",
+    "evolve": "Эволюционировать",
+    "productionArrow": "{{from}} → {{to}} MCM/д · ⚡ {{energy}} MCM/д",
+    "series": {
+      "andromeda": "Gen 1 · V0 → V5 · +5% производства vs сумма 2 предыдущего уровня",
+      "nebula": "Gen 2 · V1 → V5 · +5% производства vs сумма 2 предыдущего уровня",
+      "titangrid": "Gen 3 · V1 → V5 · +5% производства vs сумма 2 предыдущего уровня",
+      "voidrunner": "Gen 4 · V1 → V5 · +5% производства vs сумма 2 предыдущего уровня",
+      "genesisprime": "Gen 5 · V1 → V5 · +5% производства vs сумма 2 предыдущего уровня"
+    }
+  },
+  "machineThemes": {
+    "spark": { "0": "Бюджетный вход · 18 MCM", "1": "Двойная искра · hash x2", "2": "Активное электроядро", "3": "Шторм майнинга", "4": "Макс. nova · финальный tier" },
+    "andromeda": { "0": "Базовый юнит · сеть MCM", "1": "Дублированное ядро · hash x2", "2": "Активная матрица импульсов", "3": "Стабильный реактор · элитный уровень", "4": "Квантовое поле развёрнуто", "5": "Макс. эволюция ANDROMEDA" },
+    "nebula": { "0": "Первое космическое пробуждение · Gen 2", "1": "Дублированный звёздный пульс", "2": "Активное ядро галактики", "3": "Порог чёрной дыры", "4": "Макс. эволюция · финальный взрыв" },
+    "titangrid": { "0": "Базовый узел · промышленная сеть Gen 3", "1": "Усиленная hash-матрица", "2": "Бастион массового майнинга", "3": "Колосс сети MCM", "4": "Превосходство сети · макс. уровень" },
+    "voidrunner": { "0": "Начальная тень · скорость Gen 4", "1": "Ускоренный hash-спектр", "2": "Квантовый призрак пустоты", "3": "Затмение общей добычи", "4": "Бесконечная бездна · макс. уровень" },
+    "genesisprime": { "0": "Первозданная искра · элита Gen 5", "1": "Происхождение протокола MCM", "2": "Парагон абсолютной эффективности", "3": "Квантовое вознесение развёрнуто", "4": "Финальная омега · макс. уровень" }
+  },
+  "marketplace": {
+    "title": "Marketplace",
+    "subtitle": "Покупайте оборудование у других майнеров или управляйте объявлениями. Тот же формат, что в магазине: цена, доходность и статус на карточке.",
+    "comingSoonTitle": "Marketplace",
+    "comingSoonDescription": "Торговля между игроками скоро будет доступна. Пока используйте локальный режим для теста рынка.",
+    "myListings": "Мои объявления",
+    "myListingsSubtitle": "{{count}} ед. выставлено. Отмените, чтобы вернуть на ферму.",
+    "myListingsSubtitle_one": "{{count}} ед. выставлено. Отмените, чтобы вернуть на ферму.",
+    "onSale": "В продаже",
+    "onSaleEmpty": "Выставьте машину с фермы или ждите новых объявлений.",
+    "onSaleCount": "{{count}} объявлений от других игроков.",
+    "onSaleCount_one": "{{count}} объявление от другого игрока.",
+    "noOtherListings": "Нет чужих объявлений",
+    "noOtherListingsDescription": "Получите бонус, купите в Магазине или выставьте оборудование с Фермы.",
+    "cancelAndRecover": "Отменить и вернуть",
+    "buy": "Купить · {{price}} MCM",
+    "insufficientBalance": "Недостаточно средств"
+  },
+  "bank": {
+    "title": "Банк MCM",
+    "subtitle": "Управляйте кошельком, купонами на энергию и бонусами.",
+    "availableBalance": "Доступный баланс",
+    "accountTitle": "Ваш аккаунт",
+    "email": "Email",
+    "playerId": "ID игрока",
+    "status": "Статус",
+    "statusActive": "● Активен",
+    "energyCoupons": "Купоны на энергию",
+    "estimatedSavings": "Ожидаемая экономия",
+    "savingsTrend": "При оплате энергии",
+    "devRechargeLabel": "Dev · Симуляция пополнения",
+    "devRechargeTitle": "Добавить MCM",
+    "devRechargeBody": "Симулируйте пополнение кошелька. Введите сумму или используйте быстрый пресет.",
+    "rechargePlaceholder": "Сумма пополнения (MCM)",
+    "recharge": "Пополнить",
+    "invalidRechargeAmount": "Введите корректную сумму пополнения",
+    "withdrawalNetwork": "Сеть вывода",
+    "withdrawalAddress": "Адрес вывода",
+    "withdrawalAddressPlaceholder": "Адрес кошелька",
+    "withdrawalAddressHint": "Обязателен перед выводом. Должен соответствовать выбранной сети.",
+    "savePayout": "Сохранить",
+    "payoutSaved": "Адрес вывода сохранён.",
+    "payoutInvalid": "Неверный адрес для выбранной сети.",
+    "payoutRequired": "Сначала укажите действительный адрес вывода в аккаунте.",
+    "allowedWallets": "Разрешённые кошельки",
+    "availableNetworks": "Доступные сети",
+    "wallets": {
+      "trust": "Trust Wallet",
+      "metamask": "MetaMask",
+      "tronlink": "TronLink",
+      "binance": "Binance Web3 Wallet"
+    },
+    "referralPoints": "Реферальные баллы",
+    "referralPointsUnit": "б.",
+    "referralPointsBody": "1 балл и 3 купона энергии за друга с первой покупкой машины. 4 балла = бесплатная Spark.",
+    "claimSpark": "Получить {{machine}}",
+    "referralPointsNeed": "Нужно {{required}} баллов (у вас {{current}}).",
+    "referralRewardClaimed": "{{machine}} получена! Списано {{points}} баллов.",
+    "networks": {
+      "usdtTrc20": "USDT",
+      "usdtBep20": "USDT",
+      "btc": "Bitcoin",
+      "trx": "TRX",
+      "trc20Subtitle": "TRC20 · Tron",
+      "bep20Subtitle": "BEP20 · BSC",
+      "btcSubtitle": "Сеть Bitcoin",
+      "trxSubtitle": "Нативный Tron"
+    }
+  },
+  "withdraw": {
+    "devLabel": "Dev · Симуляция вывода",
+    "title": "Вывод MCM",
+    "body": "Минимум {{min}} MCM (${{min}} USD). Комиссия {{fee}}% за вывод. Обработка через {{delay}}.",
+    "amountPlaceholder": "Сумма (мин. {{min}} MCM)",
+    "withdraw": "Вывести",
+    "invalidAmount": "Введите корректную сумму",
+    "minWithdraw": "Минимальный вывод: {{min}} MCM (${{min}} USD)",
+    "insufficientBalance": "Недостаточно средств",
+    "preview": "Вы получите {{net}} MCM · комиссия {{fee}} MCM · списано {{gross}} MCM",
+    "historyTitle": "История выводов",
+    "historyEmpty": "Выводов пока нет",
+    "statusCompleted": "Обработано",
+    "statusProcessing": "Обработка…",
+    "statusPendingHours": "Ожидание · ~{{hours}} ч",
+    "statusPendingMins": "Ожидание · ~{{mins}} мин",
+    "feeBalance": "Комиссия {{fee}} · Баланс: {{balance}} MCM",
+    "net": "net",
+    "devDelay": "15 с (режим dev)"
+  },
+  "deposit": {
+    "crypto": {
+      "realRecharge": "Реальное пополнение",
+      "title": "Депозит криптой",
+      "sandboxWarning": "Режим песочницы — тестовые платежи, не реальные деньги. Используйте кран NOWPayments Sandbox.",
+      "body": "Покупайте MCM за TRX, USDT (BSC / TRC20) или Bitcoin. 1 MCM = 1 USD.",
+      "amountPlaceholder": "Сумма в USD ({{min}}–{{max}})",
+      "createDeposit": "Создать депозит",
+      "oneDepositAtATime": "Может быть только один ожидающий депозит. Завершите его или дождитесь истечения.",
+      "amountRange": "Сумма от ${{min}} до ${{max}} USD",
+      "minForAsset": "Минимум для {{asset}}: ${{min}} USD (лимит процессора)",
+      "created": "Депозит создан — отправьте криптоплатёж",
+      "credited": "MCM зачислены!",
+      "pending": "Платёж ещё ожидает подтверждения",
+      "pendingPayments": "Ожидающие платежи",
+      "recentHistory": "Недавняя история",
+      "verifyPayment": "Проверить платёж",
+      "sendExact": "Отправьте точную сумму через {{asset}} ({{network}}). MCM зачисляются автоматически после подтверждения NOWPayments (1 MCM = 1 USD).",
+      "creditedWallet": "+{{amount}} MCM зачислено на кошелёк.",
+      "amountToSend": "Сумма к отправке ({{currency}})",
+      "payAddress": "Адрес оплаты",
+      "payQrAlt": "QR-код адреса оплаты",
+      "expiresIn": "истекает через {{time}}",
+      "expired": "Истёк",
+      "creditedStatus": "Зачислено",
+      "copy": "Копировать",
+      "copied": "Скопировано в буфер",
+      "assets": {
+        "trx": {
+          "hint": "Минимальный лимит · сеть Tron"
+        },
+        "usdtBsc": {
+          "hint": "Binance Smart Chain"
+        },
+        "usdtTrc20": {
+          "hint": "Сеть Tron"
+        },
+        "btc": {
+          "hint": "Нативная сеть"
+        }
+      },
+      "status": {
+        "waiting": "Ожидание платежа",
+        "confirming": "Подтверждение в сети",
+        "confirmed": "Подтверждено",
+        "sending": "Обработка",
+        "partially_paid": "Частичная оплата",
+        "finished": "Завершено",
+        "failed": "Ошибка",
+        "refunded": "Возврат",
+        "expired": "Истёк"
+      }
+    }
+  },
+  "onboarding": {
+    "profile": {
+      "welcome": "Добро пожаловать",
+      "title": "Заполните профиль",
+      "body": "Перед игрой нам нужна базовая информация. Её увидите только вы в аккаунте.",
+      "nickname": "Никнейм",
+      "nicknamePlaceholder": "miner_42",
+      "nicknameHint": "3–16 символов, без пробелов",
+      "birthdate": "Дата рождения",
+      "nationality": "Национальность",
+      "selectNationality": "Выберите…",
+      "continue": "Перейти к игре",
+      "sessionExpired": "Сессия истекла. Выйдите и войдите снова с email.",
+      "saveFailed": "Не удалось сохранить профиль",
+      "saveError": "Ошибка сохранения",
+      "errors": {
+        "nicknameRequired": "Никнейм обязателен",
+        "nicknameFormat": "3–16 символов: буквы, цифры или _",
+        "invalidDate": "Некорректная дата",
+        "futureDate": "Дата не может быть в будущем",
+        "minAge": "Вам должно быть не менее {{age}} лет",
+        "invalidBirthdate": "Некорректная дата рождения",
+        "nationalityRequired": "Выберите национальность",
+        "invalidNationality": "Некорректная национальность"
+      }
+    },
+    "tutorial": {
+      "skip": "Пропустить",
+      "back": "Назад",
+      "next": "Далее",
+      "startPlaying": "Начать игру!",
+      "progress": "Обучение · {{current}}/{{total}}",
+      "greeting": "Привет, {{name}}! ",
+      "firstVisit": "Первый визит · {{area}}",
+      "understood": "Понятно",
+      "steps": {
+        "bank": {
+          "title": "Банк — ваш капитал",
+          "body": "В Банке пополняйте MCM криптой (USDT или Bitcoin), чтобы купить первую машину.",
+          "tab": "Банк"
+        },
+        "shop": {
+          "title": "Магазин — покупка ASIC",
+          "body": "В Магазине выберите майнер (напр. AntMiner-Alpha). Каждая машина добывает MCM в день и потребляет энергию.",
+          "tab": "Магазин"
+        },
+        "farm": {
+          "title": "Ферма — активный майнинг",
+          "body": "На Ферме видны ваши машины. Каждые 24 ч забирайте награды, платите энергию купонами или MCM и ремонтируйте при снижении прочности.",
+          "tab": "Ферма"
+        },
+        "fusion": {
+          "title": "Слияние — эволюция",
+          "body": "С двумя одинаковыми машинами одного уровня перейдите в Слияние, чтобы объединить их и повысить уровень с большей добычей.",
+          "tab": "Слияние"
+        },
+        "marketplace": {
+          "title": "Marketplace и другое",
+          "body": "В Marketplace можно продавать машины другим игрокам. Вверху — баланс, купоны и накопленные награды.",
+          "tab": "Marketplace"
+        }
+      },
+      "areas": {
+        "bank": {
+          "title": "Банк — ваш капитал",
+          "body": "Пополняйте MCM криптой (USDT BSC, TRC20 или Bitcoin) для покупки майнеров и оплаты энергии."
+        },
+        "shop": {
+          "title": "Магазин — покупка ASIC",
+          "body": "Выберите майнер (напр. AntMiner-Alpha). Каждая машина добывает MCM в день и потребляет энергию."
+        },
+        "farm": {
+          "title": "Ферма — активный майнинг",
+          "body": "Здесь ваши машины. Каждые 24 ч забирайте награды, платите энергию купонами или MCM и ремонтируйте при снижении прочности."
+        },
+        "fusion": {
+          "title": "Слияние — эволюция",
+          "body": "С двумя одинаковыми машинами одного уровня объедините их для повышения уровня и добычи."
+        },
+        "marketplace": {
+          "title": "Marketplace",
+          "body": "Продавайте машины другим игрокам или покупайте выставленное оборудование. Баланс, купоны и награды — вверху."
+        }
+      }
+    }
+  },
+  "disasters": {
+    "hoursRemaining": "Осталось ~{{hours}} ч",
+    "deactivate": "Отключить катастрофу",
+    "blizzard": {
+      "name": "Метель",
+      "effect": "Майнинг на паузе · энергия ×2 · возобновить вручную"
+    },
+    "storm": {
+      "name": "Гроза",
+      "effect": "Добыча −50%"
+    },
+    "sandstorm": {
+      "name": "Песчаная буря",
+      "effect": "При активации: прочность 20% · ремонт каждые 3 ч"
+    },
+    "tornado": {
+      "name": "Торнадо",
+      "effect": "−30% прочности всех устройств"
+    }
+  },
+  "audio": {
+    "title": "Аудио",
+    "menuAria": "Меню звука",
+    "settingsAria": "Настройки звука",
+    "masterVolume": "Общая громкость",
+    "unmute": "Включить звук",
+    "mute": "Без звука",
+    "channels": {
+      "background": "Фоновая музыка",
+      "game": "Игровая музыка",
+      "alerts": "Звуки оповещений"
+    }
+  },
+  "settings": {
+    "title": "Настройки",
+    "menuAria": "Открыть настройки",
+    "tabs": {
+      "audio": "Аудио",
+      "language": "Язык",
+      "graphics": "Графика"
+    },
+    "language": {
+      "hint": "Выберите язык интерфейса"
+    },
+    "graphics": {
+      "hint": "Настройте визуальные эффекты под ваше устройство",
+      "farmCards": {
+        "label": "Карточки фермы",
+        "normal": {
+          "label": "Обычный",
+          "hint": "Стандартный размер"
+        },
+        "compact": {
+          "label": "Компактный",
+          "hint": "На 30% меньше"
+        }
+      }
+    }
+  },
+  "ui": {
+    "common": {
+      "close": "Закрыть",
+      "cancel": "Отмена",
+      "copy": "Копировать",
+      "continue": "Продолжить",
+      "loading": "Загрузка…",
+      "error": "Ошибка",
+      "success": "Успех",
+      "save": "Сохранить",
+      "confirm": "Подтвердить",
+      "back": "Назад",
+      "next": "Далее",
+      "skip": "Пропустить",
+      "yes": "Да",
+      "no": "Нет",
+      "ok": "OK",
+      "mcm": "MCM",
+      "usd": "USD",
+      "days": "дн.",
+      "hours": "ч",
+      "minutes": "мин"
+    },
+    "aria": {
+      "close": "Закрыть",
+      "closeModal": "Закрыть окно",
+      "profileMenu": "Меню профиля",
+      "mainNav": "Основная навигация",
+      "soundMenu": "Меню звука",
+      "uiScale": "Размер интерфейса",
+      "decreaseUi": "Уменьшить интерфейс",
+      "increaseUi": "Увеличить интерфейс",
+      "farmGrid": "Сетка фермы",
+      "fewerColumns": "Меньше столбцов",
+      "moreColumns": "Больше столбцов",
+      "changeGap": "Изменить отступы"
+    },
+    "scale": {
+      "label": "Размер интерфейса",
+      "decrease": "Уменьшить интерфейс",
+      "increase": "Увеличить интерфейс"
+    }
+  },
+  "errors": {
+    "data": {
+      "loadTimeout": "Загрузка заняла слишком много времени. Проверьте соединение или обновите страницу.",
+      "initAccountFailed": "Не удалось инициализировать аккаунт",
+      "loadFailed": "Не удалось загрузить данные",
+      "createAccountFailed": "Не удалось создать аккаунт"
+    },
+    "firestore": {
+      "permissionDenied": "Не удалось прочитать аккаунт. Выйдите и войдите с email и паролем. Если не помогает, обновите страницу или попробуйте другой браузер.",
+      "unauthenticated": "Сессия истекла. Войдите снова."
+    },
+    "callable": {
+      "permissionDenied": "Недостаточно прав на сервере. Войдите снова или разверните Cloud Functions проекта.",
+      "unauthenticated": "Недействительная сессия. Выйдите, войдите с email и паролем и попробуйте снова.",
+      "resourceExhausted": "Слишком много действий подряд. Подождите и попробуйте снова.",
+      "insufficientPermissions": "Недостаточно прав. Выйдите, войдите снова и проверьте развёртывание Functions."
+    },
+    "server": {
+      "buySuccess": "Успешно куплено {{machineType}}",
+      "repairSuccess": "ASIC {{asicId}} успешно отремонтирован",
+      "energyPaid": "Энергия успешно оплачена",
+      "rewardsClaimed": "Награды успешно получены",
+      "accountInitialized": "Аккаунт уже инициализирован",
+      "accountCreated": "Аккаунт успешно создан",
+      "fusionSuccess": "Эволюционировано 2× {{from}} → {{to}}",
+      "transferSuccess": "Оборудование отправлено на {{email}} · комиссия {{fee}} MCM",
+      "profileSaved": "Профиль сохранён",
+      "tutorialCompleted": "Обучение завершено",
+      "listingPublished": "Объявление опубликовано на Marketplace",
+      "systemSellSuccess": "Продано системе за {{price}} MCM",
+      "listingCancelled": "Объявление отменено · машина возвращена на ферму",
+      "purchaseComplete": "Покупка завершена · машина добавлена на ферму",
+      "depositCreated": "Депозит создан",
+      "alreadyCredited": "Уже зачислено",
+      "mcmCredited": "MCM зачислены",
+      "paymentPending": "Платёж ожидает",
+      "withdrawRequested": "Запрос на вывод: вы получите {{net}} MCM (комиссия {{fee}} MCM). Обработка ~{{hours}} ч.",
+      "insufficientBalance": "Недостаточно средств",
+      "insufficientBalanceRepair": "Недостаточно средств для ремонта",
+      "insufficientBalanceEnergy": "Недостаточно средств для оплаты энергии",
+      "noMachinesEnergy": "Нет машин, требующих оплаты энергии",
+      "needTwoMachines": "Нужно 2 активные машины одного типа для слияния",
+      "invalidMachineType": "Некорректный тип машины",
+      "userNotFound": "Пользователь не найден",
+      "farmNotFound": "Ферма не найдена",
+      "asicNotFound": "ASIC не найден",
+      "mustAuthenticate": "Требуется авторизация",
+      "resumeBeforeSell": "Возобновите машину перед продажей",
+      "alreadyListed": "Эта машина уже на Marketplace",
+      "cannotBuyOwn": "Нельзя купить своё объявление",
+      "invalidPrice": "Введите корректную цену",
+      "invalidRecipient": "Введите корректный email получателя",
+      "cannotSendSelf": "Нельзя отправить оборудование себе",
+      "invalidBirthdate": "Некорректная дата рождения",
+      "futureBirthdate": "Дата не может быть в будущем",
+      "minAge": "Вам должно быть не менее 13 лет",
+      "invalidNationality": "Некорректная национальность",
+      "invalidAsset": "Некорректный актив. Используйте TRX, USDT TRC20, USDT BSC или BTC.",
+      "depositNotFound": "Депозит не найден",
+      "notYourDeposit": "Не ваш депозит",
+      "invalidWithdrawAmount": "Некорректная сумма после комиссии.",
+      "insufficientWithdraw": "Недостаточно средств для вывода.",
+      "invalidInventory": "Некорректный инвентарь машин",
+      "unknownMachineType": "Неизвестный тип машины",
+      "invalidMachineStats": "Характеристики машины вне диапазона",
+      "invalidBalance": "Некорректный баланс",
+      "localAccountReady": "Локальный аккаунт готов",
+      "devMcmAdded": "+{{amount}} MCM добавлено (dev)",
+      "invalidQuantity": "Некорректное количество (0.01 – 1,000,000)",
+      "minWithdraw": "Минимальный вывод: {{min}} MCM (${{min}} USD)",
+      "insufficientWithdrawBalance": "Недостаточно средств для вывода",
+      "withdrawalsProcessed": "Обработано выводов: {{count}}.",
+      "noWithdrawalsReady": "Нет выводов для обработки.",
+      "machineRepaired": "Машина отремонтирована",
+      "noMachinesNeedEnergy": "Нет машин, нуждающихся в энергии",
+      "insufficientEnergyBalance": "Недостаточно средств для энергии",
+      "blizzardOnly": "Доступно только во время метели",
+      "machineNotFound": "Машина не найдена",
+      "notFrozen": "Эта машина не заморожена",
+      "repairBeforeResume": "Отремонтируйте машину перед возобновлением",
+      "miningResumed": "Майнинг возобновлён",
+      "payEnergyBeforeClaim": "Оплатите энергию перед получением наград",
+      "nothingToClaim": "Нечего получать (подождите 24 ч с последнего получения)",
+      "rewardsClaimedDev": "Награды получены",
+      "cannotEvolveMore": "Эта машина больше не может эволюционировать",
+      "needTwoActiveSame": "Нужно 2 активные машины одного типа",
+      "fragmentUndetermined": "Не удалось определить фрагмент эволюции",
+      "needFragments": "Нужно {{required}}× {{fragment}} (у вас {{owned}})",
+      "fusedInto": "Слито в {{type}}",
+      "cancelListingFirst": "Отмените объявление на Marketplace перед продажей системе",
+      "machineNotInFarm": "Машина не найдена на ферме",
+      "waitBeforeSystemSell": "Подождите 24 ч после покупки или слияния перед продажей системе",
+      "cannotSellToSystem": "Эту машину нельзя продать системе",
+      "listingNotFound": "Объявление не найдено",
+      "cancelOwnOnly": "Можно отменять только свои объявления",
+      "insufficientBuyBalance": "Недостаточно средств",
+      "invalidRecipientEmail": "Введите корректный email получателя",
+      "cancelBeforeSend": "Отмените объявление на Marketplace перед отправкой",
+      "insufficientTransferFee": "Недостаточно средств · комиссия перевода: {{fee}} MCM",
+      "feeCalcFailed": "Не удалось рассчитать комиссию перевода",
+      "configNotFound": "Конфигурация не найдена",
+      "boxUnavailable": "Бокс недоступен",
+      "invalidBoxQuantity": "Некорректное количество (1, 3, 5 или 10)",
+      "metaBotPurchaseFailed": "Не удалось активировать Meta Bot",
+      "metaBotActivated": "Meta Bot активирован",
+      "metaBotSyncFailed": "Не удалось запустить Meta Bot",
+      "metaBotAlreadyRan": "Meta Bot уже работал сегодня",
+      "metaBotRunComplete": "Meta Bot: {{summary}}",
+      "farmSlotPurchaseFailed": "Не удалось купить слот",
+      "farmSlotPurchased": "Слот куплен · всего {{capacity}}",
+      "farmSlotLimit": "Ферма заполнена · купите доп. слот",
+      "metaBotAlreadyActive": "Meta Bot уже активен",
+      "metaBotRented": "Meta Bot активен {{days}} дн.",
+      "metaBotEnabled": "Meta Bot возобновлён",
+      "metaBotDisabledMsg": "Meta Bot на паузе",
+      "metaBotDisabled": "Meta Bot на паузе",
+      "metaBotToggleFailed": "Не удалось изменить статус Meta Bot",
+      "openedBox": "Открыт {{name}}: {{summary}}",
+      "simulated24h": "Симуляция +24 ч · {{count}} машин(ы) могут получить награду{{disaster}}",
+      "disasterActivated": "{{icon}} {{name}} активирована",
+      "noActiveDisaster": "Нет активной катастрофы",
+      "disasterDeactivated": "{{icon}} {{name}} деактивирована",
+      "boughtMachine": "Куплено {{machineType}}",
+      "energyPaidBlizzard": "Энергия оплачена (×2 из-за метели){{extra}}",
+      "energyPaidExtra": " · предоплата энергии {{days}} дн.",
+      "energyPaidDev": "Энергия оплачена{{note}}{{extra}}",
+      "tutorialSaved": "Обучение сохранено",
+      "cryptoProdOnly": "Криптодепозиты доступны только в production",
+      "surpriseBoxDefault": "Сюрприз-бокс"
+    }
+  },
+  "nationalities": {
+    "argentina": "Аргентина",
+    "bolivia": "Боливия",
+    "brasil": "Бразилия",
+    "chile": "Чили",
+    "colombia": "Колумбия",
+    "costaRica": "Коста-Рика",
+    "cuba": "Куба",
+    "ecuador": "Эквадор",
+    "elSalvador": "Сальвадор",
+    "espana": "Испания",
+    "estadosUnidos": "США",
+    "guatemala": "Гватемала",
+    "honduras": "Гондурас",
+    "mexico": "Мексика",
+    "nicaragua": "Никарагуа",
+    "panama": "Панама",
+    "paraguay": "Парагвай",
+    "peru": "Перу",
+    "puertoRico": "Пуэрто-Рико",
+    "republicaDominicana": "Доминиканская Республика",
+    "uruguay": "Уругвай",
+    "venezuela": "Венесуэла",
+    "alemania": "Германия",
+    "canada": "Канада",
+    "china": "Китай",
+    "francia": "Франция",
+    "india": "Индия",
+    "italia": "Италия",
+    "japon": "Япония",
+    "portugal": "Португалия",
+    "reinoUnido": "Великобритания",
+    "otro": "Другое"
+  },
+  "dev": {
+    "invalidQuantity": "Некорректное количество (0.01 – 1,000,000)",
+    "minWithdraw": "Минимальный вывод: {{min}} MCM (${{min}} USD)",
+    "invalidAmount": "Некорректная сумма",
+    "insufficientBalance": "Недостаточно средств для вывода",
+    "withdrawalsProcessed": "Обработано выводов: {{count}}.",
+    "noWithdrawalsReady": "Нет выводов для обработки.",
+    "simulated24h": "Симуляция +24 ч · {{count}} машин(ы) могут получить награду{{disaster}}",
+    "disasterActivated": "{{icon}} {{name}} активирована",
+    "noActiveDisaster": "Нет активной катастрофы",
+    "disasterDeactivated": "{{icon}} {{name}} деактивирована",
+    "invalidMachineType": "Некорректный тип машины",
+    "insufficientBalanceBuy": "Недостаточно средств",
+    "boxUnavailable": "Бокс недоступен",
+    "invalidBoxQuantity": "Некорректное количество (1, 3, 5 или 10)",
+    "invalidMetaBotDays": "Некорректный срок (1, 7 или 30 дней)",
+    "machineNotFound": "Машина не найдена",
+    "configNotFound": "Конфигурация не найдена",
+    "insufficientRepair": "Недостаточно средств для ремонта",
+    "noMachinesNeedEnergy": "Нет машин, нуждающихся в энергии",
+    "insufficientEnergy": "Недостаточно средств для энергии",
+    "blizzardOnly": "Доступно только во время метели",
+    "notFrozen": "Эта машина не заморожена",
+    "repairBeforeResume": "Отремонтируйте машину перед возобновлением",
+    "payEnergyBeforeClaim": "Оплатите энергию перед получением наград",
+    "nothingToClaim": "Нечего получать (подождите 24 ч с последнего получения)",
+    "cannotEvolveMore": "Эта машина больше не может эволюционировать",
+    "needTwoActive": "Нужно 2 активные машины одного типа",
+    "fragmentUndetermined": "Не удалось определить фрагмент эволюции",
+    "cancelListingFirst": "Отмените объявление на Marketplace перед продажей системе",
+    "machineNotInFarm": "Машина не найдена на ферме",
+    "resumeBeforeSell": "Возобновите машину перед продажей",
+    "waitBeforeSystemSell": "Подождите 24 ч после покупки или слияния перед продажей системе",
+    "cannotSellToSystem": "Эту машину нельзя продать системе",
+    "invalidPrice": "Введите корректную цену",
+    "alreadyListed": "Эта машина уже на Marketplace",
+    "listingNotFound": "Объявление не найдено",
+    "cancelOwnOnly": "Можно отменять только свои объявления",
+    "cannotBuyOwn": "Нельзя купить своё объявление",
+    "invalidRecipient": "Введите корректный email получателя",
+    "cannotSendSelf": "Нельзя отправить оборудование себе",
+    "cancelBeforeSend": "Отмените объявление на Marketplace перед отправкой",
+    "insufficientTransferFee": "Недостаточно средств · комиссия перевода: {{fee}} MCM",
+    "feeCalcFailed": "Не удалось рассчитать комиссию перевода",
+    "cryptoProdOnly": "Криптодепозиты доступны только в production",
+    "previewToolsAria": "Инструменты мобильного предпросмотра",
+    "simulatorActive": "Мобильный симулятор активен",
+    "closeSimulator": "Закрыть симулятор",
+    "openLandscapePreview": "Открыть горизонтальный предпросмотр",
+    "landscapePreview": "Горизонтальный мобильный предпросмотр",
+    "dayLabel": "День",
+    "elapsedDaysTitle": "Прошедшие дни в игре (dev)",
+    "simulate24h": "Симулировать 24 часа (dev)",
+    "disasterToggleTitle": "Включить или отключить стихийное бедствие (dev)",
+    "disasterActive": "Активно",
+    "disasterEvent": "Событие",
+    "disasterActiveLabel": "Активная катастрофа",
+    "activateDisaster": "Активировать катастрофу",
+    "deactivateDisaster": "Отключить катастрофу",
+    "disasterSwitchHint": "Смените тип, активировав другое событие, или нажмите Отключить.",
+    "online": "В сети",
+    "hashing": "Hashing"
+  },
+  "fragments": {
+    "inventoryTitle": "Инвентарь фрагментов",
+    "inventorySubtitle": "Для каждой эволюции нужно {{count}} одного типа.",
+    "total": "{{count}} всего",
+    "surpriseBox": {
+      "spark": {
+        "name": "Бокс SPARK",
+        "tagline": "Стартовые фрагменты · 3 в боксе"
+      },
+      "andromeda": {
+        "name": "Бокс ANDROMEDA",
+        "tagline": "Фрагменты Gen 1 · 3 в боксе"
+      },
+      "nebula": {
+        "name": "Бокс NEBULA",
+        "tagline": "Фрагменты Gen 2 · 3 в боксе"
+      },
+      "titangrid": {
+        "name": "Бокс TITAN-GRID",
+        "tagline": "Фрагменты Gen 3 · 3 в боксе"
+      },
+      "voidrunner": {
+        "name": "Бокс VOID-RUNNER",
+        "tagline": "Фрагменты Gen 4 · 3 в боксе"
+      },
+      "genesisprime": {
+        "name": "Бокс GENESIS-PRIME",
+        "tagline": "Фрагменты Gen 5 · 3 в боксе"
+      }
+    },
+    "modal": {
+      "boxesOpened": "Открыто боксов: {{count}}",
+      "boxOpened": "Бокс открыт",
+      "opening": "Открытие…",
+      "obtained": "Вы получили {{count}} фрагментов!",
+      "obtainedBulk": " ({{boxes}} боксов × 3)",
+      "awesome": "Отлично!"
+    }
+  },
+  "modals": {
+    "sell": {
+      "title": "Продать на Marketplace",
+      "subtitle": "Машина покидает ферму до продажи или отмены объявления.",
+      "suggestedPrice": "Рекомендуемая цена",
+      "maxDurability": "Макс. прочность",
+      "maxWear": "Макс. износ",
+      "currentDurability": "Текущая прочность",
+      "showBreakdown": "Показать расчёт цены ▾",
+      "hideBreakdown": "Скрыть расчёт ▴",
+      "catalogPrice": "Цена в каталоге",
+      "evolutionTier": "Эволюция (уровень {{tier}})",
+      "usageBonus": "Накопленное использование",
+      "profitability": "Доходность",
+      "condition": "Состояние",
+      "priceRange": "Диапазон: {{min}} – {{max}} MCM",
+      "instantSell": "Мгновенная продажа системе",
+      "systemDiscount": "Скидка системы",
+      "evolutionFragments": "Фрагменты эволюции",
+      "capApplied": "Применён лимит: макс. 85% каталога",
+      "sellToSystem": "Продать системе · {{price}} MCM",
+      "cooldown": "Доступно через {{hours}} (кулдаун 24 ч)",
+      "yourPrice": "Ваша цена (Marketplace)",
+      "useSuggested": "Использовать рекомендуемую цену",
+      "publish": "Опубликовать на Marketplace"
+    },
+    "transfer": {
+      "title": "Отправить на другой аккаунт",
+      "subtitle": "Машина покидает ферму. Комиссия {{fee}}% от цены каталога.",
+      "transferFee": "Комиссия перевода",
+      "catalogPrice": "Цена в каталоге",
+      "feePercent": "Комиссия ({{percent}}%)",
+      "yourBalance": "Ваш баланс",
+      "recipientEmail": "Email получателя",
+      "recipientPlaceholder": "friend@example.com",
+      "localHint": "Локальный режим: попробуйте {{email}} (демо-аккаунт в реестре).",
+      "insufficientFee": "Недостаточно средств для оплаты комиссии.",
+      "send": "Отправить · {{fee}} MCM"
+    },
+    "evolution": {
+      "badge": "Эволюция",
+      "fusing": "Слияние…",
+      "completed": "Эволюция завершена!",
+      "unitsAndFragments": "2 юнита + фрагменты",
+      "productionBonus": "EVO {{tier}} · +5% добычи vs 2× предыдущий",
+      "incredible": "Невероятно!"
+    },
+    "surpriseBox": {
+      "boxesOpened": "Открыто боксов: {{count}}",
+      "boxOpened": "Бокс открыт",
+      "opening": "Открытие…",
+      "obtained": "Вы получили {{count}} фрагментов!",
+      "obtainedBulk": " ({{boxes}} боксов × 3)",
+      "awesome": "Отлично!"
+    },
+    "shopDetail": {
+      "price": "Цена",
+      "production": "Добыча",
+      "energy": "Энергия",
+      "netPerDay": "Чистый доход / день",
+      "roi": "ROI",
+      "repair": "Ремонт",
+      "buy": "Купить · {{price}} MCM",
+      "insufficientBalance": "Недостаточно средств",
+      "shortfall": "Нужно ещё {{amount}} MCM",
+      "close": "Закрыть",
+      "evolutionLine": "Линия эволюции",
+      "levels": "{{count}} уровней",
+      "fusionHint": "Слейте 2 активных юнита одного уровня + 10 фрагментов. Каждая эволюция: +5% добычи vs сумма 2 предыдущего уровня.",
+      "inShop": "В магазине",
+      "mostPopular": "Популярное"
+    }
+  },
+  "farmGrid": {
+    "columns": "Столбцы",
+    "gapCompact": "Компактно",
+    "gapNormal": "Обычно",
+    "gapWide": "Широко",
+    "fewerColumns": "Меньше столбцов",
+    "moreColumns": "Больше столбцов",
+    "changeGap": "Изменить отступы",
+    "ariaLabel": "Сетка фермы"
+  }
+}

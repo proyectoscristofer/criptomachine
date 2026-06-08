@@ -1,0 +1,47 @@
+{
+  "name": "meta-crypto-machine",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:nox": "vite --host 0.0.0.0 --port 5173",
+    "lan:url": "node scripts/print-lan-dev-url.mjs",
+    "build": "node scripts/generate-pwa-icons.mjs && tsc -b && vite build",
+    "pwa:icons": "node scripts/generate-pwa-icons.mjs",
+    "optimize:machines": "node scripts/optimize-miner-images.mjs",
+    "optimize:metabot": "node scripts/optimize-meta-bot.mjs",
+    "optimize:assets": "node scripts/optimize-visual-assets.mjs && npm run pwa:icons",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "firebase": "^12.14.0",
+    "framer-motion": "^12.40.0",
+    "i18next": "^26.3.1",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "react-i18next": "^17.0.8"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@ffmpeg-installer/ffmpeg": "^1.1.0",
+    "@tailwindcss/postcss": "^4.3.0",
+    "@types/node": "^24.12.3",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "autoprefixer": "^10.5.0",
+    "eslint": "^10.3.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.6.0",
+    "playwright": "^1.60.0",
+    "postcss": "^8.5.15",
+    "sharp": "^0.34.5",
+    "tailwindcss": "^4.3.0",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.59.2",
+    "vite": "^8.0.12"
+  }
+}

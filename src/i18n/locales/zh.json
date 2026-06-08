@@ -1,0 +1,1073 @@
+{
+  "languageGate": {
+    "title": "选择语言",
+    "body": "选择 Cripto Machine 的界面语言。之后可在设置中更改。",
+    "continue": "继续"
+  },
+  "app": {
+    "brand": "Cripto Machine",
+    "loading": {
+      "session": "正在加载会话…",
+      "farm": "正在加载您的矿场…",
+      "default": "正在启动挖矿…"
+    },
+    "error": {
+      "title": "无法加载您的账户",
+      "reload": "返回登录"
+    },
+    "footer": "Cripto Machine · 交易由服务器验证"
+  },
+  "gates": {
+    "deviceMode": {
+      "step": "步骤 1",
+      "title": "您将如何游玩？",
+      "body": "选择设备类型以适配界面。之后可在登录页更改。",
+      "continue": "继续",
+      "tablet": {
+        "label": "Tablet",
+        "hint": "大屏，完整界面",
+        "hintShort": "当前界面"
+      },
+      "smartphone": {
+        "label": "Smartphone",
+        "hint": "紧凑 UI，底部导航",
+        "hintShort": "紧凑 UI"
+      },
+      "toggleLabel": "设备类型"
+    },
+    "performance": {
+      "label": "图形性能",
+      "normal": {
+        "label": "正常",
+        "hint": "完整特效"
+      },
+      "low": {
+        "label": "低",
+        "hint": "低配手机更流畅"
+      }
+    },
+    "pwa": {
+      "step": "步骤 2 — 安装",
+      "desktopTitle": "仅限移动端",
+      "desktopBody": "Cripto Machine 专为手机或平板设计。在设备上打开此地址，并按 Android 或 iPhone 指南安装。",
+      "installTitle": "安装游戏",
+      "installBody": "Cripto Machine 可作为手机应用运行。安装一次后，从主屏幕图标以横屏全屏打开。",
+      "installNative": "安装快捷方式",
+      "installIos": "添加快捷方式 (Safari)",
+      "installing": "正在安装…",
+      "installSubNative": "点击将图标添加到主屏幕",
+      "installSubIos": "请按下方 Safari 步骤操作",
+      "installSubAndroid": "菜单 ⋮ → 安装应用",
+      "androidTitle": "Android — Chrome",
+      "iosTitle": "iPhone / iPad — Safari",
+      "iosSafariWarning": "在 iPhone 上，仅 Safari 支持安装。若使用 Chrome，请复制链接并在 Safari 中打开。",
+      "otherHint": "在 Android 上使用 Chrome，在 iPhone 上使用 Safari。在浏览器菜单中查找安装或添加到主屏幕。",
+      "androidSteps": {
+        "s1": "打开 Chrome 并访问游戏网址。",
+        "s2": "点击右上角 ⋮ 菜单，选择安装应用或添加到主屏幕。",
+        "s3": "确认名称为 Cripto Machine，然后点击安装。",
+        "s4": "从主屏幕图标打开游戏，而非 Chrome。将手机旋转为横屏。"
+      },
+      "iosSteps": {
+        "s1": "打开 Safari 并访问游戏网址。",
+        "s2": "点击分享按钮（底部带向上箭头的方框）。",
+        "s3": "向下滚动并选择添加到主屏幕。",
+        "s4": "点击添加。从主屏幕图标打开游戏并设为横屏。"
+      },
+      "troubleshootNoInstall": "看不到“安装”？刷新页面、在浏览器设置中清除站点数据，或尝试无痕模式后重试。",
+      "troubleshootWrongName": "安装时名称错误：卸载旧应用、清除站点数据，然后从官方链接重新安装。",
+      "appDetected": "已检测到应用。若无法进入游戏，请关闭浏览器并从主屏幕图标打开。",
+      "rotateTitle": "旋转设备",
+      "rotateBody": "游戏仅支持横屏。请将手机转为横向模式。"
+    },
+    "update": {
+      "checkingTitle": "正在检查更新",
+      "checkingSubtitle": "正在检查是否有新版本…",
+      "downloadingTitle": "正在下载更新",
+      "downloadingSubtitle": "正在准备最新更改…",
+      "completeTitle": "更新完成",
+      "completeSubtitle": "新版本已就绪。重启应用以应用更新。",
+      "bootTitle": "Cripto Machine",
+      "bootSubtitle": "正在启动…",
+      "restart": "重启应用"
+    }
+  },
+  "auth": {
+    "login": {
+      "secureBadge": "安全访问",
+      "heroTagline": "ASIC 矿场、实时经济与云端进度。",
+      "heroBullet1": "购买、进化并融合矿机",
+      "heroBullet2": "每 24 小时支付能源与维修",
+      "heroBullet3": "邮箱或本地模式",
+      "signIn": "登录",
+      "createAccount": "创建账户",
+      "tabLogin": "登录",
+      "tabRegister": "注册",
+      "email": "邮箱",
+      "password": "密码",
+      "confirm": "确认",
+      "emailPlaceholder": "you@email.com",
+      "passwordPlaceholder": "至少 {{min}} 位",
+      "confirmPlaceholder": "再次输入",
+      "referral": "推荐人",
+      "referralPlaceholder": "推荐人昵称（可选）",
+      "referralInvalid": "推荐人昵称：3–16 个字符（字母、数字或 _）",
+      "submitLogin": "登录",
+      "submitRegister": "创建账户",
+      "or": "或",
+      "localMode": "本地模式",
+      "footnote": "P2E 模拟器 · 非投资建议",
+      "firebaseHint": "在 .env.local 中添加 Firebase",
+      "accessFailed": "无法完成登录"
+    },
+    "email": {
+      "emailInUse": "该邮箱已注册。请登录或使用其他邮箱。",
+      "invalidEmail": "邮箱地址无效。",
+      "weakPassword": "密码至少需要 {{min}} 个字符。",
+      "wrongCredentials": "邮箱或密码错误。",
+      "wrongPassword": "密码错误。",
+      "tooManyRequests": "尝试次数过多。请稍后再试。",
+      "operationNotAllowed": "Firebase Authentication → 登录方式 中未启用邮箱/密码。",
+      "networkFailed": "无网络连接。请检查互联网。",
+      "generic": "无法使用邮箱和密码完成登录。",
+      "invalidEmailInput": "请输入有效邮箱。",
+      "passwordMin": "密码至少需要 {{min}} 个字符。",
+      "passwordsMismatch": "两次密码不一致。"
+    },
+    "google": {
+      "popupClosed": "您关闭了 Google 窗口。请重试。",
+      "popupBlocked": "浏览器阻止了弹窗。将使用重定向。",
+      "cancelledPopup": "已有登录正在进行。请稍候。",
+      "networkFailed": "无网络连接。请检查互联网后重试。",
+      "unauthorizedDomain": "未授权域名。在 Firebase → Authentication → 已授权域名 中添加您的 URL（localhost、.web.app、.firebaseapp.com）。",
+      "operationNotAllowed": "未启用 Google。在 Firebase Console → Authentication → 登录方式 中启用 Google。",
+      "accountExists": "该邮箱已使用其他登录方式注册。",
+      "permissionDenied": "权限不足。请重新登录或联系 Firebase 项目管理员。",
+      "insufficientPermissions": "权限不足。请检查已授权域名并确认 Firestore 已在 Firebase 项目中启用。",
+      "generic": "无法使用 Google 登录。"
+    },
+    "context": {
+      "localPlayerName": "本地玩家",
+      "loadProfileFailed": "无法加载个人资料",
+      "firebaseConfig": "在 .env.local 中配置 Firebase（参见 .env.example）。",
+      "authConnectFailed": "无法连接 Firebase Auth。",
+      "firebaseNotConfigured": "Firebase 未配置。请检查 .env.local",
+      "sessionExpired": "会话已过期。请退出并使用邮箱重新登录。"
+    }
+  },
+  "nav": {
+    "tabs": {
+      "farm": "矿场",
+      "shop": "商店",
+      "fusion": "融合",
+      "marketplace": "Marketplace",
+      "market": "Market",
+      "bank": "银行"
+    },
+    "mainAria": "主导航",
+    "profileMenu": "个人资料菜单"
+  },
+  "dashboard": {
+    "balance": "余额",
+    "coupons": "优惠券",
+    "logout": "退出登录",
+    "restartGame": "↺ 重启游戏",
+    "totalProduction": "总产量",
+    "energyCost": "能源成本",
+    "activeMachines": "活跃矿机",
+    "buyFirstAsic": "购买您的第一台 ASIC",
+    "unitPerDay": "MCM/day"
+  },
+  "farm": {
+    "emptyTitle": "矿场为空",
+    "emptyDescription": "在银行领取奖金，并在商店购买第一台 ASIC 矿机，开始挖掘 MCM。",
+    "title": "挖矿矿场",
+    "subtitle": "点击卡片查看详情。每 24 小时支付能源，否则矿机会停机。",
+    "claimAll": "全部领取",
+    "payEnergy": "支付能源",
+    "quickAccess": "快速操作",
+    "quickAccessHint": "维修所有待维护设备并恢复冻结的挖矿",
+    "quickAccessNothing": "没有需要维修或恢复的设备",
+    "quickAccessDone": "完成：维修 {{repaired}} 台，恢复挖矿 {{resumed}} 台",
+    "quickAccessPartial": "（出错前已维修 {{repaired}} 台、恢复 {{resumed}} 台）",
+    "metaBot": {
+      "inactive": "免费 · 日产 5%",
+      "running": "下次运行 ~{{hours}}小时 · {{fee}} MCM/天",
+      "ready": "待执行 · {{fee}} MCM/天",
+      "paused": "已暂停 · 无费用或自动化"
+    },
+    "slots": {
+      "usage": "槽位 {{used}}",
+      "empty": "空",
+      "buyTitle": "扩展矿场",
+      "buyHint": "购买额外槽位（价格每次翻倍）",
+      "buyAction": "购买槽位",
+      "shortfall": "还差 {{amount}} MCM",
+      "full": "矿场已满 · 请在矿场标签购买槽位"
+    },
+    "totalHashAria": "矿场累计算力与 MCM",
+    "totalHashRewardShort": "奖励",
+    "totalHashRewardLabel": "矿场 · 总奖励",
+    "totalHashReady": "可领取"
+  },
+  "machine": {
+    "status": {
+      "active": "运行中",
+      "offline": "已关机",
+      "maintenance": "维护中",
+      "broken": "故障",
+      "dirty": "脏污"
+    },
+    "card": {
+      "production": "产量",
+      "energy": "能源",
+      "durability": "耐久度",
+      "mining": "MINING",
+      "firstRewardIn": "首次奖励约 {{hours}} 小时后 · 点击卡片查看详情",
+      "prepaidEnergy": "预付能源 · 剩余 {{days}} 天",
+      "frozenBlizzard": "暴雪冻结 · 需手动恢复",
+      "noEnergy": "无能源 · 每 24 小时支付以继续挖矿",
+      "resumeMining": "恢复挖矿",
+      "payEnergyButton": "支付能源 · {{cost}} MCM",
+      "repair": "维修",
+      "claimRewards": "领取奖励",
+      "payEnergyFirst": "请先支付能源",
+      "cooldown": "冷却中 · 约 {{hours}} 小时",
+      "payEnergyToTurnOn": "支付能源以开机",
+      "payEnergyBeforeClaim": "领取前请先支付能源"
+    },
+    "detail": {
+      "totalProduced": "累计产量",
+      "daysOperating": "运行天数",
+      "netProfitPerDay": "净利润 / 天",
+      "repairPenalty": "维修惩罚",
+      "maxDurability": "最大耐久度",
+      "wearPerClaim": "每次领取损耗",
+      "daysUntilMaintenance": "距维护天数",
+      "requiresRepair": "需要维修",
+      "claimsRemaining": "约 {{count}} 次领取（{{count}} 天）",
+      "nextReward": "下次奖励",
+      "availableNow": "现在可领取",
+      "inHours": "约 {{hours}} 小时后",
+      "prepaidEnergy": "预付能源",
+      "prepaidDays": "{{days}} 天无需支付",
+      "repairCost": "维修费用",
+      "repairCostValue": "{{cost}} MCM（= 1 天产量 · 每 {{days}} 天）",
+      "repairCycle": "维修周期",
+      "repairCycleRemaining": "剩余约 {{days}} 天",
+      "unitId": "单位 ID",
+      "currentDurability": "当前耐久度",
+      "evolution": "进化",
+      "available": "可用",
+      "notAvailable": "不可用",
+      "activeUnits": "活跃单位",
+      "fragments": "碎片",
+      "forEvolution": "用于进化",
+      "evolveButton": "进化 → {{target}}",
+      "evolutionCost": "进化费用：{{cost}} MCM（新等级日产 50%）",
+      "sell": "出售",
+      "send": "发送",
+      "resumeToSell": "恢复挖矿后方可出售或发送",
+      "close": "关闭",
+      "days": "天"
+    },
+    "stats": {
+      "noEvolutionLine": "该单位没有进化线",
+      "maxEvolution": "已达最高进化（{{line}}）",
+      "mustBeActive": "矿机必须处于运行状态才能进化",
+      "needTwoUnits": "需要 2 台活跃的 {{name}}（当前 {{count}} 台）",
+      "needFragments": "需要 {{required}}× {{fragment}}（拥有 {{owned}}）",
+      "needEvolutionMcm": "进化需要 {{cost}} MCM",
+      "canFuse": "可融合 2× {{from}} → {{to}}",
+      "sameTierCount": "同等级活跃单位：{{count}}/2"
+    }
+  },
+  "shop": {
+    "title": "ASIC 商店",
+    "subtitle": "融合 2 台单位 + 碎片：进化后产量比上一等级 2 台矿机之和高 5%。",
+    "referralTitle": "推荐计划",
+    "referralBody": "分享链接。好友首次购机您获得 1 分和 3 张能量优惠券（4 分可兑换免费 Spark 矿机）。",
+    "referralBadge": "+1 分 · +3 券",
+    "copyLink": "复制链接",
+    "linkCopied": "链接已复制",
+    "referralNoNickname": "请先完善个人资料并设置昵称，以获取推荐链接。",
+    "metaBot": {
+      "sectionTitle": "Meta Bot",
+      "sectionSubtitle": "免费激活。自动完成农场日常任务 — 每 24 小时收取产量的 5%。",
+      "badge": "自动",
+      "title": "Meta Bot",
+      "tagline": "自动领取、恢复挖矿、维修并支付能源。",
+      "active": "已激活",
+      "paused": "已暂停",
+      "pause": "暂停",
+      "resume": "恢复",
+      "pausedHint": "已暂停：恢复前不收取费用且不执行自动化。",
+      "featureClaim": "每日领取奖励",
+      "featureResume": "恢复因灾害冻结的机器",
+      "featureRepair": "维修待保养机器",
+      "featureEnergy": "支付能源（优先使用优惠券）",
+      "feeInfo": "日费：产量的 {{percent}}%（{{production}} MCM/天时为 {{fee}} MCM）",
+      "freeActivation": "免费激活",
+      "acquire": "激活"
+    },
+    "surpriseBoxesTitle": "惊喜箱",
+    "surpriseBoxesSubtitle": "每箱对应一个系列，掉落 3 个碎片。高级进化碎片更稀有。",
+    "catalog": {
+      "sparkV1": "FLARE · 入门 18 MCM · 进化至 NOVA",
+      "andromedaV0": "基础矿机 · 进化 +5% 产量",
+      "nebulaV1": "AURORA · 进化至 SUPERNOVA",
+      "titanGridV1": "NODE · 工业 Gen 3 网络",
+      "voidRunnerV1": "SHADE · 虚空速度 Gen 4",
+      "genesisPrimeV1": "SPARK · 绝对精英 Gen 5"
+    },
+    "surpriseBox": {
+      "quantity": "数量",
+      "quantityAria": "箱子数量",
+      "fragmentsTotal": "共 {{count}} 个碎片",
+      "price": "价格",
+      "priceBulk": "价格（{{qty}}×）",
+      "perUnit": "每个 {{price}}",
+      "openBox": "开箱",
+      "openBoxes": "开 {{count}} 箱",
+      "shortfall": "还需 {{amount}} MCM",
+      "fragmentsPerBox": "{{count}} 碎片/箱",
+      "fragmentsPerBoxLine": "每箱 {{count}} 个碎片",
+      "anyEvolution": "任意 {{series}} 进化",
+      "dropRates": "进化 1 ~{{evo1}}% · 进化 5 ~{{evo5}}%",
+      "evolveRequirement": "进化需要 {{count}} 个同类型碎片",
+      "defaultBoxName": "惊喜箱"
+    },
+    "detail": {
+      "price": "价格",
+      "production": "产量",
+      "energy": "能源",
+      "netPerDay": "净收益 / 天",
+      "roi": "ROI",
+      "repair": "维修",
+      "perDay": "/天",
+      "roiDays": "约 {{days}} 天",
+      "buy": "购买 · {{price}} MCM",
+      "insufficientBalance": "余额不足",
+      "shortfall": "还需 {{amount}} MCM",
+      "close": "关闭",
+      "evolutionLine": "进化线",
+      "levels": "{{count}} 级",
+      "fusionHint": "融合 2 台同等级活跃单位 + 10 碎片。每次进化：产量比上一等级 2 台之和高 5%。",
+      "inShop": "在售",
+      "net": "净",
+      "fusionArrow": "2× → 下一级",
+      "fusionDown": "↓ 融合",
+      "mostPopular": "最受欢迎"
+    }
+  },
+  "fusion": {
+    "title": "矿机进化",
+    "subtitle": "融合 2 台相同单位与 10 碎片：产量比上一等级 2 台之和高 5%。",
+    "gen": "Gen {{n}}",
+    "machinesCount": "{{owned}}/2 台矿机",
+    "fragmentsCount": "{{owned}}/{{required}} 碎片",
+    "requiresFragments": "需要 {{count}}× {{fragment}}",
+    "needTwoActive": "需要 2 台活跃单位",
+    "missingFragments": "缺少 {{count}} 个碎片",
+    "evolutionCost": "费用：{{cost}} MCM（新等级日产 50%）",
+    "insufficientMcm": "MCM 不足（需要 {{cost}}）",
+    "evolve": "进化",
+    "productionArrow": "{{from}} → {{to}} MCM/天 · ⚡ {{energy}} MCM/天",
+    "series": {
+      "andromeda": "Gen 1 · V0 → V5 · 进化产量比上一级 2 台之和多 5%",
+      "nebula": "Gen 2 · V1 → V5 · 进化产量比上一级 2 台之和多 5%",
+      "titangrid": "Gen 3 · V1 → V5 · 进化产量比上一级 2 台之和多 5%",
+      "voidrunner": "Gen 4 · V1 → V5 · 进化产量比上一级 2 台之和多 5%",
+      "genesisprime": "Gen 5 · V1 → V5 · 进化产量比上一级 2 台之和多 5%"
+    }
+  },
+  "machineThemes": {
+    "spark": { "0": "经济入门 · 18 MCM", "1": "火花翻倍 · 算力 x2", "2": "电力核心激活", "3": "挖矿风暴", "4": "终极新星 · 最高级" },
+    "andromeda": { "0": "基础单元 · MCM 网络", "1": "双核复制 · 算力 x2", "2": "脉冲矩阵激活", "3": "稳定反应堆 · 精英级", "4": "量子场部署", "5": "ANDROMEDA 最高进化" },
+    "nebula": { "0": "宇宙初醒 · Gen 2", "1": "恒星脉冲复制", "2": "星系核心激活", "3": "黑洞临界点", "4": "最高进化 · 终极爆发" },
+    "titangrid": { "0": "基础节点 · Gen 3 工业网络", "1": "强化算力矩阵", "2": "大规模挖矿堡垒", "3": "MCM 网络巨兽", "4": "网格霸权 · 最高级" },
+    "voidrunner": { "0": "初始暗影 · Gen 4 速度", "1": "加速算力光谱", "2": "量子虚空幽灵", "3": "总产量日蚀", "4": "无限深渊 · 最高级" },
+    "genesisprime": { "0": "原初火花 · Gen 5 精英", "1": "MCM 协议起源", "2": "绝对效率典范", "3": "量子升华部署", "4": "终极欧米茄 · 最高级" }
+  },
+  "marketplace": {
+    "title": "Marketplace",
+    "subtitle": "购买其他矿工的设备或管理您的挂单。与商店相同格式：价格、收益与状态显示在卡片上。",
+    "comingSoonTitle": "Marketplace",
+    "comingSoonDescription": "玩家间买卖即将上线。目前可使用本地模式体验市场。",
+    "myListings": "我的挂单",
+    "myListingsSubtitle": "已上架 {{count}} 台设备。取消后将退回矿场。",
+    "myListingsSubtitle_one": "已上架 {{count}} 台设备。取消后将退回矿场。",
+    "onSale": "出售中",
+    "onSaleEmpty": "从矿场上架矿机，或等待新挂单。",
+    "onSaleCount": "其他玩家 {{count}} 个挂单。",
+    "onSaleCount_one": "其他玩家 {{count}} 个挂单。",
+    "noOtherListings": "暂无其他挂单",
+    "noOtherListingsDescription": "领取奖金、在商店购买或从矿场上架设备。",
+    "cancelAndRecover": "取消并收回",
+    "buy": "购买 · {{price}} MCM",
+    "insufficientBalance": "余额不足"
+  },
+  "bank": {
+    "title": "MCM 银行",
+    "subtitle": "管理钱包、能源优惠券与奖金。",
+    "availableBalance": "可用余额",
+    "accountTitle": "您的账户",
+    "email": "Email",
+    "playerId": "玩家 ID",
+    "status": "状态",
+    "statusActive": "● 活跃",
+    "energyCoupons": "能源优惠券",
+    "estimatedSavings": "预计节省",
+    "savingsTrend": "支付能源时",
+    "devRechargeLabel": "开发 · 模拟充值",
+    "devRechargeTitle": "添加 MCM",
+    "devRechargeBody": "模拟钱包充值。输入金额或使用快捷预设。",
+    "rechargePlaceholder": "充值金额 (MCM)",
+    "recharge": "充值",
+    "invalidRechargeAmount": "请输入有效充值金额",
+    "withdrawalNetwork": "提现网络",
+    "withdrawalAddress": "提现地址",
+    "withdrawalAddressPlaceholder": "钱包地址",
+    "withdrawalAddressHint": "申请提现前必填，须与所选网络匹配。",
+    "savePayout": "保存",
+    "payoutSaved": "提现地址已保存。",
+    "payoutInvalid": "地址与所选网络不匹配。",
+    "payoutRequired": "请先在账户中设置有效的提现地址。",
+    "allowedWallets": "支持的钱包",
+    "availableNetworks": "可用网络",
+    "wallets": {
+      "trust": "Trust Wallet",
+      "metamask": "MetaMask",
+      "tronlink": "TronLink",
+      "binance": "Binance Web3 Wallet"
+    },
+    "referralPoints": "推荐积分",
+    "referralPointsUnit": "分",
+    "referralPointsBody": "好友通过你的链接首次购机得 1 分和 3 张能量优惠券，4 分可兑换 Spark 矿机。",
+    "claimSpark": "领取 {{machine}}",
+    "referralPointsNeed": "需要 {{required}} 分（当前 {{current}}）。",
+    "referralRewardClaimed": "已领取 {{machine}}！消耗 {{points}} 推荐积分。",
+    "networks": {
+      "usdtTrc20": "USDT",
+      "usdtBep20": "USDT",
+      "btc": "Bitcoin",
+      "trx": "TRX",
+      "trc20Subtitle": "TRC20 · Tron",
+      "bep20Subtitle": "BEP20 · BSC",
+      "btcSubtitle": "Bitcoin 网络",
+      "trxSubtitle": "Tron 原生"
+    }
+  },
+  "withdraw": {
+    "devLabel": "开发 · 模拟提现",
+    "title": "提取 MCM",
+    "body": "最低 {{min}} MCM（${{min}} USD）。每次提现手续费 {{fee}}%。{{delay}} 后处理。",
+    "amountPlaceholder": "金额（最低 {{min}} MCM）",
+    "withdraw": "提取",
+    "invalidAmount": "请输入有效金额",
+    "minWithdraw": "最低提现：{{min}} MCM（${{min}} USD）",
+    "insufficientBalance": "余额不足",
+    "preview": "您将收到 {{net}} MCM · 手续费 {{fee}} MCM · 总计扣除 {{gross}} MCM",
+    "historyTitle": "提现记录",
+    "historyEmpty": "暂无提现记录",
+    "statusCompleted": "已处理",
+    "statusProcessing": "处理中…",
+    "statusPendingHours": "待处理 · 约 {{hours}} 小时",
+    "statusPendingMins": "待处理 · 约 {{mins}} 分钟",
+    "feeBalance": "手续费 {{fee}} · 余额：{{balance}} MCM",
+    "net": "net",
+    "devDelay": "15 秒（开发模式）"
+  },
+  "deposit": {
+    "crypto": {
+      "realRecharge": "真实充值",
+      "title": "加密货币充值",
+      "sandboxWarning": "沙盒模式 — 测试支付，非真实资金。请使用 NOWPayments Sandbox 水龙头。",
+      "body": "使用 TRX、USDT（BSC / TRC20）或 Bitcoin 购买 MCM。1 MCM = 1 USD。",
+      "amountPlaceholder": "USD 金额（{{min}}–{{max}}）",
+      "createDeposit": "创建充值",
+      "oneDepositAtATime": "只能有一个待处理充值。请完成或等待过期后再创建新的。",
+      "amountRange": "金额须在 ${{min}} 至 ${{max}} USD 之间",
+      "minForAsset": "{{asset}} 最低：${{min}} USD（支付处理商限制）",
+      "created": "充值已创建 — 请发送加密货币付款",
+      "credited": "MCM 已到账！",
+      "pending": "付款仍待确认",
+      "pendingPayments": "待处理付款",
+      "recentHistory": "最近记录",
+      "verifyPayment": "验证付款",
+      "sendExact": "通过 {{asset}}（{{network}}）发送所示确切金额。NOWPayments 确认后自动到账 MCM（1 MCM = 1 USD）。",
+      "creditedWallet": "+{{amount}} MCM 已计入钱包。",
+      "amountToSend": "发送金额（{{currency}}）",
+      "payAddress": "付款地址",
+      "payQrAlt": "付款地址二维码",
+      "expiresIn": "{{time}} 后过期",
+      "expired": "已过期",
+      "creditedStatus": "已到账",
+      "copy": "复制",
+      "copied": "已复制到剪贴板",
+      "assets": {
+        "trx": {
+          "hint": "最低限额 · 波场网络"
+        },
+        "usdtBsc": {
+          "hint": "Binance Smart Chain"
+        },
+        "usdtTrc20": {
+          "hint": "Tron 网络"
+        },
+        "btc": {
+          "hint": "原生网络"
+        }
+      },
+      "status": {
+        "waiting": "等待付款",
+        "confirming": "网络确认中",
+        "confirmed": "已确认",
+        "sending": "处理中",
+        "partially_paid": "部分付款",
+        "finished": "已完成",
+        "failed": "失败",
+        "refunded": "已退款",
+        "expired": "已过期"
+      }
+    }
+  },
+  "onboarding": {
+    "profile": {
+      "welcome": "欢迎",
+      "title": "完善个人资料",
+      "body": "开始游戏前，我们需要一些基本信息。仅您可在账户中查看。",
+      "nickname": "昵称",
+      "nicknamePlaceholder": "miner_42",
+      "nicknameHint": "3–16 个字符，无空格",
+      "birthdate": "出生日期",
+      "nationality": "国籍",
+      "selectNationality": "请选择…",
+      "continue": "进入游戏",
+      "sessionExpired": "会话已过期。请退出并使用邮箱重新登录。",
+      "saveFailed": "无法保存个人资料",
+      "saveError": "保存出错",
+      "errors": {
+        "nicknameRequired": "昵称为必填项",
+        "nicknameFormat": "3–16 个字符：字母、数字或 _",
+        "invalidDate": "日期无效",
+        "futureDate": "日期不能为未来",
+        "minAge": "您必须年满 {{age}} 岁",
+        "invalidBirthdate": "出生日期无效",
+        "nationalityRequired": "请选择国籍",
+        "invalidNationality": "国籍无效"
+      }
+    },
+    "tutorial": {
+      "skip": "跳过",
+      "back": "返回",
+      "next": "下一步",
+      "startPlaying": "开始游戏！",
+      "progress": "教程 · {{current}}/{{total}}",
+      "greeting": "您好，{{name}}！",
+      "firstVisit": "首次访问 · {{area}}",
+      "understood": "知道了",
+      "steps": {
+        "bank": {
+          "title": "银行 — 您的资金",
+          "body": "在银行使用加密货币（USDT 或 Bitcoin）充值 MCM，购买第一台矿机。",
+          "tab": "银行"
+        },
+        "shop": {
+          "title": "商店 — 购买 ASIC",
+          "body": "在商店选择矿机（如 AntMiner-Alpha）。每台矿机每日产出 MCM 并消耗能源。",
+          "tab": "商店"
+        },
+        "farm": {
+          "title": "矿场 — 活跃挖矿",
+          "body": "在矿场查看您的矿机。每 24 小时领取奖励，用优惠券或 MCM 支付能源，耐久下降时维修。",
+          "tab": "矿场"
+        },
+        "fusion": {
+          "title": "融合 — 进化",
+          "body": "拥有两台相同等级的相同矿机后，前往融合界面合并并提升等级与产量。",
+          "tab": "融合"
+        },
+        "marketplace": {
+          "title": "Marketplace 及更多",
+          "body": "在 Marketplace 可向其他玩家出售矿机。顶部显示余额、优惠券与累计奖励。",
+          "tab": "Marketplace"
+        }
+      },
+      "areas": {
+        "bank": {
+          "title": "银行 — 您的资金",
+          "body": "使用加密货币（USDT BSC、TRC20 或 Bitcoin）充值 MCM，购买矿机并支付能源。"
+        },
+        "shop": {
+          "title": "商店 — 购买 ASIC",
+          "body": "选择矿机（如 AntMiner-Alpha）。每台矿机每日产出 MCM 并消耗能源。"
+        },
+        "farm": {
+          "title": "矿场 — 活跃挖矿",
+          "body": "在此查看矿机。每 24 小时领取奖励，用优惠券或 MCM 支付能源，耐久下降时维修。"
+        },
+        "fusion": {
+          "title": "融合 — 进化",
+          "body": "拥有两台相同等级的相同矿机后，合并以提升等级与产量。"
+        },
+        "marketplace": {
+          "title": "Marketplace",
+          "body": "向其他玩家出售矿机或购买挂单设备。余额、优惠券与奖励显示在顶部。"
+        }
+      }
+    }
+  },
+  "disasters": {
+    "hoursRemaining": "剩余约 {{hours}} 小时",
+    "deactivate": "解除灾害",
+    "blizzard": {
+      "name": "暴雪",
+      "effect": "挖矿暂停 · 能源 ×2 · 需手动恢复"
+    },
+    "storm": {
+      "name": "雷暴",
+      "effect": "产量 −50%"
+    },
+    "sandstorm": {
+      "name": "沙尘暴",
+      "effect": "触发时：耐久 20% · 每 3 小时维修"
+    },
+    "tornado": {
+      "name": "龙卷风",
+      "effect": "所有设备耐久 −30%"
+    }
+  },
+  "audio": {
+    "title": "音频",
+    "menuAria": "声音菜单",
+    "settingsAria": "音频设置",
+    "masterVolume": "主音量",
+    "unmute": "取消静音",
+    "mute": "静音",
+    "channels": {
+      "background": "背景音乐",
+      "game": "游戏音乐",
+      "alerts": "警报音效"
+    }
+  },
+  "settings": {
+    "title": "设置",
+    "menuAria": "打开设置",
+    "tabs": {
+      "audio": "音频",
+      "language": "语言",
+      "graphics": "图形"
+    },
+    "language": {
+      "hint": "选择界面语言"
+    },
+    "graphics": {
+      "hint": "根据设备调整视觉效果",
+      "farmCards": {
+        "label": "矿场卡片",
+        "normal": {
+          "label": "正常",
+          "hint": "标准尺寸"
+        },
+        "compact": {
+          "label": "紧凑",
+          "hint": "缩小 30%"
+        }
+      }
+    }
+  },
+  "ui": {
+    "common": {
+      "close": "关闭",
+      "cancel": "取消",
+      "copy": "复制",
+      "continue": "继续",
+      "loading": "加载中…",
+      "error": "错误",
+      "success": "成功",
+      "save": "保存",
+      "confirm": "确认",
+      "back": "返回",
+      "next": "下一步",
+      "skip": "跳过",
+      "yes": "是",
+      "no": "否",
+      "ok": "确定",
+      "mcm": "MCM",
+      "usd": "USD",
+      "days": "天",
+      "hours": "小时",
+      "minutes": "分钟"
+    },
+    "aria": {
+      "close": "关闭",
+      "closeModal": "关闭弹窗",
+      "profileMenu": "个人资料菜单",
+      "mainNav": "主导航",
+      "soundMenu": "声音菜单",
+      "uiScale": "界面大小",
+      "decreaseUi": "缩小界面",
+      "increaseUi": "放大界面",
+      "farmGrid": "矿场网格",
+      "fewerColumns": "减少列数",
+      "moreColumns": "增加列数",
+      "changeGap": "更改间距"
+    },
+    "scale": {
+      "label": "界面大小",
+      "decrease": "缩小界面",
+      "increase": "放大界面"
+    }
+  },
+  "errors": {
+    "data": {
+      "loadTimeout": "加载时间过长。请检查网络或刷新页面。",
+      "initAccountFailed": "无法初始化账户",
+      "loadFailed": "无法加载数据",
+      "createAccountFailed": "无法创建账户"
+    },
+    "firestore": {
+      "permissionDenied": "无法读取您的账户。请退出并使用邮箱和密码重新登录。若仍失败，请刷新页面或换用浏览器。",
+      "unauthenticated": "会话已过期。请重新登录。"
+    },
+    "callable": {
+      "permissionDenied": "服务器权限不足。请重新登录或部署项目 Cloud Functions。",
+      "unauthenticated": "会话无效。请退出，使用邮箱和密码重新登录后重试。",
+      "resourceExhausted": "操作过于频繁。请稍后再试。",
+      "insufficientPermissions": "权限不足。请退出并重新登录，确认 Functions 已部署。"
+    },
+    "server": {
+      "buySuccess": "成功购买 {{machineType}}",
+      "repairSuccess": "ASIC {{asicId}} 维修成功",
+      "energyPaid": "能源费用支付成功",
+      "rewardsClaimed": "奖励领取成功",
+      "accountInitialized": "账户已初始化",
+      "accountCreated": "账户创建成功",
+      "fusionSuccess": "已进化 2× {{from}} → {{to}}",
+      "transferSuccess": "设备已发送至 {{email}} · 手续费 {{fee}} MCM",
+      "profileSaved": "个人资料已保存",
+      "tutorialCompleted": "教程已完成",
+      "listingPublished": "挂单已发布至 Marketplace",
+      "systemSellSuccess": "已出售给系统，获得 {{price}} MCM",
+      "listingCancelled": "挂单已取消 · 矿机已退回矿场",
+      "purchaseComplete": "购买完成 · 矿机已加入矿场",
+      "depositCreated": "充值已创建",
+      "alreadyCredited": "已到账",
+      "mcmCredited": "MCM 已到账",
+      "paymentPending": "付款待处理",
+      "withdrawRequested": "提现申请已提交：您将收到 {{net}} MCM（手续费 {{fee}} MCM）。约 {{hours}} 小时后处理。",
+      "insufficientBalance": "余额不足",
+      "insufficientBalanceRepair": "维修余额不足",
+      "insufficientBalanceEnergy": "支付能源余额不足",
+      "noMachinesEnergy": "没有需要支付能源的矿机",
+      "needTwoMachines": "融合需要 2 台同类型活跃矿机",
+      "invalidMachineType": "矿机类型无效",
+      "userNotFound": "未找到用户",
+      "farmNotFound": "未找到矿场",
+      "asicNotFound": "未找到 ASIC",
+      "mustAuthenticate": "需要登录",
+      "resumeBeforeSell": "出售前请先恢复矿机运行",
+      "alreadyListed": "该矿机已在 Marketplace 上架",
+      "cannotBuyOwn": "不能购买自己的挂单",
+      "invalidPrice": "请输入有效价格",
+      "invalidRecipient": "请输入有效收件人邮箱",
+      "cannotSendSelf": "不能向自己发送设备",
+      "invalidBirthdate": "出生日期无效",
+      "futureBirthdate": "日期不能为未来",
+      "minAge": "您必须年满 13 岁",
+      "invalidNationality": "国籍无效",
+      "invalidAsset": "资产无效。请使用 TRX、USDT TRC20、USDT BSC 或 BTC。",
+      "depositNotFound": "未找到充值记录",
+      "notYourDeposit": "非您的充值",
+      "invalidWithdrawAmount": "扣除手续费后金额无效。",
+      "insufficientWithdraw": "余额不足以提现。",
+      "invalidInventory": "矿机库存无效",
+      "unknownMachineType": "无法识别的矿机类型",
+      "invalidMachineStats": "矿机属性超出范围",
+      "invalidBalance": "余额无效",
+      "localAccountReady": "本地账户已就绪",
+      "devMcmAdded": "已添加 +{{amount}} MCM（开发）",
+      "invalidQuantity": "数量无效（0.01 – 1,000,000）",
+      "minWithdraw": "最低提现：{{min}} MCM（${{min}} USD）",
+      "insufficientWithdrawBalance": "余额不足以提现",
+      "withdrawalsProcessed": "已处理 {{count}} 笔提现。",
+      "noWithdrawalsReady": "没有可处理的提现。",
+      "machineRepaired": "矿机已维修",
+      "noMachinesNeedEnergy": "没有需要能源的矿机",
+      "insufficientEnergyBalance": "支付能源余额不足",
+      "blizzardOnly": "仅在暴雪期间可用",
+      "machineNotFound": "未找到矿机",
+      "notFrozen": "该矿机未冻结",
+      "repairBeforeResume": "恢复前请先维修",
+      "miningResumed": "挖矿已恢复",
+      "payEnergyBeforeClaim": "领取前请先支付能源",
+      "nothingToClaim": "暂无可领取（距上次领取需满 24 小时）",
+      "rewardsClaimedDev": "奖励已领取",
+      "cannotEvolveMore": "该矿机无法继续进化",
+      "needTwoActiveSame": "需要 2 台同类型活跃矿机",
+      "fragmentUndetermined": "无法确定进化碎片",
+      "needFragments": "需要 {{required}}× {{fragment}}（拥有 {{owned}}）",
+      "fusedInto": "已融合为 {{type}}",
+      "cancelListingFirst": "出售给系统前请先取消 Marketplace 挂单",
+      "machineNotInFarm": "矿场中未找到该矿机",
+      "waitBeforeSystemSell": "购买或融合后需等待 24 小时才能出售给系统",
+      "cannotSellToSystem": "该矿机不能出售给系统",
+      "listingNotFound": "未找到挂单",
+      "cancelOwnOnly": "只能取消自己的挂单",
+      "insufficientBuyBalance": "余额不足",
+      "invalidRecipientEmail": "请输入有效收件人邮箱",
+      "cancelBeforeSend": "发送前请先取消 Marketplace 挂单",
+      "insufficientTransferFee": "余额不足 · 转账手续费：{{fee}} MCM",
+      "feeCalcFailed": "无法计算转账手续费",
+      "configNotFound": "未找到配置",
+      "boxUnavailable": "箱子不可用",
+      "invalidBoxQuantity": "数量无效（1、3、5 或 10）",
+      "metaBotPurchaseFailed": "无法激活 Meta Bot",
+      "metaBotActivated": "Meta Bot 已激活",
+      "metaBotSyncFailed": "无法运行 Meta Bot",
+      "metaBotAlreadyRan": "Meta Bot 今日已运行",
+      "metaBotRunComplete": "Meta Bot：{{summary}}",
+      "farmSlotPurchaseFailed": "无法购买槽位",
+      "farmSlotPurchased": "已购买槽位 · 共 {{capacity}} 个",
+      "farmSlotLimit": "矿场已满 · 请购买额外槽位",
+      "metaBotAlreadyActive": "Meta Bot 已在运行",
+      "metaBotRented": "Meta Bot 已激活 {{days}} 天",
+      "metaBotEnabled": "Meta Bot 已恢复",
+      "metaBotDisabledMsg": "Meta Bot 已暂停",
+      "metaBotDisabled": "Meta Bot 已暂停",
+      "metaBotToggleFailed": "无法更新 Meta Bot 状态",
+      "openedBox": "已开启 {{name}}：{{summary}}",
+      "simulated24h": "模拟 +24 小时 · {{count}} 台矿机可领取{{disaster}}",
+      "disasterActivated": "{{icon}} {{name}} 已激活",
+      "noActiveDisaster": "当前无活跃灾害",
+      "disasterDeactivated": "{{icon}} {{name}} 已停用",
+      "boughtMachine": "已购买 {{machineType}}",
+      "energyPaidBlizzard": "能源已支付（暴雪 ×2）{{extra}}",
+      "energyPaidExtra": " · 预付能源 {{days}} 天",
+      "energyPaidDev": "能源已支付{{note}}{{extra}}",
+      "tutorialSaved": "教程已保存",
+      "cryptoProdOnly": "加密货币充值仅在生产环境可用",
+      "surpriseBoxDefault": "惊喜箱"
+    }
+  },
+  "nationalities": {
+    "argentina": "阿根廷",
+    "bolivia": "玻利维亚",
+    "brasil": "巴西",
+    "chile": "智利",
+    "colombia": "哥伦比亚",
+    "costaRica": "哥斯达黎加",
+    "cuba": "古巴",
+    "ecuador": "厄瓜多尔",
+    "elSalvador": "萨尔瓦多",
+    "espana": "西班牙",
+    "estadosUnidos": "美国",
+    "guatemala": "危地马拉",
+    "honduras": "洪都拉斯",
+    "mexico": "墨西哥",
+    "nicaragua": "尼加拉瓜",
+    "panama": "巴拿马",
+    "paraguay": "巴拉圭",
+    "peru": "秘鲁",
+    "puertoRico": "波多黎各",
+    "republicaDominicana": "多米尼加",
+    "uruguay": "乌拉圭",
+    "venezuela": "委内瑞拉",
+    "alemania": "德国",
+    "canada": "加拿大",
+    "china": "中国",
+    "francia": "法国",
+    "india": "印度",
+    "italia": "意大利",
+    "japon": "日本",
+    "portugal": "葡萄牙",
+    "reinoUnido": "英国",
+    "otro": "其他"
+  },
+  "dev": {
+    "invalidQuantity": "数量无效（0.01 – 1,000,000）",
+    "minWithdraw": "最低提现：{{min}} MCM（${{min}} USD）",
+    "invalidAmount": "金额无效",
+    "insufficientBalance": "余额不足以提现",
+    "withdrawalsProcessed": "已处理 {{count}} 笔提现。",
+    "noWithdrawalsReady": "没有可处理的提现。",
+    "simulated24h": "模拟 +24 小时 · {{count}} 台矿机可领取{{disaster}}",
+    "disasterActivated": "{{icon}} {{name}} 已激活",
+    "noActiveDisaster": "当前无活跃灾害",
+    "disasterDeactivated": "{{icon}} {{name}} 已停用",
+    "invalidMachineType": "矿机类型无效",
+    "insufficientBalanceBuy": "余额不足",
+    "boxUnavailable": "箱子不可用",
+    "invalidBoxQuantity": "数量无效（1、3、5 或 10）",
+    "invalidMetaBotDays": "租用天数无效（1、7 或 30 天）",
+    "machineNotFound": "未找到矿机",
+    "configNotFound": "未找到配置",
+    "insufficientRepair": "维修余额不足",
+    "noMachinesNeedEnergy": "没有需要能源的矿机",
+    "insufficientEnergy": "支付能源余额不足",
+    "blizzardOnly": "仅在暴雪期间可用",
+    "notFrozen": "该矿机未冻结",
+    "repairBeforeResume": "恢复前请先维修",
+    "payEnergyBeforeClaim": "领取前请先支付能源",
+    "nothingToClaim": "暂无可领取（距上次领取需满 24 小时）",
+    "cannotEvolveMore": "该矿机无法继续进化",
+    "needTwoActive": "需要 2 台同类型活跃矿机",
+    "fragmentUndetermined": "无法确定进化碎片",
+    "cancelListingFirst": "出售给系统前请先取消 Marketplace 挂单",
+    "machineNotInFarm": "矿场中未找到该矿机",
+    "resumeBeforeSell": "出售前请先恢复矿机运行",
+    "waitBeforeSystemSell": "购买或融合后需等待 24 小时才能出售给系统",
+    "cannotSellToSystem": "该矿机不能出售给系统",
+    "invalidPrice": "请输入有效价格",
+    "alreadyListed": "该矿机已在 Marketplace 上架",
+    "listingNotFound": "未找到挂单",
+    "cancelOwnOnly": "只能取消自己的挂单",
+    "cannotBuyOwn": "不能购买自己的挂单",
+    "invalidRecipient": "请输入有效收件人邮箱",
+    "cannotSendSelf": "不能向自己发送设备",
+    "cancelBeforeSend": "发送前请先取消 Marketplace 挂单",
+    "insufficientTransferFee": "余额不足 · 转账手续费：{{fee}} MCM",
+    "feeCalcFailed": "无法计算转账手续费",
+    "cryptoProdOnly": "加密货币充值仅在生产环境可用",
+    "previewToolsAria": "移动端预览工具",
+    "simulatorActive": "移动模拟器已启用",
+    "closeSimulator": "关闭模拟器",
+    "openLandscapePreview": "打开横屏移动预览",
+    "landscapePreview": "横屏移动预览",
+    "dayLabel": "天",
+    "elapsedDaysTitle": "游戏已过天数（开发）",
+    "simulate24h": "模拟 24 小时（开发）",
+    "disasterToggleTitle": "激活或解除自然灾害（开发）",
+    "disasterActive": "生效中",
+    "disasterEvent": "事件",
+    "disasterActiveLabel": "灾害生效中",
+    "activateDisaster": "激活灾害",
+    "deactivateDisaster": "解除灾害",
+    "disasterSwitchHint": "激活其他事件可切换类型，或使用解除。",
+    "online": "在线",
+    "hashing": "Hashing"
+  },
+  "fragments": {
+    "inventoryTitle": "碎片库存",
+    "inventorySubtitle": "每次进化需要 {{count}} 个同类型碎片。",
+    "total": "共 {{count}} 个",
+    "surpriseBox": {
+      "spark": {
+        "name": "SPARK 箱",
+        "tagline": "入门碎片 · 每箱 3 个"
+      },
+      "andromeda": {
+        "name": "ANDROMEDA 箱",
+        "tagline": "Gen 1 碎片 · 每箱 3 个"
+      },
+      "nebula": {
+        "name": "NEBULA 箱",
+        "tagline": "Gen 2 碎片 · 每箱 3 个"
+      },
+      "titangrid": {
+        "name": "TITAN-GRID 箱",
+        "tagline": "Gen 3 碎片 · 每箱 3 个"
+      },
+      "voidrunner": {
+        "name": "VOID-RUNNER 箱",
+        "tagline": "Gen 4 碎片 · 每箱 3 个"
+      },
+      "genesisprime": {
+        "name": "GENESIS-PRIME 箱",
+        "tagline": "Gen 5 碎片 · 每箱 3 个"
+      }
+    },
+    "modal": {
+      "boxesOpened": "已开 {{count}} 箱",
+      "boxOpened": "箱子已开启",
+      "opening": "开启中…",
+      "obtained": "获得 {{count}} 个碎片！",
+      "obtainedBulk": "（{{boxes}} 箱 × 3）",
+      "awesome": "太棒了！"
+    }
+  },
+  "modals": {
+    "sell": {
+      "title": "在 Marketplace 出售",
+      "subtitle": "出售或取消挂单前，矿机将离开矿场。",
+      "suggestedPrice": "建议价格",
+      "maxDurability": "最大耐久度",
+      "maxWear": "最大损耗",
+      "currentDurability": "当前耐久度",
+      "showBreakdown": "显示价格明细 ▾",
+      "hideBreakdown": "隐藏明细 ▴",
+      "catalogPrice": "目录价格",
+      "evolutionTier": "进化（等级 {{tier}}）",
+      "usageBonus": "累计使用",
+      "profitability": "收益",
+      "condition": "状态",
+      "priceRange": "范围：{{min}} – {{max}} MCM",
+      "instantSell": "即时出售给系统",
+      "systemDiscount": "系统折扣",
+      "evolutionFragments": "进化碎片",
+      "capApplied": "已应用上限：目录价最高 85%",
+      "sellToSystem": "出售给系统 · {{price}} MCM",
+      "cooldown": "{{hours}} 后可用（24 小时冷却）",
+      "yourPrice": "您的售价（Marketplace）",
+      "useSuggested": "使用建议价格",
+      "publish": "发布至 Marketplace"
+    },
+    "transfer": {
+      "title": "发送至其他账户",
+      "subtitle": "矿机将离开矿场。手续费为目录价格的 {{fee}}%。",
+      "transferFee": "转账手续费",
+      "catalogPrice": "目录价格",
+      "feePercent": "手续费（{{percent}}%）",
+      "yourBalance": "您的余额",
+      "recipientEmail": "收件人邮箱",
+      "recipientPlaceholder": "friend@example.com",
+      "localHint": "本地模式：可尝试 {{email}}（注册表中的演示账户）。",
+      "insufficientFee": "余额不足以支付手续费。",
+      "send": "发送 · {{fee}} MCM"
+    },
+    "evolution": {
+      "badge": "进化",
+      "fusing": "融合中…",
+      "completed": "进化完成！",
+      "unitsAndFragments": "2 台单位 + 碎片",
+      "productionBonus": "EVO {{tier}} · 比 2× 上一级高 5% 产量",
+      "incredible": "太棒了！"
+    },
+    "surpriseBox": {
+      "boxesOpened": "已开 {{count}} 箱",
+      "boxOpened": "箱子已开启",
+      "opening": "开启中…",
+      "obtained": "获得 {{count}} 个碎片！",
+      "obtainedBulk": "（{{boxes}} 箱 × 3）",
+      "awesome": "太棒了！"
+    },
+    "shopDetail": {
+      "price": "价格",
+      "production": "产量",
+      "energy": "能源",
+      "netPerDay": "净收益 / 天",
+      "roi": "ROI",
+      "repair": "维修",
+      "buy": "购买 · {{price}} MCM",
+      "insufficientBalance": "余额不足",
+      "shortfall": "还需 {{amount}} MCM",
+      "close": "关闭",
+      "evolutionLine": "进化线",
+      "levels": "{{count}} 级",
+      "fusionHint": "融合 2 台同等级活跃单位 + 10 碎片。每次进化：产量比上一等级 2 台之和高 5%。",
+      "inShop": "在售",
+      "mostPopular": "最受欢迎"
+    }
+  },
+  "farmGrid": {
+    "columns": "列数",
+    "gapCompact": "紧凑",
+    "gapNormal": "正常",
+    "gapWide": "宽松",
+    "fewerColumns": "减少列数",
+    "moreColumns": "增加列数",
+    "changeGap": "更改间距",
+    "ariaLabel": "矿场网格"
+  }
+}

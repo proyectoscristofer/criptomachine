@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cripto Machine — Promo 15s</title>
+  <link rel="preload" as="image" href="assets/machines/andromeda/v0.png" />
+  <link rel="preload" as="image" href="assets/machines/nebula/v1.png" />
+  <link rel="preload" as="image" href="assets/machines/titan-grid/v1.png" />
+  <link rel="preload" as="image" href="assets/machines/genesis-prime/v5.png" />
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@500;600;700&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: 'Rajdhani', sans-serif;
+      gap: 16px;
+      padding: 16px;
+    }
+
+    .viewport {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .stage {
+      position: relative;
+      background: #030712;
+      overflow: hidden;
+      transform-origin: center center;
+      flex-shrink: 0;
+    }
+
+    .stage--landscape { width: 1920px; height: 1080px; }
+    .stage--portrait { width: 1080px; height: 1920px; }
+
+    .farm-bg {
+      position: absolute;
+      inset: 0;
+      background: url('assets/fondo.webp') center / cover no-repeat;
+      opacity: 0.22;
+      filter: saturate(1.2) brightness(0.7);
+    }
+
+    .grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(6, 182, 212, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(6, 182, 212, 0.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+      animation: gridDrift 20s linear infinite;
+    }
+
+    @keyframes gridDrift {
+      from { transform: translateY(0); }
+      to { transform: translateY(48px); }
+    }
+
+    .glow-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.35;
+      animation: orbPulse 4s ease-in-out infinite;
+    }
+    .glow-orb.cyan { width: 500px; height: 500px; background: #06b6d4; top: -80px; left: -80px; }
+    .glow-orb.purple { width: 420px; height: 420px; background: #8b5cf6; bottom: -60px; right: -60px; animation-delay: 1s; }
+
+    @keyframes orbPulse {
+      0%, 100% { opacity: 0.22; transform: scale(1); }
+      50% { opacity: 0.42; transform: scale(1.08); }
+    }
+
+    .scene {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 48px;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+    .scene.active { opacity: 1; }
+
+    .logo-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      animation: fadeUp 0.6s ease-out both;
+    }
+
+    .logo-img {
+      width: 140px;
+      height: 140px;
+      border-radius: 28px;
+      object-fit: cover;
+      box-shadow: 0 0 60px rgba(6, 182, 212, 0.55), 0 0 120px rgba(6, 182, 212, 0.25);
+      animation: logoPulse 2s ease-in-out infinite;
+    }
+
+    .stage--portrait .logo-img { width: 160px; height: 160px; }
+
+    @keyframes logoPulse {
+      0%, 100% { box-shadow: 0 0 50px rgba(6, 182, 212, 0.5); }
+      50% { box-shadow: 0 0 90px rgba(6, 182, 212, 0.85); }
+    }
+
+    .brand {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 56px;
+      font-weight: 900;
+      letter-spacing: 0.1em;
+      text-align: center;
+      background: linear-gradient(90deg, #22d3ee, #60a5fa, #a78bfa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .stage--portrait .brand { font-size: 48px; }
+
+    .tagline {
+      font-size: 32px;
+      color: #94a3b8;
+      text-align: center;
+      letter-spacing: 0.04em;
+      animation: fadeUp 0.6s 0.25s ease-out both;
+    }
+
+    .stage--portrait .tagline { font-size: 36px; max-width: 90%; }
+
+    /* Tarjetas de minero — estilo real del juego */
+    .farm-preview {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 32px;
+      max-width: 920px;
+      width: 100%;
+      animation: fadeUp 0.6s 0.45s ease-out both;
+    }
+
+    .stage--portrait .farm-preview {
+      grid-template-columns: repeat(2, 1fr);
+      max-width: 520px;
+      gap: 20px;
+    }
+
+    .mcm-card {
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: linear-gradient(180deg, rgba(15, 23, 42, 0.92) 0%, rgba(3, 7, 18, 0.98) 100%);
+      box-shadow: 0 0 28px rgba(var(--glow), 0.18);
+      animation: cardPulse 2s ease-in-out infinite;
+    }
+    .mcm-card:nth-child(2) { animation-delay: 0.2s; }
+    .mcm-card:nth-child(3) { animation-delay: 0.4s; }
+    .mcm-card:nth-child(4) { animation-delay: 0.6s; }
+
+    .mcm-card--andromeda { --glow: 34, 211, 238; border-color: rgba(34, 211, 238, 0.35); }
+    .mcm-card--nebula { --glow: 167, 139, 250; border-color: rgba(167, 139, 250, 0.35); }
+    .mcm-card--titangrid { --glow: 59, 130, 246; border-color: rgba(59, 130, 246, 0.35); }
+    .mcm-card--genesis { --glow: 251, 191, 36; border-color: rgba(251, 191, 36, 0.4); }
+
+    @keyframes cardPulse {
+      0%, 100% { box-shadow: 0 0 20px rgba(var(--glow), 0.15); }
+      50% { box-shadow: 0 0 40px rgba(var(--glow), 0.35); }
+    }
+
+    .mcm-card__hero {
+      position: relative;
+      height: 168px;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .stage--portrait .mcm-card__hero { height: 200px; }
+
+    .mcm-card--andromeda .mcm-card__hero {
+      background: radial-gradient(ellipse at 50% 85%, rgba(34, 211, 238, 0.14) 0%, transparent 62%);
+    }
+    .mcm-card--nebula .mcm-card__hero {
+      background: radial-gradient(ellipse at 50% 85%, rgba(167, 139, 250, 0.16) 0%, transparent 62%);
+    }
+    .mcm-card--titangrid .mcm-card__hero {
+      background: radial-gradient(ellipse at 50% 85%, rgba(59, 130, 246, 0.16) 0%, transparent 62%);
+    }
+    .mcm-card--genesis .mcm-card__hero {
+      background: radial-gradient(ellipse at 50% 85%, rgba(251, 191, 36, 0.14) 0%, transparent 62%);
+    }
+
+    .mcm-card__fondo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      opacity: 0.32;
+      filter: saturate(1.15) contrast(1.05);
+      -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+      mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+    }
+
+    .mcm-card__glow-floor {
+      position: absolute;
+      bottom: 18%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 72%;
+      height: 28%;
+      border-radius: 50%;
+      background: rgba(var(--glow), 0.38);
+      filter: blur(18px);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .mcm-card__pedestal {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 38%;
+      background: linear-gradient(to top, rgba(0, 0, 0, 0.82) 0%, transparent 100%);
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .mcm-sprite-slot {
+      position: absolute;
+      inset: 0;
+      z-index: 4;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0 6% 14% 6%;
+      pointer-events: none;
+    }
+
+    .mcm-card--hero .mcm-sprite-slot { padding-bottom: 12%; }
+
+    .mcm-sprite-slot.mcm-float {
+      animation: mcmFloat 4s ease-in-out infinite;
+    }
+
+    @keyframes mcmFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .mcm-card__sprite {
+      display: block;
+      width: auto;
+      height: auto;
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      object-position: bottom center;
+      image-rendering: auto;
+      filter: drop-shadow(0 10px 28px rgba(var(--glow), 0.55))
+              drop-shadow(0 4px 12px rgba(0, 0, 0, 0.75));
+    }
+
+    /* Sprites panorámicos (1408×768) vs verticales (1195×896) */
+    .mcm-card--andromeda .mcm-card__sprite {
+      width: 112%;
+      max-height: 92%;
+    }
+
+    .mcm-card--nebula .mcm-card__sprite,
+    .mcm-card--titangrid .mcm-card__sprite {
+      width: 88%;
+      max-height: 96%;
+    }
+
+    .mcm-card--genesis .mcm-card__sprite {
+      width: 82%;
+      max-height: 98%;
+    }
+
+    .mcm-card--hero .mcm-card__sprite {
+      width: 106%;
+      max-height: 94%;
+    }
+
+    .mcm-card__body {
+      padding: 10px 12px 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .mcm-card__badge {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #34d399;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      border-radius: 6px;
+      padding: 3px 8px;
+      margin-bottom: 6px;
+    }
+
+    .mcm-card__name {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 11px;
+      color: #e2e8f0;
+      letter-spacing: 0.06em;
+      line-height: 1.3;
+    }
+
+    .mcm-card--hero {
+      width: 280px;
+      animation: none;
+      box-shadow: 0 0 50px rgba(34, 211, 238, 0.35);
+    }
+
+    .stage--portrait .mcm-card--hero { width: 320px; }
+
+    .mcm-card--hero .mcm-card__hero { height: 260px; }
+    .stage--portrait .mcm-card--hero .mcm-card__hero { height: 300px; }
+
+    .earn-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 28px;
+      animation: fadeUp 0.5s ease-out both;
+    }
+
+    .earn-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+
+    .big-vo {
+      font-size: 46px;
+      font-weight: 700;
+      color: #e2e8f0;
+      max-width: 880px;
+      line-height: 1.15;
+      margin-bottom: 36px;
+      text-align: center;
+    }
+
+    .stage--portrait .big-vo { font-size: 44px; max-width: 95%; }
+
+    .mcm-counter {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 88px;
+      font-weight: 900;
+      color: #34d399;
+      text-shadow: 0 0 40px rgba(52, 211, 153, 0.5);
+    }
+
+    .stage--portrait .mcm-counter { font-size: 96px; }
+
+    .mcm-label {
+      font-size: 28px;
+      color: #64748b;
+      letter-spacing: 0.2em;
+      margin-top: 8px;
+    }
+
+    .bot-scene {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 48px;
+      flex-wrap: wrap;
+    }
+
+    .stage--portrait .bot-scene {
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .evolve-wrap {
+      position: relative;
+      width: 240px;
+    }
+
+    .stage--portrait .evolve-wrap { width: 280px; }
+
+    .evolve-wrap .mcm-card__hero { height: 240px; }
+    .stage--portrait .evolve-wrap .mcm-card__hero { height: 280px; }
+
+    .evolve-wrap .mcm-sprite-slot {
+      padding-bottom: 12%;
+    }
+
+    .evolve-sprite {
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 112%;
+      max-height: 94%;
+      object-fit: contain;
+      object-position: bottom center;
+      transform: translateX(-50%);
+      filter: drop-shadow(0 12px 32px rgba(34, 211, 238, 0.55))
+              drop-shadow(0 4px 14px rgba(0, 0, 0, 0.8));
+    }
+
+    .evolve-sprite--from {
+      z-index: 2;
+      animation: evolveOut 2.5s ease-in-out infinite;
+    }
+
+    .evolve-sprite--to {
+      z-index: 1;
+      animation: evolveIn 2.5s ease-in-out infinite;
+    }
+
+    @keyframes evolveOut {
+      0%, 35% { opacity: 1; transform: translateX(-50%) scale(1); }
+      50%, 100% { opacity: 0; transform: translateX(-50%) scale(0.88); }
+    }
+
+    @keyframes evolveIn {
+      0%, 35% { opacity: 0; transform: translateX(-50%) scale(1.1); }
+      50%, 100% { opacity: 1; transform: translateX(-50%) scale(1); }
+    }
+
+    .evolve-arrow {
+      font-size: 64px;
+      color: #a78bfa;
+      animation: arrowPulse 0.8s ease-in-out infinite;
+    }
+
+    .stage--portrait .evolve-arrow { transform: rotate(90deg); }
+
+    @keyframes arrowPulse {
+      0%, 100% { transform: scale(1); opacity: 0.7; }
+      50% { transform: scale(1.12); opacity: 1; }
+    }
+    .stage--portrait .evolve-arrow {
+      animation-name: arrowPulseV;
+    }
+    @keyframes arrowPulseV {
+      0%, 100% { transform: rotate(90deg) scale(1); opacity: 0.7; }
+      50% { transform: rotate(90deg) scale(1.12); opacity: 1; }
+    }
+
+    .meta-bot-wrap { text-align: center; }
+
+    .meta-bot-img {
+      width: 150px;
+      height: 150px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 30px rgba(6, 182, 212, 0.5));
+      animation: botFloat 2.5s ease-in-out infinite;
+    }
+
+    .stage--portrait .meta-bot-img { width: 180px; height: 180px; }
+
+    @keyframes botFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .bot-label {
+      margin-top: 12px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 20px;
+      color: #22d3ee;
+      letter-spacing: 0.2em;
+    }
+
+    .cta-scene { text-align: center; }
+
+    .cta-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 72px;
+      font-weight: 900;
+      background: linear-gradient(90deg, #22d3ee, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 20px;
+      animation: ctaPulse 1s ease-in-out infinite;
+    }
+
+    .stage--portrait .cta-title { font-size: 64px; }
+
+    @keyframes ctaPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    .cta-brand {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 40px;
+      color: #e2e8f0;
+      letter-spacing: 0.12em;
+      margin-bottom: 24px;
+    }
+
+    .cta-url {
+      font-size: 26px;
+      color: #64748b;
+    }
+
+    .cta-disclaimer {
+      position: absolute;
+      bottom: 120px;
+      left: 0;
+      right: 0;
+      text-align: center;
+      font-size: 17px;
+      color: #475569;
+      padding: 0 24px;
+    }
+
+    .vo-bar {
+      position: absolute;
+      bottom: 56px;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 92%;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      border-radius: 12px;
+      padding: 14px 32px;
+      font-size: 26px;
+      color: #cbd5e1;
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+
+    .stage--portrait .vo-bar { font-size: 28px; bottom: 72px; }
+
+    .progress-bar {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #06b6d4, #34d399);
+      width: 0%;
+    }
+
+    .timer {
+      position: absolute;
+      top: 28px;
+      right: 32px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 22px;
+      color: #475569;
+      z-index: 5;
+    }
+
+    .format-badge {
+      position: absolute;
+      top: 28px;
+      left: 32px;
+      font-size: 14px;
+      color: #64748b;
+      letter-spacing: 0.15em;
+      z-index: 5;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+    }
+
+    .controls button {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 10px 20px;
+      border: 1px solid rgba(6, 182, 212, 0.4);
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.95);
+      color: #22d3ee;
+      cursor: pointer;
+    }
+    .controls button:hover { background: rgba(6, 182, 212, 0.15); }
+    .controls button.active { border-color: #34d399; color: #34d399; }
+
+    .hint {
+      color: #64748b;
+      font-size: 13px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .mute-btn { color: #94a3b8 !important; }
+    .mute-btn.on { color: #34d399 !important; }
+  </style>
+</head>
+<body>
+  <div class="viewport" id="viewport">
+    <div class="stage stage--portrait" id="stage">
+      <div class="farm-bg"></div>
+      <div class="grid-bg"></div>
+      <div class="glow-orb cyan"></div>
+      <div class="glow-orb purple"></div>
+      <div class="format-badge" id="formatBadge">9:16 · REELS</div>
+      <div class="timer" id="timer">0.0s</div>
+
+      <div class="scene active" id="s1">
+        <div class="logo-wrap">
+          <img class="logo-img" src="assets/mcm-icon.png" alt="Cripto Machine" />
+          <div class="brand">CRIPTO MACHINE</div>
+          <div class="tagline">Tu granja de mineros, en el móvil.</div>
+          <div class="farm-preview">
+            <article class="mcm-card mcm-card--andromeda">
+              <div class="mcm-card__hero">
+                <img class="mcm-card__fondo" src="assets/box-fondos/andromeda.png" alt="" decoding="async" />
+                <div class="mcm-card__glow-floor" aria-hidden="true"></div>
+                <div class="mcm-card__pedestal" aria-hidden="true"></div>
+                <div class="mcm-sprite-slot mcm-float">
+                  <img class="mcm-card__sprite" src="assets/machines/andromeda/v0.png" alt="ANDROMEDA V0" width="1408" height="768" decoding="async" fetchpriority="high" />
+                </div>
+              </div>
+              <div class="mcm-card__body">
+                <span class="mcm-card__badge">MINING</span>
+                <div class="mcm-card__name">ANDROMEDA V0</div>
+              </div>
+            </article>
+            <article class="mcm-card mcm-card--nebula">
+              <div class="mcm-card__hero">
+                <img class="mcm-card__fondo" src="assets/box-fondos/nebula.png" alt="" decoding="async" />
+                <div class="mcm-card__glow-floor" aria-hidden="true"></div>
+                <div class="mcm-card__pedestal" aria-hidden="true"></div>
+                <div class="mcm-sprite-slot mcm-float" style="animation-delay: 0.5s;">
+                  <img class="mcm-card__sprite" src="assets/machines/nebula/v1.png" alt="NEBULA V1" width="1195" height="896" decoding="async" />
+                </div>
+              </div>
+              <div class="mcm-card__body">
+                <span class="mcm-card__badge">MINING</span>
+                <div class="mcm-card__name">NEBULA V1</div>
+              </div>
+            </article>
+            <article class="mcm-card mcm-card--titangrid">
+              <div class="mcm-card__hero">
+                <img class="mcm-card__fondo" src="assets/box-fondos/titangrid.png" alt="" decoding="async" />
+                <div class="mcm-card__glow-floor" aria-hidden="true"></div>
+                <div class="mcm-card__pedestal" aria-hidden="true"></div>
+                <div class="mcm-sprite-slot mcm-float" style="animation-delay: 1s;">
+                  <img class="mcm-card__sprite" src="assets/machines/titan-grid/v1.png" alt="TITAN-GRID V1" width="1195" height="896" decoding="async" />
+                </div>
+              </div>
+              <div class="mcm-card__body">
+                <span class="mcm-card__badge">MINING</span>
+                <div class="mcm-card__name">TITAN-GRID V1</div>
+              </div>
+            </article>
+            <article class="mcm-card mcm-card--genesis">
+              <div class="mcm-card__hero">
+                <img class="mcm-card__fondo" src="assets/box-fondos/genesisprime.png" alt="" decoding="async" />
+                <div class="mcm-card__glow-floor" aria-hidden="true"></div>
+                <div class="mcm-card__pedestal" aria-hidden="true"></div>
+                <div class="mcm-sprite-slot mcm-float" style="animation-delay: 1.5s;">
+                  <img class="mcm-card__sprite" src="assets/machines/genesis-prime/v5.png" alt="GENESIS-PRIME V5" width="1195" height="896" decoding="async" />
+                </div>
+              </div>
+              <div class="mcm-card__body">
+                <span class="mcm-card__badge">MINING</span>
+                <div class="mcm-card__name">GENESIS-PRIME V5</div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="scene" id="s2">
+        <div class="earn-panel">
+          <div class="big-vo">Compra máquinas y gana MCM cada día.</div>
+          <div class="earn-row">
+            <article class="mcm-card mcm-card--andromeda mcm-card--hero">
+              <div class="mcm-card__hero">
+                <img class="mcm-card__fondo" src="assets/box-fondos/andromeda.png" alt="" decoding="async" />
+                <div class="mcm-card__glow-floor" aria-hidden="true"></div>
+                <div class="mcm-card__pedestal" aria-hidden="true"></div>
+                <div class="mcm-sprite-slot mcm-float">
+                  <img class="mcm-card__sprite" src="assets/machines/andromeda/v0.png" alt="ANDROMEDA V0" width="1408" height="768" decoding="async" />
+                </div>
+              </div>
+              <div class="mcm-card__body">
+                <span class="mcm-card__badge">MINING</span>
+                <div class="mcm-card__name">ANDROMEDA V0 · GEN 1</div>
+              </div>
+            </article>
+            <div>
+              <div class="mcm-counter" id="counter">+0.00</div>
+              <div class="mcm-label">MCM / DÍA</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scene" id="s3">
+        <div class="bot-scene">
+          <div class="evolve-wrap mcm-card mcm-card--andromeda">
+            <div class="mcm-card__hero">
+              <img class="mcm-card__fondo" src="assets/box-fondos/andromeda.png" alt="" decoding="async" />
+              <div class="mcm-card__glow-floor" aria-hidden="true"></div>
+              <div class="mcm-card__pedestal" aria-hidden="true"></div>
+              <div class="mcm-sprite-slot">
+                <img class="evolve-sprite evolve-sprite--from" src="assets/machines/andromeda/v0.png" alt="V0" width="1408" height="768" decoding="async" />
+                <img class="evolve-sprite evolve-sprite--to" src="assets/machines/andromeda/v3.png" alt="V3" width="1408" height="768" decoding="async" />
+              </div>
+            </div>
+            <div class="mcm-card__body">
+              <span class="mcm-card__badge">EVOLUCIÓN</span>
+              <div class="mcm-card__name">V0 → V3 · +5% PROD.</div>
+            </div>
+          </div>
+          <div class="evolve-arrow">→</div>
+          <div class="meta-bot-wrap">
+            <img class="meta-bot-img" src="assets/meta-bot.png" alt="Meta Bot" />
+            <div class="bot-label">META BOT</div>
+          </div>
+        </div>
+        <div class="big-vo" style="margin-top: 40px; font-size: 36px;">
+          Evoluciona… o deja que el Meta Bot minere por ti.
+        </div>
+      </div>
+
+      <div class="scene" id="s4">
+        <div class="cta-scene">
+          <img class="logo-img" src="assets/mcm-icon.png" alt="" style="width:100px;height:100px;margin-bottom:24px;" />
+          <div class="cta-title">REGÍSTRATE GRATIS</div>
+          <div class="cta-brand">CRIPTO MACHINE</div>
+          <div class="cta-url">criptomachine.com</div>
+        </div>
+        <div class="cta-disclaimer">Simulador de juego · No es asesoramiento financiero</div>
+      </div>
+
+      <div class="vo-bar" id="voBar">Tu granja de mineros, en el móvil.</div>
+      <div class="progress-bar" id="progress"></div>
+    </div>
+  </div>
+
+  <audio id="bgm" src="assets/fondo.weba" loop preload="auto"></audio>
+
+  <div class="controls">
+    <button id="playBtn">▶ Reproducir 15s</button>
+    <button id="loopBtn">🔁 Bucle</button>
+    <button id="portraitBtn" class="active">📱 9:16 Reels</button>
+    <button id="landscapeBtn">🖥 16:9 YouTube</button>
+    <button id="muteBtn" class="mute-btn on">🔊 Música</button>
+    <span class="hint">Graba con Win+G u OBS · Abre con ?v=1 (vertical) o ?h=1 (horizontal)</span>
+  </div>
+
+  <script>
+    const DURATION = 15;
+    const SCENES = [
+      { id: 's1', start: 0,  end: 3,  vo: 'Tu granja de mineros, en el móvil.' },
+      { id: 's2', start: 3,  end: 7,  vo: 'Compra máquinas y gana MCM cada día.' },
+      { id: 's3', start: 7,  end: 11, vo: 'Evoluciona… o deja que el Meta Bot minere por ti.' },
+      { id: 's4', start: 11, end: 15, vo: 'Cripto Machine — empieza ahora.' },
+    ];
+
+    const stage = document.getElementById('stage');
+    const viewport = document.getElementById('viewport');
+    const timerEl = document.getElementById('timer');
+    const progressEl = document.getElementById('progress');
+    const voBar = document.getElementById('voBar');
+    const counterEl = document.getElementById('counter');
+    const formatBadge = document.getElementById('formatBadge');
+    const bgm = document.getElementById('bgm');
+    bgm.volume = 0.35;
+
+    let raf = null;
+    let startTime = null;
+    let looping = false;
+    let isPortrait = true;
+    let musicOn = true;
+
+    function setFormat(portrait) {
+      isPortrait = portrait;
+      stage.classList.toggle('stage--portrait', portrait);
+      stage.classList.toggle('stage--landscape', !portrait);
+      formatBadge.textContent = portrait ? '9:16 · REELS' : '16:9 · YOUTUBE';
+      document.getElementById('portraitBtn').classList.toggle('active', portrait);
+      document.getElementById('landscapeBtn').classList.toggle('active', !portrait);
+      fitStage();
+    }
+
+    function fitStage() {
+      const w = isPortrait ? 1080 : 1920;
+      const h = isPortrait ? 1920 : 1080;
+      const scale = Math.min(
+        (window.innerWidth - 32) / w,
+        (window.innerHeight - 120) / h,
+        1
+      );
+      stage.style.transform = `scale(${scale})`;
+    }
+
+    function showScene(t) {
+      SCENES.forEach(({ id, start, end, vo }) => {
+        document.getElementById(id).classList.toggle('active', t >= start && t < end);
+        if (t >= start && t < end) voBar.textContent = vo;
+      });
+    }
+
+    function animateCounter(t) {
+      if (t >= 3 && t < 7) {
+        counterEl.textContent = '+' + ((t - 3) / 4 * 12.47).toFixed(2);
+      }
+    }
+
+    async function playBgm() {
+      if (!musicOn) return;
+      try {
+        bgm.currentTime = 0;
+        await bgm.play();
+      } catch {
+        /* autoplay blocked until user clicks play */
+      }
+    }
+
+    function tick(now) {
+      if (!startTime) startTime = now;
+      const elapsed = ((now - startTime) / 1000) % (looping ? DURATION : DURATION + 0.001);
+      const t = Math.min(elapsed, DURATION);
+
+      timerEl.textContent = t.toFixed(1) + 's';
+      progressEl.style.width = (t / DURATION * 100) + '%';
+      showScene(t);
+      animateCounter(t);
+
+      if (!looping && t >= DURATION) {
+        cancelAnimationFrame(raf);
+        raf = null;
+        return;
+      }
+      raf = requestAnimationFrame(tick);
+    }
+
+    function play() {
+      if (raf) cancelAnimationFrame(raf);
+      startTime = null;
+      looping = false;
+      void playBgm();
+      raf = requestAnimationFrame(tick);
+    }
+
+    function loop() {
+      if (raf) cancelAnimationFrame(raf);
+      startTime = null;
+      looping = true;
+      void playBgm();
+      raf = requestAnimationFrame(tick);
+    }
+
+    document.getElementById('playBtn').addEventListener('click', play);
+    document.getElementById('loopBtn').addEventListener('click', loop);
+    document.getElementById('portraitBtn').addEventListener('click', () => setFormat(true));
+    document.getElementById('landscapeBtn').addEventListener('click', () => setFormat(false));
+    document.getElementById('muteBtn').addEventListener('click', () => {
+      musicOn = !musicOn;
+      const btn = document.getElementById('muteBtn');
+      btn.classList.toggle('on', musicOn);
+      btn.textContent = musicOn ? '🔊 Música' : '🔇 Música';
+      if (musicOn) void playBgm();
+      else bgm.pause();
+    });
+
+    window.addEventListener('resize', fitStage);
+
+    const params = new URLSearchParams(location.search);
+    if (params.get('h') === '1') setFormat(false);
+    else setFormat(true);
+
+    window.addEventListener('load', () => {
+      fitStage();
+      setTimeout(play, 600);
+    });
+  </script>
+</body>
+</html>
