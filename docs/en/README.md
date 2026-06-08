@@ -1,6 +1,9 @@
 # Cripto Machine Official Manual
 
-<figure><img src="https://criptomachine.com/docs/gitbook/logo.png" alt="Cripto Machine"><figcaption><strong>Cripto Machine</strong> · MCM Protocol · Est. 2024</figcaption></figure>
+![Cripto Machine](https://criptomachine.com/docs/gitbook/logo.png)
+
+
+**Cripto Machine** · MCM Protocol · Est. 2024
 
 **Manual version:** 1.1  
 **Game:** [Cripto Machine](https://criptomachine.com)  
@@ -16,7 +19,12 @@
 
 **Cripto Machine** is a cloud ASIC mining farm strategy game. Buy machines, pay energy, repair equipment, evolve tiers, trade on the marketplace, and manage a real economy based on **MCM** (Meta Crypto Machine).
 
-<figure><img src="https://criptomachine.com/docs/gitbook/machines/spark/entry.png" alt="Spark V1"><img src="https://criptomachine.com/docs/gitbook/machines/genesis-prime/max.png" alt="Genesis-Prime V5"><figcaption>From **SPARK** (entry) to **GENESIS-PRIME** (elite) — six ASIC hardware generations.</figcaption></figure>
+![Spark V1](https://criptomachine.com/docs/gitbook/machines/spark/entry.png)
+
+![Genesis-Prime V5](https://criptomachine.com/docs/gitbook/machines/genesis-prime/max.png)
+
+
+From **SPARK** (entry) to **GENESIS-PRIME** (elite) — six ASIC hardware generations.
 
 All operations affecting balance, farm, or marketplace are **validated on the server** via Firebase Cloud Functions.
 
@@ -24,7 +32,7 @@ All operations affecting balance, farm, or marketplace are **validated on the se
 
 ## Explore the manual
 
-| | Section | Start here |
+| Icono | Section | Start here |
 |---|---------|------------|
 | 🚀 | **Getting started** | [Account & install](primeros-pasos/cuenta-e-instalacion.md) |
 | 🏭 | **Farm** | [Daily management](granja/gestion-de-la-granja.md) |
@@ -48,14 +56,12 @@ All operations affecting balance, farm, or marketplace are **validated on the se
 
 ## The six series
 
-<p align="center">
-<img src="https://criptomachine.com/docs/gitbook/series/icons/spark.png" width="72" alt="SPARK">
-<img src="https://criptomachine.com/docs/gitbook/series/icons/andromeda.png" width="72" alt="ANDROMEDA">
-<img src="https://criptomachine.com/docs/gitbook/series/icons/nebula.png" width="72" alt="NEBULA">
-<img src="https://criptomachine.com/docs/gitbook/series/icons/titangrid.png" width="72" alt="TITAN-GRID">
-<img src="https://criptomachine.com/docs/gitbook/series/icons/voidrunner.png" width="72" alt="VOID-RUNNER">
-<img src="https://criptomachine.com/docs/gitbook/series/icons/genesisprime.png" width="72" alt="GENESIS-PRIME">
-</p>
+![SPARK](https://criptomachine.com/docs/gitbook/series/icons/spark.png)
+![ANDROMEDA](https://criptomachine.com/docs/gitbook/series/icons/andromeda.png)
+![NEBULA](https://criptomachine.com/docs/gitbook/series/icons/nebula.png)
+![TITAN-GRID](https://criptomachine.com/docs/gitbook/series/icons/titangrid.png)
+![VOID-RUNNER](https://criptomachine.com/docs/gitbook/series/icons/voidrunner.png)
+![GENESIS-PRIME](https://criptomachine.com/docs/gitbook/series/icons/genesisprime.png)
 
 | Gen | Series | Role |
 |-----|--------|------|
@@ -95,7 +101,7 @@ Full detail: [Series catalog](maquinas/catalogo-de-series.md)
 
 ---
 
-**Other language:** [Español (Spanish)](../README.md)
+**Other language:** [Manual en español](https://criptomachine.gitbook.io/criptomachine-docs/)
 
 {% hint style="warning" %}
 Some mechanics (production natural disasters, server-side fragment consumption on fusion) may still be rolling out. Each chapter flags status when relevant.

@@ -1,6 +1,9 @@
 # Gestión de la granja
 
-<figure><img src="https://criptomachine.com/docs/gitbook/ui/tab-farm.png" alt="Pestaña Granja"><figcaption>La **Granja** con ASIC activas, slots libres y barra de acciones (reclamar / energía).</figcaption></figure>
+![Pestaña Granja](https://criptomachine.com/docs/gitbook/ui/tab-farm.png)
+
+
+La **Granja** con ASIC activas, slots libres y barra de acciones (reclamar / energía).
 
 La **granja** es el centro operativo de Cripto Machine. Aquí vives el ciclo diario de minería.
 

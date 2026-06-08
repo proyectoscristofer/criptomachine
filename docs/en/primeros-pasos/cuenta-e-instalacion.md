@@ -1,6 +1,9 @@
 # Account, registration, and installation
 
-<figure><img src="https://criptomachine.com/docs/gitbook/app-icon.png" alt="Cripto Machine PWA" width="140"><figcaption>Install **Cripto Machine** on mobile as a native-style PWA.</figcaption></figure>
+![Cripto Machine PWA](https://criptomachine.com/docs/gitbook/app-icon.png)
+
+
+Install **Cripto Machine** on mobile as a native-style PWA.
 
 ## Create an account
 
@@ -62,11 +65,11 @@ After registering, the game guides you through areas:
 
 | Area | Screenshot |
 |------|------------|
-| Bank | <img src="https://criptomachine.com/docs/gitbook/ui/tab-bank.png" alt="Bank tab" width="480"> |
-| Shop | <img src="https://criptomachine.com/docs/gitbook/ui/tab-shop.png" alt="Shop tab" width="480"> |
-| Farm | <img src="https://criptomachine.com/docs/gitbook/ui/tab-farm.png" alt="Farm tab" width="480"> |
-| Fusion | <img src="https://criptomachine.com/docs/gitbook/ui/tab-fusion.png" alt="Fusion tab" width="480"> |
-| Marketplace | <img src="https://criptomachine.com/docs/gitbook/ui/tab-marketplace.png" alt="Marketplace tab" width="480"> |
+| Bank | ![Bank tab](https://criptomachine.com/docs/gitbook/ui/tab-bank.png) |
+| Shop | ![Shop tab](https://criptomachine.com/docs/gitbook/ui/tab-shop.png) |
+| Farm | ![Farm tab](https://criptomachine.com/docs/gitbook/ui/tab-farm.png) |
+| Fusion | ![Fusion tab](https://criptomachine.com/docs/gitbook/ui/tab-fusion.png) |
+| Marketplace | ![Marketplace tab](https://criptomachine.com/docs/gitbook/ui/tab-marketplace.png) |
 
 {% hint style="success" %}
 **Tip:** start in **Shop** with a **Spark-V1** (18 MCM), then **Farm** → **Pay energy** → **Claim**.

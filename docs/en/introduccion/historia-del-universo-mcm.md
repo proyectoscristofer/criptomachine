@@ -1,6 +1,9 @@
 # History of the MCM universe
 
-<figure><img src="https://criptomachine.com/docs/gitbook/logo.png" alt="MCM Ultima" width="160"><figcaption>*«MCM Ultima: Logo Perfor. (Est. 2024)»* — official protocol seal.</figcaption></figure>
+![MCM Ultima](https://criptomachine.com/docs/gitbook/logo.png)
+
+
+*«MCM Ultima: Logo Perfor. (Est. 2024)»* — official protocol seal.
 
 ## The MCM protocol
 

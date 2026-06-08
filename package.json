@@ -13,6 +13,7 @@
     "optimize:metabot": "node scripts/optimize-meta-bot.mjs",
     "optimize:assets": "node scripts/optimize-visual-assets.mjs && npm run pwa:icons",
     "docs:capture-ui": "node scripts/capture-gitbook-ui.mjs",
+    "docs:normalize": "node scripts/normalize-gitbook-markdown.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },

@@ -1,6 +1,8 @@
 # Manual oficial de Cripto Machine
 
-<figure><img src="https://criptomachine.com/docs/gitbook/logo.png" alt="Cripto Machine"><figcaption><strong>Cripto Machine</strong> · Protocolo MCM · Est. 2024</figcaption></figure>
+![Cripto Machine](https://criptomachine.com/docs/gitbook/logo.png)
+
+**Cripto Machine** · Protocolo MCM · Est. 2024
 
 **Versión del manual:** 1.1  
 **Juego:** [Cripto Machine](https://criptomachine.com)  
@@ -16,7 +18,11 @@
 
 **Cripto Machine** es un juego de estrategia y gestión de granjas mineras ASIC en la nube. Compras máquinas, pagas energía, reparas equipos, evolucionas tiers, operas en el marketplace y gestionas una economía real basada en **MCM** (Meta Crypto Machine).
 
-<figure><img src="https://criptomachine.com/docs/gitbook/machines/spark/entry.png" alt="Spark V1"><img src="https://criptomachine.com/docs/gitbook/machines/genesis-prime/max.png" alt="Genesis-Prime V5"><figcaption>De **SPARK** (entrada) a **GENESIS-PRIME** (élite) — seis generaciones de hardware ASIC.</figcaption></figure>
+![Spark V1](https://criptomachine.com/docs/gitbook/machines/spark/entry.png)
+
+![Genesis-Prime V5](https://criptomachine.com/docs/gitbook/machines/genesis-prime/max.png)
+
+De **SPARK** (entrada) a **GENESIS-PRIME** (élite) — seis generaciones de hardware ASIC.
 
 Todas las operaciones que afectan al balance, a la granja o al marketplace se validan en **servidor** mediante Cloud Functions de Firebase. El cliente muestra el estado; no puede alterar la economía directamente.
 
@@ -24,8 +30,8 @@ Todas las operaciones que afectan al balance, a la granja o al marketplace se va
 
 ## Explora el manual
 
-| | Sección | Empieza aquí |
-|---|---------|--------------|
+| Icono | Sección | Empieza aquí |
+|-------|---------|--------------|
 | 🚀 | **Primeros pasos** | [Cuenta e instalación](primeros-pasos/cuenta-e-instalacion.md) |
 | 🏭 | **La granja** | [Gestión diaria](granja/gestion-de-la-granja.md) |
 | ⚡ | **Máquinas** | [Catálogo de series](maquinas/catalogo-de-series.md) |
@@ -48,14 +54,7 @@ Todas las operaciones que afectan al balance, a la granja o al marketplace se va
 
 ## Las seis series
 
-<p align="center">
-<img src="https://criptomachine.com/docs/gitbook/series/icons/spark.png" width="72" alt="SPARK">
-<img src="https://criptomachine.com/docs/gitbook/series/icons/andromeda.png" width="72" alt="ANDROMEDA">
-<img src="https://criptomachine.com/docs/gitbook/series/icons/nebula.png" width="72" alt="NEBULA">
-<img src="https://criptomachine.com/docs/gitbook/series/icons/titangrid.png" width="72" alt="TITAN-GRID">
-<img src="https://criptomachine.com/docs/gitbook/series/icons/voidrunner.png" width="72" alt="VOID-RUNNER">
-<img src="https://criptomachine.com/docs/gitbook/series/icons/genesisprime.png" width="72" alt="GENESIS-PRIME">
-</p>
+![SPARK](https://criptomachine.com/docs/gitbook/series/icons/spark.png) ![ANDROMEDA](https://criptomachine.com/docs/gitbook/series/icons/andromeda.png) ![NEBULA](https://criptomachine.com/docs/gitbook/series/icons/nebula.png) ![TITAN-GRID](https://criptomachine.com/docs/gitbook/series/icons/titangrid.png) ![VOID-RUNNER](https://criptomachine.com/docs/gitbook/series/icons/voidrunner.png) ![GENESIS-PRIME](https://criptomachine.com/docs/gitbook/series/icons/genesisprime.png)
 
 | Gen | Serie | Rol |
 |-----|-------|-----|
@@ -95,7 +94,7 @@ Detalle completo: [Catálogo de series](maquinas/catalogo-de-series.md)
 
 ---
 
-**English manual:** [docs/en/](../en/README.md) · [LANGUAGES.md](../LANGUAGES.md)
+**English manual:** [Cripto Machine Manual (EN)](https://criptomachine.gitbook.io/criptomachine-docs/cripto-machine-manual-en) · [LANGUAGES.md](LANGUAGES.md)
 
 {% hint style="warning" %}
 Algunas mecánicas (desastres en producción, consumo de fragmentos en fusión servidor) pueden estar en despliegue. Cada capítulo indica el estado cuando aplica.

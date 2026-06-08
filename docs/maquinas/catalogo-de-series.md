@@ -1,17 +1,18 @@
 # Catálogo de series y generaciones
 
-<p align="center">
-<img src="https://criptomachine.com/docs/gitbook/series/icons/spark.png" width="72" alt="SPARK">
-<img src="https://criptomachine.com/docs/gitbook/series/icons/andromeda.png" width="72" alt="ANDROMEDA">
-<img src="https://criptomachine.com/docs/gitbook/series/icons/nebula.png" width="72" alt="NEBULA">
-<img src="https://criptomachine.com/docs/gitbook/series/icons/titangrid.png" width="72" alt="TITAN-GRID">
-<img src="https://criptomachine.com/docs/gitbook/series/icons/voidrunner.png" width="72" alt="VOID-RUNNER">
-<img src="https://criptomachine.com/docs/gitbook/series/icons/genesisprime.png" width="72" alt="GENESIS-PRIME">
-</p>
+![SPARK](https://criptomachine.com/docs/gitbook/series/icons/spark.png)
+![ANDROMEDA](https://criptomachine.com/docs/gitbook/series/icons/andromeda.png)
+![NEBULA](https://criptomachine.com/docs/gitbook/series/icons/nebula.png)
+![TITAN-GRID](https://criptomachine.com/docs/gitbook/series/icons/titangrid.png)
+![VOID-RUNNER](https://criptomachine.com/docs/gitbook/series/icons/voidrunner.png)
+![GENESIS-PRIME](https://criptomachine.com/docs/gitbook/series/icons/genesisprime.png)
 
 Cripto Machine tiene **6 series** (Generaciones 0–5). Cada serie tiene tiers evolutivos; fusionas **2 unidades iguales** para subir tier.
 
-<figure><img src="https://criptomachine.com/docs/gitbook/ui/tab-shop.png" alt="Tienda in-game" width="640"><figcaption>**Tienda** — compra de máquinas por serie y acceso a cajas sorpresa.</figcaption></figure>
+![Tienda in-game](https://criptomachine.com/docs/gitbook/ui/tab-shop.png)
+
+
+**Tienda** — compra de máquinas por serie y acceso a cajas sorpresa.
 
 {% hint style="info" %}
 **Fusión:** 2× mismo tier + **10 fragmentos** del paso correcto → tier superior con **+5 %** de producción vs. suma del tier anterior.
@@ -30,7 +31,12 @@ Cripto Machine tiene **6 series** (Generaciones 0–5). Cada serie tiene tiers e
 
 ## SPARK (Gen 0)
 
-<figure><img src="https://criptomachine.com/docs/gitbook/machines/spark/entry.png" alt="Spark V1" width="200"><img src="https://criptomachine.com/docs/gitbook/machines/spark/max.png" alt="Spark V5" width="200"><figcaption>SPARK · FLARE (V1) → NOVA (V5)</figcaption></figure>
+![Spark V1](https://criptomachine.com/docs/gitbook/machines/spark/entry.png)
+
+![Spark V5](https://criptomachine.com/docs/gitbook/machines/spark/max.png)
+
+
+SPARK · FLARE (V1) → NOVA (V5)
 
 Serie de entrada económica.
 
@@ -44,7 +50,12 @@ Serie de entrada económica.
 
 ## ANDROMEDA (Gen 1)
 
-<figure><img src="https://criptomachine.com/docs/gitbook/machines/andromeda/entry.png" alt="Andromeda V0" width="200"><img src="https://criptomachine.com/docs/gitbook/machines/andromeda/max.png" alt="Andromeda V5" width="200"><figcaption>ANDROMEDA · V0 base → V5 máximo</figcaption></figure>
+![Andromeda V0](https://criptomachine.com/docs/gitbook/machines/andromeda/entry.png)
+
+![Andromeda V5](https://criptomachine.com/docs/gitbook/machines/andromeda/max.png)
+
+
+ANDROMEDA · V0 base → V5 máximo
 
 Única serie con **V0** (unidad base antes de V1).
 
@@ -56,7 +67,12 @@ Serie de entrada económica.
 
 ## NEBULA (Gen 2)
 
-<figure><img src="https://criptomachine.com/docs/gitbook/machines/nebula/entry.png" alt="Nebula V1" width="200"><img src="https://criptomachine.com/docs/gitbook/machines/nebula/max.png" alt="Nebula V5" width="200"><figcaption>NEBULA · AURORA → SUPERNOVA</figcaption></figure>
+![Nebula V1](https://criptomachine.com/docs/gitbook/machines/nebula/entry.png)
+
+![Nebula V5](https://criptomachine.com/docs/gitbook/machines/nebula/max.png)
+
+
+NEBULA · AURORA → SUPERNOVA
 
 | Tier | Codename | Subtítulo |
 |------|----------|-----------|
@@ -69,7 +85,12 @@ Serie de entrada económica.
 
 ## TITAN-GRID (Gen 3)
 
-<figure><img src="https://criptomachine.com/docs/gitbook/machines/titan-grid/entry.png" alt="Titan-Grid V1" width="200"><img src="https://criptomachine.com/docs/gitbook/machines/titan-grid/max.png" width="200"><figcaption>TITAN-GRID · NODE → OVERLORD</figcaption></figure>
+![Titan-Grid V1](https://criptomachine.com/docs/gitbook/machines/titan-grid/entry.png)
+
+![](https://criptomachine.com/docs/gitbook/machines/titan-grid/max.png)
+
+
+TITAN-GRID · NODE → OVERLORD
 
 Infraestructura industrial. Energía base serie: **3** (escalada).
 
@@ -83,7 +104,12 @@ Infraestructura industrial. Energía base serie: **3** (escalada).
 
 ## VOID-RUNNER (Gen 4)
 
-<figure><img src="https://criptomachine.com/docs/gitbook/machines/void-runner/entry.png" alt="Void-Runner V1" width="200"><img src="https://criptomachine.com/docs/gitbook/machines/void-runner/max.png" width="200"><figcaption>VOID-RUNNER · SHADE → ABYSS</figcaption></figure>
+![Void-Runner V1](https://criptomachine.com/docs/gitbook/machines/void-runner/entry.png)
+
+![](https://criptomachine.com/docs/gitbook/machines/void-runner/max.png)
+
+
+VOID-RUNNER · SHADE → ABYSS
 
 Operadores de condiciones extremas. Energía base: **3**.
 
@@ -97,7 +123,12 @@ Operadores de condiciones extremas. Energía base: **3**.
 
 ## GENESIS-PRIME (Gen 5)
 
-<figure><img src="https://criptomachine.com/docs/gitbook/machines/genesis-prime/entry.png" alt="Genesis-Prime V1" width="200"><img src="https://criptomachine.com/docs/gitbook/machines/genesis-prime/max.png" width="200"><figcaption>GENESIS-PRIME · SPARK primordial → OMEGA</figcaption></figure>
+![Genesis-Prime V1](https://criptomachine.com/docs/gitbook/machines/genesis-prime/entry.png)
+
+![](https://criptomachine.com/docs/gitbook/machines/genesis-prime/max.png)
+
+
+GENESIS-PRIME · SPARK primordial → OMEGA
 
 Élite del protocolo. Energía base: **5**.
 

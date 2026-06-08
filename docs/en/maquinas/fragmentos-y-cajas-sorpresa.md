@@ -1,17 +1,18 @@
 # Fragments and surprise boxes
 
-<figure><img src="https://criptomachine.com/docs/gitbook/box/spark-box.png" alt="SPARK box" width="320"><figcaption>**SPARK surprise box** — 3 random fragments per open.</figcaption></figure>
+![SPARK box](https://criptomachine.com/docs/gitbook/box/spark-box.png)
+
+
+**SPARK surprise box** — 3 random fragments per open.
 
 ## Evolution fragments
 
-<p align="center">
-<img src="https://criptomachine.com/docs/gitbook/fragments/spark.png" width="64" alt="Spark fragment">
-<img src="https://criptomachine.com/docs/gitbook/fragments/andromeda.png" width="64" alt="Andromeda fragment">
-<img src="https://criptomachine.com/docs/gitbook/fragments/nebula.png" width="64" alt="Nebula fragment">
-<img src="https://criptomachine.com/docs/gitbook/fragments/titangrid.png" width="64" alt="Titan-Grid fragment">
-<img src="https://criptomachine.com/docs/gitbook/fragments/voidrunner.png" width="64" alt="Void-Runner fragment">
-<img src="https://criptomachine.com/docs/gitbook/fragments/genesisprime.png" width="64" alt="Genesis-Prime fragment">
-</p>
+![Spark fragment](https://criptomachine.com/docs/gitbook/fragments/spark.png)
+![Andromeda fragment](https://criptomachine.com/docs/gitbook/fragments/andromeda.png)
+![Nebula fragment](https://criptomachine.com/docs/gitbook/fragments/nebula.png)
+![Titan-Grid fragment](https://criptomachine.com/docs/gitbook/fragments/titangrid.png)
+![Void-Runner fragment](https://criptomachine.com/docs/gitbook/fragments/voidrunner.png)
+![Genesis-Prime fragment](https://criptomachine.com/docs/gitbook/fragments/genesisprime.png)
 
 Each series has **5 types** of fragment (steps 1–5):
 

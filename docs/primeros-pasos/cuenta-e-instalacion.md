@@ -1,6 +1,9 @@
 # Cuenta, registro e instalación
 
-<figure><img src="https://criptomachine.com/docs/gitbook/app-icon.png" alt="Cripto Machine PWA" width="140"><figcaption>Instala **Cripto Machine** en tu móvil como app nativa (PWA).</figcaption></figure>
+![Cripto Machine PWA](https://criptomachine.com/docs/gitbook/app-icon.png)
+
+
+Instala **Cripto Machine** en tu móvil como app nativa (PWA).
 
 ## Crear cuenta
 
@@ -66,11 +69,11 @@ Tras registrarte, el juego guía por áreas:
 
 | Área | Captura |
 |------|---------|
-| Banco | <img src="https://criptomachine.com/docs/gitbook/ui/tab-bank.png" alt="Pestaña Banco" width="480"> |
-| Tienda | <img src="https://criptomachine.com/docs/gitbook/ui/tab-shop.png" alt="Pestaña Tienda" width="480"> |
-| Granja | <img src="https://criptomachine.com/docs/gitbook/ui/tab-farm.png" alt="Pestaña Granja" width="480"> |
-| Fusión | <img src="https://criptomachine.com/docs/gitbook/ui/tab-fusion.png" alt="Pestaña Fusión" width="480"> |
-| Marketplace | <img src="https://criptomachine.com/docs/gitbook/ui/tab-marketplace.png" alt="Pestaña Marketplace" width="480"> |
+| Banco | ![Pestaña Banco](https://criptomachine.com/docs/gitbook/ui/tab-bank.png) |
+| Tienda | ![Pestaña Tienda](https://criptomachine.com/docs/gitbook/ui/tab-shop.png) |
+| Granja | ![Pestaña Granja](https://criptomachine.com/docs/gitbook/ui/tab-farm.png) |
+| Fusión | ![Pestaña Fusión](https://criptomachine.com/docs/gitbook/ui/tab-fusion.png) |
+| Marketplace | ![Pestaña Marketplace](https://criptomachine.com/docs/gitbook/ui/tab-marketplace.png) |
 
 {% hint style="success" %}
 **Tip:** empieza en **Tienda** comprando una **Spark-V1** (18 MCM), luego ve a **Granja** → **Pagar energía** → **Reclamar**.

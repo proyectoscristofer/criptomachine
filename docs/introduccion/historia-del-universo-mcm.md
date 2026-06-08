@@ -1,6 +1,9 @@
 # Historia del universo MCM
 
-<figure><img src="https://criptomachine.com/docs/gitbook/logo.png" alt="MCM Ultima" width="160"><figcaption>*«MCM Ultima: Logo Perfor. (Est. 2024)»* — sello oficial del protocolo.</figcaption></figure>
+![MCM Ultima](https://criptomachine.com/docs/gitbook/logo.png)
+
+
+*«MCM Ultima: Logo Perfor. (Est. 2024)»* — sello oficial del protocolo.
 
 ## El protocolo MCM
 
@@ -14,27 +17,23 @@ Cada generación de hardware responde a una era de la minería MCM:
 
 | Gen | Serie | Icono | Rol en la historia |
 |-----|-------|-------|---------------------|
-| 0 | **SPARK** | <img src="https://criptomachine.com/docs/gitbook/series/icons/spark.png" width="40" alt="SPARK"> | La chispa inicial. Mineros de entrada que demostraron que cualquiera puede encender su primera ASIC. |
-| 1 | **ANDROMEDA** | <img src="https://criptomachine.com/docs/gitbook/series/icons/andromeda.png" width="40" alt="ANDROMEDA"> | La red base. Unidades modulares que conectaron las primeras granjas en constelación. |
-| 2 | **NEBULA** | <img src="https://criptomachine.com/docs/gitbook/series/icons/nebula.png" width="40" alt="NEBULA"> | Expansión cósmica. Núcleos estelares AURORA → SUPERNOVA. |
-| 3 | **TITAN-GRID** | <img src="https://criptomachine.com/docs/gitbook/series/icons/titangrid.png" width="40" alt="TITAN-GRID"> | Infraestructura industrial. Nodos continentales NODE → OVERLORD. |
-| 4 | **VOID-RUNNER** | <img src="https://criptomachine.com/docs/gitbook/series/icons/voidrunner.png" width="40" alt="VOID-RUNNER"> | Operadores del vacío. SHADE → ABYSS en condiciones extremas. |
-| 5 | **GENESIS-PRIME** | <img src="https://criptomachine.com/docs/gitbook/series/icons/genesisprime.png" width="40" alt="GENESIS-PRIME"> | Origen y fin. SPARK primordial → **OMEGA**, tier máximo. |
+| 0 | **SPARK** | ![SPARK](https://criptomachine.com/docs/gitbook/series/icons/spark.png) | La chispa inicial. Mineros de entrada que demostraron que cualquiera puede encender su primera ASIC. |
+| 1 | **ANDROMEDA** | ![ANDROMEDA](https://criptomachine.com/docs/gitbook/series/icons/andromeda.png) | La red base. Unidades modulares que conectaron las primeras granjas en constelación. |
+| 2 | **NEBULA** | ![NEBULA](https://criptomachine.com/docs/gitbook/series/icons/nebula.png) | Expansión cósmica. Núcleos estelares AURORA → SUPERNOVA. |
+| 3 | **TITAN-GRID** | ![TITAN-GRID](https://criptomachine.com/docs/gitbook/series/icons/titangrid.png) | Infraestructura industrial. Nodos continentales NODE → OVERLORD. |
+| 4 | **VOID-RUNNER** | ![VOID-RUNNER](https://criptomachine.com/docs/gitbook/series/icons/voidrunner.png) | Operadores del vacío. SHADE → ABYSS en condiciones extremas. |
+| 5 | **GENESIS-PRIME** | ![GENESIS-PRIME](https://criptomachine.com/docs/gitbook/series/icons/genesisprime.png) | Origen y fin. SPARK primordial → **OMEGA**, tier máximo. |
 
 ### Evolución visual
 
-<table>
-<tr>
-<td align="center"><img src="https://criptomachine.com/docs/gitbook/machines/spark/entry.png" width="140"><br><strong>SPARK</strong><br>Gen 0</td>
-<td align="center"><img src="https://criptomachine.com/docs/gitbook/machines/andromeda/entry.png" width="140"><br><strong>ANDROMEDA</strong><br>Gen 1</td>
-<td align="center"><img src="https://criptomachine.com/docs/gitbook/machines/nebula/entry.png" width="140"><br><strong>NEBULA</strong><br>Gen 2</td>
-</tr>
-<tr>
-<td align="center"><img src="https://criptomachine.com/docs/gitbook/machines/titan-grid/entry.png" width="140"><br><strong>TITAN-GRID</strong><br>Gen 3</td>
-<td align="center"><img src="https://criptomachine.com/docs/gitbook/machines/void-runner/entry.png" width="140"><br><strong>VOID-RUNNER</strong><br>Gen 4</td>
-<td align="center"><img src="https://criptomachine.com/docs/gitbook/machines/genesis-prime/entry.png" width="140"><br><strong>GENESIS-PRIME</strong><br>Gen 5</td>
-</tr>
-</table>
+| Serie | Imagen | Generación |
+|-------|--------|------------|
+| **SPARK** | ![SPARK](https://criptomachine.com/docs/gitbook/machines/spark/entry.png) | Gen 0 |
+| **ANDROMEDA** | ![ANDROMEDA](https://criptomachine.com/docs/gitbook/machines/andromeda/entry.png) | Gen 1 |
+| **NEBULA** | ![NEBULA](https://criptomachine.com/docs/gitbook/machines/nebula/entry.png) | Gen 2 |
+| **TITAN-GRID** | ![TITAN-GRID](https://criptomachine.com/docs/gitbook/machines/titan-grid/entry.png) | Gen 3 |
+| **VOID-RUNNER** | ![VOID-RUNNER](https://criptomachine.com/docs/gitbook/machines/void-runner/entry.png) | Gen 4 |
+| **GENESIS-PRIME** | ![GENESIS-PRIME](https://criptomachine.com/docs/gitbook/machines/genesis-prime/entry.png) | Gen 5 |
 
 ## La regla del +5 %
 
@@ -56,7 +55,10 @@ El **Banco MCM** centraliza balance, cupones de energía, depósitos cripto y re
 
 Para granjas que superaron decenas de máquinas, MCM Ultima licenció el **Meta Bot**:
 
-<figure><img src="https://criptomachine.com/docs/gitbook/meta-bot.png" alt="Meta Bot" width="220"><figcaption>Agente autónomo: reclama, paga energía, repara y reanuda equipos (fee **5 %** diario).</figcaption></figure>
+![Meta Bot](https://criptomachine.com/docs/gitbook/meta-bot.png)
+
+
+Agente autónomo: reclama, paga energía, repara y reanuda equipos (fee **5 %** diario).
 
 ## Desastres naturales
 

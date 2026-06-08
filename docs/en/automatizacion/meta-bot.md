@@ -1,6 +1,9 @@
 # Meta Bot
 
-<figure><img src="https://criptomachine.com/docs/gitbook/meta-bot.png" alt="Meta Bot" width="260"><figcaption>The **Meta Bot** — autonomous operator licensed by MCM Ultima.</figcaption></figure>
+![Meta Bot](https://criptomachine.com/docs/gitbook/meta-bot.png)
+
+
+The **Meta Bot** — autonomous operator licensed by MCM Ultima.
 
 The **Meta Bot** automates daily farm tasks in exchange for a commission.
 

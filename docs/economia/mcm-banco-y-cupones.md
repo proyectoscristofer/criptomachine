@@ -12,7 +12,10 @@
 
 ## Pestaña Banco
 
-<figure><img src="https://criptomachine.com/docs/gitbook/ui/tab-bank.png" alt="Pestaña Banco"><figcaption>Balance MCM, cupones, depósitos, retiros e historial unificado.</figcaption></figure>
+![Pestaña Banco](https://criptomachine.com/docs/gitbook/ui/tab-bank.png)
+
+
+Balance MCM, cupones, depósitos, retiros e historial unificado.
 
 ### Balance
 Muestra MCM disponible. Todas las operaciones pasan por Cloud Functions.
