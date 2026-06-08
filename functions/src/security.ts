@@ -10,7 +10,12 @@ export type AdminAction =
   | 'getAdminDashboard'
   | 'getAdminUserDetail'
   | 'setUserAccessBlocked'
-  | 'adminRechargeMcm';
+  | 'adminRechargeMcm'
+  | 'getSimPlayersAdmin'
+  | 'createSimPlayer'
+  | 'updateSimPlayer'
+  | 'deleteSimPlayer'
+  | 'bulkCreateSimPlayers';
 
 const ADMIN_RATE_LIMITS: Record<AdminAction, { windowMs: number; max: number }> = {
   checkAdminAccess: { windowMs: 60_000, max: 30 },
@@ -18,12 +23,23 @@ const ADMIN_RATE_LIMITS: Record<AdminAction, { windowMs: number; max: number }> 
   getAdminUserDetail: { windowMs: 60_000, max: 40 },
   setUserAccessBlocked: { windowMs: 60_000, max: 30 },
   adminRechargeMcm: { windowMs: 60_000, max: 20 },
+  getSimPlayersAdmin: { windowMs: 60_000, max: 20 },
+  createSimPlayer: { windowMs: 60_000, max: 30 },
+  updateSimPlayer: { windowMs: 60_000, max: 40 },
+  deleteSimPlayer: { windowMs: 60_000, max: 30 },
+  bulkCreateSimPlayers: { windowMs: 60_000, max: 10 },
 };
 
 export type PublicAction = 'getPublicFarmByNickname';
 
 const PUBLIC_RATE_LIMITS: Record<PublicAction, { windowMs: number; max: number }> = {
   getPublicFarmByNickname: { windowMs: 60_000, max: 30 },
+};
+
+export type OpenAction = 'getServerPresence';
+
+const OPEN_RATE_LIMITS: Record<OpenAction, { windowMs: number; max: number }> = {
+  getServerPresence: { windowMs: 60_000, max: 60 },
 };
 
 export type EconomyAction =
@@ -141,6 +157,34 @@ export async function enforcePublicRateLimit(uid: string, action: PublicAction):
       throw new HttpsError(
         'resource-exhausted',
         'Demasiadas búsquedas seguidas. Espera un momento e inténtalo de nuevo.'
+      );
+    }
+
+    tx.set(ref, { windowStart, count: count + 1, updatedAt: now });
+  });
+}
+
+/** Límite de llamadas abiertas (sin auth) por clave e IP */
+export async function enforceOpenRateLimit(key: string, action: OpenAction): Promise<void> {
+  const rule = OPEN_RATE_LIMITS[action];
+  const ref = getDb().collection('rate_limits').doc(`open_${action}_${key}`);
+  const now = Date.now();
+
+  await getDb().runTransaction(async (tx) => {
+    const snap = await tx.get(ref);
+    const data = snap.data() as { windowStart?: number; count?: number } | undefined;
+    const windowStart = data?.windowStart ?? now;
+    const count = data?.count ?? 0;
+
+    if (now - windowStart > rule.windowMs) {
+      tx.set(ref, { windowStart: now, count: 1, updatedAt: now });
+      return;
+    }
+
+    if (count >= rule.max) {
+      throw new HttpsError(
+        'resource-exhausted',
+        'Demasiadas solicitudes. Espera un momento.'
       );
     }
 

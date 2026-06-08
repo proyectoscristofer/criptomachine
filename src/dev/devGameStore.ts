@@ -1571,6 +1571,56 @@ export const devGameApi = {
     };
   },
 
+  async getSimPlayersAdmin(): Promise<
+    TransactionResponse & { data?: import('../types/simPlayers').SimPlayersAdminData }
+  > {
+    const { getDevSimPlayersAdmin } = await import('./devAdminMock');
+    return { success: true, data: getDevSimPlayersAdmin() };
+  },
+
+  async createSimPlayer(
+    payload: import('../types/simPlayers').CreateSimPlayerRequest
+  ): Promise<TransactionResponse & { data?: import('../types/simPlayers').SimPlayer }> {
+    const { createDevSimPlayer } = await import('./devAdminMock');
+    const result = createDevSimPlayer(payload);
+    if (!result.ok) return fail(result.error ?? 'Failed');
+    return { success: true, data: result.data };
+  },
+
+  async updateSimPlayer(
+    payload: import('../types/simPlayers').UpdateSimPlayerRequest
+  ): Promise<TransactionResponse & { data?: import('../types/simPlayers').SimPlayer }> {
+    const { updateDevSimPlayer } = await import('./devAdminMock');
+    const result = updateDevSimPlayer(payload);
+    if (!result.ok) return fail(result.error ?? 'Failed');
+    return { success: true, data: result.data };
+  },
+
+  async deleteSimPlayer(id: string): Promise<TransactionResponse & { data?: { id: string } }> {
+    const { deleteDevSimPlayer } = await import('./devAdminMock');
+    const result = deleteDevSimPlayer(id);
+    if (!result.ok) return fail(result.error ?? 'Failed');
+    return { success: true, data: { id } };
+  },
+
+  async bulkCreateSimPlayers(
+    payload: import('../types/simPlayers').BulkCreateSimPlayersRequest
+  ): Promise<
+    TransactionResponse & { data?: { created: import('../types/simPlayers').SimPlayer[]; count: number } }
+  > {
+    const { bulkCreateDevSimPlayers } = await import('./devAdminMock');
+    const result = bulkCreateDevSimPlayers(payload);
+    if (!result.ok) return fail(result.error ?? 'Failed');
+    return { success: true, data: { created: result.data ?? [], count: result.data?.length ?? 0 } };
+  },
+
+  async getServerPresence(): Promise<
+    TransactionResponse & { data?: import('../types/simPlayers').ServerPresenceData }
+  > {
+    const { getDevServerPresence } = await import('./devAdminMock');
+    return { success: true, data: getDevServerPresence() };
+  },
+
   async getPublicFarmByNickname(nickname: string): Promise<TransactionResponse> {
     const trimmed = nickname.trim();
     if (!trimmed) return fail(i18n.t('farm.visit.notFound'));
@@ -1588,6 +1638,12 @@ export const devGameApi = {
         metaBotRunning: isMetaBotRunning(save.user.metaBotExpiresAt, save.user.metaBotEnabled),
         asics: save.farm.asics.map((a) => cloneAsic(a)),
       });
+    }
+
+    const { findDevSimPlayerByNickname, buildDevSimPublicFarm } = await import('./devAdminMock');
+    const sim = findDevSimPlayerByNickname(trimmed);
+    if (sim) {
+      return ok(i18n.t('farm.visit.loaded'), buildDevSimPublicFarm(sim, sim.nickname));
     }
 
     const peer = findDevAccountByNickname(trimmed);

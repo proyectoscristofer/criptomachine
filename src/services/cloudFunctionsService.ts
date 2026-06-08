@@ -5,6 +5,14 @@ import type {
   CreateCryptoDepositRequest,
 } from '../types';
 import type { AdminDashboardData, AdminUserDetailData } from '../types/admin';
+import type {
+  BulkCreateSimPlayersRequest,
+  CreateSimPlayerRequest,
+  ServerPresenceData,
+  SimPlayer,
+  SimPlayersAdminData,
+  UpdateSimPlayerRequest,
+} from '../types/simPlayers';
 import type { MachineLine } from '../config/machineLines';
 import { isLocalSession } from '../config/devMode';
 import { devGameApi } from '../dev/devGameStore';
@@ -49,6 +57,12 @@ async function firebaseApi(): Promise<typeof devGameApi> {
   const setUserAccessBlockedFn = httpsCallable(functions, 'setUserAccessBlocked');
   const adminRechargeMcmFn = httpsCallable(functions, 'adminRechargeMcm');
   const getPublicFarmByNicknameFn = httpsCallable(functions, 'getPublicFarmByNickname');
+  const getSimPlayersAdminFn = httpsCallable(functions, 'getSimPlayersAdmin');
+  const createSimPlayerFn = httpsCallable(functions, 'createSimPlayer');
+  const updateSimPlayerFn = httpsCallable(functions, 'updateSimPlayer');
+  const deleteSimPlayerFn = httpsCallable(functions, 'deleteSimPlayer');
+  const bulkCreateSimPlayersFn = httpsCallable(functions, 'bulkCreateSimPlayers');
+  const getServerPresenceFn = httpsCallable(functions, 'getServerPresence');
 
   async function call<T>(
     fn: (data: T) => Promise<{ data: TransactionResponse }>,
@@ -322,6 +336,85 @@ async function firebaseApi(): Promise<typeof devGameApi> {
         };
       }
     },
+    getSimPlayersAdmin: async () => {
+      try {
+        await ensureCallableAuth();
+        const result = await getSimPlayersAdminFn();
+        return result.data as TransactionResponse & { data?: SimPlayersAdminData };
+      } catch (error: unknown) {
+        return {
+          success: false,
+          message: i18n.t('admin.simPlayers.errors.loadFailed'),
+          error: getCallableErrorMessage(error, i18n.t('admin.simPlayers.errors.loadFailed')),
+        };
+      }
+    },
+    createSimPlayer: async (payload: CreateSimPlayerRequest) => {
+      try {
+        await ensureCallableAuth();
+        const result = await createSimPlayerFn(payload);
+        return result.data as TransactionResponse & { data?: SimPlayer };
+      } catch (error: unknown) {
+        return {
+          success: false,
+          message: i18n.t('admin.simPlayers.errors.createFailed'),
+          error: getCallableErrorMessage(error, i18n.t('admin.simPlayers.errors.createFailed')),
+        };
+      }
+    },
+    updateSimPlayer: async (payload: UpdateSimPlayerRequest) => {
+      try {
+        await ensureCallableAuth();
+        const result = await updateSimPlayerFn(payload);
+        return result.data as TransactionResponse & { data?: SimPlayer };
+      } catch (error: unknown) {
+        return {
+          success: false,
+          message: i18n.t('admin.simPlayers.errors.updateFailed'),
+          error: getCallableErrorMessage(error, i18n.t('admin.simPlayers.errors.updateFailed')),
+        };
+      }
+    },
+    deleteSimPlayer: async (id: string) => {
+      try {
+        await ensureCallableAuth();
+        const result = await deleteSimPlayerFn({ id });
+        return result.data as TransactionResponse & { data?: { id: string } };
+      } catch (error: unknown) {
+        return {
+          success: false,
+          message: i18n.t('admin.simPlayers.errors.deleteFailed'),
+          error: getCallableErrorMessage(error, i18n.t('admin.simPlayers.errors.deleteFailed')),
+        };
+      }
+    },
+    bulkCreateSimPlayers: async (payload: BulkCreateSimPlayersRequest) => {
+      try {
+        await ensureCallableAuth();
+        const result = await bulkCreateSimPlayersFn(payload);
+        return result.data as TransactionResponse & {
+          data?: { created: SimPlayer[]; count: number };
+        };
+      } catch (error: unknown) {
+        return {
+          success: false,
+          message: i18n.t('admin.simPlayers.errors.bulkFailed'),
+          error: getCallableErrorMessage(error, i18n.t('admin.simPlayers.errors.bulkFailed')),
+        };
+      }
+    },
+    getServerPresence: async () => {
+      try {
+        const result = await getServerPresenceFn();
+        return result.data as TransactionResponse & { data?: ServerPresenceData };
+      } catch (error: unknown) {
+        return {
+          success: false,
+          message: i18n.t('admin.simPlayers.errors.presenceFailed'),
+          error: getCallableErrorMessage(error, i18n.t('admin.simPlayers.errors.presenceFailed')),
+        };
+      }
+    },
   };
 }
 
@@ -409,4 +502,13 @@ export const cloudFunctionsService = {
     getApi().then((api) => api.adminRechargeMcm(uid, amount, note)),
   getPublicFarmByNickname: (nickname: string) =>
     getApi().then((api) => api.getPublicFarmByNickname(nickname)),
+  getSimPlayersAdmin: () => getApi().then((api) => api.getSimPlayersAdmin()),
+  createSimPlayer: (payload: CreateSimPlayerRequest) =>
+    getApi().then((api) => api.createSimPlayer(payload)),
+  updateSimPlayer: (payload: UpdateSimPlayerRequest) =>
+    getApi().then((api) => api.updateSimPlayer(payload)),
+  deleteSimPlayer: (id: string) => getApi().then((api) => api.deleteSimPlayer(id)),
+  bulkCreateSimPlayers: (payload: BulkCreateSimPlayersRequest) =>
+    getApi().then((api) => api.bulkCreateSimPlayers(payload)),
+  getServerPresence: () => getApi().then((api) => api.getServerPresence()),
 };

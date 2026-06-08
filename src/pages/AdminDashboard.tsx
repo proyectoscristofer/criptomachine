@@ -13,6 +13,7 @@ import type {
   AdminUserDetailData,
   AdminUserSummary,
 } from '../types/admin';
+import { SimPlayersPanel } from '../components/admin/SimPlayersPanel';
 
 function formatDate(ts: number): string {
   if (!ts) return '—';
@@ -284,6 +285,8 @@ export const AdminDashboard: React.FC = () => {
             />
           </div>
         )}
+
+        <SimPlayersPanel />
 
         <div className="shrink-0 flex flex-wrap gap-3 items-center">
           <input

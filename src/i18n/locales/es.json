@@ -1351,6 +1351,54 @@
       "userNotFound": "Usuario no encontrado",
       "blockFailed": "No se pudo cambiar el estado de acceso",
       "rechargeFailed": "No se pudo recargar MCM"
+    },
+    "simPlayers": {
+      "title": "Jugadores simulados",
+      "subtitle": "Población ficticia para presencia en servidores y visitas de granja. No afecta la economía real.",
+      "createTitle": "Crear jugador simulado",
+      "bulkTitle": "Generación masiva",
+      "nicknamePlaceholder": "Apodo (3–16 caracteres)",
+      "metaBot": "Meta Bot activo",
+      "createButton": "Crear",
+      "bulkCount": "Cantidad (1–100)",
+      "bulkPrefix": "Prefijo de nombre (opcional)",
+      "bulkRandomServer": "Servidor aleatorio",
+      "bulkButton": "Generar lote",
+      "bulkConfirm": "¿Generar {{count}} jugadores simulados?",
+      "bulkSuccess": "Se crearon {{count}} jugadores simulados",
+      "createSuccess": "Jugador simulado creado",
+      "delete": "Eliminar",
+      "deleteConfirm": "¿Eliminar jugador simulado {{nickname}}?",
+      "deleteSuccess": "Jugador simulado eliminado",
+      "enabled": "Activo",
+      "disabled": "Inactivo",
+      "loading": "Cargando jugadores simulados…",
+      "empty": "Aún no hay jugadores simulados",
+      "servers": {
+        "asia": "Asia",
+        "europe": "Europa",
+        "latam": "Latam"
+      },
+      "table": {
+        "nickname": "Apodo",
+        "server": "Servidor",
+        "machines": "Máquinas",
+        "metaBot": "Meta Bot",
+        "lastActive": "Última actividad",
+        "enabled": "Estado",
+        "actions": "Acciones"
+      },
+      "errors": {
+        "loadFailed": "No se pudieron cargar los jugadores simulados",
+        "createFailed": "No se pudo crear el jugador simulado",
+        "updateFailed": "No se pudo actualizar el jugador simulado",
+        "deleteFailed": "No se pudo eliminar el jugador simulado",
+        "bulkFailed": "No se pudo generar el lote",
+        "presenceFailed": "No se pudo cargar la presencia de servidores",
+        "nicknameRequired": "Introduce un apodo",
+        "machinesRequired": "Selecciona al menos una máquina",
+        "invalidCount": "Introduce una cantidad entre 1 y 100"
+      }
     }
   }
 }

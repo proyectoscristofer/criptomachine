@@ -25,14 +25,26 @@ const BASE_LOAD: Record<GameServerId, number> = {
   latam: 11,
 };
 
-/** Ocupación simulada. Asia hasta 60%; Europa y Latam hasta 26%. */
-export function getSimulatedServerLoad(serverId: GameServerId, now = Date.now()): number {
+function hourWiggle(serverId: GameServerId, now = Date.now()): number {
   const hour = new Date(now).getUTCHours();
   const seed = serverId.charCodeAt(0) + hour * 7;
-  const wiggle = Math.sin(seed * 0.41) * 8 + Math.cos(seed * 0.17) * 5;
+  return Math.sin(seed * 0.41) * 3 + Math.cos(seed * 0.17) * 2;
+}
+
+export function computeServerLoadPercent(
+  serverId: GameServerId,
+  simCount: number,
+  now = Date.now()
+): number {
   const cap = LOAD_CAP[serverId];
   const floor = 6;
-  return Math.round(Math.min(cap, Math.max(floor, BASE_LOAD[serverId] + wiggle)));
+  const raw = BASE_LOAD[serverId] + simCount * 0.8 + hourWiggle(serverId, now);
+  return Math.round(Math.min(cap, Math.max(floor, raw)));
+}
+
+/** Ocupación simulada. Asia hasta 60%; Europa y Latam hasta 26%. */
+export function getSimulatedServerLoad(serverId: GameServerId, now = Date.now()): number {
+  return computeServerLoadPercent(serverId, 0, now);
 }
 
 export type ServerLoadTier = 'low' | 'medium' | 'high';

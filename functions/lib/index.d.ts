@@ -8,6 +8,7 @@ export { purchaseFarmSlot } from './farmSlots';
 export { buySurpriseBox } from './surpriseBoxes';
 export { checkAdminAccess, getAdminDashboard, getAdminUserDetail, setUserAccessBlocked, adminRechargeMcm, } from './admin';
 export { getPublicFarmByNickname } from './publicFarm';
+export { getSimPlayersAdmin, createSimPlayer, updateSimPlayer, deleteSimPlayer, bulkCreateSimPlayers, getServerPresence, processSimPlayers, } from './simPlayers';
 export declare const buyAsic: import("firebase-functions/https").CallableFunction<any, Promise<{
     success?: boolean;
     data?: Record<string, unknown>;

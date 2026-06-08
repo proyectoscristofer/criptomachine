@@ -11,6 +11,8 @@ import {
   getSimulatedServerLoad,
   type GameServerId,
 } from '../config/gameServers';
+import type { ServerPresenceData } from '../types/simPlayers';
+import { cloudFunctionsService } from '../services/cloudFunctionsService';
 import {
   clearServerSessionConfirmation,
   clearStoredGameServer,
@@ -39,6 +41,8 @@ interface GameServerContextType {
 
 const GameServerContext = createContext<GameServerContextType | null>(null);
 
+const PRESENCE_POLL_MS = 5 * 60_000;
+
 export const GameServerProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { currentUser } = useAuth();
   const [selectedServer, setSelectedServer] = useState<GameServerId | null>(null);
@@ -48,12 +52,20 @@ export const GameServerProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   const [connectingServer, setConnectingServer] = useState<GameServerId | null>(null);
   const [connectDurationMs, setConnectDurationMs] = useState(0);
   const [loadTick, setLoadTick] = useState(() => Date.now());
+  const [serverPresence, setServerPresence] = useState<ServerPresenceData | null>(null);
   const connectTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const clearConnectTimer = useCallback(() => {
     if (connectTimerRef.current) {
       clearTimeout(connectTimerRef.current);
       connectTimerRef.current = null;
+    }
+  }, []);
+
+  const fetchPresence = useCallback(async () => {
+    const res = await cloudFunctionsService.getServerPresence();
+    if (res.success && res.data) {
+      setServerPresence(res.data);
     }
   }, []);
 
@@ -65,6 +77,7 @@ export const GameServerProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       setIsConnecting(false);
       setConnectingServer(null);
       setConnectDurationMs(0);
+      setServerPresence(null);
       setReady(true);
       return;
     }
@@ -78,12 +91,17 @@ export const GameServerProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     setConnectingServer(null);
     setConnectDurationMs(0);
     setReady(true);
-  }, [currentUser?.uid, clearConnectTimer]);
+    void fetchPresence();
+  }, [currentUser?.uid, clearConnectTimer, fetchPresence]);
 
   useEffect(() => {
-    const id = window.setInterval(() => setLoadTick(Date.now()), 60_000);
+    if (!currentUser) return;
+    const id = window.setInterval(() => {
+      setLoadTick(Date.now());
+      void fetchPresence();
+    }, PRESENCE_POLL_MS);
     return () => window.clearInterval(id);
-  }, []);
+  }, [currentUser, fetchPresence]);
 
   useEffect(() => () => clearConnectTimer(), [clearConnectTimer]);
 
@@ -125,8 +143,14 @@ export const GameServerProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   }, [currentUser, clearConnectTimer]);
 
   const getLoadPercent = useCallback(
-    (serverId: GameServerId) => getSimulatedServerLoad(serverId, loadTick),
-    [loadTick]
+    (serverId: GameServerId) => {
+      const fromApi = serverPresence?.[serverId]?.loadPercent;
+      if (fromApi != null && Number.isFinite(fromApi)) {
+        return fromApi;
+      }
+      return getSimulatedServerLoad(serverId, loadTick);
+    },
+    [serverPresence, loadTick]
   );
 
   const value = useMemo(

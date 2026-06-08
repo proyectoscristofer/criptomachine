@@ -4,10 +4,12 @@ import {
   type CallableRequest,
 } from 'firebase-functions/v2/https';
 import {
+  enforceOpenRateLimit,
   enforcePublicRateLimit,
   enforceRateLimit,
   logEconomyEvent,
   type EconomyAction,
+  type OpenAction,
   type PublicAction,
 } from './security';
 import { assertUserNotBlocked } from './userAccess';
@@ -60,6 +62,28 @@ export function userOnCall<T = any>(
     }
     await assertUserNotBlocked(request.auth.uid);
     return handler(request.data as T, request.auth);
+  });
+}
+
+/** Callable abierto: sin auth, rate limit por IP */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+export function openOnCall<T = any>(
+  action: OpenAction,
+  handler: (data: T) => Promise<unknown>,
+  options?: { secrets?: string[] }
+) {
+  const opts = options?.secrets?.length
+    ? { ...callableOptions(), secrets: options.secrets }
+    : callableOptions();
+  return onCall(opts, async (request) => {
+    const raw = request.rawRequest as { ip?: string; headers?: Record<string, string | string[]> };
+    const forwarded = raw.headers?.['x-forwarded-for'];
+    const ip =
+      (typeof forwarded === 'string' ? forwarded.split(',')[0]?.trim() : undefined) ||
+      raw.ip ||
+      'anonymous';
+    await enforceOpenRateLimit(ip, action);
+    return handler(request.data as T);
   });
 }
 

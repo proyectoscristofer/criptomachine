@@ -1351,6 +1351,54 @@
       "userNotFound": "User not found",
       "blockFailed": "Could not change access status",
       "rechargeFailed": "Could not recharge MCM"
+    },
+    "simPlayers": {
+      "title": "Simulated players",
+      "subtitle": "Fake population for server presence and farm visits. Does not affect real economy.",
+      "createTitle": "Create sim player",
+      "bulkTitle": "Bulk generate",
+      "nicknamePlaceholder": "Nickname (3–16 chars)",
+      "metaBot": "Meta Bot active",
+      "createButton": "Create",
+      "bulkCount": "Count (1–100)",
+      "bulkPrefix": "Name prefix (optional)",
+      "bulkRandomServer": "Random server",
+      "bulkButton": "Generate batch",
+      "bulkConfirm": "Generate {{count}} simulated players?",
+      "bulkSuccess": "Created {{count}} simulated players",
+      "createSuccess": "Sim player created",
+      "delete": "Delete",
+      "deleteConfirm": "Delete simulated player {{nickname}}?",
+      "deleteSuccess": "Sim player deleted",
+      "enabled": "Enabled",
+      "disabled": "Disabled",
+      "loading": "Loading sim players…",
+      "empty": "No simulated players yet",
+      "servers": {
+        "asia": "Asia",
+        "europe": "Europe",
+        "latam": "Latam"
+      },
+      "table": {
+        "nickname": "Nickname",
+        "server": "Server",
+        "machines": "Machines",
+        "metaBot": "Meta Bot",
+        "lastActive": "Last active",
+        "enabled": "Status",
+        "actions": "Actions"
+      },
+      "errors": {
+        "loadFailed": "Could not load sim players",
+        "createFailed": "Could not create sim player",
+        "updateFailed": "Could not update sim player",
+        "deleteFailed": "Could not delete sim player",
+        "bulkFailed": "Could not bulk generate sim players",
+        "presenceFailed": "Could not load server presence",
+        "nicknameRequired": "Enter a nickname",
+        "machinesRequired": "Select at least one machine",
+        "invalidCount": "Enter a count between 1 and 100"
+      }
     }
   }
 }

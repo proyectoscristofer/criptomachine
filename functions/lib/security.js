@@ -36,6 +36,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.round2 = round2;
 exports.enforceAdminRateLimit = enforceAdminRateLimit;
 exports.enforcePublicRateLimit = enforcePublicRateLimit;
+exports.enforceOpenRateLimit = enforceOpenRateLimit;
 exports.enforceRateLimit = enforceRateLimit;
 exports.assertFarmIntegrity = assertFarmIntegrity;
 exports.recalcFarmTotalsFromAsics = recalcFarmTotalsFromAsics;
@@ -52,9 +53,17 @@ const ADMIN_RATE_LIMITS = {
     getAdminUserDetail: { windowMs: 60000, max: 40 },
     setUserAccessBlocked: { windowMs: 60000, max: 30 },
     adminRechargeMcm: { windowMs: 60000, max: 20 },
+    getSimPlayersAdmin: { windowMs: 60000, max: 20 },
+    createSimPlayer: { windowMs: 60000, max: 30 },
+    updateSimPlayer: { windowMs: 60000, max: 40 },
+    deleteSimPlayer: { windowMs: 60000, max: 30 },
+    bulkCreateSimPlayers: { windowMs: 60000, max: 10 },
 };
 const PUBLIC_RATE_LIMITS = {
     getPublicFarmByNickname: { windowMs: 60000, max: 30 },
+};
+const OPEN_RATE_LIMITS = {
+    getServerPresence: { windowMs: 60000, max: 60 },
 };
 const RATE_LIMITS = {
     buyAsic: { windowMs: 60000, max: 20 },
@@ -119,6 +128,26 @@ async function enforcePublicRateLimit(uid, action) {
         }
         if (count >= rule.max) {
             throw new callable_1.HttpsError('resource-exhausted', 'Demasiadas búsquedas seguidas. Espera un momento e inténtalo de nuevo.');
+        }
+        tx.set(ref, { windowStart, count: count + 1, updatedAt: now });
+    });
+}
+/** Límite de llamadas abiertas (sin auth) por clave e IP */
+async function enforceOpenRateLimit(key, action) {
+    const rule = OPEN_RATE_LIMITS[action];
+    const ref = getDb().collection('rate_limits').doc(`open_${action}_${key}`);
+    const now = Date.now();
+    await getDb().runTransaction(async (tx) => {
+        const snap = await tx.get(ref);
+        const data = snap.data();
+        const windowStart = data?.windowStart ?? now;
+        const count = data?.count ?? 0;
+        if (now - windowStart > rule.windowMs) {
+            tx.set(ref, { windowStart: now, count: 1, updatedAt: now });
+            return;
+        }
+        if (count >= rule.max) {
+            throw new callable_1.HttpsError('resource-exhausted', 'Demasiadas solicitudes. Espera un momento.');
         }
         tx.set(ref, { windowStart, count: count + 1, updatedAt: now });
     });

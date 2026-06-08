@@ -1,5 +1,5 @@
 import { HttpsError, type CallableRequest } from 'firebase-functions/v2/https';
-import { type EconomyAction, type PublicAction } from './security';
+import { type EconomyAction, type OpenAction, type PublicAction } from './security';
 export { HttpsError };
 type AuthData = NonNullable<CallableRequest['auth']>;
 type LegacyCallableHandler<T = any> = (data: T, auth: AuthData) => Promise<unknown>;
@@ -9,6 +9,10 @@ export declare function legacyOnCall<T = any>(handler: LegacyCallableHandler<T>,
 }): import("firebase-functions/v2/https").CallableFunction<any, Promise<unknown>, unknown>;
 /** Callable de jugador: verifica que la cuenta no esté bloqueada */
 export declare function userOnCall<T = any>(handler: LegacyCallableHandler<T>, options?: {
+    secrets?: string[];
+}): import("firebase-functions/v2/https").CallableFunction<any, Promise<unknown>, unknown>;
+/** Callable abierto: sin auth, rate limit por IP */
+export declare function openOnCall<T = any>(action: OpenAction, handler: (data: T) => Promise<unknown>, options?: {
     secrets?: string[];
 }): import("firebase-functions/v2/https").CallableFunction<any, Promise<unknown>, unknown>;
 /** Callable de lectura pública: rate limit sin bitácora económica */

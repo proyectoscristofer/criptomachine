@@ -3,6 +3,7 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.HttpsError = void 0;
 exports.legacyOnCall = legacyOnCall;
 exports.userOnCall = userOnCall;
+exports.openOnCall = openOnCall;
 exports.publicOnCall = publicOnCall;
 exports.economyOnCall = economyOnCall;
 const https_1 = require("firebase-functions/v2/https");
@@ -41,6 +42,22 @@ function userOnCall(handler, options) {
         }
         await (0, userAccess_1.assertUserNotBlocked)(request.auth.uid);
         return handler(request.data, request.auth);
+    });
+}
+/** Callable abierto: sin auth, rate limit por IP */
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+function openOnCall(action, handler, options) {
+    const opts = options?.secrets?.length
+        ? { ...callableOptions(), secrets: options.secrets }
+        : callableOptions();
+    return (0, https_1.onCall)(opts, async (request) => {
+        const raw = request.rawRequest;
+        const forwarded = raw.headers?.['x-forwarded-for'];
+        const ip = (typeof forwarded === 'string' ? forwarded.split(',')[0]?.trim() : undefined) ||
+            raw.ip ||
+            'anonymous';
+        await (0, security_1.enforceOpenRateLimit)(ip, action);
+        return handler(request.data);
     });
 }
 /** Callable de lectura pública: rate limit sin bitácora económica */

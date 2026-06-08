@@ -38,6 +38,15 @@ export {
   adminRechargeMcm,
 } from './admin';
 export { getPublicFarmByNickname } from './publicFarm';
+export {
+  getSimPlayersAdmin,
+  createSimPlayer,
+  updateSimPlayer,
+  deleteSimPlayer,
+  bulkCreateSimPlayers,
+  getServerPresence,
+  processSimPlayers,
+} from './simPlayers';
 import { assertFarmHasSlotForMachine } from './farmSlots';
 import { MACHINE_CONFIGS, FUSION_BY_BASE } from './machines';
 import { applyRepairPenalties, applyClaimWear, syncFarmEconomyFromConfig } from './asicEconomy';

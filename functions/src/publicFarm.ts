@@ -2,6 +2,7 @@ import * as admin from 'firebase-admin';
 import { HttpsError, publicOnCall } from './callable';
 import { getFarmSlotCapacity } from './config/farmSlots';
 import { isMetaBotActive, isMetaBotEnabled } from './config/metaBot';
+import { buildSimPublicFarm, type SimPlayerDoc } from './simPlayers';
 
 function getDb() {
   return admin.firestore();
@@ -84,6 +85,16 @@ async function findUserByNickname(nickname: string): Promise<UserDoc | null> {
   return null;
 }
 
+async function findSimPlayerByNickname(nickname: string): Promise<SimPlayerDoc | null> {
+  const trimmed = nickname.trim();
+  const lower = trimmed.toLowerCase();
+  const db = getDb();
+  const snap = await db.collection('simPlayers').where('nicknameLower', '==', lower).limit(1).get();
+  if (snap.empty) return null;
+  const sim = snap.docs[0].data() as SimPlayerDoc;
+  return sim.enabled ? sim : null;
+}
+
 export const getPublicFarmByNickname = publicOnCall('getPublicFarmByNickname', async (data) => {
   const nickname = String(data?.nickname ?? '').trim();
   if (!nickname) {
@@ -92,10 +103,18 @@ export const getPublicFarmByNickname = publicOnCall('getPublicFarmByNickname', a
 
   const user = await findUserByNickname(nickname);
   if (!user?.uid) {
+    const sim = await findSimPlayerByNickname(nickname);
+    if (!sim) {
+      return {
+        success: false,
+        message: 'Jugador no encontrado',
+        error: 'Jugador no encontrado',
+      };
+    }
     return {
-      success: false,
-      message: 'Jugador no encontrado',
-      error: 'Jugador no encontrado',
+      success: true,
+      message: 'Granja cargada',
+      data: buildSimPublicFarm(sim, sim.nickname),
     };
   }
 

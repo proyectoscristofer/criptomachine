@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.completeTutorial = exports.completeUserProfile = exports.transferAsic = exports.fuseMachines = exports.initializeUser = exports.claimRewards = exports.payEnergy = exports.resumeMining = exports.repairAsic = exports.buyAsic = exports.getPublicFarmByNickname = exports.adminRechargeMcm = exports.setUserAccessBlocked = exports.getAdminUserDetail = exports.getAdminDashboard = exports.checkAdminAccess = exports.buySurpriseBox = exports.purchaseFarmSlot = exports.syncMetaBot = exports.setMetaBotEnabled = exports.processMetaBot = exports.purchaseMetaBot = exports.claimReferralReward = exports.nowPaymentsPayoutWebhook = exports.syncWithdrawals = exports.setWithdrawalPayout = exports.requestWithdrawal = exports.processPendingWithdrawals = exports.getWithdrawalConfig = exports.syncCryptoDeposit = exports.nowPaymentsWebhook = exports.getCryptoPaymentConfig = exports.createCryptoDeposit = exports.buyMarketplaceListing = exports.cancelMarketplaceListing = exports.sellAsicToSystem = exports.listAsicForSale = void 0;
+exports.completeTutorial = exports.completeUserProfile = exports.transferAsic = exports.fuseMachines = exports.initializeUser = exports.claimRewards = exports.payEnergy = exports.resumeMining = exports.repairAsic = exports.buyAsic = exports.processSimPlayers = exports.getServerPresence = exports.bulkCreateSimPlayers = exports.deleteSimPlayer = exports.updateSimPlayer = exports.createSimPlayer = exports.getSimPlayersAdmin = exports.getPublicFarmByNickname = exports.adminRechargeMcm = exports.setUserAccessBlocked = exports.getAdminUserDetail = exports.getAdminDashboard = exports.checkAdminAccess = exports.buySurpriseBox = exports.purchaseFarmSlot = exports.syncMetaBot = exports.setMetaBotEnabled = exports.processMetaBot = exports.purchaseMetaBot = exports.claimReferralReward = exports.nowPaymentsPayoutWebhook = exports.syncWithdrawals = exports.setWithdrawalPayout = exports.requestWithdrawal = exports.processPendingWithdrawals = exports.getWithdrawalConfig = exports.syncCryptoDeposit = exports.nowPaymentsWebhook = exports.getCryptoPaymentConfig = exports.createCryptoDeposit = exports.buyMarketplaceListing = exports.cancelMarketplaceListing = exports.sellAsicToSystem = exports.listAsicForSale = void 0;
 const logger_1 = require("firebase-functions/logger");
 const callable_1 = require("./callable");
 const security_1 = require("./security");
@@ -41,6 +41,14 @@ Object.defineProperty(exports, "setUserAccessBlocked", { enumerable: true, get: 
 Object.defineProperty(exports, "adminRechargeMcm", { enumerable: true, get: function () { return admin_1.adminRechargeMcm; } });
 var publicFarm_1 = require("./publicFarm");
 Object.defineProperty(exports, "getPublicFarmByNickname", { enumerable: true, get: function () { return publicFarm_1.getPublicFarmByNickname; } });
+var simPlayers_1 = require("./simPlayers");
+Object.defineProperty(exports, "getSimPlayersAdmin", { enumerable: true, get: function () { return simPlayers_1.getSimPlayersAdmin; } });
+Object.defineProperty(exports, "createSimPlayer", { enumerable: true, get: function () { return simPlayers_1.createSimPlayer; } });
+Object.defineProperty(exports, "updateSimPlayer", { enumerable: true, get: function () { return simPlayers_1.updateSimPlayer; } });
+Object.defineProperty(exports, "deleteSimPlayer", { enumerable: true, get: function () { return simPlayers_1.deleteSimPlayer; } });
+Object.defineProperty(exports, "bulkCreateSimPlayers", { enumerable: true, get: function () { return simPlayers_1.bulkCreateSimPlayers; } });
+Object.defineProperty(exports, "getServerPresence", { enumerable: true, get: function () { return simPlayers_1.getServerPresence; } });
+Object.defineProperty(exports, "processSimPlayers", { enumerable: true, get: function () { return simPlayers_1.processSimPlayers; } });
 const farmSlots_2 = require("./farmSlots");
 const machines_1 = require("./machines");
 const asicEconomy_1 = require("./asicEconomy");
