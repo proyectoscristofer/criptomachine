@@ -87,10 +87,13 @@ In GitHub: **Settings → Secrets and variables → Actions → New repository s
 |--------|-------|
 | `GITBOOK_API_TOKEN` | New personal access token from GitBook Developer settings |
 | `GITBOOK_ORG_ID` | `XYj9POsK6WJSEwoBFXse` |
-| `GITBOOK_SPACE_ID_ES` | Space ID for the Spanish manual |
-| `GITBOOK_SPACE_ID_EN` | Space ID for the English manual |
+| `GITBOOK_SPACE_ID_ES` | `6OWftltXfFIeD32gkihm` (Spanish manual) |
+| `GITBOOK_SPACE_ID_EN` | `Q0UWxQsOXuse75xudeX9` (English manual) |
+| `GITBOOK_GITHUB_PAT` | *(Optional, recommended for private repos)* GitHub fine-grained or classic PAT with **read** access to `machinecripto-ui/meta-crypto-machine`. Used only so GitBook can clone the repo during API import. If omitted, the workflow falls back to the ephemeral Actions `GITHUB_TOKEN`. |
 
 Until space IDs exist, you can set `GITBOOK_SPACE_ID_ES` and `GITBOOK_SPACE_ID_EN` to `CHANGE_ME`; the workflow will skip those jobs.
+
+Repository secrets page: https://github.com/machinecripto-ui/meta-crypto-machine/settings/secrets/actions
 
 ---
 
@@ -120,9 +123,9 @@ Workflow: [`.github/workflows/gitbook-sync.yml`](../.github/workflows/gitbook-sy
 - Calls `POST /v1/spaces/{spaceId}/git/import` for each locale
 - Uses secrets only (never embeds the token in the repo)
 
-Use this when Git Sync is not configured yet, or you want deploys gated by CI.
+Use this when Git Sync is not configured yet, or you want deploys gated by CI. **Works for private repos** without the GitBook GitHub app, as long as `GITBOOK_API_TOKEN` and (recommended) `GITBOOK_GITHUB_PAT` are set.
 
-**Manual run:** GitHub → **Actions** → **GitBook docs sync** → **Run workflow**
+**Manual run:** https://github.com/machinecripto-ui/meta-crypto-machine/actions/workflows/gitbook-sync.yml → **Run workflow**
 
 ---
 
@@ -142,8 +145,65 @@ Use this when Git Sync is not configured yet, or you want deploys gated by CI.
 | Workflow skipped | Add all four secrets; space IDs must not be `CHANGE_ME` |
 | Import 401/403 | Rotate token; confirm token has access to the org and spaces |
 | Wrong content root | ES space must use `docs/`; EN space must use `docs/en/` |
-| Private repo import fails | Workflow uses `github.token`; ensure Actions has read access to the repo |
+| Private repo import fails (Actions) | Add optional `GITBOOK_GITHUB_PAT` (read access to the repo). See section below. |
 | Duplicate EN folders | Remove legacy `docs/en/introduction/`, `farm/`, etc. if present; canonical paths are `introduccion/`, `granja/`, … |
+
+### Error: «Authentication failed while fetching repository… Upgrade to newer GitSync»
+
+Este mensaje aparece en la **UI de GitHub Sync** de GitBook (Opción A), no en el workflow de Actions. Suele ocurrir con repos **privados** cuando la app de GitHub de GitBook no tiene permiso sobre el repo o la integración GitSync quedó desactualizada.
+
+**Causa habitual para `machinecripto-ui/meta-crypto-machine` (privado):**
+
+1. La app **GitBook** está instalada en tu cuenta personal, pero el repo vive en la org **`machinecripto-ui`**.
+2. La app no tiene acceso explícito al repo privado `meta-crypto-machine`.
+3. La org bloquea apps de terceros hasta que un owner las aprueba.
+4. GitSync se configuró con una versión antigua de la integración (anterior a 2022) o el token OAuth expiró.
+
+**Solución paso a paso (GitHub Sync UI):**
+
+1. **Comprueba que el repo existe** y que tienes acceso de admin o mantenedor:  
+   https://github.com/machinecripto-ui/meta-crypto-machine
+
+2. **Reinstala / actualiza la app GitBook en la org correcta** (no en tu usuario personal si el repo es de la org):  
+   https://github.com/organizations/machinecripto-ui/settings/installations  
+   - Si ya aparece **GitBook**, abre **Configure**.  
+   - Si no aparece, inicia la instalación desde GitBook: abre el space → **Configure** → **GitHub Sync** → instala la app y elige la org **`machinecripto-ui`**.
+
+3. **Concede acceso al repo privado:** en la configuración de la app GitBook, en *Repository access*, elige **Only select repositories** e incluye **`meta-crypto-machine`**, o **All repositories** si lo prefieres. Guarda.
+
+4. **Aprueba la app a nivel de org** (si la org restringe OAuth):  
+   https://github.com/organizations/machinecripto-ui/settings/oauth_application_policy  
+   Un owner debe permitir **GitBook** (o aprobar la solicitud pendiente en **Third-party access**).
+
+5. **Rota credenciales en GitBook** si el error persiste:  
+   - GitBook → **Settings** → desvincula GitHub si hay enlace duplicado (cuenta GitBook distinta a la que usa la org).  
+   - En cada space, **Configure** → **GitHub Sync** → desconecta sync antiguo si existe → vuelve a conectar:  
+     - ES: https://app.gitbook.com/o/XYj9POsK6WJSEwoBFXse/s/6OWftltXfFIeD32gkihm/ → repo `machinecripto-ui/meta-crypto-machine`, rama `main`, raíz **`docs/`**, dirección **GitHub → GitBook**.  
+     - EN: https://app.gitbook.com/o/XYj9POsK6WJSEwoBFXse/s/Q0UWxQsOXuse75xudeX9/ → mismo repo y rama, raíz **`docs/en/`**.
+
+6. Si GitBook sigue pidiendo **«Upgrade to newer GitSync»**, desinstala la integración GitBook/GitSync de la org en GitHub (paso 2), reinstálala desde GitBook y vuelve a enlazar ambos spaces (paso 5). Las integraciones muy antiguas no tienen permisos para repos privados actuales.
+
+**Alternativa sin UI GitSync (recomendada mientras arreglas la app):** usa el workflow **GitBook docs sync** (Opción B). No depende de la app GitBook en GitHub; solo de secrets en Actions.
+
+### Sincronizar repo privado con Actions (sin GitHub Sync UI)
+
+1. Crea un PAT de GitHub con lectura del repo (fine-grained sobre `meta-crypto-machine` o classic con scope `repo` si el repo es privado).
+2. Añade secrets en https://github.com/machinecripto-ui/meta-crypto-machine/settings/secrets/actions :
+   - `GITBOOK_API_TOKEN` — token de https://app.gitbook.com/account/developer
+   - `GITBOOK_SPACE_ID_ES` = `6OWftltXfFIeD32gkihm`
+   - `GITBOOK_SPACE_ID_EN` = `Q0UWxQsOXuse75xudeX9`
+   - `GITBOOK_GITHUB_PAT` — PAT de GitHub (recomendado para repos privados)
+3. **Disparo manual:** https://github.com/machinecripto-ui/meta-crypto-machine/actions/workflows/gitbook-sync.yml → **Run workflow** → branch `main`.
+4. **Disparo automático:** cada `push` a `main` que toque `docs/**`.
+5. Revisa el log del job: debe responder HTTP 2xx en `POST …/git/import`. Si falla con error de clone, revisa `GITBOOK_GITHUB_PAT`.
+
+Script local equivalente (PowerShell, una sola vez):
+
+```powershell
+$env:GH_TOKEN = 'ghp_...'              # PAT con acceso al repo privado
+$env:GITBOOK_API_TOKEN = 'gb_api_...'
+.\scripts\publish-gitbook.ps1
+```
 
 ---
 

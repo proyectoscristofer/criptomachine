@@ -33,7 +33,7 @@ if (-not $remote) {
 }
 
 $owner = (gh repo view --json nameWithOwner -q .nameWithOwner).Split('/')[0]
-$repoUrl = "https://github.com/$owner/$RepoName.git"
+$repoUrl = "https://x-access-token:$($env:GH_TOKEN)@github.com/$owner/$RepoName.git"
 Write-Host "Repo: $repoUrl"
 
 function Import-GitBookSpace {
@@ -63,4 +63,4 @@ Write-Host "  ES: https://app.gitbook.com/o/$OrgId/s/$SpaceEs/"
 Write-Host "  EN: https://app.gitbook.com/o/$OrgId/s/$SpaceEn/"
 Write-Host ''
 Write-Host 'Optional: add GitHub repo secrets for future docs sync:'
-Write-Host '  GITBOOK_API_TOKEN, GITBOOK_ORG_ID, GITBOOK_SPACE_ID_ES, GITBOOK_SPACE_ID_EN'
+Write-Host '  GITBOOK_API_TOKEN, GITBOOK_ORG_ID, GITBOOK_SPACE_ID_ES, GITBOOK_SPACE_ID_EN, GITBOOK_GITHUB_PAT (private repos)'

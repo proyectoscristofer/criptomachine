@@ -4,6 +4,9 @@
 
 name: GitBook docs sync
 
+permissions:
+  contents: read
+
 on:
   push:
     branches: [main]
@@ -26,7 +29,7 @@ jobs:
           GITBOOK_API_TOKEN: ${{ secrets.GITBOOK_API_TOKEN }}
           GITBOOK_SPACE_ID: ${{ secrets.GITBOOK_SPACE_ID_ES }}
           GIT_REF: refs/heads/${{ github.ref_name }}
-          REPO_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+          REPO_URL: https://x-access-token:${{ secrets.GITBOOK_GITHUB_PAT != '' && secrets.GITBOOK_GITHUB_PAT || github.token }}@github.com/${{ github.repository }}.git
         run: |
           set -euo pipefail
           if [ -z "${GITBOOK_API_TOKEN}" ] || [ -z "${GITBOOK_SPACE_ID}" ] || [ "${GITBOOK_SPACE_ID}" = "CHANGE_ME" ]; then
@@ -58,7 +61,7 @@ jobs:
           GITBOOK_API_TOKEN: ${{ secrets.GITBOOK_API_TOKEN }}
           GITBOOK_SPACE_ID: ${{ secrets.GITBOOK_SPACE_ID_EN }}
           GIT_REF: refs/heads/${{ github.ref_name }}
-          REPO_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+          REPO_URL: https://x-access-token:${{ secrets.GITBOOK_GITHUB_PAT != '' && secrets.GITBOOK_GITHUB_PAT || github.token }}@github.com/${{ github.repository }}.git
         run: |
           set -euo pipefail
           if [ -z "${GITBOOK_API_TOKEN}" ] || [ -z "${GITBOOK_SPACE_ID}" ] || [ "${GITBOOK_SPACE_ID}" = "CHANGE_ME" ]; then
