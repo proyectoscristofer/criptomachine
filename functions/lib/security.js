@@ -58,6 +58,7 @@ const ADMIN_RATE_LIMITS = {
     updateSimPlayer: { windowMs: 60000, max: 40 },
     deleteSimPlayer: { windowMs: 60000, max: 30 },
     bulkCreateSimPlayers: { windowMs: 60000, max: 10 },
+    translateSimPlayerNickname: { windowMs: 60000, max: 40 },
 };
 const PUBLIC_RATE_LIMITS = {
     getPublicFarmByNickname: { windowMs: 60000, max: 30 },

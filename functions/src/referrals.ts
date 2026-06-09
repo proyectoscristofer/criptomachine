@@ -38,6 +38,10 @@ export interface FirstMachineReferralResult {
 }
 
 /** Otorga puntos y cupones al referidor en la primera compra de máquina del referido. */
+export function buildReferrerNicknameQuery(referrerNickname: string) {
+  return getDb().collection('users').where('nickname', '==', referrerNickname).limit(2);
+}
+
 export async function applyFirstMachineReferralRewards(
   transaction: admin.firestore.Transaction,
   opts: {
@@ -46,6 +50,8 @@ export async function applyFirstMachineReferralRewards(
     isFirstMachine: boolean;
     referralCode?: string;
     userUpdates: Record<string, unknown>;
+    /** Preloaded in buyAsic so all transaction reads happen before writes. */
+    referrerSnap?: admin.firestore.QuerySnapshot;
   }
 ): Promise<FirstMachineReferralResult> {
   const result: FirstMachineReferralResult = {};
@@ -58,11 +64,8 @@ export async function applyFirstMachineReferralRewards(
     return result;
   }
 
-  const nicknameQuery = getDb()
-    .collection('users')
-    .where('nickname', '==', referrerNickname)
-    .limit(2);
-  const nicknameSnap = await transaction.get(nicknameQuery);
+  const nicknameSnap =
+    opts.referrerSnap ?? (await transaction.get(buildReferrerNicknameQuery(referrerNickname)));
   if (nicknameSnap.size !== 1) {
     return result;
   }

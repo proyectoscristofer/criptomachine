@@ -35,6 +35,7 @@ var __importStar = (this && this.__importStar) || (function () {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.claimReferralReward = void 0;
 exports.normalizeReferralNickname = normalizeReferralNickname;
+exports.buildReferrerNicknameQuery = buildReferrerNicknameQuery;
 exports.applyFirstMachineReferralRewards = applyFirstMachineReferralRewards;
 const admin = __importStar(require("firebase-admin"));
 const v2_1 = require("firebase-functions/v2");
@@ -51,6 +52,9 @@ function normalizeReferralNickname(code) {
     return NICKNAME_RE.test(trimmed) ? trimmed : null;
 }
 /** Otorga puntos y cupones al referidor en la primera compra de máquina del referido. */
+function buildReferrerNicknameQuery(referrerNickname) {
+    return getDb().collection('users').where('nickname', '==', referrerNickname).limit(2);
+}
 async function applyFirstMachineReferralRewards(transaction, opts) {
     const result = {};
     if (!opts.isFirstMachine || !opts.referralCode) {
@@ -60,11 +64,7 @@ async function applyFirstMachineReferralRewards(transaction, opts) {
     if (!referrerNickname || referrerNickname === opts.buyer.nickname) {
         return result;
     }
-    const nicknameQuery = getDb()
-        .collection('users')
-        .where('nickname', '==', referrerNickname)
-        .limit(2);
-    const nicknameSnap = await transaction.get(nicknameQuery);
+    const nicknameSnap = opts.referrerSnap ?? (await transaction.get(buildReferrerNicknameQuery(referrerNickname)));
     if (nicknameSnap.size !== 1) {
         return result;
     }

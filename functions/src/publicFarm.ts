@@ -2,13 +2,10 @@ import * as admin from 'firebase-admin';
 import { HttpsError, publicOnCall } from './callable';
 import { getFarmSlotCapacity } from './config/farmSlots';
 import { isMetaBotActive, isMetaBotEnabled } from './config/metaBot';
-import { buildSimPublicFarm, type SimPlayerDoc } from './simPlayers';
+import { buildSimPublicFarm, nicknameLookupKey, type SimPlayerDoc } from './simPlayers';
 
-function getDb() {
-  return admin.firestore();
-}
-
-const NICKNAME_RE = /^[a-zA-Z0-9_]{3,16}$/;
+const USER_NICKNAME_RE = /^[a-zA-Z0-9_]{3,16}$/;
+const SIM_NICKNAME_RE = /^[\p{L}\p{N}_]{3,16}$/u;
 
 interface UserDoc {
   uid: string;
@@ -59,10 +56,14 @@ function toPublicAsic(raw: Record<string, unknown>): PublicAsic {
   };
 }
 
+function getDb() {
+  return admin.firestore();
+}
+
 async function findUserByNickname(nickname: string): Promise<UserDoc | null> {
   const trimmed = nickname.trim();
-  if (!NICKNAME_RE.test(trimmed)) {
-    throw new HttpsError('invalid-argument', 'Nickname: 3–16 caracteres (letras, números o _)');
+  if (!USER_NICKNAME_RE.test(trimmed)) {
+    return null;
   }
 
   const lower = trimmed.toLowerCase();
@@ -87,7 +88,8 @@ async function findUserByNickname(nickname: string): Promise<UserDoc | null> {
 
 async function findSimPlayerByNickname(nickname: string): Promise<SimPlayerDoc | null> {
   const trimmed = nickname.trim();
-  const lower = trimmed.toLowerCase();
+  if (!SIM_NICKNAME_RE.test(trimmed)) return null;
+  const lower = nicknameLookupKey(trimmed);
   const db = getDb();
   const snap = await db.collection('simPlayers').where('nicknameLower', '==', lower).limit(1).get();
   if (snap.empty) return null;

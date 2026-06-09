@@ -39,10 +39,8 @@ const callable_1 = require("./callable");
 const farmSlots_1 = require("./config/farmSlots");
 const metaBot_1 = require("./config/metaBot");
 const simPlayers_1 = require("./simPlayers");
-function getDb() {
-    return admin.firestore();
-}
-const NICKNAME_RE = /^[a-zA-Z0-9_]{3,16}$/;
+const USER_NICKNAME_RE = /^[a-zA-Z0-9_]{3,16}$/;
+const SIM_NICKNAME_RE = /^[\p{L}\p{N}_]{3,16}$/u;
 function toPublicAsic(raw) {
     return {
         id: String(raw.id ?? ''),
@@ -59,10 +57,13 @@ function toPublicAsic(raw) {
         profitMultiplier: raw.profitMultiplier != null ? Number(raw.profitMultiplier) : undefined,
     };
 }
+function getDb() {
+    return admin.firestore();
+}
 async function findUserByNickname(nickname) {
     const trimmed = nickname.trim();
-    if (!NICKNAME_RE.test(trimmed)) {
-        throw new callable_1.HttpsError('invalid-argument', 'Nickname: 3–16 caracteres (letras, números o _)');
+    if (!USER_NICKNAME_RE.test(trimmed)) {
+        return null;
     }
     const lower = trimmed.toLowerCase();
     const db = getDb();
@@ -84,7 +85,9 @@ async function findUserByNickname(nickname) {
 }
 async function findSimPlayerByNickname(nickname) {
     const trimmed = nickname.trim();
-    const lower = trimmed.toLowerCase();
+    if (!SIM_NICKNAME_RE.test(trimmed))
+        return null;
+    const lower = (0, simPlayers_1.nicknameLookupKey)(trimmed);
     const db = getDb();
     const snap = await db.collection('simPlayers').where('nicknameLower', '==', lower).limit(1).get();
     if (snap.empty)

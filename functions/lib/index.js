@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.completeTutorial = exports.completeUserProfile = exports.transferAsic = exports.fuseMachines = exports.initializeUser = exports.claimRewards = exports.payEnergy = exports.resumeMining = exports.repairAsic = exports.buyAsic = exports.processSimPlayers = exports.getServerPresence = exports.bulkCreateSimPlayers = exports.deleteSimPlayer = exports.updateSimPlayer = exports.createSimPlayer = exports.getSimPlayersAdmin = exports.getPublicFarmByNickname = exports.adminRechargeMcm = exports.setUserAccessBlocked = exports.getAdminUserDetail = exports.getAdminDashboard = exports.checkAdminAccess = exports.buySurpriseBox = exports.purchaseFarmSlot = exports.syncMetaBot = exports.setMetaBotEnabled = exports.processMetaBot = exports.purchaseMetaBot = exports.claimReferralReward = exports.nowPaymentsPayoutWebhook = exports.syncWithdrawals = exports.setWithdrawalPayout = exports.requestWithdrawal = exports.processPendingWithdrawals = exports.getWithdrawalConfig = exports.syncCryptoDeposit = exports.nowPaymentsWebhook = exports.getCryptoPaymentConfig = exports.createCryptoDeposit = exports.buyMarketplaceListing = exports.cancelMarketplaceListing = exports.sellAsicToSystem = exports.listAsicForSale = void 0;
+exports.completeTutorial = exports.completeUserProfile = exports.transferAsic = exports.fuseMachines = exports.initializeUser = exports.claimRewards = exports.payEnergy = exports.resumeMining = exports.repairAsic = exports.buyAsic = exports.processSimPlayers = exports.getServerPresence = exports.translateSimPlayerNickname = exports.bulkCreateSimPlayers = exports.deleteSimPlayer = exports.updateSimPlayer = exports.createSimPlayer = exports.getSimPlayersAdmin = exports.getPublicFarmByNickname = exports.adminRechargeMcm = exports.setUserAccessBlocked = exports.getAdminUserDetail = exports.getAdminDashboard = exports.checkAdminAccess = exports.buySurpriseBox = exports.purchaseFarmSlot = exports.syncMetaBot = exports.setMetaBotEnabled = exports.processMetaBot = exports.purchaseMetaBot = exports.claimReferralReward = exports.nowPaymentsPayoutWebhook = exports.syncWithdrawals = exports.setWithdrawalPayout = exports.requestWithdrawal = exports.processPendingWithdrawals = exports.getWithdrawalConfig = exports.syncCryptoDeposit = exports.nowPaymentsWebhook = exports.getCryptoPaymentConfig = exports.createCryptoDeposit = exports.buyMarketplaceListing = exports.cancelMarketplaceListing = exports.sellAsicToSystem = exports.listAsicForSale = void 0;
 const logger_1 = require("firebase-functions/logger");
 const callable_1 = require("./callable");
 const security_1 = require("./security");
@@ -47,6 +47,7 @@ Object.defineProperty(exports, "createSimPlayer", { enumerable: true, get: funct
 Object.defineProperty(exports, "updateSimPlayer", { enumerable: true, get: function () { return simPlayers_1.updateSimPlayer; } });
 Object.defineProperty(exports, "deleteSimPlayer", { enumerable: true, get: function () { return simPlayers_1.deleteSimPlayer; } });
 Object.defineProperty(exports, "bulkCreateSimPlayers", { enumerable: true, get: function () { return simPlayers_1.bulkCreateSimPlayers; } });
+Object.defineProperty(exports, "translateSimPlayerNickname", { enumerable: true, get: function () { return simPlayers_1.translateSimPlayerNickname; } });
 Object.defineProperty(exports, "getServerPresence", { enumerable: true, get: function () { return simPlayers_1.getServerPresence; } });
 Object.defineProperty(exports, "processSimPlayers", { enumerable: true, get: function () { return simPlayers_1.processSimPlayers; } });
 const farmSlots_2 = require("./farmSlots");
@@ -105,6 +106,14 @@ exports.buyAsic = (0, callable_1.economyOnCall)('buyAsic', async (data, auth) =>
             const farmData = farmSnap.exists ? farmSnap.data() : null;
             const machineCount = farmData?.asics.length ?? 0;
             (0, farmSlots_2.assertFarmHasSlotForMachine)(machineCount, userData);
+            const isFirstMachine = machineCount === 0;
+            let referrerSnap;
+            if (isFirstMachine && referralCode) {
+                const referrerNickname = (0, referrals_2.normalizeReferralNickname)(referralCode);
+                if (referrerNickname && referrerNickname !== userData.nickname) {
+                    referrerSnap = await transaction.get((0, referrals_2.buildReferrerNicknameQuery)(referrerNickname));
+                }
+            }
             // 5. Create new ASIC
             const asicId = `${machineType}-${Date.now()}`;
             const newAsic = {
@@ -153,13 +162,13 @@ exports.buyAsic = (0, callable_1.economyOnCall)('buyAsic', async (data, auth) =>
                 });
             }
             // 8. Referral rewards on first machine (points + energy coupons)
-            const isFirstMachine = machineCount === 0;
             await (0, referrals_2.applyFirstMachineReferralRewards)(transaction, {
                 buyerUid: uid,
                 buyer: userData,
                 isFirstMachine,
                 referralCode,
                 userUpdates,
+                referrerSnap,
             });
             transaction.update(userRef, userUpdates);
             return {

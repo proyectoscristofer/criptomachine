@@ -14,7 +14,58 @@ import {
   type GameServerId,
 } from './config/gameServers';
 
-const NICKNAME_RE = /^[a-zA-Z0-9_]{3,16}$/;
+const NICKNAME_RE = /^[\p{L}\p{N}_]{3,16}$/u;
+
+const TRANSLATE_TARGETS = {
+  zh: 'zh-CN',
+  ru: 'ru',
+  pl: 'pl',
+  ar: 'ar',
+  es: 'es',
+} as const;
+
+type TranslateTarget = keyof typeof TRANSLATE_TARGETS;
+
+function nicknameLookupKey(nickname: string): string {
+  return nickname.trim().normalize('NFKC').toLocaleLowerCase('und');
+}
+
+export { nicknameLookupKey };
+
+export function sanitizeSimNickname(raw: string): string {
+  const s = raw
+    .trim()
+    .replace(/\s+/g, '_')
+    .replace(/[^\p{L}\p{N}_]/gu, '');
+  const graphemes = [...s];
+  if (graphemes.length < 3) {
+    throw new HttpsError('invalid-argument', 'Nickname too short after translation');
+  }
+  return graphemes.slice(0, 16).join('');
+}
+
+async function translateNicknameText(text: string, target: TranslateTarget): Promise<string> {
+  const trimmed = text.trim();
+  if (!trimmed) {
+    throw new HttpsError('invalid-argument', 'Text required');
+  }
+  const dest = TRANSLATE_TARGETS[target];
+  const langpair = `auto|${dest}`;
+  const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(trimmed)}&langpair=${langpair}`;
+
+  const resp = await fetch(url);
+  if (!resp.ok) {
+    throw new HttpsError('unavailable', 'Translation service unavailable');
+  }
+  const json = (await resp.json()) as {
+    responseData?: { translatedText?: string };
+  };
+  const translated = json.responseData?.translatedText?.trim();
+  if (!translated) {
+    throw new HttpsError('internal', 'Empty translation result');
+  }
+  return sanitizeSimNickname(translated);
+}
 
 export interface SimPlayerDoc {
   nickname: string;
@@ -104,7 +155,7 @@ async function assertNicknameAvailable(nickname: string, excludeId?: string): Pr
   if (!NICKNAME_RE.test(trimmed)) {
     throw new HttpsError('invalid-argument', 'Nickname: 3–16 caracteres (letras, números o _)');
   }
-  const lower = trimmed.toLowerCase();
+  const lower = nicknameLookupKey(trimmed);
   if (excludeId) {
     const existing = await db.collection('simPlayers').doc(excludeId).get();
     if (existing.exists && (existing.data() as SimPlayerDoc).nicknameLower === lower) {
@@ -121,7 +172,7 @@ async function generateUniqueNickname(namePrefix?: string, maxAttempts = 40): Pr
   for (let i = 0; i < maxAttempts; i++) {
     const candidate = generateNicknameCandidate(namePrefix);
     if (!NICKNAME_RE.test(candidate)) continue;
-    if (!(await isNicknameTaken(candidate.toLowerCase()))) {
+    if (!(await isNicknameTaken(nicknameLookupKey(candidate)))) {
       return candidate;
     }
   }
@@ -264,6 +315,18 @@ export const getSimPlayersAdmin = legacyOnCall(async (_data, auth) => {
   });
 });
 
+export const translateSimPlayerNickname = legacyOnCall(async (data, auth) => {
+  return runAdmin('translateSimPlayerNickname', auth, async () => {
+    const text = String(data?.text ?? '');
+    const target = String(data?.target ?? '') as TranslateTarget;
+    if (!(target in TRANSLATE_TARGETS)) {
+      throw new HttpsError('invalid-argument', 'Invalid target language');
+    }
+    const nickname = await translateNicknameText(text, target);
+    return { success: true, data: { nickname } };
+  });
+});
+
 export const createSimPlayer = legacyOnCall(async (data, auth) => {
   return runAdmin('createSimPlayer', auth, async () => {
     const nickname = await assertNicknameAvailable(String(data?.nickname ?? ''));
@@ -283,7 +346,7 @@ export const createSimPlayer = legacyOnCall(async (data, auth) => {
     const now = Date.now();
     const doc: SimPlayerDoc = {
       nickname,
-      nicknameLower: nickname.toLowerCase(),
+      nicknameLower: nicknameLookupKey(nickname),
       serverId,
       enabled: data?.enabled !== false,
       machineTypes,
@@ -316,7 +379,7 @@ export const updateSimPlayer = legacyOnCall(async (data, auth) => {
     if (data?.nickname != null) {
       const nickname = await assertNicknameAvailable(String(data.nickname), id);
       patch.nickname = nickname;
-      patch.nicknameLower = nickname.toLowerCase();
+      patch.nicknameLower = nicknameLookupKey(nickname);
     }
     if (data?.serverId != null) {
       const serverId = String(data.serverId);
@@ -390,7 +453,7 @@ export const bulkCreateSimPlayers = legacyOnCall(async (data, auth) => {
       const ref = db.collection('simPlayers').doc();
       const doc: SimPlayerDoc = {
         nickname,
-        nicknameLower: nickname.toLowerCase(),
+        nicknameLower: nicknameLookupKey(nickname),
         serverId,
         enabled: true,
         machineTypes,

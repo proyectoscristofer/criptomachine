@@ -47,11 +47,11 @@
       }
     },
     "pwa": {
-      "step": "步骤 2 — 安装",
+      "step": "安装应用后才能游玩",
       "desktopTitle": "仅限移动端",
       "desktopBody": "Cripto Machine 专为手机或平板设计。在设备上打开此地址，并按 Android 或 iPhone 指南安装。",
       "installTitle": "安装游戏",
-      "installBody": "Cripto Machine 可作为手机应用运行。安装一次后，从主屏幕图标以横屏全屏打开。",
+      "installBody": "在手机上游玩须将 Cripto Machine 安装到主屏幕（PWA）。请按下方截图步骤操作；完成后从 ⛏️ 图标打开游戏。",
       "installNative": "安装快捷方式",
       "installIos": "添加快捷方式 (Safari)",
       "installing": "正在安装…",
@@ -72,7 +72,8 @@
         "s1": "打开 Safari 并访问游戏网址。",
         "s2": "点击分享按钮（底部带向上箭头的方框）。",
         "s3": "向下滚动并选择添加到主屏幕。",
-        "s4": "点击添加。从主屏幕图标打开游戏并设为横屏。"
+        "s4": "确认名称为 Cripto Machine，然后点击右上角添加。",
+        "s5": "从主屏幕图标打开游戏（不要用 Safari），并将手机设为横屏。"
       },
       "troubleshootNoInstall": "看不到“安装”？刷新页面、在浏览器设置中清除站点数据，或尝试无痕模式后重试。",
       "troubleshootWrongName": "安装时名称错误：卸载旧应用、清除站点数据，然后从官方链接重新安装。",

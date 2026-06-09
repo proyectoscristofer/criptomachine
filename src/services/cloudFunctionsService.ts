@@ -62,6 +62,7 @@ async function firebaseApi(): Promise<typeof devGameApi> {
   const updateSimPlayerFn = httpsCallable(functions, 'updateSimPlayer');
   const deleteSimPlayerFn = httpsCallable(functions, 'deleteSimPlayer');
   const bulkCreateSimPlayersFn = httpsCallable(functions, 'bulkCreateSimPlayers');
+  const translateSimPlayerNicknameFn = httpsCallable(functions, 'translateSimPlayerNickname');
   const getServerPresenceFn = httpsCallable(functions, 'getServerPresence');
 
   async function call<T>(
@@ -400,6 +401,19 @@ async function firebaseApi(): Promise<typeof devGameApi> {
           success: false,
           message: i18n.t('admin.simPlayers.errors.bulkFailed'),
           error: getCallableErrorMessage(error, i18n.t('admin.simPlayers.errors.bulkFailed')),
+        };
+      }
+    },
+    translateSimPlayerNickname: async (text: string, target: string) => {
+      try {
+        await ensureCallableAuth();
+        const result = await translateSimPlayerNicknameFn({ text, target });
+        return result.data as TransactionResponse & { data?: { nickname: string } };
+      } catch (error: unknown) {
+        return {
+          success: false,
+          message: i18n.t('admin.simPlayers.errors.translateFailed'),
+          error: getCallableErrorMessage(error, i18n.t('admin.simPlayers.errors.translateFailed')),
         };
       }
     },

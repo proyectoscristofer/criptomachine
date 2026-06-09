@@ -1,4 +1,5 @@
 import { logger } from 'firebase-functions/logger';
+import * as admin from 'firebase-admin';
 import { HttpsError, legacyOnCall, userOnCall, economyOnCall } from './callable';
 import {
   assertBalance,
@@ -44,6 +45,7 @@ export {
   updateSimPlayer,
   deleteSimPlayer,
   bulkCreateSimPlayers,
+  translateSimPlayerNickname,
   getServerPresence,
   processSimPlayers,
 } from './simPlayers';
@@ -61,7 +63,11 @@ import {
   resumeOfflinePause,
 } from './energyCycle';
 import { db } from './firebaseAdmin';
-import { applyFirstMachineReferralRewards } from './referrals';
+import {
+  applyFirstMachineReferralRewards,
+  buildReferrerNicknameQuery,
+  normalizeReferralNickname,
+} from './referrals';
 
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -175,6 +181,15 @@ export const buyAsic = economyOnCall('buyAsic', async (data, auth) => {
       const machineCount = farmData?.asics.length ?? 0;
       assertFarmHasSlotForMachine(machineCount, userData);
 
+      const isFirstMachine = machineCount === 0;
+      let referrerSnap: admin.firestore.QuerySnapshot | undefined;
+      if (isFirstMachine && referralCode) {
+        const referrerNickname = normalizeReferralNickname(referralCode);
+        if (referrerNickname && referrerNickname !== userData.nickname) {
+          referrerSnap = await transaction.get(buildReferrerNicknameQuery(referrerNickname));
+        }
+      }
+
       // 5. Create new ASIC
       const asicId = `${machineType}-${Date.now()}`;
       const newAsic: ASIC = {
@@ -225,13 +240,13 @@ export const buyAsic = economyOnCall('buyAsic', async (data, auth) => {
       }
 
       // 8. Referral rewards on first machine (points + energy coupons)
-      const isFirstMachine = machineCount === 0;
       await applyFirstMachineReferralRewards(transaction, {
         buyerUid: uid,
         buyer: userData,
         isFirstMachine,
         referralCode,
         userUpdates,
+        referrerSnap,
       });
 
       transaction.update(userRef, userUpdates);

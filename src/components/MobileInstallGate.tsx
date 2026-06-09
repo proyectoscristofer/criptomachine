@@ -11,6 +11,11 @@ import {
   isPwaGateBypassed,
 } from '../utils/mobilePwa';
 import { useMobileGameMode } from '../hooks/useMobileGameMode';
+import {
+  ANDROID_INSTALL_STEPS,
+  IOS_INSTALL_STEPS,
+  installScreenshotUrl,
+} from '../config/installGuide';
 
 const GAME_URL = 'https://criptomachine.com';
 
@@ -34,7 +39,7 @@ function GateShell({ children }: { children: React.ReactNode }) {
   return (
     <GameShell>
       <div className="min-h-[100dvh] flex items-center justify-center p-4 sm:p-6 safe-area-inset">
-        <div className="mcm-glass max-w-lg w-full rounded-2xl border border-cyan-500/20 p-5 sm:p-8 text-center max-h-[96dvh] overflow-y-auto">
+        <div className="mcm-glass max-w-xl w-full rounded-2xl border border-cyan-500/20 p-5 sm:p-8 text-center max-h-[96dvh] overflow-y-auto">
           {children}
         </div>
       </div>
@@ -119,26 +124,37 @@ function InstallSteps({ platform }: { platform: MobilePlatform }) {
   const { t } = useTranslation();
 
   if (platform === 'android') {
+    const steps = ['s1', 's2', 's3', 's4'] as const;
+    const images = ANDROID_INSTALL_STEPS;
     return (
-      <div id="mcm-install-steps" className="mt-2 text-left space-y-3 scroll-mt-4">
+      <div id="mcm-install-steps" className="mt-4 text-left space-y-4 scroll-mt-4">
         <p className="text-[10px] uppercase tracking-wider text-cyan-400/90 font-semibold">
           {t('gates.pwa.androidTitle')}
         </p>
-        <ol className="text-sm text-slate-300 space-y-2.5 list-none">
-          {(['s1', 's2', 's3', 's4'] as const).map((step, index) => (
-            <li key={step} className="flex gap-3">
-              <span className="shrink-0 w-6 h-6 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-bold flex items-center justify-center">
-                {index + 1}
-              </span>
-              <span>
-                {t(`gates.pwa.androidSteps.${step}`)}
-                {step === 's1' && (
-                  <>
-                    {' '}
-                    <span className="text-cyan-300 font-mono text-xs break-all">{GAME_URL}</span>
-                  </>
-                )}
-              </span>
+        <ol className="space-y-5 list-none">
+          {steps.map((step, index) => (
+            <li key={step} className="mcm-install-step-card">
+              <div className="flex gap-3 mb-2">
+                <span className="shrink-0 w-6 h-6 rounded-full bg-cyan-500/20 text-cyan-300 text-xs font-bold flex items-center justify-center">
+                  {index + 1}
+                </span>
+                <span className="text-sm text-slate-300 leading-relaxed pt-0.5">
+                  {t(`gates.pwa.androidSteps.${step}`)}
+                  {step === 's1' && (
+                    <>
+                      {' '}
+                      <span className="text-cyan-300 font-mono text-xs break-all">{GAME_URL}</span>
+                    </>
+                  )}
+                </span>
+              </div>
+              <img
+                src={installScreenshotUrl(images[index])}
+                alt={t(`gates.pwa.androidSteps.${step}`)}
+                className="mcm-install-step-shot w-full max-w-[220px] mx-auto rounded-xl border border-white/10 shadow-lg"
+                loading="lazy"
+                decoding="async"
+              />
             </li>
           ))}
         </ol>
@@ -147,29 +163,40 @@ function InstallSteps({ platform }: { platform: MobilePlatform }) {
   }
 
   if (platform === 'ios') {
+    const steps = ['s1', 's2', 's3', 's4', 's5'] as const;
+    const images = IOS_INSTALL_STEPS;
     return (
-      <div id="mcm-install-steps" className="mt-2 text-left space-y-3 scroll-mt-4">
+      <div id="mcm-install-steps" className="mt-4 text-left space-y-4 scroll-mt-4">
         <p className="text-[10px] uppercase tracking-wider text-purple-400/90 font-semibold">
           {t('gates.pwa.iosTitle')}
         </p>
         <p className="text-xs text-amber-200/90 bg-amber-500/10 border border-amber-500/25 rounded-lg px-3 py-2">
           {t('gates.pwa.iosSafariWarning')}
         </p>
-        <ol className="text-sm text-slate-300 space-y-2.5 list-none">
-          {(['s1', 's2', 's3', 's4'] as const).map((step, index) => (
-            <li key={step} className="flex gap-3">
-              <span className="shrink-0 w-6 h-6 rounded-full bg-purple-500/20 text-purple-300 text-xs font-bold flex items-center justify-center">
-                {index + 1}
-              </span>
-              <span>
-                {t(`gates.pwa.iosSteps.${step}`)}
-                {step === 's1' && (
-                  <>
-                    {' '}
-                    <span className="text-cyan-300 font-mono text-xs break-all">{GAME_URL}</span>
-                  </>
-                )}
-              </span>
+        <ol className="space-y-5 list-none">
+          {steps.map((step, index) => (
+            <li key={step} className="mcm-install-step-card">
+              <div className="flex gap-3 mb-2">
+                <span className="shrink-0 w-6 h-6 rounded-full bg-purple-500/20 text-purple-300 text-xs font-bold flex items-center justify-center">
+                  {index + 1}
+                </span>
+                <span className="text-sm text-slate-300 leading-relaxed pt-0.5">
+                  {t(`gates.pwa.iosSteps.${step}`)}
+                  {step === 's1' && (
+                    <>
+                      {' '}
+                      <span className="text-cyan-300 font-mono text-xs break-all">{GAME_URL}</span>
+                    </>
+                  )}
+                </span>
+              </div>
+              <img
+                src={installScreenshotUrl(images[index])}
+                alt={t(`gates.pwa.iosSteps.${step}`)}
+                className="mcm-install-step-shot w-full max-w-[220px] mx-auto rounded-xl border border-white/10 shadow-lg"
+                loading="lazy"
+                decoding="async"
+              />
             </li>
           ))}
         </ol>

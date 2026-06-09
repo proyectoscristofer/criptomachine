@@ -15,7 +15,8 @@ export type AdminAction =
   | 'createSimPlayer'
   | 'updateSimPlayer'
   | 'deleteSimPlayer'
-  | 'bulkCreateSimPlayers';
+  | 'bulkCreateSimPlayers'
+  | 'translateSimPlayerNickname';
 
 const ADMIN_RATE_LIMITS: Record<AdminAction, { windowMs: number; max: number }> = {
   checkAdminAccess: { windowMs: 60_000, max: 30 },
@@ -28,6 +29,7 @@ const ADMIN_RATE_LIMITS: Record<AdminAction, { windowMs: number; max: number }> 
   updateSimPlayer: { windowMs: 60_000, max: 40 },
   deleteSimPlayer: { windowMs: 60_000, max: 30 },
   bulkCreateSimPlayers: { windowMs: 60_000, max: 10 },
+  translateSimPlayerNickname: { windowMs: 60_000, max: 40 },
 };
 
 export type PublicAction = 'getPublicFarmByNickname';

@@ -1,4 +1,4 @@
-export type AdminAction = 'checkAdminAccess' | 'getAdminDashboard' | 'getAdminUserDetail' | 'setUserAccessBlocked' | 'adminRechargeMcm' | 'getSimPlayersAdmin' | 'createSimPlayer' | 'updateSimPlayer' | 'deleteSimPlayer' | 'bulkCreateSimPlayers';
+export type AdminAction = 'checkAdminAccess' | 'getAdminDashboard' | 'getAdminUserDetail' | 'setUserAccessBlocked' | 'adminRechargeMcm' | 'getSimPlayersAdmin' | 'createSimPlayer' | 'updateSimPlayer' | 'deleteSimPlayer' | 'bulkCreateSimPlayers' | 'translateSimPlayerNickname';
 export type PublicAction = 'getPublicFarmByNickname';
 export type OpenAction = 'getServerPresence';
 export type EconomyAction = 'buyAsic' | 'repairAsic' | 'resumeMining' | 'payEnergy' | 'claimRewards' | 'fuseMachines' | 'transferAsic' | 'listAsicForSale' | 'sellAsicToSystem' | 'cancelMarketplaceListing' | 'buyMarketplaceListing' | 'createCryptoDeposit' | 'syncCryptoDeposit' | 'requestWithdrawal' | 'syncWithdrawals' | 'getWithdrawalConfig' | 'purchaseMetaBot' | 'syncMetaBot' | 'setMetaBotEnabled' | 'purchaseFarmSlot' | 'buySurpriseBox' | 'claimReferralReward';

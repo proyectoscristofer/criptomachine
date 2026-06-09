@@ -1,4 +1,7 @@
 import { type GameServerId } from './config/gameServers';
+declare function nicknameLookupKey(nickname: string): string;
+export { nicknameLookupKey };
+export declare function sanitizeSimNickname(raw: string): string;
 export interface SimPlayerDoc {
     nickname: string;
     nicknameLower: string;
@@ -49,11 +52,11 @@ export declare function buildSimPublicFarm(sim: SimPlayerDoc, displayNickname: s
     }[];
 };
 export declare const getSimPlayersAdmin: import("firebase-functions/https").CallableFunction<any, Promise<unknown>, unknown>;
+export declare const translateSimPlayerNickname: import("firebase-functions/https").CallableFunction<any, Promise<unknown>, unknown>;
 export declare const createSimPlayer: import("firebase-functions/https").CallableFunction<any, Promise<unknown>, unknown>;
 export declare const updateSimPlayer: import("firebase-functions/https").CallableFunction<any, Promise<unknown>, unknown>;
 export declare const deleteSimPlayer: import("firebase-functions/https").CallableFunction<any, Promise<unknown>, unknown>;
 export declare const bulkCreateSimPlayers: import("firebase-functions/https").CallableFunction<any, Promise<unknown>, unknown>;
 export declare const getServerPresence: import("firebase-functions/https").CallableFunction<any, Promise<unknown>, unknown>;
 export declare const processSimPlayers: import("firebase-functions/v2/scheduler").ScheduleFunction;
-export {};
 //# sourceMappingURL=simPlayers.d.ts.map

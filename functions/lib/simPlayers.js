@@ -1,6 +1,8 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.processSimPlayers = exports.getServerPresence = exports.bulkCreateSimPlayers = exports.deleteSimPlayer = exports.updateSimPlayer = exports.createSimPlayer = exports.getSimPlayersAdmin = void 0;
+exports.processSimPlayers = exports.getServerPresence = exports.bulkCreateSimPlayers = exports.deleteSimPlayer = exports.updateSimPlayer = exports.createSimPlayer = exports.translateSimPlayerNickname = exports.getSimPlayersAdmin = void 0;
+exports.nicknameLookupKey = nicknameLookupKey;
+exports.sanitizeSimNickname = sanitizeSimNickname;
 exports.refreshServerPresence = refreshServerPresence;
 exports.buildSimPublicFarm = buildSimPublicFarm;
 const logger_1 = require("firebase-functions/logger");
@@ -13,7 +15,47 @@ const machines_1 = require("./machines");
 const farmSlots_1 = require("./config/farmSlots");
 const metaBot_1 = require("./config/metaBot");
 const gameServers_1 = require("./config/gameServers");
-const NICKNAME_RE = /^[a-zA-Z0-9_]{3,16}$/;
+const NICKNAME_RE = /^[\p{L}\p{N}_]{3,16}$/u;
+const TRANSLATE_TARGETS = {
+    zh: 'zh-CN',
+    ru: 'ru',
+    pl: 'pl',
+    ar: 'ar',
+    es: 'es',
+};
+function nicknameLookupKey(nickname) {
+    return nickname.trim().normalize('NFKC').toLocaleLowerCase('und');
+}
+function sanitizeSimNickname(raw) {
+    const s = raw
+        .trim()
+        .replace(/\s+/g, '_')
+        .replace(/[^\p{L}\p{N}_]/gu, '');
+    const graphemes = [...s];
+    if (graphemes.length < 3) {
+        throw new callable_1.HttpsError('invalid-argument', 'Nickname too short after translation');
+    }
+    return graphemes.slice(0, 16).join('');
+}
+async function translateNicknameText(text, target) {
+    const trimmed = text.trim();
+    if (!trimmed) {
+        throw new callable_1.HttpsError('invalid-argument', 'Text required');
+    }
+    const dest = TRANSLATE_TARGETS[target];
+    const langpair = `auto|${dest}`;
+    const url = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(trimmed)}&langpair=${langpair}`;
+    const resp = await fetch(url);
+    if (!resp.ok) {
+        throw new callable_1.HttpsError('unavailable', 'Translation service unavailable');
+    }
+    const json = (await resp.json());
+    const translated = json.responseData?.translatedText?.trim();
+    if (!translated) {
+        throw new callable_1.HttpsError('internal', 'Empty translation result');
+    }
+    return sanitizeSimNickname(translated);
+}
 const MACHINE_PRESETS = [
     ['Spark-V1'],
     ['Spark-V1', 'Spark-V1'],
@@ -64,7 +106,7 @@ async function assertNicknameAvailable(nickname, excludeId) {
     if (!NICKNAME_RE.test(trimmed)) {
         throw new callable_1.HttpsError('invalid-argument', 'Nickname: 3–16 caracteres (letras, números o _)');
     }
-    const lower = trimmed.toLowerCase();
+    const lower = nicknameLookupKey(trimmed);
     if (excludeId) {
         const existing = await firebaseAdmin_1.db.collection('simPlayers').doc(excludeId).get();
         if (existing.exists && existing.data().nicknameLower === lower) {
@@ -81,7 +123,7 @@ async function generateUniqueNickname(namePrefix, maxAttempts = 40) {
         const candidate = generateNicknameCandidate(namePrefix);
         if (!NICKNAME_RE.test(candidate))
             continue;
-        if (!(await isNicknameTaken(candidate.toLowerCase()))) {
+        if (!(await isNicknameTaken(nicknameLookupKey(candidate)))) {
             return candidate;
         }
     }
@@ -202,6 +244,17 @@ exports.getSimPlayersAdmin = (0, callable_1.legacyOnCall)(async (_data, auth) =>
         };
     });
 });
+exports.translateSimPlayerNickname = (0, callable_1.legacyOnCall)(async (data, auth) => {
+    return runAdmin('translateSimPlayerNickname', auth, async () => {
+        const text = String(data?.text ?? '');
+        const target = String(data?.target ?? '');
+        if (!(target in TRANSLATE_TARGETS)) {
+            throw new callable_1.HttpsError('invalid-argument', 'Invalid target language');
+        }
+        const nickname = await translateNicknameText(text, target);
+        return { success: true, data: { nickname } };
+    });
+});
 exports.createSimPlayer = (0, callable_1.legacyOnCall)(async (data, auth) => {
     return runAdmin('createSimPlayer', auth, async () => {
         const nickname = await assertNicknameAvailable(String(data?.nickname ?? ''));
@@ -218,7 +271,7 @@ exports.createSimPlayer = (0, callable_1.legacyOnCall)(async (data, auth) => {
         const now = Date.now();
         const doc = {
             nickname,
-            nicknameLower: nickname.toLowerCase(),
+            nicknameLower: nicknameLookupKey(nickname),
             serverId,
             enabled: data?.enabled !== false,
             machineTypes,
@@ -247,7 +300,7 @@ exports.updateSimPlayer = (0, callable_1.legacyOnCall)(async (data, auth) => {
         if (data?.nickname != null) {
             const nickname = await assertNicknameAvailable(String(data.nickname), id);
             patch.nickname = nickname;
-            patch.nicknameLower = nickname.toLowerCase();
+            patch.nicknameLower = nicknameLookupKey(nickname);
         }
         if (data?.serverId != null) {
             const serverId = String(data.serverId);
@@ -318,7 +371,7 @@ exports.bulkCreateSimPlayers = (0, callable_1.legacyOnCall)(async (data, auth) =
             const ref = firebaseAdmin_1.db.collection('simPlayers').doc();
             const doc = {
                 nickname,
-                nicknameLower: nickname.toLowerCase(),
+                nicknameLower: nicknameLookupKey(nickname),
                 serverId,
                 enabled: true,
                 machineTypes,

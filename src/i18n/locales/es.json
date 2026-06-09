@@ -47,11 +47,11 @@
       }
     },
     "pwa": {
-      "step": "Paso 2 — Instalación",
+      "step": "Instala la app para jugar",
       "desktopTitle": "Solo en móvil",
       "desktopBody": "Cripto Machine está pensado para móvil o tablet. Abre esta dirección en tu dispositivo e instálalo siguiendo la guía de Android o iPhone.",
       "installTitle": "Instala el juego",
-      "installBody": "Cripto Machine funciona como una app en tu teléfono. Debes instalarla una vez; después la abres desde el icono en pantalla completa y en horizontal.",
+      "installBody": "Para jugar en el móvil debes instalar Cripto Machine en tu pantalla de inicio (PWA). Sigue la guía con capturas abajo; cuando termines, abre el juego desde el icono ⛏️.",
       "installNative": "Instalar acceso directo",
       "installIos": "Añadir acceso directo (Safari)",
       "installing": "Instalando…",
@@ -72,7 +72,8 @@
         "s1": "Abre Safari y visita la URL del juego.",
         "s2": "Toca el botón Compartir (cuadrado con flecha hacia arriba, abajo).",
         "s3": "Desplázate y elige Añadir a pantalla de inicio.",
-        "s4": "Pulsa Añadir. Abre el juego desde el icono del inicio y pon el dispositivo en horizontal."
+        "s4": "Revisa el nombre Cripto Machine y pulsa Añadir arriba a la derecha.",
+        "s5": "Abre el juego desde el icono del inicio (no Safari) y pon el dispositivo en horizontal."
       },
       "troubleshootNoInstall": "¿No ves «Instalar»? Recarga la página, borra datos del sitio en ajustes del navegador o prueba en incógnito y vuelve.",
       "troubleshootWrongName": "Nombre incorrecto al instalar: desinstala la app antigua, borra datos del sitio y reinstala desde el enlace oficial.",
