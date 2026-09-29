@@ -9,11 +9,54 @@
     "loading": {
       "session": "Loading session…",
       "farm": "Loading your farm…",
-      "default": "Starting mining…"
+      "default": "Starting mining…",
+      "continue": "Continue",
+      "tipLabel": "Tip",
+      "progressLabel": "Loading",
+      "announcement": {
+        "label": "Security notice",
+        "body": "We offer our apologies on behalf of the entire MCM team. Our servers suffered a massive attack and we lost control of them. We have been working tirelessly to regain control. Currently, we have succeeded and have restored and improved security. 🛡️"
+      },
+      "tips": {
+        "treasury": "The game cycle starts at the treasury: deposits fuel the MCM economy.",
+        "hardware": "Funds are converted into real hardware that powers the universe production.",
+        "mining": "Physical mining generates crypto assets that flow back into the game ecosystem.",
+        "pool": "Liquidity returns to the pool to sustain rewards and long-term balance.",
+        "partners": "Real partners operate behind the game: 2Miners (pool), BitRiver (hosting), and UltraMining.",
+        "playerBackend": "What you see is the player layer; the MCM treasury bridges to the internal system.",
+        "energy": "Pay your ASIC energy on time so they never stop mining.",
+        "referrals": "Invite friends with your nickname: earn points and coupons when they buy their first machine.",
+        "depositFlow": "Deposit USDT or BTC, buy your ASIC, and withdraw MCM whenever you want.",
+        "metaBot": "Meta Bot can claim production, pay energy, and repair your machines automatically.",
+        "fusion": "Fuse two identical ASICs in the lab to level up and multiply production.",
+        "marketplace": "Buy and sell machines between players on the P2P marketplace.",
+        "inventory": "Store machines and unopened boxes in inventory when your farm is full. Everything stays paused until you deploy them.",
+        "referralBoost": "Active referrals earn you an extra +10% of your invitees' production for 90 days."
+      }
     },
     "error": {
       "title": "Could not load your account",
       "reload": "Back to login"
+    },
+    "introVideo": {
+      "aria": "Intro video",
+      "skip": "Skip",
+      "loading": "Loading intro…",
+      "tapToPlay": "Play intro with sound",
+      "unmute": "Unmute",
+      "mute": "Mute"
+    },
+    "sponsors": {
+      "aria": "Sponsor presentation",
+      "skip": "Skip",
+      "next": "Next",
+      "presents": "Operation powered by",
+      "tagline": "Real infrastructure behind the MCM protocol",
+      "partnerLabel": "Operational partner",
+      "entering": "Entering the universe",
+      "bitriver": "Mining hosting and infrastructure",
+      "twoMiners": "Global mining pool",
+      "ultraMining": "Complementary collaboration"
     },
     "footer": "Cripto Machine · Transactions validated on server"
   },
@@ -69,11 +112,10 @@
         "s4": "Open the game from the home screen icon, not Chrome. Rotate your phone to landscape."
       },
       "iosSteps": {
-        "s1": "Open Safari and visit the game URL.",
-        "s2": "Tap the Share button (square with arrow up, at the bottom).",
+        "s1": "Open Safari, visit the game URL, and tap the menu (⋯) bottom-right.",
+        "s2": "Tap Share.",
         "s3": "Scroll and choose Add to Home Screen.",
-        "s4": "Check the name Cripto Machine and tap Add top-right.",
-        "s5": "Open the game from the home screen icon (not Safari) and set landscape mode."
+        "s4": "Check the name Cripto Machine and tap Add top-right."
       },
       "troubleshootNoInstall": "Don't see \"Install\"? Refresh the page, clear site data in browser settings, or try incognito and come back.",
       "troubleshootWrongName": "Wrong name when installing: uninstall the old app, clear site data, and reinstall from the official link.",
@@ -112,6 +154,7 @@
     "serverConnecting": {
       "step": "Node connection",
       "title": "Connecting to {{server}}…",
+      "ready": "Connected to {{server}}.",
       "subtitle": "Syncing your farm with the regional MCM protocol node.",
       "progressLabel": "Connection progress"
     },
@@ -147,13 +190,39 @@
       "referral": "Referral",
       "referralPlaceholder": "Referrer nickname (optional)",
       "referralInvalid": "Referral nickname: 3–16 characters (letters, numbers or _)",
+      "referralLockedHint": "Referrer set by your invite link. It cannot be changed.",
+      "referralFirstPurchaseDiscountActive": "10% discount activated on your first machine",
       "submitLogin": "Sign in",
       "submitRegister": "Create account",
       "or": "or",
       "localMode": "Local mode",
-      "footnote": "P2E simulator · Not financial advice",
+      "footnote": "ASIC farm · Real mining behind the game · Not financial advice",
+      "termsLink": "Terms and conditions",
+      "whitepaperLink": "Whitepaper",
+      "privacyLink": "Privacy policy",
+      "legalNavAria": "Legal documents",
       "firebaseHint": "Add Firebase in .env.local",
       "accessFailed": "Could not complete sign-in"
+    },
+    "bugReport": {
+      "openButton": "Report bug / issue",
+      "badge": "Support",
+      "title": "Report a bug or issue",
+      "subtitle": "Describe what happened. The team will review it in the admin panel.",
+      "description": "Description",
+      "descriptionPlaceholder": "E.g.: After registering, the nickname form never appears…",
+      "telegram": "Telegram (optional)",
+      "telegramPlaceholder": "@username or t.me/username",
+      "charCount": "{{current}} / {{max}} characters (min. {{min}})",
+      "submit": "Send report",
+      "cancel": "Cancel",
+      "close": "Close",
+      "success": "Report sent. Thanks for helping us improve the game.",
+      "errors": {
+        "tooShort": "Description must be at least {{min}} characters.",
+        "tooLong": "Description cannot exceed {{max}} characters.",
+        "submitFailed": "Could not send the report. Please try again."
+      }
     },
     "email": {
       "emailInUse": "An account already exists with that email. Sign in or use another email.",
@@ -162,6 +231,7 @@
       "wrongCredentials": "Incorrect email or password.",
       "wrongPassword": "Incorrect password.",
       "accountBlocked": "Your account has been blocked. Contact support if you think this is a mistake.",
+      "accountBlockedTerms": "Access restricted due to a Terms and Conditions violation. Contact support for more information.",
       "tooManyRequests": "Too many attempts. Wait a moment and try again.",
       "operationNotAllowed": "Email/password is not enabled in Firebase Authentication → Sign-in method.",
       "networkFailed": "No connection. Check your internet.",
@@ -191,14 +261,35 @@
       "sessionExpired": "Your session expired. Sign out and sign in again with your email."
     }
   },
+  "legal": {
+    "navAria": "Legal documents",
+    "languageAria": "Document language",
+    "fallbackNotice": "This document is not yet available in your language. The Spanish version is shown, which is the legally binding version.",
+    "termsShort": "Terms",
+    "privacyShort": "Privacy",
+    "backToGame": "Back to game",
+    "notFound": "Document not found"
+  },
+  "whitepaper": {
+    "navAria": "Whitepaper",
+    "navTitle": "Whitepaper",
+    "backToGame": "Back to game",
+    "notFound": "Document not found",
+    "fallbackNotice": "This document is not yet available in your language. A fallback version is shown.",
+    "footerLink": "Economic whitepaper"
+  },
   "nav": {
     "tabs": {
       "farm": "Farm",
       "shop": "Shop",
       "fusion": "Fusion",
-      "marketplace": "Marketplace",
-      "market": "Market",
-      "bank": "Bank"
+      "inventory": "Inventory",
+      "marketplace": "P2P",
+      "market": "P2P",
+      "jobs": "Jobs",
+      "bank": "Bank",
+      "administration": "Administration",
+      "admin": "Admin"
     },
     "mainAria": "Main navigation",
     "profileMenu": "Profile menu"
@@ -214,6 +305,93 @@
     "buyFirstAsic": "Buy your first ASIC",
     "unitPerDay": "MCM/day"
   },
+  "administration": {
+    "title": "Administration",
+    "subtitle": "Overview of your farm, referrals and account information.",
+    "productionSection": "Farm production",
+    "accountSection": "Account information",
+    "referralsSection": "Referral program",
+    "referralsHint": "Invite players with your link, earn points and a share of their daily production.",
+    "netProduction": "Net production",
+    "totalMachines": "on farm",
+    "nickname": "Nickname",
+    "server": "Server",
+    "serverUnset": "Not assigned",
+    "farmSlots": "Farm slots",
+    "metaBot": "Meta Bot",
+    "metaBotActive": "Active",
+    "metaBotInactive": "Inactive",
+    "referralPoints": "Referral points",
+    "nationality": "Nationality"
+  },
+  "leaderboard": {
+    "open": "Server top 100",
+    "title": "Top game farms",
+    "subtitle": "Daily production ranking",
+    "loading": "Loading rankings…",
+    "loaded": "Rankings loaded",
+    "synced": "Server synced",
+    "empty": "No farms on this server yet.",
+    "yourRank": "Your rank: #{{rank}}",
+    "totalPlayers": "{{count}} farms on server",
+    "colNickname": "Player",
+    "colProduction": "Prod./day",
+    "colMachines": "🖥️",
+    "retry": "Retry",
+    "errors": {
+      "loadFailed": "Could not load rankings",
+      "syncFailed": "Could not sync server"
+    }
+  },
+  "notifications": {
+    "openAria": "Notifications",
+    "title": "Notifications",
+    "subtitle": "Game news, updates, and bug fixes from the last 7 days.",
+    "subtitleActivity": "Referral sign-ups, points, coupons, and account activity.",
+    "loading": "Loading…",
+    "loadingBulletin": "Loading bulletin…",
+    "markAllRead": "Mark all as read",
+    "newBadge": "New",
+    "unreadInTab": "{{count}} unread in this tab",
+    "viewBulletin": "View full bulletin",
+    "unknownPlayer": "A player",
+    "generic": "New notification",
+    "genericMachine": "machine",
+    "referralSignup": "{{nickname}} registered with your referral link.",
+    "referralPoints": "{{nickname}} bought their first machine: +{{points}} pt (total {{totalPoints}}).",
+    "referralCoupons": "{{nickname}} triggered referral: +{{coupons}} energy coupons.",
+    "referralReward": "You claimed {{machine}} with {{pointsSpent}} referral points.",
+    "depositCredited": "Deposit credited: +{{amount}} {{asset}}.",
+    "withdrawalCompleted": "Withdrawal completed: {{net}} MCM net.",
+    "withdrawalFailed": "Withdrawal failed ({{amount}} MCM).",
+    "marketplacePurchase": "You bought {{machine}} for {{amount}} MCM.",
+    "marketplaceSale": "You sold {{machine}} for {{amount}} MCM.",
+    "mcmSent": "You sent {{amount}} MCM to {{recipient}}.",
+    "mcmReceived": "You received {{amount}} MCM from {{sender}}.",
+    "farmJobOfferReceived": "{{nickname}} offered you a farm job for {{fee}} MCM/day.",
+    "farmJobOfferAccepted": "{{nickname}} accepted your job offer ({{fee}} MCM/day).",
+    "farmJobOfferRejected": "{{nickname}} rejected your job offer.",
+    "farmJobCancelled": "{{nickname}} cancelled the job contract.",
+    "farmJobActionReminder": "Reminder: pending action on {{nickname}}'s farm ({{action}}).",
+    "time": {
+      "justNow": "Just now",
+      "minutes": "{{count}} min ago",
+      "hours": "{{count}} h ago",
+      "days": "{{count}} d ago"
+    },
+    "tabs": {
+      "activity": "Activity",
+      "news": "News",
+      "updates": "Updates",
+      "fixes": "Fixes"
+    },
+    "empty": {
+      "activity": "No activity notifications yet.",
+      "news": "No news in the last 7 days.",
+      "updates": "No updates in the last 7 days.",
+      "fixes": "No bug fixes in the last 7 days."
+    }
+  },
   "farm": {
     "emptyTitle": "Your farm is empty",
     "emptyDescription": "Claim the bonus in the Bank and buy your first ASIC machine in the Shop to start mining MCM.",
@@ -221,6 +399,20 @@
     "subtitle": "Tap a card for details. Pay energy every 24 h or machines shut down.",
     "claimAll": "Claim all",
     "payEnergy": "Pay energy",
+    "payEnergyModal": {
+      "title": "Pay energy",
+      "subtitle": "{{count}} machine(s) · choose payment method",
+      "totalEnergy": "Energy cost",
+      "balance": "MCM balance",
+      "payWithCoupons": "Use 1 coupon",
+      "payWithMcm": "Pay with MCM only",
+      "couponCoversFarm": "1 coupon · covers the whole farm (1 full day)",
+      "couponFarmOnly": "Farm-wide payment only",
+      "couponsPlusMcm": "{{coupons}} coupons + {{mcm}} MCM",
+      "mcmOnlyCost": "{{mcm}} MCM",
+      "insufficientBalance": "Insufficient MCM balance for this payment",
+      "cancel": "Cancel"
+    },
     "quickAccess": "Quick access",
     "quickAccessHint": "Repair all machines in maintenance and resume frozen mining",
     "quickAccessNothing": "No machines need repair or resume",
@@ -305,7 +497,7 @@
       "prepaidEnergy": "Prepaid energy",
       "prepaidDays": "{{days}} days without paying",
       "repairCost": "Repair cost",
-      "repairCostValue": "{{cost}} MCM (= 1 day production · every {{days}} days)",
+      "repairCostValue": "{{cost}} MCM (every {{days}} days)",
       "repairCycle": "Repair cycle",
       "repairCycleRemaining": "~{{days}} days remaining",
       "unitId": "Unit ID",
@@ -344,34 +536,161 @@
     "copyLink": "Copy link",
     "linkCopied": "Link copied",
     "referralNoNickname": "Complete your profile with a nickname to get your referral link.",
+    "myReferralsTitle": "My referrals",
+    "myReferralsBody": "Users who registered with your link. Every 24 h you earn {{percent}}% of their daily production (90 days). If you don't claim, the reward pauses and won't stack.",
+    "myReferralsLoading": "Loading referrals…",
+    "myReferralsEmpty": "No referrals registered with your link yet.",
+    "myReferralsDailyShare": "+{{amount}} MCM/d estimated",
+    "myReferralsExpired": "90-day benefit ended",
+    "myReferralsDaysRemaining": "{{days}} d left",
+    "myReferralsPaused": "paused · claim to continue",
+    "myReferralsPending": "ready to claim",
+    "myReferralsRefresh": "Refresh",
+    "myReferralsClaim": "Claim MCM",
+    "myReferralsClaimReward": "Claim reward",
+    "myReferralsRewardTitle": "Accumulated reward",
+    "myReferralsRewardHint": "Every 24 h a reward is generated per referral. If you don't claim, it pauses until you collect; cycles don't stack.",
+    "myReferralsTotalDaily": "+{{amount}} MCM/d total from your referrals",
+    "myReferralsCount": "referrals",
+    "myReferralsNothingToClaim": "No referral MCM to claim.",
+    "myReferralsClaimed": "You claimed {{amount}} MCM from your referrals.",
+    "simulateReferral": "Simulate referral",
+    "myReferralsVisitFarm": "View {{nickname}}'s farm",
+    "firstPurchaseDiscountActive": "{{percent}}% discount activated",
+    "firstPurchaseDiscountHint": "Your first machine gets {{percent}}% off for signing up with a campaign referrer.",
     "metaBot": {
       "sectionTitle": "Meta Bot",
-      "sectionSubtitle": "Free to activate. Automates daily farm chores — 5% of production charged every 24 h.",
+      "sectionSubtitle": "Free to activate. Claims daily rewards for you — 5% of production charged every 24 h.",
       "badge": "AUTO",
       "title": "Meta Bot",
-      "tagline": "Claims, resumes mining, repairs and pays energy for you.",
+      "tagline": "Automatically claims daily rewards from your active machines.",
       "active": "Active",
       "paused": "Paused",
       "pause": "Pause",
       "resume": "Resume",
-      "pausedHint": "Paused: no daily fee or automation until you resume.",
-      "featureClaim": "Daily reward claims",
-      "featureResume": "Resume disaster-frozen machines",
-      "featureRepair": "Repair maintenance machines",
-      "featureEnergy": "Pay energy (coupons first)",
+      "pausedHint": "Paused: no fee and no claims until you resume.",
+      "featureClaim": "Pays energy and claims daily rewards automatically",
       "feeInfo": "Daily fee: {{percent}}% of production ({{fee}} MCM at {{production}} MCM/d)",
       "freeActivation": "Free activation",
       "acquire": "Activate"
     },
-    "surpriseBoxesTitle": "Surprise boxes",
+    "surpriseBoxesTitle": "Fragment boxes",
     "surpriseBoxesSubtitle": "Each box matches a series and drops 3 fragments. Advanced evolution fragments are rarer.",
+    "lootRoulette": {
+      "sectionTitle": "Prize roulette",
+      "sectionSubtitle": "Spin the wheel: win fragments, surprise boxes, or ASIC machines.",
+      "badge": "ROULETTE",
+      "spin": "Spin roulette",
+      "spinPrice": "Cost per spin",
+      "featureSpin": "· Prize roulette in the shop: 4 MCM per spin with fragments, boxes, and machines in the pool.",
+      "featureAnimation": "· Horizontal CS2-style animation when opening boxes and spinning the roulette.",
+      "featureBoxes": "· Roulette boxes grant 30 fragments (shop surprise boxes still grant 3).",
+      "dropFragments": "· Evolution fragments",
+      "dropBoxes": "· Surprise boxes ({{count}} fragments)",
+      "dropMachines": "· ASIC machines (jackpot)",
+      "dropFragmentsPct": "· Fragments ~{{pct}}%",
+      "dropBoxesPct": "· Boxes ~{{pct}}%",
+      "dropMachinesPct": "· Machines ~{{pct}}% (jackpot)",
+      "farmFullHint": "You need a free farm slot to win machines.",
+      "standard": {
+        "name": "MCM Roulette",
+        "tagline": "Mixed prizes · Counter-Strike style"
+      }
+    },
+    "surpriseBoxCategories": {
+      "sectionTitle": "Box categories",
+      "sectionSubtitle": "Pick a line to browse available surprise boxes."
+    },
+    "categories": {
+      "sectionTitle": "Equipment categories",
+      "sectionSubtitle": "Pick a product line to browse available miners.",
+      "browse": "Browse rigs",
+      "browseBoxes": "Browse boxes",
+      "surpriseBoxCount": "{{count}} boxes",
+      "back": "← Categories",
+      "comingSoon": "Coming soon",
+      "emptyTitle": "Catalog in progress",
+      "emptyBody": "Industrial rigs will be available soon. Explore the Basic line in the meantime.",
+      "basic": {
+        "title": "Basic",
+        "subtitle": "Entry tier & classic evolution",
+        "description": "Spark, Andromeda, Nebula, Titan-Grid, Void-Runner and Genesis-Prime from tier one.",
+        "badge": "Starter",
+        "machineCount": "{{count}} rigs"
+      },
+      "industrial": {
+        "title": "Industrial",
+        "subtitle": "High capacity · intensive ops",
+        "description": "Premium line for high-output farms and continuous operation.",
+        "badge": "Pro",
+        "machineCount": "{{count}} rigs"
+      },
+      "extras": {
+        "title": "Extras",
+        "subtitle": "Consumables & utilities",
+        "description": "Single-use cards to protect your farm during special events.",
+        "badge": "Extra",
+        "itemCount": "{{count}} items"
+      },
+      "browseExtras": "Browse extras"
+    },
+    "extras": {
+      "buy": "Buy",
+      "owned": "×{{count}} in inventory",
+      "shortfall": "Need {{amount}} more MCM",
+      "purchaseSuccess": "Item saved to inventory",
+      "purchaseSuccessHint": "Activate it from Inventory when the matching disaster is active",
+      "inventoryNote": "Goes to inventory · activate only during the listed disaster",
+      "stormShield": {
+        "title": "Storm shield",
+        "desc": "Single-use card. During an active electrical storm, removes the production penalty (−50%).",
+        "badge": "1 use",
+        "feature1": "Keeps production at 100% during the storm",
+        "feature2": "Saved to inventory on purchase",
+        "feature3": "Activate from Inventory only during an active electrical storm",
+        "inventoryNote": "Goes to inventory · activate only during electrical storm"
+      },
+      "tornadoShield": {
+        "title": "Structural reinforcement",
+        "desc": "Single-use card. During an active tornado, anchors equipment and restores 20% durability.",
+        "badge": "1 use",
+        "feature1": "Blocks periodic tornado damage on your farm",
+        "feature2": "Saved to inventory on purchase",
+        "feature3": "Activate from Inventory only during an active tornado",
+        "inventoryNote": "Goes to inventory · activate only during tornado"
+      },
+      "blizzardShield": {
+        "title": "Thermal blanket",
+        "desc": "Single-use card. During an active blizzard, prevents refreezing and removes the ×2 energy cost.",
+        "badge": "1 use",
+        "feature1": "Unfreezes equipment and blocks new freeze cycles",
+        "feature2": "Saved to inventory on purchase",
+        "feature3": "Activate from Inventory only during an active blizzard",
+        "inventoryNote": "Goes to inventory · activate only during blizzard"
+      },
+      "sandstormShield": {
+        "title": "Sand filters",
+        "desc": "Single-use card. During an active sandstorm, blocks forced periodic repairs.",
+        "badge": "1 use",
+        "feature1": "Protects fleet durability during the sandstorm",
+        "feature2": "Saved to inventory on purchase",
+        "feature3": "Activate from Inventory only during an active sandstorm",
+        "inventoryNote": "Goes to inventory · activate only during sandstorm"
+      }
+    },
     "catalog": {
       "sparkV1": "FLARE · entry from 18 MCM · evolve to NOVA",
       "andromedaV0": "Base miner · +5% production evolution",
       "nebulaV1": "AURORA · evolves to SUPERNOVA",
       "titanGridV1": "NODE · industrial Gen 3 network",
       "voidRunnerV1": "SHADE · void speed Gen 4",
-      "genesisPrimeV1": "SPARK · absolute elite Gen 5"
+      "genesisPrimeV1": "SPARK · absolute elite Gen 5",
+      "ironFoundryV1": "FURNACE · industrial foundry Gen 6",
+      "coreDrillV1": "BORE · deep drilling Gen 7",
+      "fluxReactorV1": "PULSE · flux reactor Gen 8",
+      "steelForgeV1": "ANVIL · steel forge Gen 9",
+      "gridMasterV1": "NODE · master grid Gen 10",
+      "megaHashV1": "UNIT · mega hash elite Gen 11"
     },
     "surpriseBox": {
       "quantity": "Quantity",
@@ -388,6 +707,7 @@
       "anyEvolution": "Any {{series}} evolution",
       "dropRates": "Evo 1 ~{{evo1}}% · Evo 5 ~{{evo5}}%",
       "evolveRequirement": "{{count}} fragments of the same type to evolve",
+      "industrialFusionHint": "Industrial fusion: 2 machines + MCM (no fragments)",
       "defaultBoxName": "Surprise box"
     },
     "detail": {
@@ -427,11 +747,97 @@
     "evolve": "Evolve",
     "productionArrow": "{{from}} → {{to}} MCM/d · ⚡ {{energy}} MCM/d",
     "series": {
+      "spark": "Entry · V1 → V5 · +5% production vs 2× previous tier",
       "andromeda": "Gen 1 · V0 → V5 · +5% production vs 2× previous tier",
       "nebula": "Gen 2 · V1 → V5 · +5% production vs 2× previous tier",
       "titangrid": "Gen 3 · V1 → V5 · +5% production vs 2× previous tier",
       "voidrunner": "Gen 4 · V1 → V5 · +5% production vs 2× previous tier",
-      "genesisprime": "Gen 5 · V1 → V5 · +5% production vs 2× previous tier"
+      "genesisprime": "Gen 5 · V1 → V5 · +5% production vs 2× previous tier",
+      "ironfoundry": "Industrial · Gen 6 · V1 → V5 · no fragments",
+      "coredrill": "Industrial · Gen 7 · V1 → V5 · no fragments",
+      "fluxreactor": "Industrial · Gen 8 · V1 → V5 · no fragments",
+      "steelforge": "Industrial · Gen 9 · V1 → V5 · no fragments",
+      "gridmaster": "Industrial · Gen 10 · V1 → V5 · no fragments",
+      "megahash": "Industrial · Gen 11 · V1 → V5 · no fragments"
+    },
+    "noFragmentsRequired": "No fragments · 2 machines + MCM only"
+  },
+  "inventory": {
+    "title": "Inventory",
+    "subtitle": "Storage for machines and unopened boxes. Deploy to your farm or open boxes for evolution fragments.",
+    "empty": {
+      "title": "Empty inventory",
+      "body": "Buy machines or boxes in the shop. When your farm is full, new machines are stored here automatically."
+    },
+    "machines": {
+      "sectionTitle": "Machines",
+      "sectionSubtitle": "Equipment stored outside the farm",
+      "deploy": "Deploy to farm",
+      "store": "Send to inventory",
+      "farmFullHint": "Free a farm slot to deploy",
+      "storedPaused": "In storage · fully paused"
+    },
+    "boxes": {
+      "sectionTitle": "Unopened boxes",
+      "sectionSubtitle": "Open them to get evolution fragments",
+      "open": "Open ×{{count}}"
+    },
+    "consumables": {
+      "sectionTitle": "Consumables",
+      "sectionSubtitle": "Single-use items stored in your inventory",
+      "owned": "You have {{count}} unit(s)",
+      "useStormShield": "Use shield",
+      "stormShieldHint": "Activate it only while an electrical storm is active.",
+      "stormShieldActive": "Shield active: production protected until the storm ends.",
+      "stormShieldWaitStorm": "Wait for an electrical storm to activate it",
+      "stormShieldWrongDisaster": "Only works during electrical storms (not other disasters)",
+      "useTornadoShield": "Use reinforcement",
+      "tornadoShieldHint": "Activate it only while a tornado is active.",
+      "tornadoShieldActive": "Reinforcement active: equipment anchored until the tornado ends.",
+      "tornadoShieldWaitTornado": "Wait for a tornado to activate it",
+      "tornadoShieldWrongDisaster": "Only works during tornadoes (not other disasters)",
+      "useBlizzardShield": "Use thermal blanket",
+      "blizzardShieldHint": "Activate it only while a blizzard is active.",
+      "blizzardShieldActive": "Blanket active: no refreezing or ×2 energy until the blizzard ends.",
+      "blizzardShieldWaitBlizzard": "Wait for a blizzard to activate it",
+      "blizzardShieldWrongDisaster": "Only works during blizzards (not other disasters)",
+      "useSandstormShield": "Use filters",
+      "sandstormShieldHint": "Activate them only during an active sandstorm.",
+      "sandstormShieldActive": "Filters active: no forced repairs until the sandstorm ends.",
+      "sandstormShieldWaitSandstorm": "Wait for a sandstorm to activate them",
+      "sandstormShieldWrongDisaster": "Only works during sandstorms (not other disasters)"
+    },
+    "toast": {
+      "machinePurchased": "Machine sent to inventory",
+      "boxPurchased": "{{name}} added to inventory",
+      "boxPurchasedShort": "Box added to inventory",
+      "stormShieldUsed": "Storm shield activated",
+      "tornadoShieldUsed": "Structural reinforcement activated",
+      "blizzardShieldUsed": "Thermal blanket activated",
+      "sandstormShieldUsed": "Sand filters activated",
+      "deployed": "Machine deployed to farm",
+      "stored": "Machine stored in inventory",
+      "listingCancelledToInventory": "Listing cancelled · machine in inventory",
+      "purchaseToInventory": "Purchase complete · machine in inventory"
+    },
+    "errors": {
+      "machineNotFound": "Machine not found in inventory",
+      "notEnoughBoxes": "You only have {{count}} box(es) of this line",
+      "resumeBeforeStore": "Resume the machine before storing it",
+      "stormShieldMissing": "No storm shield in inventory",
+      "stormShieldNoStorm": "You can only use the shield during an active electrical storm",
+      "stormShieldAlreadyActive": "Storm shield is already active",
+      "tornadoShieldMissing": "No structural reinforcement in inventory",
+      "tornadoShieldNoTornado": "You can only use the reinforcement during an active tornado",
+      "tornadoShieldAlreadyActive": "Structural reinforcement is already active",
+      "blizzardShieldMissing": "No thermal blanket in inventory",
+      "blizzardShieldNoBlizzard": "You can only use the blanket during an active blizzard",
+      "blizzardShieldAlreadyActive": "Thermal blanket is already active",
+      "sandstormShieldMissing": "No sand filters in inventory",
+      "sandstormShieldNoSandstorm": "You can only use the filters during an active sandstorm",
+      "sandstormShieldAlreadyActive": "Sand filters are already active",
+      "deployFailed": "Could not deploy machine",
+      "storeFailed": "Could not store in inventory"
     }
   },
   "machineThemes": {
@@ -477,6 +883,48 @@
       "2": "Absolute efficiency paragon",
       "3": "Quantum ascension deployed",
       "4": "Final omega · max tier"
+    },
+    "ironfoundry": {
+      "0": "Industrial entry · high output",
+      "1": "Doubled smelting · hash x2",
+      "2": "Active core furnace",
+      "3": "Mass foundry deployed",
+      "4": "Industrial supremacy · max tier"
+    },
+    "coredrill": {
+      "0": "Industrial entry · high output",
+      "1": "Doubled smelting · hash x2",
+      "2": "Active core furnace",
+      "3": "Mass foundry deployed",
+      "4": "Industrial supremacy · max tier"
+    },
+    "fluxreactor": {
+      "0": "Industrial entry · high output",
+      "1": "Doubled smelting · hash x2",
+      "2": "Active core furnace",
+      "3": "Mass foundry deployed",
+      "4": "Industrial supremacy · max tier"
+    },
+    "steelforge": {
+      "0": "Industrial entry · high output",
+      "1": "Doubled smelting · hash x2",
+      "2": "Active core furnace",
+      "3": "Mass foundry deployed",
+      "4": "Industrial supremacy · max tier"
+    },
+    "gridmaster": {
+      "0": "Industrial entry · high output",
+      "1": "Doubled smelting · hash x2",
+      "2": "Active core furnace",
+      "3": "Mass foundry deployed",
+      "4": "Industrial supremacy · max tier"
+    },
+    "megahash": {
+      "0": "Industrial entry · high output",
+      "1": "Doubled smelting · hash x2",
+      "2": "Active core furnace",
+      "3": "Mass foundry deployed",
+      "4": "Industrial supremacy · max tier"
     }
   },
   "marketplace": {
@@ -498,6 +946,71 @@
     "cancelAndRecover": "Cancel and recover",
     "buy": "Buy · {{price}} MCM",
     "insufficientBalance": "Insufficient balance"
+  },
+  "jobs": {
+    "title": "Jobs",
+    "subtitle": "Hire workers for your farm or offer to operate other players' farms.",
+    "loading": "Loading jobs…",
+    "loadErrorTitle": "Could not load Jobs",
+    "loadError": "Failed to load jobs state",
+    "noServer": "Select a server to see players.",
+    "retry": "Retry",
+    "wantToBeWorker": "I want to be a worker",
+    "wantToBeWorkerHint": "Turn this on to appear in the list and receive offers from farm owners.",
+    "wantToBeWorkerOn": "Available for work",
+    "wantToBeWorkerOff": "Not available",
+    "feeLabel": "MCM wage / day (when hiring)",
+    "feePlaceholder": "e.g. 1.5",
+    "invalidFee": "Enter a valid wage",
+    "feePerDay": "{{fee}} MCM/day",
+    "incoming": "Offers received",
+    "incomingCount": "{{count}} pending",
+    "outgoing": "Hire requests sent",
+    "outgoingCount": "{{count}} pending",
+    "pending": "Pending",
+    "accept": "Accept",
+    "reject": "Reject",
+    "activeContracts": "Active contracts",
+    "noContracts": "No active contracts",
+    "noContractsDescription": "Hire an available player or wait for an offer.",
+    "contractsCount": "{{count}} contracts",
+    "workingFor": "Working for {{name}}",
+    "hiredWorker": "Worker: {{name}}",
+    "runTurn": "Run turn",
+    "cancelContract": "Cancel",
+    "players": "Hire workers",
+    "playersSubtitle": "Available players. Set the wage and hire them for your farm.",
+    "searchPlaceholder": "Search by nickname…",
+    "search": "Search",
+    "requestWork": "Hire",
+    "noPlayers": "No workers available",
+    "noPlayersDescription": "No one on this server is marked as available right now.",
+    "enablePush": "Enable push notifications for job reminders.",
+    "pushEnabled": "Push notifications enabled.",
+    "pushDenied": "Notification permission denied.",
+    "hireModalTitle": "Hire {{name}}",
+    "hireModalSubtitle": "Set how many MCM per day you are willing to pay this worker.",
+    "hireModalFeeLabel": "MCM wage / day",
+    "hireModalBotCompare": "MetaBot would charge you",
+    "hireModalBotRate": "{{rate}}% of your daily production if it were active.",
+    "hireModalCheaper": "You save {{amount}} MCM/day vs MetaBot.",
+    "hireModalPricier": "You would pay {{amount}} MCM/day more than MetaBot.",
+    "hireModalConfirm": "Hire",
+    "hireModalCancel": "Cancel",
+    "refresh": "Refresh",
+    "actionPayEnergy": "Pay energy",
+    "actionClaim": "Collect earnings",
+    "actionRepair": "Repair machines",
+    "allDone": "All caught up",
+    "nextJobIn": "Next job in {{time}}",
+    "pendingReward": "Reward to collect",
+    "comingSoonBadge": "Coming soon",
+    "comingSoonTitle": "The jobs market is on its way",
+    "comingSoonBody": "Very soon you will be able to hire other players to operate your farm, or activate yourself as a worker and earn MCM operating other players' farms.",
+    "comingSoonFeatureHire": "Hire a worker and set their daily MCM wage: they will take care of your farm just like MetaBot would.",
+    "comingSoonFeatureTasks": "The worker pays the energy, collects the earnings and repairs the machines every 7 days.",
+    "comingSoonFeatureEarn": "Prefer to work? Activate yourself as a worker, receive offers and get paid for every day of service.",
+    "comingSoonFooter": "This feature will be online very soon"
   },
   "bank": {
     "title": "MCM Bank",
@@ -548,12 +1061,28 @@
       "bep20Subtitle": "BEP20 · BSC",
       "btcSubtitle": "Bitcoin network",
       "trxSubtitle": "Tron native"
+    },
+    "sendMcm": {
+      "title": "Send MCM",
+      "subtitle": "Transfer MCM to another player by email or nickname. Requires {{days}} days of account age. Min. {{min}} · max. {{max}} MCM per transfer.",
+      "recipient": "Recipient",
+      "recipientPlaceholder": "Email or nickname",
+      "amount": "Amount (MCM)",
+      "amountPlaceholder": "Min. {{min}}",
+      "submit": "Send MCM",
+      "confirm": "Send {{amount}} MCM to {{recipient}}?",
+      "balanceHint": "Available balance: {{balance}} MCM",
+      "lockedTitle": "MCM transfers locked",
+      "lockedBody": "Your account must be at least 3 months old. {{days}} day(s) remaining. Available on {{date}}.",
+      "blockedBody": "Your account cannot send MCM at this time."
     }
   },
   "withdraw": {
     "devLabel": "Dev · Simulated withdrawal",
     "title": "Withdraw MCM",
-    "body": "Minimum {{min}} MCM ({{min}} USD). {{fee}}% fee. Automatic crypto payout after {{delay}}.",
+    "body": "Minimum {{min}} MCM ({{min}} USD). {{fee}}% fee. Automatic crypto payout after {{delay}}. New accounts: withdrawals after 3 days. Limit: {{limit}} withdrawals every {{days}} days.",
+    "bodyImmediate": "Minimum {{min}} MCM ({{min}} USD). {{fee}}% fee. Immediate automatic crypto payout. New accounts: withdrawals after 3 days. Limit: {{limit}} withdrawals every {{days}} days.",
+    "immediate": "immediately",
     "amountPlaceholder": "Amount (min. {{min}} MCM)",
     "withdraw": "Withdraw",
     "invalidAmount": "Enter a valid amount",
@@ -564,6 +1093,19 @@
     "historyEmpty": "No withdrawals recorded yet",
     "statusCompleted": "Sent",
     "statusFailed": "Failed · balance refunded",
+    "failureReason": "Reason: {{reason}}",
+    "failureInvalidIp": "The payment provider rejected the withdrawal request. Your balance was refunded. Contact support if this persists.",
+    "newAccountLockTitle": "Withdrawals locked (new account)",
+    "newAccountLockBody": "New accounts can withdraw 3 days after registration. {{days}} day(s) remaining. Available on {{date}}.",
+    "newAccountLockToast": "Withdrawals available in {{days}} day(s) ({{date}}).",
+    "withdrawalsBlockedTitle": "Withdrawals blocked",
+    "withdrawalsBlockedBody": "Your account cannot withdraw MCM right now. Contact support if you think this is a mistake.",
+    "withdrawalsBlockedToast": "Withdrawals are blocked for your account.",
+    "rateLimitTitle": "Withdrawal limit reached",
+    "rateLimitBody": "You can only make {{limit}} withdrawals every {{days}} days. Next withdrawal available on {{date}}.",
+    "rateLimitToast": "Limit reached: {{limit}} withdrawals every {{days}} days. Available on {{date}}.",
+    "rateLimitRemaining": "{{count}}/{{limit}} withdrawals used in the last {{days}} days.",
+    "bypassNewAccountLockActive": "Withdrawals enabled by admin (no 3-day wait).",
     "statusSending": "Sending crypto…",
     "statusScheduledHours": "Scheduled · ~{{hours}} h",
     "statusScheduledMins": "Scheduled · ~{{mins}} min",
@@ -572,11 +1114,40 @@
     "statusPendingMins": "Pending · ~{{mins}} min",
     "feeBalance": "Fee {{fee}} · Balance: {{balance}} MCM",
     "net": "net",
-    "devDelay": "15 s (dev mode)"
+    "devDelay": "15 s (dev mode)",
+    "noPayoutAddress": "Set your withdrawal address and network before withdrawing.",
+    "confirmTitle": "Confirm withdrawal",
+    "confirmSubtitle": "Review the details before sending the automatic payout.",
+    "confirmNetwork": "Network",
+    "confirmAddress": "Destination wallet",
+    "confirmGross": "Total deducted",
+    "confirmFee": "Fee",
+    "confirmNet": "You will receive (approx.)",
+    "confirmIrreversible": "The payout is automatic and irreversible. Verify the address and network are correct.",
+    "confirmCancel": "Cancel",
+    "confirmSubmit": "Confirm withdrawal",
+    "pinSetupTitle": "Create your withdrawal PIN",
+    "pinSetupBody": "For security, choose a 6-digit PIN. We will ask for it on every withdrawal.",
+    "pinEnterTitle": "Withdrawal PIN",
+    "pinEnterBody": "Enter your 6-digit PIN to confirm this withdrawal.",
+    "pinLabel": "6-digit PIN",
+    "pinConfirmLabel": "Confirm PIN",
+    "pinHint": "Never share your PIN. Keep it in a safe place.",
+    "pinInvalid": "PIN must be exactly 6 numeric digits.",
+    "pinMismatch": "PINs do not match.",
+    "pinConfirmRequired": "Confirm your 6-digit PIN.",
+    "pinCreateSubmit": "Create PIN and withdraw",
+    "pinEnterSubmit": "Confirm with PIN",
+    "pinCreated": "Withdrawal PIN created.",
+    "processingTitle": "Processing withdrawal",
+    "processingBody": "We are preparing the automatic crypto payout. This may take a few seconds.",
+    "processingHint": "Do not close this screen",
+    "successTitle": "Withdrawal requested!",
+    "successBody": "The payout will be processed automatically. Check history for status."
   },
   "transactions": {
     "title": "Transaction history",
-    "subtitle": "Withdrawals, deposits, marketplace purchases and sales.",
+    "subtitle": "Withdrawals, deposits, marketplace activity, and player transfers.",
     "loading": "Loading history…",
     "empty": "No transactions recorded yet",
     "filters": {
@@ -584,13 +1155,17 @@
       "withdrawal": "Withdrawals",
       "deposit": "Deposits",
       "marketplace_purchase": "Purchases",
-      "marketplace_sale": "Sales"
+      "marketplace_sale": "Sales",
+      "mcm_transfer_sent": "Sent",
+      "mcm_transfer_received": "Received"
     },
     "types": {
       "withdrawal": "Withdrawal",
       "deposit": "Deposit",
       "marketplace_purchase": "Marketplace purchase",
-      "marketplace_sale": "Sale"
+      "marketplace_sale": "Sale",
+      "mcm_transfer_sent": "MCM sent",
+      "mcm_transfer_received": "MCM received"
     },
     "status": {
       "pending": "Pending",
@@ -601,17 +1176,22 @@
     },
     "withdrawalDetail": "Net {{net}} MCM · fee {{fee}} MCM",
     "depositDetail": "{{asset}} deposit",
-    "marketplaceDetail": "Machine {{machine}}"
+    "marketplaceDetail": "Machine {{machine}}",
+    "mcmTransferDetail": "With {{user}}"
   },
   "deposit": {
     "crypto": {
       "realRecharge": "Real top-up",
       "title": "Deposit with crypto",
       "sandboxWarning": "Sandbox mode — test payments, no real money. Use the NOWPayments Sandbox faucet.",
-      "body": "Buy MCM with TRX, USDT (BSC / TRC20) or Bitcoin. 1 MCM = 1 USD.",
+      "body": "Buy MCM with USDT (BEP20) or Bitcoin. 1 MCM = 1 USD.",
       "amountPlaceholder": "USD amount ({{min}}–{{max}})",
       "createDeposit": "Create deposit",
-      "oneDepositAtATime": "You can only have one pending deposit. Complete it or wait until it expires.",
+      "regenerate": "Regenerate payment",
+      "regenerateQuick": "Regenerate",
+      "regenerateHint": "You can regenerate the payment: the previous one is cancelled automatically and you get a new address and amount.",
+      "regenerated": "Payment regenerated — use the new payment details",
+      "oneDepositAtATime": "You can only have one pending deposit. Complete it or regenerate the payment.",
       "amountRange": "Amount between ${{min}} and ${{max}} USD",
       "minForAsset": "Minimum for {{asset}}: ${{min}} USD (payment processor limit)",
       "created": "Deposit created — send the crypto payment",
@@ -620,7 +1200,14 @@
       "pendingPayments": "Pending payments",
       "recentHistory": "Recent history",
       "verifyPayment": "Verify payment",
-      "sendExact": "Send exactly the indicated amount via {{asset}} ({{network}}). MCM is credited automatically when NOWPayments confirms payment (1 MCM = 1 USD).",
+      "openInvoice": "Open payment page",
+      "openInvoiceHint": "Pay on Plisio's secure page (opens in a new tab).",
+      "confirmingTitle": "Confirming on blockchain",
+      "confirmingBody": "Your payment was detected. We're waiting for network confirmations to credit your MCM.",
+      "confirmingHint": "Don't close this screen",
+      "successTitle": "Top-up complete!",
+      "successBody": "MCM has been added to your wallet.",
+      "sendExact": "Send exactly the indicated amount via {{asset}} ({{network}}). MCM is credited automatically when payment is confirmed (1 MCM = 1 USD).",
       "creditedWallet": "+{{amount}} MCM credited to your wallet.",
       "amountToSend": "Amount to send ({{currency}})",
       "payAddress": "Payment address",
@@ -646,14 +1233,22 @@
       },
       "status": {
         "waiting": "Waiting for payment",
+        "new": "Waiting for payment",
+        "pending": "Confirming on network",
+        "pending internal": "Processing",
         "confirming": "Confirming on network",
         "confirmed": "Confirmed",
         "sending": "Processing",
         "partially_paid": "Partially paid",
         "finished": "Completed",
+        "completed": "Completed",
+        "mismatch": "Paid (overpaid)",
         "failed": "Failed",
+        "error": "Error",
         "refunded": "Refunded",
-        "expired": "Expired"
+        "expired": "Expired",
+        "cancelled": "Cancelled",
+        "cancelled duplicate": "Cancelled (currency switched)"
       }
     }
   },
@@ -722,12 +1317,17 @@
           "title": "Marketplace and more",
           "body": "In Marketplace you can sell machines to other players. At the top you see balance, coupons and accumulated rewards.",
           "tab": "Marketplace"
+        },
+        "jobs": {
+          "title": "Jobs — other farms",
+          "body": "Hire workers or offer to operate other farms. Manage offers and turns here.",
+          "tab": "Jobs"
         }
       },
       "areas": {
         "bank": {
           "title": "Bank — your capital",
-          "body": "Top up MCM with crypto (USDT BSC, TRC20 or Bitcoin) to buy miners and pay energy."
+          "body": "Top up MCM with crypto (USDT BEP20 or Bitcoin) to buy miners and pay energy."
         },
         "shop": {
           "title": "Shop — buy ASIC",
@@ -741,9 +1341,17 @@
           "title": "Fusion — evolve",
           "body": "With two identical machines of the same level, combine them to increase tier and production."
         },
+        "inventory": {
+          "title": "Inventory — storage",
+          "body": "Store machines and unopened boxes when the farm is full. Deploy equipment or open boxes here."
+        },
         "marketplace": {
           "title": "Marketplace",
           "body": "Sell machines to other players or buy listed equipment. Balance, coupons and rewards are at the top."
+        },
+        "jobs": {
+          "title": "Jobs",
+          "body": "Hire workers for your farm or offer to operate others. Accept offers and run turns here."
         }
       }
     }
@@ -753,19 +1361,108 @@
     "deactivate": "Deactivate disaster",
     "blizzard": {
       "name": "Blizzard",
-      "effect": "Mining paused · energy ×2 · resume manually"
+      "effect": "Mining paused · energy ×2 · resume manually",
+      "shieldActive": "Full protection · shield active"
     },
     "storm": {
       "name": "Electric storm",
-      "effect": "Production −50%"
+      "effect": "Production −50% (or shelter countermeasure)",
+      "shieldActive": "Full protection · shield active"
     },
     "sandstorm": {
       "name": "Sandstorm",
-      "effect": "On activate: durability at 20% · repair every 3 h"
+      "effect": "On activate: durability at 20% · repair every 3 h",
+      "shieldActive": "Full protection · shield active"
     },
     "tornado": {
       "name": "Tornado",
-      "effect": "−30% durability on all equipment"
+      "effect": "−30% durability · gusts every 6 h",
+      "shieldActive": "Full protection · shield active"
+    },
+    "countermeasures": {
+      "title": "Operational protocols",
+      "activate": "Activate protocol",
+      "activeLabel": "Active protocol",
+      "panelHint": "Choose how to run the farm during this event. One protocol per disaster.",
+      "estimatedSavings": "Est. operational savings: ~{{amount}} MCM",
+      "benefitShelterFree": "No protocol cost · safe shutdown",
+      "benefitStormShelter": "Protects durability · alternative to 50% production",
+      "benefitStormCard": "100% production · consumes 1 shield from inventory",
+      "benefitBlizzardCard": "Normal energy · no refreezing · consumes 1 blanket from inventory",
+      "benefitTornadoCard": "Anchors equipment and restores 20% durability · consumes 1 card",
+      "benefitHeatingNeutral": "Avoids shutdowns and ×2 energy payments",
+      "benefitFiltersNeutral": "Preventive maintenance vs recurring repairs",
+      "benefitEmergencyNeutral": "One field service vs multiple shop visits",
+      "benefitShieldNeutral": "Structural reinforcement · fewer repair trips",
+      "costFree": "No protocol cost",
+      "costMcm": "Investment: {{amount}} MCM",
+      "costCoupons": "Stock: {{count}} coupons",
+      "costInventoryOwned": "Card in inventory: {{count}}",
+      "costInventoryMissing": "No card in inventory",
+      "alreadyActive": "You already activated a protocol for this disaster",
+      "invalid": "Invalid protocol for this disaster",
+      "insufficientMcm": "You need {{need}} MCM",
+      "insufficientCoupons": "You need {{need}} energy coupons",
+      "shelterBlocksResume": "With shelter active you cannot resume machines until the disaster ends",
+      "heatingNoResume": "With heating active machines should not be frozen",
+      "benefitSandstormCard": "Blocks forced repairs every 3 h",
+      "stormDefaultHint": "Without a protocol you keep operating at 50% production",
+      "sandstormDefaultHint": "Without a protocol your fleet keeps taking damage every 3 h",
+      "blizzard_use_card": {
+        "name": "Use thermal blanket",
+        "desc": "Consumes 1 thermal blanket from inventory. Cancels ×2 energy and refreezing until the blizzard ends.",
+        "activated": "Thermal blanket active: farm protected with no energy penalty"
+      },
+      "blizzard_hibernate": {
+        "name": "Hibernation mode",
+        "desc": "Full controlled shutdown until the event ends. No production or freezes.",
+        "activated": "Hibernation active until the blizzard passes"
+      },
+      "storm_shelter": {
+        "name": "Shelter mode",
+        "desc": "Controlled farm shutdown. No claim wear.",
+        "activated": "Shelter active: farm protected and offline"
+      },
+      "storm_use_card": {
+        "name": "Use storm shield card",
+        "desc": "Consumes 1 storm shield from inventory. Cancels the −50% penalty until the event ends.",
+        "activated": "Storm shield active: production protected at 100%"
+      },
+      "sandstorm_use_card": {
+        "name": "Use sand filter card",
+        "desc": "Consumes 1 sand filter card from inventory. Blocks forced repairs until the event ends.",
+        "activated": "Sand filters active: fleet protected from recurring dust damage"
+      },
+      "sandstorm_shelter": {
+        "name": "Shut down equipment",
+        "desc": "Safely powers down the farm. Equipment stops taking damage while the sandstorm lasts.",
+        "activated": "Equipment shut down: farm sheltered until the sandstorm passes"
+      },
+      "sandstorm_filters": {
+        "name": "Dust filters",
+        "desc": "Preventive maintenance. Blocks forced repairs every 3 h.",
+        "activated": "Filters installed: fleet protected from recurring dust damage"
+      },
+      "sandstorm_emergency_repair": {
+        "name": "Field workshop",
+        "desc": "Single intervention: repair the whole fleet and contain the event.",
+        "activated": "Field workshop complete: fleet operational and sand contained"
+      },
+      "tornado_shield": {
+        "name": "Structural reinforcement",
+        "desc": "Anchor equipment against the tornado. Restores 20% durability. Cost: 50 MCM.",
+        "activated": "Reinforcement active: equipment anchored against the tornado"
+      },
+      "tornado_use_card": {
+        "name": "Use structural reinforcement card",
+        "desc": "Consumes 1 reinforcement card from inventory. Anchors equipment and blocks tornado gusts.",
+        "activated": "Structural reinforcement active: fleet protected against the tornado"
+      },
+      "tornado_shelter": {
+        "name": "Controlled evacuation",
+        "desc": "Safe farm shutdown. Immune to tornado gusts.",
+        "activated": "Evacuation active: farm secured"
+      }
     }
   },
   "audio": {
@@ -890,6 +1587,11 @@
       "accountCreated": "Account created successfully",
       "fusionSuccess": "Evolved 2× {{from}} → {{to}}",
       "transferSuccess": "Equipment sent to {{email}} · fee {{fee}} MCM",
+      "transferPending": "Transfer in progress to {{email}} · fee {{fee}} MCM",
+      "sendMcmSuccess": "Sent {{amount}} MCM to {{recipient}}",
+      "sendMcmFailed": "Could not send MCM",
+      "invalidMcmTransferAmount": "Invalid amount for MCM transfer",
+      "mcmTransferAgeLock": "You can send MCM after {{days}} more day(s) of account age",
       "profileSaved": "Profile saved",
       "tutorialCompleted": "Tutorial completed",
       "listingPublished": "Listing published on marketplace",
@@ -905,6 +1607,7 @@
       "mcmCredited": "MCM credited",
       "paymentPending": "Payment pending",
       "withdrawRequested": "Withdrawal requested: you will receive {{net}} MCM (fee {{fee}} MCM). Processed in ~{{hours}} h.",
+      "withdrawRequestedImmediate": "Withdrawal sent: you will receive ~{{net}} USD in crypto (fee {{fee}} MCM). Immediate automatic payout.",
       "insufficientBalance": "Insufficient balance",
       "insufficientBalanceRepair": "Insufficient balance for repair",
       "insufficientBalanceEnergy": "Insufficient balance for energy payment",
@@ -919,13 +1622,13 @@
       "alreadyListed": "This machine is already on the marketplace",
       "cannotBuyOwn": "You cannot buy your own listing",
       "invalidPrice": "Enter a valid price",
-      "invalidRecipient": "Enter a valid recipient email",
+      "invalidRecipient": "Enter a valid recipient email or nickname",
       "cannotSendSelf": "You cannot send equipment to yourself",
       "invalidBirthdate": "Invalid date of birth",
       "futureBirthdate": "Date cannot be in the future",
       "minAge": "You must be at least 13 years old",
       "invalidNationality": "Invalid nationality",
-      "invalidAsset": "Invalid asset. Use TRX, USDT TRC20, USDT BSC or BTC.",
+      "invalidAsset": "Invalid asset. Use USDT BSC or BTC.",
       "depositNotFound": "Deposit not found",
       "notYourDeposit": "Not your deposit",
       "invalidWithdrawAmount": "Invalid net amount after fee.",
@@ -959,12 +1662,13 @@
       "fusedInto": "Fused into {{type}}",
       "cancelListingFirst": "Cancel marketplace listing before selling to system",
       "machineNotInFarm": "Machine not found in your farm",
-      "waitBeforeSystemSell": "Wait 24 h after buy or fusion before selling to system",
+      "waitBeforeSystemSell": "Wait 5 min after buy or fusion before selling",
       "cannotSellToSystem": "This machine cannot be sold to the system",
       "listingNotFound": "Listing not found",
       "cancelOwnOnly": "You can only cancel your own listings",
       "insufficientBuyBalance": "Insufficient balance",
-      "invalidRecipientEmail": "Enter a valid recipient email",
+      "invalidRecipientEmail": "Enter a valid recipient email or nickname",
+      "recipientNotFound": "No account found with that email or nickname",
       "cancelBeforeSend": "Cancel marketplace listing before sending",
       "insufficientTransferFee": "Insufficient balance · transfer fee: {{fee}} MCM",
       "feeCalcFailed": "Could not calculate transfer fee",
@@ -991,10 +1695,20 @@
       "claimFailed": "Could not claim rewards",
       "fuseFailed": "Could not fuse",
       "openBoxFailed": "Could not open box",
+      "buyBoxFailed": "Could not buy box",
+      "buyExtraFailed": "Could not buy item",
+      "useStormShieldFailed": "Could not activate storm shield",
+      "useTornadoShieldFailed": "Could not activate structural reinforcement",
+      "useBlizzardShieldFailed": "Could not activate thermal blanket",
+      "useSandstormShieldFailed": "Could not activate sand filters",
+      "lootSpinFailed": "Could not spin roulette",
+      "rouletteUnavailable": "Roulette unavailable",
+      "lootSpinWon": "Roulette prize: {{label}}!",
       "metaBotPurchaseFailed": "Could not activate Meta Bot",
       "metaBotActivated": "Meta Bot activated",
       "metaBotSyncFailed": "Could not run Meta Bot",
       "metaBotAlreadyRan": "Meta Bot already ran today",
+      "metaBotNothingToClaim": "Meta Bot: no rewards ready to claim",
       "metaBotRunComplete": "Meta Bot: {{summary}}",
       "farmSlotPurchaseFailed": "Could not buy farm slot",
       "farmSlotPurchased": "Slot purchased · {{capacity}} total slots",
@@ -1008,19 +1722,47 @@
       "notAvailable": "Not available",
       "localOnly": "Local mode only",
       "withdrawRequestFailed": "Could not request withdrawal",
+      "setupWithdrawPinFailed": "Could not create withdrawal PIN",
+      "withdrawPinRequired": "You must create a withdrawal PIN before continuing.",
+      "withdrawPinIncorrect": "Incorrect withdrawal PIN.",
+      "withdrawPinAlreadySet": "You already have a withdrawal PIN configured.",
+      "withdrawDailyLimit": "Could not process the withdrawal right now. Please try again later.",
+      "withdrawNewAccountLock": "New accounts can withdraw after 3 days. {{days}} day(s) remaining.",
+      "withdrawAutomationNotConfigured": "Automated withdrawals temporarily unavailable. Contact support.",
+      "withdrawalsBlocked": "Withdrawals are blocked for this account.",
+      "withdrawRateLimit": "Withdrawal limit reached ({{limit}} every {{days}} days). Next available: {{date}}.",
+      "payout2faSecretTooShort": "Server configuration error: payout 2FA secret is too short. Contact support.",
+      "payout2faSecretInvalid": "Server configuration error: payout 2FA secret is invalid. Contact support.",
       "syncWithdrawalsFailed": "Could not sync withdrawals",
       "loadWithdrawConfigFailed": "Could not load withdrawal settings",
       "saveWithdrawPayoutFailed": "Could not save withdrawal address",
       "claimReferralRewardFailed": "Could not claim referral reward",
+      "linkReferralFailed": "Could not link referral",
+      "getMyReferralsFailed": "Could not load your referrals",
+      "claimReferralProductionFailed": "Could not claim referral MCM",
       "listAsicFailed": "Could not publish listing",
       "sellToSystemFailed": "Could not sell to system",
       "cancelListingFailed": "Could not cancel listing",
       "buyListingFailed": "Could not buy listing",
       "createDepositFailed": "Could not create deposit",
+      "depositProviderIpBlocked": "Deposits are temporarily unavailable. The payment server is not authorized; contact support.",
+      "depositNotConfigured": "Deposits are not configured on the server.",
+      "regenerateDepositFailed": "Could not regenerate payment",
       "verifyDepositFailed": "Could not verify deposit",
       "loadConfigFailed": "Could not load configuration",
       "transferFailed": "Could not send machine",
-      "completeTutorialFailed": "Could not complete tutorial"
+      "completeTutorialFailed": "Could not complete tutorial",
+      "farmJobAvailabilityFailed": "Could not update worker availability",
+      "farmJobListFailed": "Could not load job players",
+      "farmJobRequestFailed": "Could not send job request",
+      "farmJobRespondFailed": "Could not respond to job request",
+      "farmJobCancelFailed": "Could not cancel job contract",
+      "farmJobStateFailed": "Could not load jobs state",
+      "farmJobTurnFailed": "Could not run farm job turn",
+      "fcmTokenFailed": "Could not register push token",
+      "fcmTokenRegistered": "Push token registered",
+      "farmJobAvailable": "You can now receive job offers",
+      "farmJobUnavailable": "You no longer receive job offers"
     }
   },
   "nationalities": {
@@ -1065,6 +1807,7 @@
     "withdrawalsProcessed": "{{count}} withdrawal(s) processed.",
     "noWithdrawalsReady": "No withdrawals ready to process.",
     "simulated24h": "+24 h simulated · {{count}} machine(s) can claim{{disaster}}",
+    "simulatedReferral": "Referral {{nickname}} created · {{pending}} MCM pending ({{machine}}, +1 pt, +3 coupons)",
     "disasterActivated": "{{icon}} {{name}} activated",
     "noActiveDisaster": "No active disaster",
     "disasterDeactivated": "{{icon}} {{name}} deactivated",
@@ -1089,7 +1832,7 @@
     "cancelListingFirst": "Cancel marketplace listing before selling to system",
     "machineNotInFarm": "Machine not found in your farm",
     "resumeBeforeSell": "Resume the machine before selling",
-    "waitBeforeSystemSell": "Wait 24 h after buy or fusion before selling to system",
+    "waitBeforeSystemSell": "Wait 5 min after buy or fusion before selling",
     "cannotSellToSystem": "This machine cannot be sold to the system",
     "invalidPrice": "Enter a valid price",
     "alreadyListed": "This machine is already on the marketplace",
@@ -1180,7 +1923,7 @@
       "evolutionFragments": "Evolution fragments",
       "capApplied": "Cap applied: max. 85% of catalog",
       "sellToSystem": "Sell to system · {{price}} MCM",
-      "cooldown": "Available in {{hours}} (24 h cooldown)",
+      "cooldown": "Available in {{time}} (5 min wait after buy or fusion)",
       "yourPrice": "Your sale price (marketplace)",
       "useSuggested": "Use suggested price",
       "publish": "Publish on marketplace"
@@ -1192,9 +1935,9 @@
       "catalogPrice": "Catalog price",
       "feePercent": "Fee ({{percent}}%)",
       "yourBalance": "Your balance",
-      "recipientEmail": "Recipient email",
-      "recipientPlaceholder": "friend@example.com",
-      "localHint": "Local mode: try with {{email}} (demo account in registry).",
+      "recipientEmail": "Recipient email or nickname",
+      "recipientPlaceholder": "friend@example.com or miner_42",
+      "localHint": "Local mode: use {{email}} or another account nickname from the local registry.",
       "insufficientFee": "Insufficient balance to pay the fee.",
       "send": "Send · {{fee}} MCM"
     },
@@ -1210,9 +1953,25 @@
       "boxesOpened": "{{count}} boxes opened",
       "boxOpened": "Box opened",
       "opening": "Opening…",
+      "rouletteSpinning": "Spinning the roulette…",
       "obtained": "You got {{count}} fragments!",
       "obtainedBulk": " ({{boxes}} boxes × 3)",
       "awesome": "Awesome!"
+    },
+    "shopExtraUsed": {
+      "badge": "Card used",
+      "deploying": "Activating…",
+      "effectsHeading": "Active effects",
+      "continue": "Continue"
+    },
+    "lootRoulette": {
+      "spinning": "Spinning…",
+      "won": "Prize won!",
+      "kindFragment": "Fragment",
+      "kindBox": "Surprise box",
+      "kindMachine": "ASIC machine",
+      "machineAdded": "Added to your farm automatically.",
+      "boxContents": "{{count}} fragments inside the box"
     },
     "shopDetail": {
       "price": "Price",
@@ -1247,6 +2006,8 @@
     "subtitle": "Game management · server-verified access",
     "loading": "Checking admin access…",
     "loadingUsers": "Loading users…",
+    "searchingUsers": "Searching…",
+    "loadingStats": "Loading global stats…",
     "backToGame": "Back to game",
     "logout": "Log out",
     "search": "Search",
@@ -1263,87 +2024,196 @@
     "stats": {
       "totalUsers": "Total users",
       "totalMcm": "MCM in circulation",
-      "activeMachines": "Active machines"
+      "totalDeposited": "Total deposited",
+      "activeMachines": "Mining machines",
+      "totalNetDaily": "Platform net/day"
     },
     "custody": {
-      "title": "NOWPayments custody",
+      "title": "Error reading Plisio custody",
       "okTitle": "Custody balance OK",
-      "okBody": "Available funds cover pending withdrawals with a safety margin.",
+      "okBody": "USDT funds in Plisio cover pending withdrawals with a safety margin.",
       "lowTitle": "Low custody balance",
-      "lowBody": "NOWPayments custody may not cover pending withdrawals. Top up custody or pause withdrawals.",
+      "lowBody": "Plisio custody may not cover pending withdrawals. Top up USDT in Plisio or pause withdrawals.",
       "available": "Available",
       "pending": "Pending",
       "openWithdrawals": "Open withdrawals",
       "coverage": "Coverage vs MCM",
-      "sandbox": "Sandbox",
-      "live": "Live",
-      "invalidIpTitle": "NOWPayments IP whitelist blocked this request",
-      "invalidIpBody": "Cloud Functions use dynamic outbound IPs by default. Your NOWPayments API key has IP restrictions enabled, so the balance call was rejected.",
-      "invalidIpRejected": "Rejected IP: {{ip}}",
-      "invalidIpStep1": "Open NOWPayments Dashboard → Settings → Payments → IP addresses (or Settings → Whitelist → Whitelist IPs).",
-      "invalidIpStep2": "Either add the rejected IP above, or disable IP whitelisting for this API key (email whitelist@nowpayments.io if the dashboard option is locked).",
-      "invalidIpStep3": "For a stable IP long term, configure Firebase Gen2 functions with VPC + Cloud NAT static egress; otherwise new deploys may use different IPs."
+      "provider": "Plisio",
+      "refresh": "Refresh",
+      "lastUpdated": "Updated {{time}}"
+    },
+    "payoutAutomation": {
+      "title": "Automated withdrawals disabled",
+      "body": "Players see «Automated withdrawals not configured». Plisio API key is missing in Firebase Secrets:",
+      "secretKey": "PLISIO_SECRET_KEY not set",
+      "hint": "After fixing: firebase functions:secrets:set PLISIO_SECRET_KEY then firebase deploy --only functions"
     },
     "table": {
       "email": "Email",
       "nickname": "Nickname",
       "balance": "Balance",
+      "totalDeposited": "Deposited",
+      "grossDaily": "Gross/day",
+      "grossDailyHint": "Production before energy cost",
+      "netDaily": "Net/day",
+      "netDailyHint": "Gross − energy (mining only)",
       "machines": "Machines",
+      "referralCount": "Referrals",
+      "referralProduction": "Referral prod.",
+      "referralProductionHint": "Accrued MCM (claimed + pending)",
       "metaBot": "Meta Bot",
       "access": "Access",
       "created": "Registered",
       "actions": "Actions"
     },
+    "sortingUsers": "Loading and sorting all users…",
+    "download": {
+      "preparing": "Preparing admin data download…",
+      "stats": "Downloading global statistics…",
+      "users": "Downloading users: {{loaded}} / {{total}}",
+      "usersUnknownTotal": "Downloading users: {{loaded}}",
+      "complete": "Download complete — {{count}} users",
+      "hint": "Do not close this screen until the download finishes."
+    },
     "access": {
       "active": "Active",
-      "blocked": "Blocked"
+      "blocked": "Blocked",
+      "blockedMultiaccounts": "Blocked · multi-account"
     },
     "block": {
       "block": "Block",
+      "blockMultiaccounts": "Multi-accounts",
       "unblock": "Unblock",
       "confirmBlock": "Block access for {{email}}? They will not be able to sign in or play.",
+      "confirmBlockMultiaccounts": "Block {{email}} for multi-accounts? They will see a Terms and Conditions violation notice when signing in.",
       "confirmUnblock": "Restore access for {{email}}?",
       "successBlock": "Access blocked",
+      "successBlockMultiaccounts": "Access blocked for multi-accounts",
       "successUnblock": "Access restored",
       "failed": "Could not update access",
       "cannotBlockAdmin": "Cannot block an admin account",
-      "cannotBlockSelf": "You cannot block your own account"
+      "cannotBlockSelf": "You cannot block your own account",
+      "reason": {
+        "multicuentas": "Multi-accounts (Terms and Conditions)"
+      }
+    },
+    "withdrawals": {
+      "title": "Withdrawals",
+      "subtitle": "Blocking prevents new withdrawal requests. Pausing payouts freezes in-flight withdrawals without changing what the player sees. Bypass skips the 3-day rule.",
+      "block": "Block withdrawals",
+      "unblock": "Allow withdrawals",
+      "pausePayout": "Pause withdrawal payouts",
+      "resumePayout": "Resume withdrawal payouts",
+      "enableBypass": "Enable without 3-day wait",
+      "revokeBypass": "Remove 3-day bypass",
+      "confirmBlock": "Block withdrawals for {{email}}? They can still play and deposit.",
+      "confirmUnblock": "Allow withdrawals for {{email}}?",
+      "confirmPausePayout": "Pause withdrawal payouts for {{email}}? The player will still see withdrawals as waiting, but nothing will be paid until resumed.",
+      "confirmResumePayout": "Resume withdrawal payouts for {{email}}? The system will process their pending withdrawals again.",
+      "confirmBypassOn": "Enable immediate withdrawals (skip 3 days) for {{email}}?",
+      "confirmBypassOff": "Remove 3-day bypass for {{email}}?",
+      "successBlock": "Withdrawals blocked",
+      "successUnblock": "Withdrawals allowed",
+      "successPausePayout": "Withdrawal payouts paused for account",
+      "successResumePayout": "Withdrawal payouts resumed for account",
+      "successBypassOn": "3-day bypass enabled",
+      "successBypassOff": "3-day bypass removed",
+      "successUpdated": "Withdrawal policy updated",
+      "statusAllowed": "Withdrawals allowed",
+      "statusBlocked": "Withdrawals blocked",
+      "statusPayoutPaused": "Payouts paused",
+      "statusBypass": "Bypass · 3 days",
+      "blockedSince": "Withdrawals blocked since {{date}}",
+      "payoutPausedSince": "Withdrawal payouts paused since {{date}}",
+      "bypassSince": "Bypass active since {{date}}"
     },
     "recharge": {
-      "button": "Recharge MCM",
-      "title": "Recharge MCM",
-      "amount": "Amount (MCM)",
+      "button": "Edit balance",
+      "title": "Edit MCM balance",
+      "modeAdd": "Add",
+      "modeSet": "Set",
+      "amount": "Amount to add (MCM)",
+      "amountSet": "New balance (MCM)",
       "note": "Note (optional)",
       "currentBalance": "Current balance: {{balance}}",
-      "confirm": "Add {{amount}} MCM to {{email}}?",
+      "confirm": "Add {{amount}} MCM to {{nickname}} ({{email}})?",
+      "confirmSet": "Set balance to {{amount}} MCM for {{nickname}} ({{email}})? Current: {{current}}",
       "submit": "Confirm recharge",
+      "submitSet": "Confirm balance",
       "cancel": "Cancel",
       "success": "Added {{amount}} MCM",
-      "invalidAmount": "Enter a valid amount (0.01 – 1,000,000)"
+      "successSet": "Balance updated to {{amount}} MCM",
+      "invalidAmount": "Enter a valid amount (0.01 – 1,000,000)",
+      "invalidBalance": "Enter a valid balance (0 – 10,000,000)"
+    },
+    "coupons": {
+      "button": "Edit coupons",
+      "title": "Edit energy coupons",
+      "modeAdd": "Add",
+      "modeSet": "Set",
+      "amount": "Coupons to add",
+      "amountSet": "New coupon count",
+      "note": "Note (optional)",
+      "currentCoupons": "Current coupons: {{count}}",
+      "confirm": "Add {{amount}} energy coupons to {{nickname}} ({{email}})?",
+      "confirmSet": "Set coupons to {{amount}} for {{nickname}} ({{email}})? Current: {{current}}",
+      "submit": "Confirm add",
+      "submitSet": "Confirm count",
+      "cancel": "Cancel",
+      "success": "Added {{amount}} energy coupons",
+      "successSet": "Coupons updated to {{amount}}",
+      "invalidAmount": "Enter a valid amount (1 – 1,000)",
+      "invalidBalance": "Enter a valid count (0 – 10,000)"
+    },
+    "telegramSim": {
+      "title": "Telegram · test",
+      "subtitle": "Send simulated deposit or withdrawal notifications (50 MCM) including the player's nickname.",
+      "deposit": "Simulate deposit",
+      "withdraw": "Simulate withdrawal",
+      "depositSent": "Deposit notification sent · {{nickname}}",
+      "withdrawSent": "Withdrawal notification sent · {{nickname}}",
+      "failed": "Could not send Telegram notification"
     },
     "metaBot": {
       "running": "Running",
       "paused": "Paused",
       "inactive": "Inactive"
     },
+    "referralMetrics": {
+      "title": "Referral metrics",
+      "subtitle": "Activity from accounts that registered with this player's nickname.",
+      "referralCount": "Accounts using their referral",
+      "qualifiedCount": "With first purchase",
+      "qualifiedCountHint": "Referrals who bought at least one machine",
+      "referredDepositTotal": "Revenue from referrals",
+      "referredDepositTotalHint": "Total MCM deposited on the platform by their referrals",
+      "referralProduction": "Shared production",
+      "referralProductionHint": "MCM earned from referral production (claimed + pending)"
+    },
     "detail": {
       "title": "User detail",
       "close": "Close",
       "loading": "Loading detail…",
+      "invalidUid": "Could not open account: user identifier is missing.",
       "farm": "Farm",
       "coupons": "Coupons",
+      "totalDeposited": "Total deposited",
       "hasRecharged": "Has recharged",
       "totalMachines": "Total",
+      "mining": "Mining",
       "active": "Active",
       "offline": "Offline",
       "broken": "Broken",
-      "production": "Production",
+      "production": "Gross production",
       "energy": "Energy cost",
+      "netDaily": "Net production/day",
+      "netDailyFormula": "Calculation (gross − energy)",
       "deposits": "Deposits",
       "withdrawals": "Withdrawals",
       "listings": "Listings",
       "accessStatus": "Access status",
-      "blockedAt": "Blocked at"
+      "blockedAt": "Blocked at",
+      "blockedReason": "Block reason"
     },
     "errors": {
       "checkFailed": "Could not verify admin access",
@@ -1351,18 +2221,55 @@
       "detailFailed": "Could not load user detail",
       "userNotFound": "User not found",
       "blockFailed": "Could not change access status",
-      "rechargeFailed": "Could not recharge MCM"
+      "withdrawAccessFailed": "Could not update withdrawal policy",
+      "rechargeFailed": "Could not recharge MCM",
+      "setBalanceFailed": "Could not update balance",
+      "adjustCouponsFailed": "Could not update coupons",
+      "custodyFailed": "Could not read Plisio balance"
     },
     "simPlayers": {
       "title": "Simulated players",
       "subtitle": "Fake population for server presence and farm visits. Does not affect real economy.",
+      "population": {
+        "title": "Population by server",
+        "subtitle": "Farms visible on each region's leaderboard.",
+        "totalFarms": "Total listed",
+        "real": "{{count}} real",
+        "sim": "{{count}} simulated",
+        "uniqueReal": "Unique real players: {{count}}",
+        "totalSim": "Active simulated: {{count}}"
+      },
       "createTitle": "Create sim player",
       "bulkTitle": "Bulk generate",
       "nicknamePlaceholder": "Nickname (3–16 chars)",
+      "translateTarget": "Target language",
+      "translateButton": "Translate nickname",
+      "translateHint": "Type the nickname in Spanish. «Translate nickname» replaces the field with the translation in the selected language.",
+      "translateSuccess": "Nickname translated and applied to the field",
       "metaBot": "Meta Bot active",
       "createButton": "Create",
       "bulkCount": "Count (1–100)",
       "bulkPrefix": "Name prefix (optional)",
+      "bulkLanguage": "Nickname language",
+      "bulkLanguageNone": "Latin (no translation)",
+      "bulkLanguageHint": "Realistic random nicknames for the selected language.",
+      "bulkPreviewButton": "Preview batch",
+      "bulkPreviewTitle": "Batch preview",
+      "bulkPreviewSubtitle": "{{count}} simulated players ready to create",
+      "bulkPreviewEditable": "You can edit nickname, server, machines and Meta Bot before confirming.",
+      "bulkPickMachines": "Pick machines…",
+      "bulkHideMachines": "Close picker",
+      "bulkRegenerate": "Regenerate names",
+      "bulkConfirmCreate": "Confirm and create {{count}}",
+      "bulkMachinesRandom": "Random equipment",
+      "bulkMachinesFixed": "Pick equipment & evolution",
+      "bulkMachinesHighProduction": "High production",
+      "bulkMachinesHighProductionHint": "Top farms with $80–$200 daily production.",
+      "bulkMachinesHighProductionRandom": "Random high production",
+      "bulkMachinesHighProductionRandomHint": "Each player gets a different random top loadout ($80–$200/day).",
+      "dailyAutoActive": "Daily auto: {{min}}–{{max}} high-production bots (random server).",
+      "dailyAutoActiveWithLast": "Last auto batch: {{count}} bots on {{date}}. Daily range: {{min}}–{{max}}.",
+      "dailyAutoDisabled": "Daily auto-generation is disabled.",
       "bulkRandomServer": "Random server",
       "bulkButton": "Generate batch",
       "bulkConfirm": "Generate {{count}} simulated players?",
@@ -1371,6 +2278,22 @@
       "delete": "Delete",
       "deleteConfirm": "Delete simulated player {{nickname}}?",
       "deleteSuccess": "Sim player deleted",
+      "selectAll": "Select all",
+      "selectRow": "Select {{nickname}}",
+      "selectHint": "Check bots to delete them in bulk",
+      "selectedCount": "{{count}} selected",
+      "bulkDeleteButton": "Delete selected ({{count}})",
+      "bulkDeleteModalTitle": "Bulk delete bots",
+      "bulkDeleteModalWarning": "This action cannot be undone.",
+      "bulkDeleteConfirmButton": "Yes, delete {{count}}",
+      "bulkDeleteConfirm": "You are about to delete {{count}} simulated players.",
+      "bulkDeleteInProgress": "Deleting…",
+      "bulkDeleteDoneTitle": "Deletion complete",
+      "bulkDeleteProgressBar": "Deletion progress",
+      "bulkDeleteProgressLabel": "{{processed}} of {{total}} processed",
+      "bulkDeleteProgressCount": "{{deleted}} deleted · {{failed}} failed",
+      "bulkDeleteSuccess": "Deleted {{count}} simulated players",
+      "bulkDeletePartial": "Deleted {{deleted}}; {{failed}} could not be removed",
       "enabled": "Enabled",
       "disabled": "Disabled",
       "loading": "Loading sim players…",
@@ -1384,6 +2307,7 @@
         "nickname": "Nickname",
         "server": "Server",
         "machines": "Machines",
+        "production": "Prod./day",
         "metaBot": "Meta Bot",
         "lastActive": "Last active",
         "enabled": "Status",
@@ -1394,12 +2318,510 @@
         "createFailed": "Could not create sim player",
         "updateFailed": "Could not update sim player",
         "deleteFailed": "Could not delete sim player",
+        "bulkDeleteFailed": "Could not delete selected players",
         "bulkFailed": "Could not bulk generate sim players",
         "presenceFailed": "Could not load server presence",
         "nicknameRequired": "Enter a nickname",
         "machinesRequired": "Select at least one machine",
-        "invalidCount": "Enter a count between 1 and 100"
+        "invalidCount": "Enter a count between 1 and 100",
+        "translateFailed": "Could not translate nickname",
+        "invalidPreviewNickname": "Invalid nickname on row {{line}} (3–16 chars, letters/numbers/_)",
+        "duplicatePreviewNickname": "Duplicate nickname on row {{line}}",
+        "nicknameTaken": "Nickname on row {{line}} is already taken"
       }
+    },
+    "machineTransfers": {
+      "title": "Machine transfers",
+      "subtitle": "Transfer requests between accounts. Approve to deliver to the recipient or reject to return the machine and fee to the sender.",
+      "summary": "{{total}} requests · {{pending}} pending",
+      "refresh": "Refresh",
+      "loading": "Loading transfers…",
+      "empty": "No machine transfer requests",
+      "approve": "Approve",
+      "reject": "Reject",
+      "approved": "Transfer approved",
+      "rejected": "Transfer rejected · machine and fee returned to sender",
+      "confirmApprove": "Approve sending {{machine}} from {{sender}} to {{recipient}}?",
+      "confirmReject": "Reject sending {{machine}} from {{sender}} to {{recipient}}? The machine and fee will return to the sender.",
+      "filters": {
+        "pending": "Pending",
+        "approved": "Approved",
+        "rejected": "Rejected",
+        "all": "All"
+      },
+      "status": {
+        "pending": "Pending",
+        "approved": "Approved",
+        "rejected": "Rejected"
+      },
+      "table": {
+        "date": "Date",
+        "machine": "Machine",
+        "sender": "Sender",
+        "recipient": "Recipient",
+        "fee": "Fee",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "errors": {
+        "loadFailed": "Could not load machine transfer requests",
+        "reviewFailed": "Could not process the transfer request"
+      }
+    },
+    "creatorApplications": {
+      "title": "Creator applications",
+      "subtitle": "Applications received from the creators program landing page.",
+      "summary": "{{total}} applications · {{pending}} pending",
+      "refresh": "Refresh",
+      "loading": "Loading applications…",
+      "empty": "No creator applications yet",
+      "viewDetails": "View details",
+      "hideDetails": "Hide details",
+      "changeStatus": "Change status",
+      "statusUpdated": "Status updated",
+      "status": {
+        "pending": "Pending",
+        "reviewed": "Reviewed",
+        "accepted": "Accepted",
+        "rejected": "Rejected"
+      },
+      "table": {
+        "date": "Date",
+        "email": "Email",
+        "telegram": "Telegram",
+        "youtube": "YouTube",
+        "tiktok": "TikTok",
+        "status": "Status",
+        "actions": "Actions",
+        "pitch": "Motivation",
+        "locale": "Locale",
+        "updated": "Updated"
+      },
+      "errors": {
+        "loadFailed": "Could not load creator applications",
+        "updateFailed": "Could not update application status"
+      }
+    },
+    "referralFirstPurchasePromo": {
+      "title": "10% first purchase promo",
+      "subtitle": "Users on this list grant 10% off the first machine to anyone who signs up with their referral.",
+      "summary": "{{total}} users with active promo",
+      "refresh": "Refresh",
+      "nicknameLabel": "Referrer nickname",
+      "nicknamePlaceholder": "E.g. MyNickname",
+      "add": "Add to list",
+      "added": "{{nickname}} added to promo",
+      "removed": "User removed from promo",
+      "remove": "Remove",
+      "empty": "No users on the promo list",
+      "colNickname": "Nickname",
+      "colAdded": "Added",
+      "errors": {
+        "loadFailed": "Could not load promo list",
+        "addFailed": "Could not add user",
+        "removeFailed": "Could not remove user"
+      }
+    },
+    "bugs": {
+      "title": "Bug reports",
+      "subtitle": "Issues submitted from the login screen.",
+      "summary": "{{total}} reports · {{pending}} pending",
+      "refresh": "Refresh",
+      "loading": "Loading reports…",
+      "empty": "No bug reports yet",
+      "viewDetails": "View details",
+      "hideDetails": "Hide details",
+      "changeStatus": "Change status",
+      "statusUpdated": "Status updated",
+      "status": {
+        "pending": "Pending",
+        "reviewed": "Reviewed",
+        "resolved": "Resolved",
+        "dismissed": "Dismissed"
+      },
+      "table": {
+        "date": "Date",
+        "description": "Description",
+        "telegram": "Telegram",
+        "page": "Page",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "errors": {
+        "loadFailed": "Could not load bug reports",
+        "updateFailed": "Could not update report status"
+      }
+    },
+    "withdrawalsHistory": {
+      "title": "Withdrawal history",
+      "subtitle": "All user withdrawals. Edit amount and date; changes reflect in the player's account.",
+      "summary": "{{count}} recent withdrawals",
+      "refresh": "Refresh",
+      "loading": "Loading withdrawals…",
+      "empty": "No withdrawals recorded",
+      "save": "Save",
+      "openUser": "View account",
+      "saveSuccess": "Withdrawal updated for {{user}}",
+      "feeBalance": "Fee {{fee}} · Balance after request: {{balance}} MCM",
+      "statusPending": "Pending",
+      "statusProcessing": "Processing",
+      "statusCompleted": "Sent",
+      "statusFailed": "Failed",
+      "statusFailedRefunded": "Failed · balance refunded",
+      "table": {
+        "user": "User",
+        "amount": "Gross amount",
+        "net": "Net",
+        "date": "Date",
+        "status": "Status",
+        "actions": "Actions"
+      },
+      "errors": {
+        "loadFailed": "Could not load withdrawal history",
+        "saveFailed": "Could not save withdrawal",
+        "invalidAmount": "Invalid amount",
+        "invalidDate": "Invalid date"
+      }
+    },
+    "liquidityWithdrawals": {
+      "title": "Withdrawals pending due to liquidity",
+      "subtitle": "Withdrawals waiting because custody lacks liquidity. Cancel them to refund MCM balance to the player.",
+      "summary": "{{count}} withdrawals · {{total}} net pending payout",
+      "refresh": "Refresh",
+      "loading": "Loading withdrawals…",
+      "empty": "No withdrawals pending due to liquidity",
+      "cancel": "Cancel withdrawal",
+      "pause": "Pause withdrawal",
+      "resume": "Resume withdrawal",
+      "pauseUser": "Pause account",
+      "resumeUser": "Resume account",
+      "systemPausedBadge": "Paused (system)",
+      "userPausedBadge": "Paused (account)",
+      "retryPaused": "Paused by operator",
+      "retryUserPaused": "Account paused",
+      "openUser": "View account",
+      "confirmCancel": "Cancel the {{amount}} withdrawal for {{user}}? MCM balance will be refunded to their account.",
+      "confirmPause": "Pause the {{amount}} withdrawal for {{user}}? The player will still see it as processing, but the system will stop payout attempts.",
+      "confirmResume": "Resume the {{amount}} withdrawal for {{user}}? The system will retry payout.",
+      "confirmPauseUser": "Pause all withdrawal payouts for {{user}}? The player will still see withdrawals as waiting, but nothing will be paid until the account is resumed.",
+      "confirmResumeUser": "Resume withdrawal payouts for {{user}}?",
+      "cancelSuccess": "Withdrawal cancelled. Refunded {{amount}} to {{user}}.",
+      "pauseSuccess": "Withdrawal paused at system level.",
+      "resumeSuccess": "Withdrawal resumed. The system will retry payout.",
+      "pauseUserSuccess": "Withdrawal payouts paused for {{user}}.",
+      "resumeUserSuccess": "Withdrawal payouts resumed for {{user}}.",
+      "retryCount": "{{count}} retries",
+      "table": {
+        "date": "Date",
+        "user": "User",
+        "amount": "Gross",
+        "net": "Net",
+        "network": "Network / address",
+        "retry": "Next retry",
+        "actions": "Actions"
+      },
+      "errors": {
+        "loadFailed": "Could not load pending withdrawals",
+        "cancelFailed": "Could not cancel withdrawal",
+        "pauseFailed": "Could not pause withdrawal",
+        "resumeFailed": "Could not resume withdrawal"
+      }
+    },
+    "disasters": {
+      "title": "Natural disasters",
+      "subtitle": "Trigger a global 24 h event for all farms. Only one can be active at a time.",
+      "refresh": "Refresh",
+      "clear": "End disaster",
+      "noneActive": "No active disaster.",
+      "activeSummary": "{{disaster}} active · ends {{ends}}",
+      "confirmTrigger": "Activate {{disaster}} for all farms for 24 hours?",
+      "confirmClear": "End the active disaster and restore affected farms?",
+      "triggerSuccess": "{{disaster}} activated · {{farms}} farm(s) updated",
+      "clearSuccess": "Disaster ended",
+      "errors": {
+        "loadFailed": "Could not load disaster status",
+        "triggerFailed": "Could not trigger disaster",
+        "clearFailed": "Could not end disaster"
+      }
+    },
+    "mcmTransfer": {
+      "title": "MCM transfers",
+      "subtitle": "By default MCM can only be sent after 3 months of account age. Bypass allows transfers sooner.",
+      "enableBypass": "Enable without 3-month wait",
+      "revokeBypass": "Remove 3-month bypass",
+      "confirmBypassOn": "Enable MCM transfers (skip 3 months) for {{email}}?",
+      "confirmBypassOff": "Remove MCM transfer bypass for {{email}}?",
+      "successBypassOn": "3-month MCM transfer bypass enabled",
+      "successBypassOff": "3-month MCM transfer bypass removed",
+      "statusBypass": "Bypass · 3 months",
+      "statusLocked": "Requires 3 months",
+      "bypassSince": "Bypass active since {{date}}",
+      "errors": {
+        "updateFailed": "Could not update MCM transfer policy"
+      }
+    },
+    "withdrawSecurity": {
+      "title": "Withdrawal wallet & PIN",
+      "subtitle": "View or edit the player's registered payout address and withdrawal security PIN.",
+      "registeredNetwork": "Registered network",
+      "registeredAddress": "Registered address",
+      "notConfigured": "Not configured",
+      "pinStatus": "Withdrawal PIN",
+      "pinConfigured": "Configured · {{date}}",
+      "pinNotConfigured": "No PIN",
+      "pinHashedNotice": "The PIN is stored hashed: you cannot view the current value, only set a new one or reset it.",
+      "editWallet": "Edit withdrawal wallet",
+      "saveWallet": "Save wallet",
+      "editPin": "Edit withdrawal PIN",
+      "newPinPlaceholder": "New PIN (6 digits)",
+      "savePin": "Set PIN",
+      "resetPin": "Reset PIN",
+      "recentPayouts": "Recent withdrawals (network / address)",
+      "confirmWallet": "Update withdrawal wallet for {{email}}?",
+      "confirmPin": "Set a new withdrawal PIN for {{email}}?",
+      "confirmResetPin": "Reset withdrawal PIN for {{email}}? The player will need to create a new one.",
+      "walletSaved": "Withdrawal wallet updated",
+      "pinSaved": "Withdrawal PIN updated",
+      "pinReset": "Withdrawal PIN reset",
+      "errors": {
+        "invalidWallet": "Invalid network or wallet address",
+        "invalidPin": "PIN must be exactly 6 digits",
+        "setWalletFailed": "Could not update wallet",
+        "setPinFailed": "Could not set PIN",
+        "resetPinFailed": "Could not reset PIN"
+      },
+      "sharedWalletTitle": "Shared wallet · {{count}} accounts",
+      "sharedWalletHint": "This payout address is also registered on other accounts. This may indicate multi-accounts."
+    },
+    "withdrawDuplicates": {
+      "title": "Duplicate withdrawal wallets",
+      "subtitle": "Find the same registered payout address on more than one account (same network).",
+      "refresh": "Refresh",
+      "loading": "Scanning wallets…",
+      "empty": "No duplicate wallets",
+      "noneFound": "No wallet appears on more than one account.",
+      "summary": "{{groups}} duplicate wallet(s) · {{accounts}} accounts involved",
+      "accountCount": "{{count}} accounts",
+      "blocked": "blocked",
+      "openUser": "View account",
+      "errors": {
+        "loadFailed": "Could not load duplicate wallets"
+      }
+    }
+  },
+  "landing": {
+    "brand": "Cripto Machine",
+    "navAria": "Main navigation",
+    "navNews": "News",
+    "navUpdates": "Updates",
+    "navCreators": "Creators",
+    "navBulletin": "Bulletin",
+    "playNow": "Play",
+    "installOrPlay": "Install / Play",
+    "heroAria": "Cripto Machine showcase",
+    "heroKicker": "ASIC farm simulator · MCM Protocol",
+    "heroTitle": "Power up your virtual farm",
+    "heroSubtitle": "Buy machines, manage energy, evolve your fleet, and compete in the MCM ecosystem. Game news, patches, and upcoming updates live here.",
+    "viewNews": "View news",
+    "viewAll": "View all",
+    "newsLabel": "Featured",
+    "newsTitle": "Game news",
+    "newsIntro": "Latest from the MCM protocol: launches, features, and simulator progress.",
+    "patchesLabel": "Patches",
+    "patchesTitle": "Updates & fixes",
+    "patchesIntro": "Balance changes, bug fixes, and recent client/server improvements.",
+    "updatesLabel": "Timeline",
+    "updatesTitle": "Recent & upcoming updates",
+    "ctaTitle": "Ready to mine in the MCM universe?",
+    "ctaBody": "Enter the game, pick a server, and start with your first ASIC.",
+    "loading": "Loading news…",
+    "footer": "© Cripto Machine · MCM Protocol",
+    "footerCreators": "Creator program",
+    "footerBulletin": "Full bulletin",
+    "footerHome": "Home",
+    "creators": {
+      "label": "Official program",
+      "title": "Content creator program",
+      "intro": "Stream, record, and share Cripto Machine with your audience. Get promo assets, community visibility, and referral perks while you grow your channel and your virtual farm.",
+      "benefitsTitle": "What's included",
+      "benefits": {
+        "earlyAccess": {
+          "icon": "⚡",
+          "title": "Early access",
+          "body": "News, patches, and features before public release so you can prep your content."
+        },
+        "referral": {
+          "icon": "🔗",
+          "title": "Referral link",
+          "body": "Your personal link tied to the in-game referral program: earn points and rewards for every player who joins."
+        },
+        "assets": {
+          "icon": "🎬",
+          "title": "Creator kit",
+          "body": "Logos, screenshots, official clips, and quick guides for videos, shorts, and live streams."
+        },
+        "visibility": {
+          "icon": "📣",
+          "title": "Visibility",
+          "body": "Chance to be featured in the bulletin, official channels, and MCM community highlights."
+        }
+      },
+      "howTitle": "How it works",
+      "steps": {
+        "apply": {
+          "title": "Send your application",
+          "body": "Tell us about your channel, main platform, and approximate audience."
+        },
+        "review": {
+          "title": "We review your profile",
+          "body": "We look at content quality, consistency, and fit with the MCM universe."
+        },
+        "kit": {
+          "title": "Get your kit",
+          "body": "We send assets, your referral link, and brand guidelines."
+        },
+        "publish": {
+          "title": "Publish and grow",
+          "body": "Create content, invite your community, and scale your farm with your audience."
+        }
+      },
+      "applyTitle": "Want to join the program?",
+      "applyBody": "We're looking for YouTube, TikTok, Twitch, and other creators who want to showcase Cripto Machine's virtual mining experience.",
+      "requirements": [
+        "Active channel with gaming, simulation, or crypto content",
+        "Recommended minimum: 500 followers or a recurring live audience",
+        "Commitment to honest coverage and compliance with game rules"
+      ],
+      "monetization": "Monetize with us based on your reach.",
+      "applyButton": "Apply for access",
+      "applyEmailSubject": "Creator program — Cripto Machine",
+      "form": {
+        "email": "Email",
+        "emailPlaceholder": "you@email.com",
+        "telegram": "Telegram",
+        "telegramPlaceholder": "@username or t.me/… link",
+        "youtube": "YouTube channel",
+        "youtubePlaceholder": "https://youtube.com/@…",
+        "tiktok": "TikTok channel",
+        "tiktokPlaceholder": "https://tiktok.com/@…",
+        "pitch": "Why do you want to join the MCM universe?",
+        "pitchPlaceholder": "Briefly tell us about your content style, audience, and what you'd like to create about Cripto Machine…",
+        "submitting": "Sending…",
+        "success": "Application sent! We'll review your profile and contact you by email or Telegram.",
+        "sendAnother": "Submit another application",
+        "errors": {
+          "emailRequired": "Enter your email address.",
+          "emailInvalid": "Invalid email address.",
+          "telegramRequired": "Enter your Telegram username or link.",
+          "telegramInvalid": "Telegram handle is too short.",
+          "channelRequired": "Provide at least one YouTube or TikTok channel.",
+          "pitchRequired": "Tell us why you want to join.",
+          "pitchTooShort": "Write at least 20 characters.",
+          "generic": "Could not submit your application. Please try again.",
+          "unavailable": "The form is not available right now."
+        }
+      }
+    }
+  },
+  "news": {
+    "brand": "MCM Bulletin",
+    "tagline": "Cripto Machine updates & progress",
+    "shortLabel": "News",
+    "openAria": "Open MCM bulletin",
+    "languageAria": "Language",
+    "languages": {
+      "en": "EN",
+      "es": "ES",
+      "ru": "RU"
+    },
+    "playGame": "Play",
+    "playCta": "Ready to run your virtual farm?",
+    "bulletinLabel": "Official bulletin",
+    "bulletinHeadline": "Game updates & project news",
+    "bulletinIntro": "Release notes, milestones, and progress for Cripto Machine since March 2021. Each entry documents a major simulator update.",
+    "updatesTitle": "Update history",
+    "patchesTitle": "Updates, bugs & fixes",
+    "patchesIntro": "Recent balance patches, bug fixes, and client or server improvements.",
+    "latestUpdate": "Latest update",
+    "readUpdate": "Read update",
+    "backToGame": "Back to game",
+    "backToNews": "Back to bulletin",
+    "notFound": "Update not found",
+    "related": "More updates",
+    "footer": "Cripto Machine · Official game bulletin",
+    "loading": "Loading bulletin…",
+    "error": "Could not load bulletin",
+    "retry": "Retry",
+    "empty": "No updates published yet",
+    "tags": {
+      "milestone": "Milestone",
+      "overview": "Overview",
+      "update": "Update",
+      "launch": "Launch",
+      "economy": "Economy",
+      "feature": "Feature",
+      "expansion": "Expansion",
+      "patch": "Patch",
+      "ui": "UI"
+    },
+    "sentiment": {
+      "positive": "Positive",
+      "negative": "Negative",
+      "neutral": "Neutral"
+    },
+    "filters": {
+      "all": "All",
+      "bitcoin": "Bitcoin",
+      "ethereum": "Ethereum",
+      "rub": "Ruble"
+    },
+    "categories": {
+      "markets": "Markets",
+      "finance": "Finance",
+      "policy": "Policy",
+      "tech": "Tech",
+      "opinion": "Opinion",
+      "press": "Press"
+    }
+  },
+  "nfts": {
+    "brand": "NFTS",
+    "tagline": "GameFi · Web3 Gaming",
+    "shortLabel": "NFTS",
+    "openAria": "Open NFTS and GameFi section",
+    "languageAria": "Language",
+    "languages": {
+      "en": "EN",
+      "ru": "RU"
+    },
+    "polkanNews": "Polkan News",
+    "navAria": "NFTS sections",
+    "latestTitle": "Latest GameFi news",
+    "featured": "Featured",
+    "trending": "Trending",
+    "related": "More in NFTS",
+    "backToNfts": "Back to NFTS",
+    "notFound": "Article not found",
+    "loading": "Loading NFTS…",
+    "error": "Could not load gaming news",
+    "retry": "Retry",
+    "refresh": "Refresh",
+    "refreshing": "Refreshing…",
+    "empty": "No gaming news right now",
+    "readFull": "Read the full article on",
+    "sourceLine": "GameFi via",
+    "syncedAt": "Updated {{time}}",
+    "footer": "NFTS · GameFi, play-to-earn, and collectibles",
+    "partnersLabel": "Industry partners",
+    "p2eDek": "Token rewards, guilds, and play-to-earn economies in Web3 gaming.",
+    "mcmStories": "Cripto Machine",
+    "mcmStoriesDek": "Editorial coverage from our team and mining partners — separate from the daily GameFi wire.",
+    "sections": {
+      "all": "All",
+      "gamefi": "GameFi",
+      "p2e": "Play-to-Earn",
+      "collectibles": "Collectibles",
+      "spotlight": "Spotlight"
     }
   }
 }

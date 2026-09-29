@@ -9,11 +9,54 @@
     "loading": {
       "session": "Ładowanie sesji…",
       "farm": "Ładowanie farmy…",
-      "default": "Uruchamianie kopania…"
+      "default": "Uruchamianie kopania…",
+      "continue": "Kontynuuj",
+      "tipLabel": "Wskazówka",
+      "progressLabel": "Ładowanie",
+      "announcement": {
+        "label": "Komunikat bezpieczeństwa",
+        "body": "Przepraszamy w imieniu całego zespołu MCM. Nasze serwery padły ofiarą masowego ataku i straciliśmy nad nimi kontrolę. Nieustannie pracowaliśmy, aby odzyskać kontrolę. Obecnie udało się to osiągnąć — bezpieczeństwo zostało przywrócone i wzmocnione. 🛡️"
+      },
+      "tips": {
+        "treasury": "Cykl gry zaczyna się w skarbcu: depozyty napędzają ekonomię MCM.",
+        "hardware": "Środki zamieniają się w prawdziwy sprzęt, który napędza produkcję.",
+        "mining": "Fizyczne kopanie generuje kryptoaktywa wracające do ekosystemu gry.",
+        "pool": "Płynność wraca do puli, utrzymując nagrody i długoterminową równowagę.",
+        "partners": "Za grą stoją realni partnerzy: 2Miners (pool), BitRiver (hosting) i UltraMining.",
+        "playerBackend": "To, co widzisz, to warstwa gracza; skarbiec MCM łączy z systemem wewnętrznym.",
+        "energy": "Opłacaj energię ASIC na czas, aby nie przestały kopć.",
+        "referrals": "Zaproś znajomych swoim nickiem: zdobądź punkty i kupony przy pierwszej maszynie.",
+        "depositFlow": "Wpłać USDT lub BTC, kup ASIC i wypłać MCM, kiedy chcesz.",
+        "metaBot": "Meta Bot może automatycznie odbierać produkcję, płacić energię i naprawiać maszyny.",
+        "fusion": "Połącz dwie identyczne ASIC w laboratorium, aby awansować i zwiększyć produkcję.",
+        "marketplace": "Kupuj i sprzedawaj maszyny między graczami na marketplace P2P.",
+        "inventory": "Przechowuj maszyny i nieotwarte skrzynki w ekwipunku, gdy farma jest pełna. Wszystko jest wstrzymane do momentu instalacji.",
+        "referralBoost": "Aktywne polecenia dają +10% dodatkowej produkcji zaproszonych przez 60 dni."
+      }
     },
     "error": {
       "title": "Nie udało się załadować konta",
       "reload": "Powrót do logowania"
+    },
+    "introVideo": {
+      "aria": "Wideo wprowadzające",
+      "skip": "Pomiń",
+      "loading": "Ładowanie intro…",
+      "tapToPlay": "Odtwórz intro z dźwiękiem",
+      "unmute": "Włącz dźwięk",
+      "mute": "Wycisz"
+    },
+    "sponsors": {
+      "aria": "Prezentacja sponsorów",
+      "skip": "Pomiń",
+      "next": "Dalej",
+      "presents": "Operacja wspierana przez",
+      "tagline": "Prawdziwa infrastruktura za protokołem MCM",
+      "partnerLabel": "Partner operacyjny",
+      "entering": "Wejście do uniwersum",
+      "bitriver": "Hosting i infrastruktura kopania",
+      "twoMiners": "Globalny pool kopania",
+      "ultraMining": "Współpraca uzupełniająca"
     },
     "footer": "Cripto Machine · Transakcje weryfikowane na serwerze"
   },
@@ -69,11 +112,10 @@
         "s4": "Otwórz grę z ikony na ekranie głównym, nie z Chrome. Obróć telefon poziomo."
       },
       "iosSteps": {
-        "s1": "Otwórz Safari i przejdź pod adres gry.",
-        "s2": "Dotknij przycisku Udostępnij (kwadrat ze strzałką w górę na dole).",
+        "s1": "Otwórz Safari, przejdź pod adres gry i dotknij menu (⋯) w prawym dolnym rogu.",
+        "s2": "Dotknij Udostępnij.",
         "s3": "Przewiń i wybierz Dodaj do ekranu początkowego.",
-        "s4": "Sprawdź nazwę Cripto Machine i dotknij Dodaj u góry po prawej.",
-        "s5": "Otwórz grę z ikony na ekranie głównym (nie Safari) i ustaw orientację poziomą."
+        "s4": "Sprawdź nazwę Cripto Machine i dotknij Dodaj u góry po prawej."
       },
       "troubleshootNoInstall": "Nie widzisz „Zainstaluj”? Odśwież stronę, wyczyść dane witryny w ustawieniach przeglądarki lub spróbuj trybu incognito.",
       "troubleshootWrongName": "Zła nazwa przy instalacji: odinstaluj starą aplikację, wyczyść dane witryny i zainstaluj ponownie z oficjalnego linku.",
@@ -95,14 +137,24 @@
       },
       "continue": "Wejdź na {{server}}",
       "servers": {
-        "asia": { "name": "Azja", "region": "Pacyfik i Wschód" },
-        "europe": { "name": "Europa", "region": "Europa i Afryka" },
-        "latam": { "name": "Latam", "region": "Ameryki" }
+        "asia": {
+          "name": "Azja",
+          "region": "Pacyfik i Wschód"
+        },
+        "europe": {
+          "name": "Europa",
+          "region": "Europa i Afryka"
+        },
+        "latam": {
+          "name": "Latam",
+          "region": "Ameryki"
+        }
       }
     },
     "serverConnecting": {
       "step": "Połączenie z węzłem",
       "title": "Łączenie z {{server}}…",
+      "ready": "Połączono z {{server}}.",
       "subtitle": "Synchronizacja farmy z regionalnym węzłem protokołu MCM.",
       "progressLabel": "Postęp połączenia"
     },
@@ -142,7 +194,11 @@
       "submitRegister": "Utwórz konto",
       "or": "lub",
       "localMode": "Tryb lokalny",
-      "footnote": "Symulator P2E · To nie jest porada finansowa",
+      "footnote": "Farma ASIC · Prawdziwy mining za grą · To nie jest porada finansowa",
+      "termsLink": "Regulamin",
+      "whitepaperLink": "Whitepaper",
+      "privacyLink": "Polityka prywatności",
+      "legalNavAria": "Dokumenty prawne",
       "firebaseHint": "Dodaj Firebase w .env.local",
       "accessFailed": "Nie udało się zakończyć logowania"
     },
@@ -181,14 +237,35 @@
       "sessionExpired": "Sesja wygasła. Wyloguj się i zaloguj ponownie emailem."
     }
   },
+  "legal": {
+    "navAria": "Dokumenty prawne",
+    "languageAria": "Język dokumentu",
+    "fallbackNotice": "Ten dokument nie jest jeszcze dostępny w Twoim języku. Wyświetlana jest wersja hiszpańska — prawnie wiążąca.",
+    "termsShort": "Regulamin",
+    "privacyShort": "Prywatność",
+    "backToGame": "Wróć do gry",
+    "notFound": "Nie znaleziono dokumentu"
+  },
+  "whitepaper": {
+    "navAria": "Whitepaper",
+    "navTitle": "Whitepaper",
+    "backToGame": "Wróć do gry",
+    "notFound": "Nie znaleziono dokumentu",
+    "fallbackNotice": "Ten dokument nie jest jeszcze dostępny w Twoim języku. Wyświetlana jest wersja zapasowa.",
+    "footerLink": "Whitepaper ekonomiczny"
+  },
   "nav": {
     "tabs": {
       "farm": "Farma",
       "shop": "Sklep",
       "fusion": "Fuzja",
-      "marketplace": "Marketplace",
-      "market": "Market",
-      "bank": "Bank"
+      "inventory": "Ekwipunek",
+      "marketplace": "P2P",
+      "market": "P2P",
+      "bank": "Bank",
+      "jobs": "Prace",
+      "administration": "Administracja",
+      "admin": "Admin"
     },
     "mainAria": "Główna nawigacja",
     "profileMenu": "Menu profilu"
@@ -203,6 +280,44 @@
     "activeMachines": "Aktywne maszyny",
     "buyFirstAsic": "Kup swój pierwszy ASIC",
     "unitPerDay": "MCM/day"
+  },
+  "administration": {
+    "title": "Administracja",
+    "subtitle": "Podsumowanie farmy, poleceń i informacji o koncie.",
+    "productionSection": "Produkcja farmy",
+    "accountSection": "Informacje o koncie",
+    "referralsSection": "Program poleceń",
+    "referralsHint": "Zaproś graczy swoim linkiem, zdobywaj punkty i udział w ich dziennej produkcji.",
+    "netProduction": "Produkcja netto",
+    "totalMachines": "na farmie",
+    "nickname": "Nick",
+    "server": "Serwer",
+    "serverUnset": "Nie przypisano",
+    "farmSlots": "Miejsca na farmie",
+    "metaBot": "Meta Bot",
+    "metaBotActive": "Aktywny",
+    "metaBotInactive": "Nieaktywny",
+    "referralPoints": "Punkty polecające",
+    "nationality": "Narodowość"
+  },
+  "leaderboard": {
+    "open": "Top 100 serwera",
+    "title": "Top farm gry",
+    "subtitle": "Ranking produkcji dziennej",
+    "loading": "Ładowanie rankingu…",
+    "loaded": "Ranking załadowany",
+    "synced": "Serwer zsynchronizowany",
+    "empty": "Brak farm na tym serwerze.",
+    "yourRank": "Twoja pozycja: #{{rank}}",
+    "totalPlayers": "{{count}} farm na serwerze",
+    "colNickname": "Gracz",
+    "colProduction": "Prod./dzień",
+    "colMachines": "🖥️",
+    "retry": "Ponów",
+    "errors": {
+      "loadFailed": "Nie udało się załadować rankingu",
+      "syncFailed": "Nie udało się zsynchronizować serwera"
+    }
   },
   "farm": {
     "emptyTitle": "Twoja farma jest pusta",
@@ -278,7 +393,7 @@
       "prepaidEnergy": "Przedpłacona energia",
       "prepaidDays": "{{days}} dni bez płatności",
       "repairCost": "Koszt naprawy",
-      "repairCostValue": "{{cost}} MCM (= 1 dzień produkcji · co {{days}} dni)",
+      "repairCostValue": "{{cost}} MCM (co {{days}} dni)",
       "repairCycle": "Cykl naprawy",
       "repairCycleRemaining": "~{{days}} dni pozostało",
       "unitId": "ID jednostki",
@@ -336,15 +451,71 @@
       "freeActivation": "Darmowa aktywacja",
       "acquire": "Aktywuj"
     },
-    "surpriseBoxesTitle": "Pudełka niespodzianki",
+    "surpriseBoxesTitle": "Pudełka fragmentów",
     "surpriseBoxesSubtitle": "Każde pudełko odpowiada serii i daje 3 fragmenty. Fragmenty zaawansowanych ewolucji są rzadsze.",
+    "lootRoulette": {
+      "sectionTitle": "Ruletka nagród",
+      "sectionSubtitle": "Kręć ruletką: możesz wygrać fragmenty, pudełka niespodzianki lub koparki ASIC.",
+      "badge": "RULETKA",
+      "spin": "Kręć ruletką",
+      "spinPrice": "Koszt obrotu",
+      "featureSpin": "· Ruletka nagród w sklepie: obrót za 4 MCM — fragmenty, pudełka i maszyny w puli.",
+      "featureAnimation": "· Pozioma animacja w stylu CS2 przy otwieraniu pudełek i na ruletce.",
+      "featureBoxes": "· Pudełka z ruletki dają 30 fragmentów (pudełka ze sklepu nadal 3).",
+      "dropFragments": "· Fragmenty ewolucji",
+      "dropBoxes": "· Pudełka niespodzianki ({{count}} fragmentów)",
+      "dropMachines": "· Koparki ASIC (jackpot)",
+      "dropFragmentsPct": "· Fragmenty ~{{pct}}%",
+      "dropBoxesPct": "· Pudełka ~{{pct}}%",
+      "dropMachinesPct": "· Maszyny ~{{pct}}% (jackpot)",
+      "farmFullHint": "Potrzebujesz wolnego miejsca na farmie, aby wygrać maszynę.",
+      "standard": {
+        "name": "Ruletka MCM",
+        "tagline": "Mieszane nagrody · styl Counter-Strike"
+      }
+    },
+    "surpriseBoxCategories": {
+      "sectionTitle": "Kategorie pudełek",
+      "sectionSubtitle": "Wybierz linię, aby zobaczyć dostępne pudełka niespodzianki."
+    },
+    "categories": {
+      "sectionTitle": "Kategorie sprzętu",
+      "sectionSubtitle": "Wybierz linię produktów, aby zobaczyć dostępne koparki.",
+      "browse": "Zobacz sprzęt",
+      "browseBoxes": "Zobacz pudełka",
+      "surpriseBoxCount": "{{count}} pudełek",
+      "back": "← Kategorie",
+      "comingSoon": "Wkrótce",
+      "emptyTitle": "Katalog w przygotowaniu",
+      "emptyBody": "Sprzęt przemysłowy będzie dostępny wkrótce. Tymczasem sprawdź linię Basic.",
+      "basic": {
+        "title": "Basic",
+        "subtitle": "Wejście i klasyczna ewolucja",
+        "description": "Spark, Andromeda, Nebula, Titan-Grid, Void-Runner i Genesis-Prime od pierwszego tieru.",
+        "badge": "Starter",
+        "machineCount": "{{count}} urządzeń"
+      },
+      "industrial": {
+        "title": "Industrial",
+        "subtitle": "Wysoka moc · intensywna praca",
+        "description": "Linia premium dla farm o wysokiej produkcji i ciągłej pracy.",
+        "badge": "Pro",
+        "machineCount": "{{count}} urządzeń"
+      }
+    },
     "catalog": {
       "sparkV1": "FLARE · wejście od 18 MCM · ewolucja do NOVA",
       "andromedaV0": "Koparka bazowa · ewolucja +5% produkcji",
       "nebulaV1": "AURORA · ewolucja do SUPERNOVA",
       "titanGridV1": "NODE · sieć przemysłowa Gen 3",
       "voidRunnerV1": "SHADE · prędkość pustki Gen 4",
-      "genesisPrimeV1": "SPARK · absolutna elita Gen 5"
+      "genesisPrimeV1": "SPARK · absolutna elita Gen 5",
+      "ironFoundryV1": "FURNACE · huta przemysłowa Gen 6",
+      "coreDrillV1": "BORE · głębokie wiercenie Gen 7",
+      "fluxReactorV1": "PULSE · reaktor strumienia Gen 8",
+      "steelForgeV1": "ANVIL · kuźnia stali Gen 9",
+      "gridMasterV1": "NODE · główna sieć Gen 10",
+      "megaHashV1": "UNIT · mega hash elita Gen 11"
     },
     "surpriseBox": {
       "quantity": "Ilość",
@@ -361,6 +532,7 @@
       "anyEvolution": "Dowolna ewolucja {{series}}",
       "dropRates": "Ewo 1 ~{{evo1}}% · Ewo 5 ~{{evo5}}%",
       "evolveRequirement": "{{count}} fragmentów tego samego typu do ewolucji",
+      "industrialFusionHint": "Fuzja przemysłowa: 2 maszyny + MCM (bez fragmentów)",
       "defaultBoxName": "Pudełko niespodzianka"
     },
     "detail": {
@@ -400,20 +572,144 @@
     "evolve": "Ewoluuj",
     "productionArrow": "{{from}} → {{to}} MCM/d · ⚡ {{energy}} MCM/d",
     "series": {
+      "spark": "Wejście · V1 → V5 · +5% produkcji vs suma 2 poprzedniego poziomu",
       "andromeda": "Gen 1 · V0 → V5 · +5% produkcji vs suma 2 poprzedniego poziomu",
       "nebula": "Gen 2 · V1 → V5 · +5% produkcji vs suma 2 poprzedniego poziomu",
       "titangrid": "Gen 3 · V1 → V5 · +5% produkcji vs suma 2 poprzedniego poziomu",
       "voidrunner": "Gen 4 · V1 → V5 · +5% produkcji vs suma 2 poprzedniego poziomu",
-      "genesisprime": "Gen 5 · V1 → V5 · +5% produkcji vs suma 2 poprzedniego poziomu"
+      "genesisprime": "Gen 5 · V1 → V5 · +5% produkcji vs suma 2 poprzedniego poziomu",
+      "ironfoundry": "Przemysł · Gen 6 · V1 → V5 · bez fragmentów",
+      "coredrill": "Przemysł · Gen 7 · V1 → V5 · bez fragmentów",
+      "fluxreactor": "Przemysł · Gen 8 · V1 → V5 · bez fragmentów",
+      "steelforge": "Przemysł · Gen 9 · V1 → V5 · bez fragmentów",
+      "gridmaster": "Przemysł · Gen 10 · V1 → V5 · bez fragmentów",
+      "megahash": "Przemysł · Gen 11 · V1 → V5 · bez fragmentów"
+    },
+    "noFragmentsRequired": "Bez fragmentów · tylko 2 maszyny + MCM"
+  },
+  "inventory": {
+    "title": "Ekwipunek",
+    "subtitle": "Magazyn maszyn i nieotwartych skrzynek. Wdróż na farmę lub otwórz skrzynki po fragmenty.",
+    "empty": {
+      "title": "Pusty ekwipunek",
+      "body": "Kup maszyny lub skrzynki w sklepie. Gdy farma jest pełna, maszyny trafią tutaj automatycznie."
+    },
+    "machines": {
+      "sectionTitle": "Maszyny",
+      "sectionSubtitle": "Sprzęt poza farmą",
+      "deploy": "Zainstaluj na farmie",
+      "store": "Wyślij do ekwipunku",
+      "farmFullHint": "Zwolnij slot na farmie, aby zainstalować",
+      "storedPaused": "W magazynie · wszystko w pauzie"
+    },
+    "boxes": {
+      "sectionTitle": "Nieotwarte skrzynki",
+      "sectionSubtitle": "Otwórz je, aby zdobyć fragmenty ewolucji",
+      "open": "Otwórz ×{{count}}"
+    },
+    "toast": {
+      "machinePurchased": "Maszyna wysłana do ekwipunku",
+      "boxPurchased": "{{name}} dodana do ekwipunku",
+      "boxPurchasedShort": "Skrzynka dodana do ekwipunku",
+      "deployed": "Maszyna zainstalowana na farmie",
+      "stored": "Maszyna zapisana w ekwipunku",
+      "listingCancelledToInventory": "Ogłoszenie anulowane · maszyna w ekwipunku",
+      "purchaseToInventory": "Zakup zakończony · maszyna w ekwipunku"
+    },
+    "errors": {
+      "machineNotFound": "Nie znaleziono maszyny w ekwipunku",
+      "notEnoughBoxes": "Masz tylko {{count}} skrzynkę/skrynek tej serii",
+      "resumeBeforeStore": "Wznów maszynę przed zapisaniem",
+      "deployFailed": "Nie udało się zainstalować maszyny",
+      "storeFailed": "Nie udało się zapisać w ekwipunku"
     }
   },
   "machineThemes": {
-    "spark": { "0": "Wejście budżetowe · 18 MCM", "1": "Podwojona iskra · hash x2", "2": "Aktywne jądro elektryczne", "3": "Burza wydobycia", "4": "Maks. nova · finałowy tier" },
-    "andromeda": { "0": "Jednostka bazowa · sieć MCM", "1": "Zduplikowane jądro · hash x2", "2": "Aktywna macierz pulsów", "3": "Stabilny reaktor · tier elitarny", "4": "Pole kwantowe wdrożone", "5": "Maks. ewolucja ANDROMEDA" },
-    "nebula": { "0": "Pierwsze kosmiczne przebudzenie · Gen 2", "1": "Zduplikowany puls gwiezdny", "2": "Aktywne jądro galaktyki", "3": "Próg czarnej dziury", "4": "Maks. ewolucja · finałowy wybuch" },
-    "titangrid": { "0": "Węzeł bazowy · sieć przemysłowa Gen 3", "1": "Wzmocniona macierz hash", "2": "Bastion masowego wydobycia", "3": "Kolos sieci MCM", "4": "Supremacja gridu · maks. tier" },
-    "voidrunner": { "0": "Początkowy cień · prędkość Gen 4", "1": "Przyspieszone widmo hash", "2": "Kwantowy duch pustki", "3": "Zaćmienie całkowitej produkcji", "4": "Nieskończona otchłań · maks. tier" },
-    "genesisprime": { "0": "Pierwotna iskra · elita Gen 5", "1": "Początek protokołu MCM", "2": "Wzór absolutnej efektywności", "3": "Kwintowa ascencja wdrożona", "4": "Finałowa omega · maks. tier" }
+    "spark": {
+      "0": "Wejście budżetowe · 18 MCM",
+      "1": "Podwojona iskra · hash x2",
+      "2": "Aktywne jądro elektryczne",
+      "3": "Burza wydobycia",
+      "4": "Maks. nova · finałowy tier"
+    },
+    "andromeda": {
+      "0": "Jednostka bazowa · sieć MCM",
+      "1": "Zduplikowane jądro · hash x2",
+      "2": "Aktywna macierz pulsów",
+      "3": "Stabilny reaktor · tier elitarny",
+      "4": "Pole kwantowe wdrożone",
+      "5": "Maks. ewolucja ANDROMEDA"
+    },
+    "nebula": {
+      "0": "Pierwsze kosmiczne przebudzenie · Gen 2",
+      "1": "Zduplikowany puls gwiezdny",
+      "2": "Aktywne jądro galaktyki",
+      "3": "Próg czarnej dziury",
+      "4": "Maks. ewolucja · finałowy wybuch"
+    },
+    "titangrid": {
+      "0": "Węzeł bazowy · sieć przemysłowa Gen 3",
+      "1": "Wzmocniona macierz hash",
+      "2": "Bastion masowego wydobycia",
+      "3": "Kolos sieci MCM",
+      "4": "Supremacja gridu · maks. tier"
+    },
+    "voidrunner": {
+      "0": "Początkowy cień · prędkość Gen 4",
+      "1": "Przyspieszone widmo hash",
+      "2": "Kwantowy duch pustki",
+      "3": "Zaćmienie całkowitej produkcji",
+      "4": "Nieskończona otchłań · maks. tier"
+    },
+    "genesisprime": {
+      "0": "Pierwotna iskra · elita Gen 5",
+      "1": "Początek protokołu MCM",
+      "2": "Wzór absolutnej efektywności",
+      "3": "Kwintowa ascencja wdrożona",
+      "4": "Finałowa omega · maks. tier"
+    },
+    "ironfoundry": {
+      "0": "Wejście przemysłowe · wysoka wydajność",
+      "1": "Podwojone wytapianie · hash x2",
+      "2": "Aktywny piec rdzeniowy",
+      "3": "Masowa huta wdrożona",
+      "4": "Supremacja przemysłowa · maks. tier"
+    },
+    "coredrill": {
+      "0": "Wejście przemysłowe · wysoka wydajność",
+      "1": "Podwojone wytapianie · hash x2",
+      "2": "Aktywny piec rdzeniowy",
+      "3": "Masowa huta wdrożona",
+      "4": "Supremacja przemysłowa · maks. tier"
+    },
+    "fluxreactor": {
+      "0": "Wejście przemysłowe · wysoka wydajność",
+      "1": "Podwojone wytapianie · hash x2",
+      "2": "Aktywny piec rdzeniowy",
+      "3": "Masowa huta wdrożona",
+      "4": "Supremacja przemysłowa · maks. tier"
+    },
+    "steelforge": {
+      "0": "Wejście przemysłowe · wysoka wydajność",
+      "1": "Podwojone wytapianie · hash x2",
+      "2": "Aktywny piec rdzeniowy",
+      "3": "Masowa huta wdrożona",
+      "4": "Supremacja przemysłowa · maks. tier"
+    },
+    "gridmaster": {
+      "0": "Wejście przemysłowe · wysoka wydajność",
+      "1": "Podwojone wytapianie · hash x2",
+      "2": "Aktywny piec rdzeniowy",
+      "3": "Masowa huta wdrożona",
+      "4": "Supremacja przemysłowa · maks. tier"
+    },
+    "megahash": {
+      "0": "Wejście przemysłowe · wysoka wydajność",
+      "1": "Podwojone wytapianie · hash x2",
+      "2": "Aktywny piec rdzeniowy",
+      "3": "Masowa huta wdrożona",
+      "4": "Supremacja przemysłowa · maks. tier"
+    }
   },
   "marketplace": {
     "title": "Marketplace",
@@ -487,7 +783,9 @@
   "withdraw": {
     "devLabel": "Dev · Symulowana wypłata",
     "title": "Wypłać MCM",
-    "body": "Minimum {{min}} MCM (${{min}} USD). Opłata {{fee}}% za wypłatę. Przetwarzanie po {{delay}}.",
+    "body": "Minimum {{min}} MCM (${{min}} USD). Opłata {{fee}}% za wypłatę. Przetwarzanie po {{delay}}. Nowe konta: wypłaty po 3 dniach.",
+    "bodyImmediate": "Minimum {{min}} MCM (${{min}} USD). Opłata {{fee}}% za wypłatę. Natychmiastowa automatyczna wypłata crypto. Nowe konta: wypłaty po 3 dniach.",
+    "immediate": "natychmiast",
     "amountPlaceholder": "Kwota (min. {{min}} MCM)",
     "withdraw": "Wypłać",
     "invalidAmount": "Wprowadź prawidłową kwotę",
@@ -497,22 +795,47 @@
     "historyTitle": "Historia wypłat",
     "historyEmpty": "Brak zarejestrowanych wypłat",
     "statusCompleted": "Przetworzono",
+    "statusFailed": "Nieudane · saldo zwrócone",
+    "failureReason": "Powód: {{reason}}",
+    "newAccountLockTitle": "Wypłaty zablokowane (nowe konto)",
+    "newAccountLockBody": "Nowe konta mogą wypłacać 3 dni po rejestracji. Pozostało {{days}} dni. Dostępne od {{date}}.",
+    "newAccountLockToast": "Wypłaty dostępne za {{days}} dni ({{date}}).",
     "statusProcessing": "Przetwarzanie…",
     "statusPendingHours": "Oczekuje · ~{{hours}} h",
     "statusPendingMins": "Oczekuje · ~{{mins}} min",
     "feeBalance": "Opłata {{fee}} · Saldo: {{balance}} MCM",
     "net": "net",
-    "devDelay": "15 s (tryb dev)"
+    "devDelay": "15 s (tryb dev)",
+    "noPayoutAddress": "Ustaw adres i sieć wypłaty przed wypłatą.",
+    "confirmTitle": "Potwierdź wypłatę",
+    "confirmSubtitle": "Sprawdź dane przed automatyczną wypłatą.",
+    "confirmNetwork": "Sieć",
+    "confirmAddress": "Portfel docelowy",
+    "confirmGross": "Łącznie odjęte",
+    "confirmFee": "Prowizja",
+    "confirmNet": "Otrzymasz (ok.)",
+    "confirmIrreversible": "Wypłata jest automatyczna i nieodwracalna. Sprawdź adres i sieć.",
+    "confirmCancel": "Anuluj",
+    "confirmSubmit": "Potwierdź wypłatę",
+    "processingTitle": "Przetwarzanie wypłaty",
+    "processingBody": "Przygotowujemy automatyczną wypłatę crypto. Może to potrwać kilka sekund.",
+    "processingHint": "Nie zamykaj tego ekranu",
+    "successTitle": "Wypłata zlecona!",
+    "successBody": "Wypłata zostanie przetworzona automatycznie. Sprawdź historię statusu."
   },
   "deposit": {
     "crypto": {
       "realRecharge": "Prawdziwe doładowanie",
       "title": "Wpłata kryptowalutą",
       "sandboxWarning": "Tryb sandbox — płatności testowe, bez prawdziwych pieniędzy. Użyj kranu NOWPayments Sandbox.",
-      "body": "Kup MCM za TRX, USDT (BSC / TRC20) lub Bitcoin. 1 MCM = 1 USD.",
+      "body": "Kup MCM za USDT (BEP20) lub Bitcoin. 1 MCM = 1 USD.",
       "amountPlaceholder": "Kwota USD ({{min}}–{{max}})",
       "createDeposit": "Utwórz wpłatę",
-      "oneDepositAtATime": "Możesz mieć tylko jedną oczekującą wpłatę. Dokończ ją lub poczekaj na wygaśnięcie.",
+      "regenerate": "Wygeneruj ponownie",
+      "regenerateQuick": "Ponów",
+      "regenerateHint": "Możesz wygenerować płatność ponownie: poprzednia zostanie automatycznie anulowana i otrzymasz nowy adres oraz kwotę.",
+      "regenerated": "Płatność wygenerowana ponownie — użyj nowych danych",
+      "oneDepositAtATime": "Możesz mieć tylko jedną oczekującą wpłatę. Dokończ ją lub wygeneruj płatność ponownie.",
       "amountRange": "Kwota między ${{min}} a ${{max}} USD",
       "minForAsset": "Minimum dla {{asset}}: ${{min}} USD (limit operatora)",
       "created": "Wpłata utworzona — wyślij płatność krypto",
@@ -521,6 +844,11 @@
       "pendingPayments": "Oczekujące płatności",
       "recentHistory": "Ostatnia historia",
       "verifyPayment": "Zweryfikuj płatność",
+      "confirmingTitle": "Potwierdzanie w blockchainie",
+      "confirmingBody": "Płatność została wykryta. Czekamy na potwierdzenia sieci, aby zaksięgować MCM.",
+      "confirmingHint": "Nie zamykaj tego ekranu",
+      "successTitle": "Doładowanie zakończone!",
+      "successBody": "MCM zostały dodane do portfela.",
       "sendExact": "Wyślij dokładnie wskazaną kwotę przez {{asset}} ({{network}}). MCM są księgowane automatycznie po potwierdzeniu przez NOWPayments (1 MCM = 1 USD).",
       "creditedWallet": "+{{amount}} MCM zaksięgowane na portfelu.",
       "amountToSend": "Kwota do wysłania ({{currency}})",
@@ -554,7 +882,8 @@
         "finished": "Zakończono",
         "failed": "Niepowodzenie",
         "refunded": "Zwrócono",
-        "expired": "Wygasło"
+        "expired": "Wygasło",
+        "cancelled": "Anulowano"
       }
     }
   },
@@ -628,7 +957,7 @@
       "areas": {
         "bank": {
           "title": "Bank — twój kapitał",
-          "body": "Doładuj MCM kryptowalutą (USDT BSC, TRC20 lub Bitcoin), aby kupować koparki i płacić energię."
+          "body": "Doładuj MCM kryptowalutą (USDT BEP20 lub Bitcoin), aby kupować koparki i płacić energię."
         },
         "shop": {
           "title": "Sklep — kup ASIC",
@@ -641,6 +970,10 @@
         "fusion": {
           "title": "Fuzja — ewolucja",
           "body": "Z dwoma identycznymi maszynami tego samego poziomu połącz je, aby zwiększyć poziom i produkcję."
+        },
+        "inventory": {
+          "title": "Ekwipunek — magazyn",
+          "body": "Przechowuj maszyny i nieotwarte skrzynki, gdy farma jest pełna. Instaluj sprzęt lub otwieraj skrzynki tutaj."
         },
         "marketplace": {
           "title": "Marketplace",
@@ -816,13 +1149,13 @@
       "alreadyListed": "Ta maszyna jest już na Marketplace",
       "cannotBuyOwn": "Nie możesz kupić własnego ogłoszenia",
       "invalidPrice": "Wprowadź prawidłową cenę",
-      "invalidRecipient": "Wprowadź prawidłowy email odbiorcy",
+      "invalidRecipient": "Wprowadź prawidłowy email lub nickname odbiorcy",
       "cannotSendSelf": "Nie możesz wysłać sprzętu do siebie",
       "invalidBirthdate": "Nieprawidłowa data urodzenia",
       "futureBirthdate": "Data nie może być w przyszłości",
       "minAge": "Musisz mieć co najmniej 13 lat",
       "invalidNationality": "Nieprawidłowa narodowość",
-      "invalidAsset": "Nieprawidłowy aktyw. Użyj TRX, USDT TRC20, USDT BSC lub BTC.",
+      "invalidAsset": "Nieprawidłowy aktyw. Użyj USDT BSC lub BTC.",
       "depositNotFound": "Nie znaleziono wpłaty",
       "notYourDeposit": "To nie twoja wpłata",
       "invalidWithdrawAmount": "Nieprawidłowa kwota netto po opłacie.",
@@ -856,12 +1189,13 @@
       "fusedInto": "Połączono w {{type}}",
       "cancelListingFirst": "Anuluj ogłoszenie na Marketplace przed sprzedażą systemowi",
       "machineNotInFarm": "Nie znaleziono maszyny na farmie",
-      "waitBeforeSystemSell": "Poczekaj 24 h po zakupie lub fuzji przed sprzedażą systemowi",
+      "waitBeforeSystemSell": "Poczekaj 5 min po zakupie lub fuzji przed sprzedażą",
       "cannotSellToSystem": "Tej maszyny nie można sprzedać systemowi",
       "listingNotFound": "Nie znaleziono ogłoszenia",
       "cancelOwnOnly": "Możesz anulować tylko własne ogłoszenia",
       "insufficientBuyBalance": "Niewystarczające saldo",
-      "invalidRecipientEmail": "Wprowadź prawidłowy email odbiorcy",
+      "invalidRecipientEmail": "Wprowadź prawidłowy email lub nickname odbiorcy",
+      "recipientNotFound": "Nie znaleziono konta z tym emailem lub nickiem",
       "cancelBeforeSend": "Anuluj ogłoszenie na Marketplace przed wysłaniem",
       "insufficientTransferFee": "Niewystarczające saldo · opłata transferu: {{fee}} MCM",
       "feeCalcFailed": "Nie udało się obliczyć opłaty transferu",
@@ -962,14 +1296,14 @@
     "cancelListingFirst": "Anuluj ogłoszenie na Marketplace przed sprzedażą systemowi",
     "machineNotInFarm": "Nie znaleziono maszyny na farmie",
     "resumeBeforeSell": "Wznów maszynę przed sprzedażą",
-    "waitBeforeSystemSell": "Poczekaj 24 h po zakupie lub fuzji przed sprzedażą systemowi",
+    "waitBeforeSystemSell": "Poczekaj 5 min po zakupie lub fuzji przed sprzedażą",
     "cannotSellToSystem": "Tej maszyny nie można sprzedać systemowi",
     "invalidPrice": "Wprowadź prawidłową cenę",
     "alreadyListed": "Ta maszyna jest już na Marketplace",
     "listingNotFound": "Nie znaleziono ogłoszenia",
     "cancelOwnOnly": "Możesz anulować tylko własne ogłoszenia",
     "cannotBuyOwn": "Nie możesz kupić własnego ogłoszenia",
-    "invalidRecipient": "Wprowadź prawidłowy email odbiorcy",
+    "invalidRecipient": "Wprowadź prawidłowy email lub nickname odbiorcy",
     "cannotSendSelf": "Nie możesz wysłać sprzętu do siebie",
     "cancelBeforeSend": "Anuluj ogłoszenie na Marketplace przed wysłaniem",
     "insufficientTransferFee": "Niewystarczające saldo · opłata transferu: {{fee}} MCM",
@@ -1053,7 +1387,7 @@
       "evolutionFragments": "Fragmenty ewolucji",
       "capApplied": "Zastosowano limit: maks. 85% katalogu",
       "sellToSystem": "Sprzedaj systemowi · {{price}} MCM",
-      "cooldown": "Dostępne za {{hours}} (24 h cooldown)",
+      "cooldown": "Dostępne za {{time}} (5 min po zakupie lub fuzji)",
       "yourPrice": "Twoja cena (Marketplace)",
       "useSuggested": "Użyj sugerowanej ceny",
       "publish": "Opublikuj na Marketplace"
@@ -1065,9 +1399,9 @@
       "catalogPrice": "Cena katalogowa",
       "feePercent": "Opłata ({{percent}}%)",
       "yourBalance": "Twoje saldo",
-      "recipientEmail": "Email odbiorcy",
-      "recipientPlaceholder": "friend@example.com",
-      "localHint": "Tryb lokalny: spróbuj z {{email}} (konto demo w rejestrze).",
+      "recipientEmail": "Email lub nickname odbiorcy",
+      "recipientPlaceholder": "friend@example.com lub miner_42",
+      "localHint": "Tryb lokalny: {{email}} lub nickname innego konta z rejestru lokalnego.",
       "insufficientFee": "Niewystarczające saldo na opłatę.",
       "send": "Wyślij · {{fee}} MCM"
     },
@@ -1083,9 +1417,19 @@
       "boxesOpened": "Otwarto {{count}} pudełek",
       "boxOpened": "Pudełko otwarte",
       "opening": "Otwieranie…",
+      "rouletteSpinning": "Kręci się ruletka…",
       "obtained": "Otrzymałeś {{count}} fragmentów!",
       "obtainedBulk": " ({{boxes}} pudełek × 3)",
       "awesome": "Świetnie!"
+    },
+    "lootRoulette": {
+      "spinning": "Kręcenie…",
+      "won": "Nagroda zdobyta!",
+      "kindFragment": "Fragment",
+      "kindBox": "Pudełko niespodzianka",
+      "kindMachine": "Koparka ASIC",
+      "machineAdded": "Dodano automatycznie na farmę.",
+      "boxContents": "{{count}} fragmentów w pudełku"
     },
     "shopDetail": {
       "price": "Cena",

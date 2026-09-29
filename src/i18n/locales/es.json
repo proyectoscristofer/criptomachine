@@ -9,11 +9,54 @@
     "loading": {
       "session": "Cargando sesión…",
       "farm": "Cargando tu granja…",
-      "default": "Iniciando minería..."
+      "default": "Iniciando minería...",
+      "continue": "Continuar",
+      "tipLabel": "Consejo",
+      "progressLabel": "Cargando",
+      "announcement": {
+        "label": "Aviso de seguridad",
+        "body": "Ofrecemos nuestras disculpas en nombre de todo el equipo MCM. Nuestros servidores sufrieron un ataque masivo y perdimos el control de ellos. Hemos trabajado incansablemente para recuperar el control. Actualmente lo hemos logrado y hemos restaurado y mejorado la seguridad. 🛡️"
+      },
+      "tips": {
+        "treasury": "El ciclo del juego empieza en la tesorería: los depósitos alimentan la economía MCM.",
+        "hardware": "Los fondos se convierten en hardware real que sostiene la producción del universo.",
+        "mining": "La minería física genera criptoactivos que vuelven al ecosistema del juego.",
+        "pool": "La liquidez retorna al pool para mantener recompensas y sostenibilidad a largo plazo.",
+        "partners": "Detrás del juego operan socios reales: 2Miners (pool), BitRiver (hosting) y UltraMining.",
+        "playerBackend": "Lo que ves en pantalla es la capa jugador; la tesorería MCM conecta con el sistema interno.",
+        "energy": "Paga la energía de tus ASIC a tiempo para que no dejen de minar.",
+        "referrals": "Invita amigos con tu apodo: ganas puntos y cupones cuando compran su primera máquina.",
+        "depositFlow": "Deposita USDT o BTC, compra tu ASIC y retira MCM cuando quieras.",
+        "metaBot": "Meta Bot puede reclamar producción, pagar energía y reparar tus máquinas automáticamente.",
+        "fusion": "Fusiona dos ASIC iguales en el laboratorio para subir de nivel y multiplicar producción.",
+        "marketplace": "Compra y vende máquinas entre jugadores en el marketplace P2P.",
+        "inventory": "Guarda máquinas y cajas en el inventario cuando la granja está llena. Todo queda en pausa hasta que las instales.",
+        "referralBoost": "Con referidos activos ganas un +10% extra de la producción de tus invitados durante 90 días."
+      }
     },
     "error": {
       "title": "No se pudo cargar tu cuenta",
       "reload": "Volver al inicio de sesión"
+    },
+    "introVideo": {
+      "aria": "Video de introducción",
+      "skip": "Omitir",
+      "loading": "Cargando intro…",
+      "tapToPlay": "Reproducir intro con sonido",
+      "unmute": "Activar sonido",
+      "mute": "Silenciar"
+    },
+    "sponsors": {
+      "aria": "Presentación de patrocinadores",
+      "skip": "Omitir",
+      "next": "Siguiente",
+      "presents": "Operación respaldada por",
+      "tagline": "Infraestructura real detrás del protocolo MCM",
+      "partnerLabel": "Socio operativo",
+      "entering": "Entrando al universo",
+      "bitriver": "Hosting e infraestructura de minería",
+      "twoMiners": "Pool de minería global",
+      "ultraMining": "Colaboración complementaria"
     },
     "footer": "Cripto Machine · Transacciones validadas en servidor"
   },
@@ -69,11 +112,10 @@
         "s4": "Abre el juego desde el icono del inicio, no desde Chrome. Gira el teléfono en horizontal."
       },
       "iosSteps": {
-        "s1": "Abre Safari y visita la URL del juego.",
-        "s2": "Toca el botón Compartir (cuadrado con flecha hacia arriba, abajo).",
+        "s1": "Abre Safari, visita la URL del juego y toca el menú (⋯) abajo a la derecha.",
+        "s2": "Toca Compartir.",
         "s3": "Desplázate y elige Añadir a pantalla de inicio.",
-        "s4": "Revisa el nombre Cripto Machine y pulsa Añadir arriba a la derecha.",
-        "s5": "Abre el juego desde el icono del inicio (no Safari) y pon el dispositivo en horizontal."
+        "s4": "Revisa el nombre Cripto Machine y pulsa Añadir arriba a la derecha."
       },
       "troubleshootNoInstall": "¿No ves «Instalar»? Recarga la página, borra datos del sitio en ajustes del navegador o prueba en incógnito y vuelve.",
       "troubleshootWrongName": "Nombre incorrecto al instalar: desinstala la app antigua, borra datos del sitio y reinstala desde el enlace oficial.",
@@ -112,6 +154,7 @@
     "serverConnecting": {
       "step": "Conexión al nodo",
       "title": "Conectando a {{server}}…",
+      "ready": "Conexión con {{server}} establecida.",
       "subtitle": "Sincronizando tu granja con el protocolo MCM del servidor regional.",
       "progressLabel": "Progreso de conexión"
     },
@@ -147,13 +190,39 @@
       "referral": "Referido",
       "referralPlaceholder": "Nickname del referido (opcional)",
       "referralInvalid": "Nickname de referido: 3–16 caracteres (letras, números o _)",
+      "referralLockedHint": "Referido asignado por tu enlace de invitación. No se puede modificar.",
+      "referralFirstPurchaseDiscountActive": "10% de descuento activado en tu primera máquina",
       "submitLogin": "Entrar",
       "submitRegister": "Crear cuenta",
       "or": "or",
       "localMode": "Modo local",
-      "footnote": "Simulador P2E · No es asesoramiento financiero",
+      "footnote": "Granja ASIC · Minería real detrás del juego · No es asesoramiento financiero",
+      "termsLink": "Términos y condiciones",
+      "whitepaperLink": "Whitepaper",
+      "privacyLink": "Política de privacidad",
+      "legalNavAria": "Documentos legales",
       "firebaseHint": "Añade Firebase en .env.local",
       "accessFailed": "No se pudo completar el acceso"
+    },
+    "bugReport": {
+      "openButton": "Reportar bug / problema",
+      "badge": "Soporte",
+      "title": "Reportar bug o problema",
+      "subtitle": "Describe qué ocurrió. El equipo lo revisará en el panel de administración.",
+      "description": "Descripción",
+      "descriptionPlaceholder": "Ej.: Al registrarme no aparece el formulario de nickname…",
+      "telegram": "Telegram (opcional)",
+      "telegramPlaceholder": "@usuario o t.me/usuario",
+      "charCount": "{{current}} / {{max}} caracteres (mín. {{min}})",
+      "submit": "Enviar reporte",
+      "cancel": "Cancelar",
+      "close": "Cerrar",
+      "success": "Reporte enviado. Gracias por ayudarnos a mejorar el juego.",
+      "errors": {
+        "tooShort": "La descripción debe tener al menos {{min}} caracteres.",
+        "tooLong": "La descripción no puede superar {{max}} caracteres.",
+        "submitFailed": "No se pudo enviar el reporte. Inténtalo de nuevo."
+      }
     },
     "email": {
       "emailInUse": "Ya existe una cuenta con ese correo. Inicia sesión o usa otro email.",
@@ -162,6 +231,7 @@
       "wrongCredentials": "Correo o contraseña incorrectos.",
       "wrongPassword": "Contraseña incorrecta.",
       "accountBlocked": "Tu cuenta ha sido bloqueada. Contacta con soporte si crees que es un error.",
+      "accountBlockedTerms": "Restricción de acceso por incumplimiento de los Términos y Condiciones. Para más información, contacta con soporte.",
       "tooManyRequests": "Demasiados intentos. Espera un momento e inténtalo de nuevo.",
       "operationNotAllowed": "Email/contraseña no está activado en Firebase Authentication → Sign-in method.",
       "networkFailed": "Sin conexión. Comprueba tu internet.",
@@ -191,14 +261,35 @@
       "sessionExpired": "Tu sesión expiró. Cierra sesión y vuelve a entrar con tu correo."
     }
   },
+  "legal": {
+    "navAria": "Documentos legales",
+    "languageAria": "Idioma del documento",
+    "fallbackNotice": "Este documento aún no está disponible en tu idioma. Se muestra la versión en español, que es la versión jurídicamente vinculante.",
+    "termsShort": "Términos",
+    "privacyShort": "Privacidad",
+    "backToGame": "Volver al juego",
+    "notFound": "Documento no encontrado"
+  },
+  "whitepaper": {
+    "navAria": "Whitepaper",
+    "navTitle": "Whitepaper",
+    "backToGame": "Volver al juego",
+    "notFound": "Documento no encontrado",
+    "fallbackNotice": "Este documento aún no está disponible en tu idioma. Se muestra una versión de respaldo.",
+    "footerLink": "Whitepaper económico"
+  },
   "nav": {
     "tabs": {
       "farm": "Granja",
       "shop": "Tienda",
       "fusion": "Fusión",
-      "marketplace": "Marketplace",
-      "market": "Market",
-      "bank": "Banco"
+      "inventory": "Inventario",
+      "marketplace": "P2P",
+      "market": "P2P",
+      "jobs": "Trabajos",
+      "bank": "Banco",
+      "administration": "Administración",
+      "admin": "Admin"
     },
     "mainAria": "Navegación principal",
     "profileMenu": "Menú de perfil"
@@ -214,6 +305,93 @@
     "buyFirstAsic": "Compra tu primera ASIC",
     "unitPerDay": "MCM/day"
   },
+  "administration": {
+    "title": "Administración",
+    "subtitle": "Resumen de tu granja, referidos e información de cuenta.",
+    "productionSection": "Producción de la granja",
+    "accountSection": "Información de cuenta",
+    "referralsSection": "Programa de referidos",
+    "referralsHint": "Invita jugadores con tu enlace, gana puntos y un porcentaje de su producción diaria.",
+    "netProduction": "Producción neta",
+    "totalMachines": "en granja",
+    "nickname": "Apodo",
+    "server": "Servidor",
+    "serverUnset": "Sin asignar",
+    "farmSlots": "Espacios de granja",
+    "metaBot": "Meta Bot",
+    "metaBotActive": "Activo",
+    "metaBotInactive": "Inactivo",
+    "referralPoints": "Puntos de referido",
+    "nationality": "Nacionalidad"
+  },
+  "leaderboard": {
+    "open": "Top 100 del servidor",
+    "title": "Top granjas del juego",
+    "subtitle": "Ranking por producción diaria",
+    "loading": "Cargando ranking…",
+    "loaded": "Ranking cargado",
+    "synced": "Servidor sincronizado",
+    "empty": "Aún no hay granjas en este servidor.",
+    "yourRank": "Tu puesto: #{{rank}}",
+    "totalPlayers": "{{count}} granjas en el servidor",
+    "colNickname": "Jugador",
+    "colProduction": "Prod./día",
+    "colMachines": "🖥️",
+    "retry": "Reintentar",
+    "errors": {
+      "loadFailed": "No se pudo cargar el ranking",
+      "syncFailed": "No se pudo sincronizar el servidor"
+    }
+  },
+  "notifications": {
+    "openAria": "Notificaciones",
+    "title": "Notificaciones",
+    "subtitle": "Noticias, actualizaciones y correcciones de los últimos 7 días.",
+    "subtitleActivity": "Registros con tu referido, puntos, cupones y actividad de tu cuenta.",
+    "loading": "Cargando…",
+    "loadingBulletin": "Cargando boletín…",
+    "markAllRead": "Marcar todo como leído",
+    "newBadge": "Nuevo",
+    "unreadInTab": "{{count}} sin leer en esta pestaña",
+    "viewBulletin": "Ver boletín completo",
+    "unknownPlayer": "Un jugador",
+    "generic": "Nueva notificación",
+    "genericMachine": "máquina",
+    "referralSignup": "{{nickname}} se registró con tu enlace de referido.",
+    "referralPoints": "{{nickname}} compró su primera máquina: +{{points}} pt (total {{totalPoints}}).",
+    "referralCoupons": "{{nickname}} activó referido: +{{coupons}} cupones de energía.",
+    "referralReward": "Reclamaste {{machine}} con {{pointsSpent}} puntos de referidos.",
+    "depositCredited": "Depósito acreditado: +{{amount}} {{asset}}.",
+    "withdrawalCompleted": "Retiro completado: {{net}} MCM netos.",
+    "withdrawalFailed": "Retiro fallido ({{amount}} MCM).",
+    "marketplacePurchase": "Compraste {{machine}} por {{amount}} MCM.",
+    "marketplaceSale": "Vendiste {{machine}} por {{amount}} MCM.",
+    "mcmSent": "Enviaste {{amount}} MCM a {{recipient}}.",
+    "mcmReceived": "Recibiste {{amount}} MCM de {{sender}}.",
+    "farmJobOfferReceived": "{{nickname}} te ofrece un trabajo de granja por {{fee}} MCM/día.",
+    "farmJobOfferAccepted": "{{nickname}} aceptó tu oferta de trabajo ({{fee}} MCM/día).",
+    "farmJobOfferRejected": "{{nickname}} rechazó tu oferta de trabajo.",
+    "farmJobCancelled": "{{nickname}} canceló el contrato de trabajo.",
+    "farmJobActionReminder": "Recordatorio: acción pendiente en la granja de {{nickname}} ({{action}}).",
+    "time": {
+      "justNow": "Ahora",
+      "minutes": "Hace {{count}} min",
+      "hours": "Hace {{count}} h",
+      "days": "Hace {{count}} d"
+    },
+    "tabs": {
+      "activity": "Actividad",
+      "news": "Noticias",
+      "updates": "Actualizaciones",
+      "fixes": "Correcciones"
+    },
+    "empty": {
+      "activity": "Sin notificaciones de actividad.",
+      "news": "No hay noticias en los últimos 7 días.",
+      "updates": "No hay actualizaciones en los últimos 7 días.",
+      "fixes": "No hay correcciones en los últimos 7 días."
+    }
+  },
   "farm": {
     "emptyTitle": "Tu granja está vacía",
     "emptyDescription": "Reclama el bono en el Banco y compra tu primera máquina ASIC en la Tienda para empezar a minar MCM.",
@@ -221,6 +399,20 @@
     "subtitle": "Toca una tarjeta para ver detalles. Paga energía cada 24 h o las máquinas se apagan.",
     "claimAll": "Reclamar todo",
     "payEnergy": "Pagar energía",
+    "payEnergyModal": {
+      "title": "Pagar energía",
+      "subtitle": "{{count}} máquina(s) · elige método de pago",
+      "totalEnergy": "Coste energía",
+      "balance": "Balance MCM",
+      "payWithCoupons": "Usar 1 cupón",
+      "payWithMcm": "Pagar solo con MCM",
+      "couponCoversFarm": "1 cupón · cubre toda la granja (1 día completo)",
+      "couponFarmOnly": "Solo al pagar toda la granja",
+      "couponsPlusMcm": "{{coupons}} cupones + {{mcm}} MCM",
+      "mcmOnlyCost": "{{mcm}} MCM",
+      "insufficientBalance": "Balance MCM insuficiente para este pago",
+      "cancel": "Cancelar"
+    },
     "quickAccess": "Acceso rápido",
     "quickAccessHint": "Repara equipos en mantenimiento y reanuda minería congelada",
     "quickAccessNothing": "Ninguna máquina necesita reparación ni reanudar",
@@ -305,7 +497,7 @@
       "prepaidEnergy": "Energía prepagada",
       "prepaidDays": "{{days}} días sin pagar",
       "repairCost": "Coste de reparación",
-      "repairCostValue": "{{cost}} MCM (= 1 día de producción · cada {{days}} días)",
+      "repairCostValue": "{{cost}} MCM (cada {{days}} días)",
       "repairCycle": "Ciclo de reparación",
       "repairCycleRemaining": "~{{days}} días restantes",
       "unitId": "ID unidad",
@@ -344,34 +536,161 @@
     "copyLink": "Copiar enlace",
     "linkCopied": "Enlace copiado",
     "referralNoNickname": "Completa tu perfil con un nickname para obtener tu enlace de referido.",
+    "myReferralsTitle": "Mis referidos",
+    "myReferralsBody": "Usuarios registrados con tu enlace. Cada 24 h ganas el {{percent}}% de su producción diaria (90 días). Si no reclamas, la recompensa se pausa y no acumula más.",
+    "myReferralsLoading": "Cargando referidos…",
+    "myReferralsEmpty": "Aún no tienes referidos registrados con tu enlace.",
+    "myReferralsDailyShare": "+{{amount}} MCM/d estimado",
+    "myReferralsExpired": "Beneficio de 90 días finalizado",
+    "myReferralsDaysRemaining": "{{days}} d restantes",
+    "myReferralsPaused": "en pausa · reclama para continuar",
+    "myReferralsPending": "listo para reclamar",
+    "myReferralsRefresh": "Actualizar",
+    "myReferralsClaim": "Reclamar MCM",
+    "myReferralsClaimReward": "Reclamar recompensa",
+    "myReferralsRewardTitle": "Recompensa acumulada",
+    "myReferralsRewardHint": "Cada 24 h se genera recompensa por referido. Si no reclamas, se pausa hasta que cobres; no se apilan ciclos.",
+    "myReferralsTotalDaily": "+{{amount}} MCM/d en total de tus referidos",
+    "myReferralsCount": "referidos",
+    "myReferralsNothingToClaim": "No hay MCM de referidos por reclamar.",
+    "myReferralsClaimed": "Reclamaste {{amount}} MCM de tus referidos.",
+    "simulateReferral": "Simular referido",
+    "myReferralsVisitFarm": "Ver granja de {{nickname}}",
+    "firstPurchaseDiscountActive": "{{percent}}% de descuento activado",
+    "firstPurchaseDiscountHint": "Tu primera máquina tiene {{percent}}% de descuento por registrarte con un referido en campaña.",
     "metaBot": {
       "sectionTitle": "Meta Bot",
-      "sectionSubtitle": "Activación gratuita. Automatiza tareas diarias — cobra el 5% de producción cada 24 h.",
+      "sectionSubtitle": "Activación gratuita. Reclama recompensas diarias por ti — cobra el 5% de producción cada 24 h.",
       "badge": "AUTO",
       "title": "Meta Bot",
-      "tagline": "Reclama, reanuda minería, repara y paga energía por ti.",
+      "tagline": "Reclama automáticamente las recompensas diarias de tus máquinas activas.",
       "active": "Activo",
       "paused": "Pausado",
       "pause": "Pausar",
       "resume": "Reanudar",
-      "pausedHint": "Pausado: no cobra tarifa ni ejecuta tareas hasta que lo reanudes.",
-      "featureClaim": "Reclamar recompensas diarias",
-      "featureResume": "Reanudar máquinas congeladas por desastre",
-      "featureRepair": "Reparar máquinas en mantenimiento",
-      "featureEnergy": "Pagar energía (cupones primero)",
+      "pausedHint": "Pausado: no cobra tarifa ni reclama recompensas hasta que lo reanudes.",
+      "featureClaim": "Paga energía y reclama recompensas diarias automáticamente",
       "feeInfo": "Tarifa diaria: {{percent}}% de producción ({{fee}} MCM con {{production}} MCM/d)",
       "freeActivation": "Activación gratuita",
       "acquire": "Adquirir"
     },
-    "surpriseBoxesTitle": "Cajas sorpresa",
+    "surpriseBoxesTitle": "Cajas de fragmentos",
     "surpriseBoxesSubtitle": "Cada caja corresponde a una serie y suelta 3 fragmentos. Los fragmentos de evoluciones avanzadas son más raros.",
+    "lootRoulette": {
+      "sectionTitle": "Ruleta de premios",
+      "sectionSubtitle": "Gira la ruleta: puedes ganar fragmentos, cajas sorpresa o máquinas ASIC.",
+      "badge": "RULETA",
+      "spin": "Girar ruleta",
+      "spinPrice": "Costo por giro",
+      "featureSpin": "· Ruleta de premios en la tienda: giro a 4 MCM con fragmentos, cajas y máquinas en el pool.",
+      "featureAnimation": "· Animación horizontal estilo CS2 al abrir cajas y al girar la ruleta.",
+      "featureBoxes": "· Las cajas de la ruleta entregan 30 fragmentos (las cajas de tienda siguen con 3).",
+      "dropFragments": "· Fragmentos de evolución",
+      "dropBoxes": "· Cajas sorpresa ({{count}} fragmentos)",
+      "dropMachines": "· Máquinas ASIC (jackpot)",
+      "dropFragmentsPct": "· Fragmentos ~{{pct}}%",
+      "dropBoxesPct": "· Cajas ~{{pct}}%",
+      "dropMachinesPct": "· Máquinas ~{{pct}}% (jackpot)",
+      "farmFullHint": "Necesitas espacio libre en la granja para poder ganar máquinas.",
+      "standard": {
+        "name": "Ruleta MCM",
+        "tagline": "Premios mixtos · estilo Counter-Strike"
+      }
+    },
+    "surpriseBoxCategories": {
+      "sectionTitle": "Categorías de cajas",
+      "sectionSubtitle": "Elige una línea para ver las cajas sorpresa disponibles."
+    },
+    "categories": {
+      "sectionTitle": "Categorías de equipos",
+      "sectionSubtitle": "Elige una línea de producto para ver los mineros disponibles.",
+      "browse": "Ver equipos",
+      "browseBoxes": "Ver cajas",
+      "surpriseBoxCount": "{{count}} cajas",
+      "back": "← Categorías",
+      "comingSoon": "Próximamente",
+      "emptyTitle": "Catálogo en preparación",
+      "emptyBody": "Los equipos industriales estarán disponibles pronto. Mientras tanto, explora la línea Basic.",
+      "basic": {
+        "title": "Basic",
+        "subtitle": "Entrada y evolución clásica",
+        "description": "Spark, Andromeda, Nebula, Titan-Grid, Void-Runner y Genesis-Prime desde tier inicial.",
+        "badge": "Starter",
+        "machineCount": "{{count}} equipos"
+      },
+      "industrial": {
+        "title": "Industrial",
+        "subtitle": "Alta capacidad · operación intensiva",
+        "description": "Línea premium para granjas de producción elevada y operación continua.",
+        "badge": "Pro",
+        "machineCount": "{{count}} equipos"
+      },
+      "extras": {
+        "title": "Extras",
+        "subtitle": "Consumibles y utilidades",
+        "description": "Tarjetas de un solo uso para proteger tu granja durante eventos especiales.",
+        "badge": "Extra",
+        "itemCount": "{{count}} artículos"
+      },
+      "browseExtras": "Ver extras"
+    },
+    "extras": {
+      "buy": "Comprar",
+      "owned": "×{{count}} en inventario",
+      "shortfall": "Faltan {{amount}} MCM",
+      "purchaseSuccess": "Artículo guardado en inventario",
+      "purchaseSuccessHint": "Actívalo desde Inventario cuando corresponda",
+      "inventoryNote": "Va al inventario · actívalo solo durante el desastre indicado",
+      "stormShield": {
+        "title": "Escudo anti-tormenta",
+        "desc": "Tarjeta de un solo uso. Durante una tormenta eléctrica activa, anula la penalización de producción (−50%).",
+        "badge": "1 uso",
+        "feature1": "Protege tu producción al 100% durante la tormenta",
+        "feature2": "Se guarda en inventario al comprar",
+        "feature3": "Actívala desde Inventario solo con tormenta eléctrica activa",
+        "inventoryNote": "Va al inventario · se activa solo durante tormenta eléctrica"
+      },
+      "tornadoShield": {
+        "title": "Refuerzo estructural",
+        "desc": "Tarjeta de un solo uso. Durante un tornado activo, ancla equipos y restaura 20% de durabilidad.",
+        "badge": "1 uso",
+        "feature1": "Bloquea el daño periódico del tornado en tu granja",
+        "feature2": "Se guarda en inventario al comprar",
+        "feature3": "Actívala desde Inventario solo con tornado activo",
+        "inventoryNote": "Va al inventario · se activa solo durante tornado"
+      },
+      "blizzardShield": {
+        "title": "Manta térmica",
+        "desc": "Tarjeta de un solo uso. Durante una nevada activa, evita congelamientos y anula el coste de energía ×2.",
+        "badge": "1 uso",
+        "feature1": "Descongela equipos y bloquea nuevas heladas",
+        "feature2": "Se guarda en inventario al comprar",
+        "feature3": "Actívala desde Inventario solo con nevada activa",
+        "inventoryNote": "Va al inventario · se activa solo durante nevada"
+      },
+      "sandstormShield": {
+        "title": "Filtros anti-arena",
+        "desc": "Tarjeta de un solo uso. Durante una tormenta de arena activa, bloquea las reparaciones periódicas forzadas.",
+        "badge": "1 uso",
+        "feature1": "Protege la durabilidad de tu flota durante la tormenta de arena",
+        "feature2": "Se guarda en inventario al comprar",
+        "feature3": "Actívala desde Inventario solo con tormenta de arena activa",
+        "inventoryNote": "Va al inventario · se activa solo durante tormenta de arena"
+      }
+    },
     "catalog": {
       "sparkV1": "FLARE · entrada desde 18 MCM · evoluciona hasta NOVA",
       "andromedaV0": "Minero base · evolución +5 % producción",
       "nebulaV1": "AURORA · evoluciona hasta SUPERNOVA",
       "titanGridV1": "NODE · red industrial Gen 3",
       "voidRunnerV1": "SHADE · velocidad del vacío Gen 4",
-      "genesisPrimeV1": "SPARK · elite absoluta Gen 5"
+      "genesisPrimeV1": "SPARK · elite absoluta Gen 5",
+      "ironFoundryV1": "FURNACE · fundición industrial Gen 6",
+      "coreDrillV1": "BORE · perforación profunda Gen 7",
+      "fluxReactorV1": "PULSE · reactor de flujo Gen 8",
+      "steelForgeV1": "ANVIL · forja de acero Gen 9",
+      "gridMasterV1": "NODE · red maestra Gen 10",
+      "megaHashV1": "UNIT · mega hash elite Gen 11"
     },
     "surpriseBox": {
       "quantity": "Cantidad",
@@ -388,6 +707,7 @@
       "anyEvolution": "Cualquier evolución {{series}}",
       "dropRates": "Evo 1 ~{{evo1}}% · Evo 5 ~{{evo5}}%",
       "evolveRequirement": "{{count}} fragmentos del mismo tipo para evolucionar",
+      "industrialFusionHint": "Fusión industrial: 2 máquinas + MCM (sin fragmentos)",
       "defaultBoxName": "Caja sorpresa"
     },
     "detail": {
@@ -427,11 +747,97 @@
     "evolve": "Evolucionar",
     "productionArrow": "{{from}} → {{to}} MCM/d · ⚡ {{energy}} MCM/d",
     "series": {
+      "spark": "Entrada · V1 → V5 · +5 % producción vs 2× tier anterior",
       "andromeda": "Gen 1 · V0 → V5 · +5 % producción vs 2× tier anterior",
       "nebula": "Gen 2 · V1 → V5 · +5 % producción vs 2× tier anterior",
       "titangrid": "Gen 3 · V1 → V5 · +5 % producción vs 2× tier anterior",
       "voidrunner": "Gen 4 · V1 → V5 · +5 % producción vs 2× tier anterior",
-      "genesisprime": "Gen 5 · V1 → V5 · +5 % producción vs 2× tier anterior"
+      "genesisprime": "Gen 5 · V1 → V5 · +5 % producción vs 2× tier anterior",
+      "ironfoundry": "Industrial · Gen 6 · V1 → V5 · sin fragmentos",
+      "coredrill": "Industrial · Gen 7 · V1 → V5 · sin fragmentos",
+      "fluxreactor": "Industrial · Gen 8 · V1 → V5 · sin fragmentos",
+      "steelforge": "Industrial · Gen 9 · V1 → V5 · sin fragmentos",
+      "gridmaster": "Industrial · Gen 10 · V1 → V5 · sin fragmentos",
+      "megahash": "Industrial · Gen 11 · V1 → V5 · sin fragmentos"
+    },
+    "noFragmentsRequired": "Sin fragmentos · solo 2 máquinas + MCM"
+  },
+  "inventory": {
+    "title": "Inventario",
+    "subtitle": "Almacén de máquinas y cajas sin abrir. Instala equipos en la granja o abre cajas para obtener fragmentos.",
+    "empty": {
+      "title": "Inventario vacío",
+      "body": "Compra máquinas o cajas en la tienda. Si la granja está llena, las máquinas llegarán aquí automáticamente."
+    },
+    "machines": {
+      "sectionTitle": "Máquinas",
+      "sectionSubtitle": "Equipos guardados fuera de la granja",
+      "deploy": "Instalar en granja",
+      "store": "Enviar a inventario",
+      "farmFullHint": "Libera un slot en la granja para instalar",
+      "storedPaused": "En almacén · todo en pausa"
+    },
+    "boxes": {
+      "sectionTitle": "Cajas sin abrir",
+      "sectionSubtitle": "Ábrelas para obtener fragmentos de evolución",
+      "open": "Abrir ×{{count}}"
+    },
+    "consumables": {
+      "sectionTitle": "Consumibles",
+      "sectionSubtitle": "Artículos de un solo uso guardados en tu inventario",
+      "owned": "Tienes {{count}} unidad(es)",
+      "useStormShield": "Usar escudo",
+      "stormShieldHint": "Actívalo solo mientras haya una tormenta eléctrica activa.",
+      "stormShieldActive": "Escudo activo: producción protegida hasta que termine la tormenta.",
+      "stormShieldWaitStorm": "Espera una tormenta eléctrica para activarlo",
+      "stormShieldWrongDisaster": "Solo funciona durante tormenta eléctrica (no en otros desastres)",
+      "useTornadoShield": "Usar refuerzo",
+      "tornadoShieldHint": "Actívalo solo mientras haya un tornado activo.",
+      "tornadoShieldActive": "Refuerzo activo: equipos anclados hasta que termine el tornado.",
+      "tornadoShieldWaitTornado": "Espera un tornado para activarlo",
+      "tornadoShieldWrongDisaster": "Solo funciona durante tornado (no en otros desastres)",
+      "useBlizzardShield": "Usar manta térmica",
+      "blizzardShieldHint": "Actívala solo mientras haya una nevada activa.",
+      "blizzardShieldActive": "Manta activa: sin congelamientos ni energía ×2 hasta que termine la nevada.",
+      "blizzardShieldWaitBlizzard": "Espera una nevada para activarla",
+      "blizzardShieldWrongDisaster": "Solo funciona durante nevada (no en otros desastres)",
+      "useSandstormShield": "Usar filtros",
+      "sandstormShieldHint": "Actívalos solo con tormenta de arena activa.",
+      "sandstormShieldActive": "Filtros activos: sin reparaciones forzadas hasta que termine la tormenta de arena.",
+      "sandstormShieldWaitSandstorm": "Espera una tormenta de arena para activarlos",
+      "sandstormShieldWrongDisaster": "Solo funciona durante tormenta de arena (no en otros desastres)"
+    },
+    "toast": {
+      "machinePurchased": "Máquina enviada al inventario",
+      "boxPurchased": "{{name}} añadida al inventario",
+      "boxPurchasedShort": "Caja añadida al inventario",
+      "stormShieldUsed": "Escudo anti-tormenta activado",
+      "tornadoShieldUsed": "Refuerzo estructural activado",
+      "blizzardShieldUsed": "Manta térmica activada",
+      "sandstormShieldUsed": "Filtros anti-arena activados",
+      "deployed": "Máquina instalada en la granja",
+      "stored": "Máquina guardada en inventario",
+      "listingCancelledToInventory": "Anuncio cancelado · máquina en inventario",
+      "purchaseToInventory": "Compra realizada · máquina en inventario"
+    },
+    "errors": {
+      "machineNotFound": "Máquina no encontrada en inventario",
+      "notEnoughBoxes": "Solo tienes {{count}} caja(s) de esta línea",
+      "resumeBeforeStore": "Reanuda la máquina antes de guardarla",
+      "stormShieldMissing": "No tienes escudo anti-tormenta en el inventario",
+      "stormShieldNoStorm": "Solo puedes usar el escudo durante una tormenta eléctrica activa",
+      "stormShieldAlreadyActive": "Ya tienes un escudo anti-tormenta activo",
+      "tornadoShieldMissing": "No tienes refuerzo estructural en el inventario",
+      "tornadoShieldNoTornado": "Solo puedes usar el refuerzo durante un tornado activo",
+      "tornadoShieldAlreadyActive": "Ya tienes un refuerzo estructural activo",
+      "blizzardShieldMissing": "No tienes manta térmica en el inventario",
+      "blizzardShieldNoBlizzard": "Solo puedes usar la manta durante una nevada activa",
+      "blizzardShieldAlreadyActive": "Ya tienes una manta térmica activa",
+      "sandstormShieldMissing": "No tienes filtros anti-arena en el inventario",
+      "sandstormShieldNoSandstorm": "Solo puedes usar los filtros durante una tormenta de arena activa",
+      "sandstormShieldAlreadyActive": "Ya tienes filtros anti-arena activos",
+      "deployFailed": "No se pudo instalar la máquina",
+      "storeFailed": "No se pudo guardar en inventario"
     }
   },
   "machineThemes": {
@@ -477,6 +883,48 @@
       "2": "Paragón de eficiencia absoluta",
       "3": "Ascensión cuántica desplegada",
       "4": "Omega final · tier máximo"
+    },
+    "ironfoundry": {
+      "0": "Entrada industrial · alto rendimiento",
+      "1": "Fundición duplicada · hash x2",
+      "2": "Horno de núcleo activo",
+      "3": "Fundición masiva desplegada",
+      "4": "Supremacía industrial · tier máximo"
+    },
+    "coredrill": {
+      "0": "Entrada industrial · alto rendimiento",
+      "1": "Fundición duplicada · hash x2",
+      "2": "Horno de núcleo activo",
+      "3": "Fundición masiva desplegada",
+      "4": "Supremacía industrial · tier máximo"
+    },
+    "fluxreactor": {
+      "0": "Entrada industrial · alto rendimiento",
+      "1": "Fundición duplicada · hash x2",
+      "2": "Horno de núcleo activo",
+      "3": "Fundición masiva desplegada",
+      "4": "Supremacía industrial · tier máximo"
+    },
+    "steelforge": {
+      "0": "Entrada industrial · alto rendimiento",
+      "1": "Fundición duplicada · hash x2",
+      "2": "Horno de núcleo activo",
+      "3": "Fundición masiva desplegada",
+      "4": "Supremacía industrial · tier máximo"
+    },
+    "gridmaster": {
+      "0": "Entrada industrial · alto rendimiento",
+      "1": "Fundición duplicada · hash x2",
+      "2": "Horno de núcleo activo",
+      "3": "Fundición masiva desplegada",
+      "4": "Supremacía industrial · tier máximo"
+    },
+    "megahash": {
+      "0": "Entrada industrial · alto rendimiento",
+      "1": "Fundición duplicada · hash x2",
+      "2": "Horno de núcleo activo",
+      "3": "Fundición masiva desplegada",
+      "4": "Supremacía industrial · tier máximo"
     }
   },
   "marketplace": {
@@ -498,6 +946,71 @@
     "cancelAndRecover": "Cancelar y recuperar",
     "buy": "Comprar · {{price}} MCM",
     "insufficientBalance": "Saldo insuficiente"
+  },
+  "jobs": {
+    "title": "Trabajos",
+    "subtitle": "Contrata trabajadores para tu granja o actívate como trabajador para operar la de otros.",
+    "loading": "Cargando trabajos…",
+    "loadErrorTitle": "No se pudo cargar Trabajos",
+    "loadError": "Error al cargar el estado de trabajos",
+    "noServer": "Selecciona un servidor para ver jugadores.",
+    "retry": "Reintentar",
+    "wantToBeWorker": "Quiero ser trabajador",
+    "wantToBeWorkerHint": "Actívalo para aparecer en la lista y recibir ofertas de dueños de granja.",
+    "wantToBeWorkerOn": "Disponible para trabajar",
+    "wantToBeWorkerOff": "No disponible",
+    "feeLabel": "Sueldo MCM / día (al contratar)",
+    "feePlaceholder": "Ej. 1.5",
+    "invalidFee": "Introduce un sueldo válido",
+    "feePerDay": "{{fee}} MCM/día",
+    "incoming": "Ofertas recibidas",
+    "incomingCount": "{{count}} pendientes",
+    "outgoing": "Contrataciones enviadas",
+    "outgoingCount": "{{count}} pendientes",
+    "pending": "Pendiente",
+    "accept": "Aceptar",
+    "reject": "Rechazar",
+    "activeContracts": "Contratos activos",
+    "noContracts": "Sin contratos activos",
+    "noContractsDescription": "Contrata a un jugador disponible o espera una oferta.",
+    "contractsCount": "{{count}} contratos",
+    "workingFor": "Trabajando para {{name}}",
+    "hiredWorker": "Trabajador: {{name}}",
+    "runTurn": "Ejecutar turno",
+    "cancelContract": "Cancelar",
+    "players": "Contratar trabajadores",
+    "playersSubtitle": "Jugadores disponibles. Define el sueldo y contrátalos para tu granja.",
+    "searchPlaceholder": "Buscar por nickname…",
+    "search": "Buscar",
+    "requestWork": "Contratar",
+    "noPlayers": "Sin trabajadores disponibles",
+    "noPlayersDescription": "Nadie del servidor está marcado como disponible ahora.",
+    "enablePush": "Activa notificaciones push para recordatorios de trabajo.",
+    "pushEnabled": "Notificaciones push activadas.",
+    "pushDenied": "Permiso de notificaciones denegado.",
+    "hireModalTitle": "Contratar a {{name}}",
+    "hireModalSubtitle": "Define cuántos MCM al día estás dispuesto a pagarle a este trabajador.",
+    "hireModalFeeLabel": "Sueldo MCM / día",
+    "hireModalBotCompare": "El MetaBot te cobraría",
+    "hireModalBotRate": "{{rate}}% de tu producción diaria si estuviera activado.",
+    "hireModalCheaper": "Ahorras {{amount}} MCM/día frente al MetaBot.",
+    "hireModalPricier": "Pagarías {{amount}} MCM/día más que con el MetaBot.",
+    "hireModalConfirm": "Contratar",
+    "hireModalCancel": "Cancelar",
+    "refresh": "Actualizar",
+    "actionPayEnergy": "Pagar energía",
+    "actionClaim": "Recolectar ganancias",
+    "actionRepair": "Reparar equipos",
+    "allDone": "Todo al día",
+    "nextJobIn": "Próximo trabajo en {{time}}",
+    "pendingReward": "Recompensa a recolectar",
+    "comingSoonBadge": "Próximamente",
+    "comingSoonTitle": "El mercado de trabajos está en camino",
+    "comingSoonBody": "Muy pronto podrás contratar a otros jugadores para que operen tu granja, o activarte como trabajador y ganar MCM operando las granjas de otros.",
+    "comingSoonFeatureHire": "Contrata a un trabajador y fija su sueldo diario en MCM: se encargará de tu granja como lo haría el MetaBot.",
+    "comingSoonFeatureTasks": "El trabajador paga la energía, recolecta las ganancias y repara los equipos cada 7 días.",
+    "comingSoonFeatureEarn": "¿Prefieres trabajar? Actívate como trabajador, recibe ofertas y cobra tu sueldo cada día de servicio.",
+    "comingSoonFooter": "Esta opción estará en línea muy pronto"
   },
   "bank": {
     "title": "Banco MCM",
@@ -548,12 +1061,28 @@
       "bep20Subtitle": "BEP20 · BSC",
       "btcSubtitle": "Red Bitcoin",
       "trxSubtitle": "Tron nativo"
+    },
+    "sendMcm": {
+      "title": "Enviar MCM",
+      "subtitle": "Transfiere MCM a otro jugador por email o nickname. Requiere {{days}} días de antigüedad. Mín. {{min}} · máx. {{max}} MCM por envío.",
+      "recipient": "Destinatario",
+      "recipientPlaceholder": "Email o nickname",
+      "amount": "Cantidad (MCM)",
+      "amountPlaceholder": "Mín. {{min}}",
+      "submit": "Enviar MCM",
+      "confirm": "¿Enviar {{amount}} MCM a {{recipient}}?",
+      "balanceHint": "Saldo disponible: {{balance}} MCM",
+      "lockedTitle": "Envío de MCM bloqueado",
+      "lockedBody": "Tu cuenta debe tener al menos 3 meses en el juego. Te faltan {{days}} día(s). Disponible el {{date}}.",
+      "blockedBody": "Tu cuenta no puede enviar MCM en este momento."
     }
   },
   "withdraw": {
     "devLabel": "Dev · Simulated withdrawal",
     "title": "Retirar MCM",
-    "body": "Mínimo {{min}} MCM ({{min}} USD). Comisión {{fee}}%. Envío automático en crypto tras {{delay}}.",
+    "body": "Mínimo {{min}} MCM ({{min}} USD). Comisión {{fee}}%. Envío automático en crypto tras {{delay}}. Cuentas nuevas: retiros tras 3 días. Límite: {{limit}} retiros cada {{days}} días.",
+    "bodyImmediate": "Mínimo {{min}} MCM ({{min}} USD). Comisión {{fee}}%. Envío automático inmediato en crypto. Cuentas nuevas: retiros tras 3 días. Límite: {{limit}} retiros cada {{days}} días.",
+    "immediate": "inmediato",
     "amountPlaceholder": "Amount (min. {{min}} MCM)",
     "withdraw": "Retirar",
     "invalidAmount": "Introduce un monto válido",
@@ -564,19 +1093,61 @@
     "historyEmpty": "Aún no hay retiros registrados",
     "statusCompleted": "Enviado",
     "statusFailed": "Fallido · saldo reembolsado",
+    "failureReason": "Motivo: {{reason}}",
+    "failureInvalidIp": "El proveedor de pagos rechazó la solicitud de retiro. Tu saldo ya fue reembolsado. Contacta con soporte si persiste.",
+    "newAccountLockTitle": "Retiros bloqueados (cuenta nueva)",
+    "newAccountLockBody": "Las cuentas nuevas pueden retirar 3 días después del registro. Te faltan {{days}} día(s). Disponible el {{date}}.",
+    "newAccountLockToast": "Retiros disponibles en {{days}} día(s) ({{date}}).",
+    "withdrawalsBlockedTitle": "Retiros bloqueados",
+    "withdrawalsBlockedBody": "Tu cuenta no puede retirar MCM en este momento. Contacta con soporte si crees que es un error.",
+    "withdrawalsBlockedToast": "Los retiros están bloqueados para tu cuenta.",
+    "rateLimitTitle": "Límite de retiros alcanzado",
+    "rateLimitBody": "Solo puedes hacer {{limit}} retiros cada {{days}} días. Próximo retiro disponible el {{date}}.",
+    "rateLimitToast": "Límite alcanzado: {{limit}} retiros cada {{days}} días. Disponible el {{date}}.",
+    "rateLimitRemaining": "{{count}}/{{limit}} retiros usados en los últimos {{days}} días.",
+    "bypassNewAccountLockActive": "Retiros habilitados por administración (sin espera de 3 días).",
     "statusSending": "Enviando crypto…",
     "statusScheduledHours": "Programado · ~{{hours}} h",
     "statusScheduledMins": "Programado · ~{{mins}} min",
     "statusProcessing": "Procesando…",
     "statusPendingHours": "Pendiente · ~{{hours}} h",
     "statusPendingMins": "Pendiente · ~{{mins}} min",
-    "feeBalance": "Fee {{fee}} · Balance: {{balance}} MCM",
+    "feeBalance": "Comisión {{fee}} · Saldo tras solicitar: {{balance}} MCM",
     "net": "net",
-    "devDelay": "15 s (modo dev)"
+    "devDelay": "15 s (modo dev)",
+    "noPayoutAddress": "Configura tu dirección y red de retiro antes de retirar.",
+    "confirmTitle": "Confirmar retiro",
+    "confirmSubtitle": "Revisa los datos antes de enviar el retiro automático.",
+    "confirmNetwork": "Red",
+    "confirmAddress": "Wallet de destino",
+    "confirmGross": "Total descontado",
+    "confirmFee": "Comisión",
+    "confirmNet": "Recibirás (aprox.)",
+    "confirmIrreversible": "El envío es automático e irreversible. Verifica que la dirección y la red sean correctas.",
+    "confirmCancel": "Cancelar",
+    "confirmSubmit": "Confirmar retiro",
+    "pinSetupTitle": "Crea tu PIN de retiro",
+    "pinSetupBody": "Por seguridad, elige un PIN de 6 dígitos. Lo pediremos en cada retiro.",
+    "pinEnterTitle": "PIN de retiro",
+    "pinEnterBody": "Introduce tu PIN de 6 dígitos para confirmar el retiro.",
+    "pinLabel": "PIN de 6 dígitos",
+    "pinConfirmLabel": "Confirmar PIN",
+    "pinHint": "No compartas tu PIN con nadie. Guárdalo en un lugar seguro.",
+    "pinInvalid": "El PIN debe tener exactamente 6 dígitos numéricos.",
+    "pinMismatch": "Los PIN no coinciden.",
+    "pinConfirmRequired": "Confirma tu PIN de 6 dígitos.",
+    "pinCreateSubmit": "Crear PIN y retirar",
+    "pinEnterSubmit": "Confirmar con PIN",
+    "pinCreated": "PIN de retiro creado.",
+    "processingTitle": "Procesando retiro",
+    "processingBody": "Estamos preparando el envío automático en crypto. Esto puede tardar unos segundos.",
+    "processingHint": "No cierres esta pantalla",
+    "successTitle": "¡Retiro solicitado!",
+    "successBody": "El envío se procesará automáticamente. Revisa el historial para el estado."
   },
   "transactions": {
     "title": "Historial de transacciones",
-    "subtitle": "Retiros, depósitos, compras y ventas en marketplace.",
+    "subtitle": "Retiros, depósitos, compras, ventas y transferencias entre jugadores.",
     "loading": "Cargando historial…",
     "empty": "Aún no hay transacciones registradas",
     "filters": {
@@ -584,13 +1155,17 @@
       "withdrawal": "Retiros",
       "deposit": "Depósitos",
       "marketplace_purchase": "Compras",
-      "marketplace_sale": "Ventas"
+      "marketplace_sale": "Ventas",
+      "mcm_transfer_sent": "Envíos",
+      "mcm_transfer_received": "Recibidos"
     },
     "types": {
       "withdrawal": "Retiro",
       "deposit": "Depósito",
       "marketplace_purchase": "Compra marketplace",
-      "marketplace_sale": "Venta"
+      "marketplace_sale": "Venta",
+      "mcm_transfer_sent": "Envío MCM",
+      "mcm_transfer_received": "MCM recibido"
     },
     "status": {
       "pending": "Pendiente",
@@ -601,17 +1176,22 @@
     },
     "withdrawalDetail": "Neto {{net}} MCM · comisión {{fee}} MCM",
     "depositDetail": "Depósito {{asset}}",
-    "marketplaceDetail": "Máquina {{machine}}"
+    "marketplaceDetail": "Máquina {{machine}}",
+    "mcmTransferDetail": "Con {{user}}"
   },
   "deposit": {
     "crypto": {
       "realRecharge": "Recarga real",
       "title": "Depositar con crypto",
       "sandboxWarning": "Sandbox mode — test payments, no real money. Use the NOWPayments Sandbox faucet.",
-      "body": "Compra MCM con TRX, USDT (BSC / TRC20) o Bitcoin. 1 MCM = 1 USD.",
+      "body": "Compra MCM con USDT (BEP20) o Bitcoin. 1 MCM = 1 USD.",
       "amountPlaceholder": "USD amount ({{min}}–{{max}})",
       "createDeposit": "Crear depósito",
-      "oneDepositAtATime": "Solo puedes tener un depósito pendiente. Complétalo o espera a que expire.",
+      "regenerate": "Regenerar pago",
+      "regenerateQuick": "Regenerar",
+      "regenerateHint": "Puedes regenerar el pago: el anterior se cancelará automáticamente y recibirás una nueva dirección y monto.",
+      "regenerated": "Pago regenerado — usa los nuevos datos de envío",
+      "oneDepositAtATime": "Solo puedes tener un depósito pendiente. Complétalo o regenera el pago.",
       "amountRange": "El monto debe estar entre ${{min}} y ${{max}} USD",
       "minForAsset": "Mínimo para {{asset}}: ${{min}} USD (límite del procesador)",
       "created": "Depósito creado — envía el pago crypto",
@@ -620,7 +1200,14 @@
       "pendingPayments": "Pagos pendientes",
       "recentHistory": "Historial reciente",
       "verifyPayment": "Verificar pago",
-      "sendExact": "Send exactly the indicated amount via {{asset}} ({{network}}). MCM is credited automatically when NOWPayments confirms payment (1 MCM = 1 USD).",
+      "openInvoice": "Abrir página de pago",
+      "openInvoiceHint": "Paga en la página segura de Plisio (se abre en una pestaña nueva).",
+      "confirmingTitle": "Confirmando en la blockchain",
+      "confirmingBody": "Tu pago fue detectado. Estamos esperando las confirmaciones de red para acreditar tus MCM.",
+      "confirmingHint": "No cierres esta pantalla",
+      "successTitle": "¡Recarga completada!",
+      "successBody": "Los MCM ya están en tu monedero.",
+      "sendExact": "Envía exactamente la cantidad indicada vía {{asset}} ({{network}}). Los MCM se acreditan automáticamente al confirmar el pago (1 MCM = 1 USD).",
       "creditedWallet": "+{{amount}} MCM credited to your wallet.",
       "amountToSend": "Amount to send ({{currency}})",
       "payAddress": "Dirección de pago",
@@ -646,14 +1233,22 @@
       },
       "status": {
         "waiting": "Esperando pago",
+        "new": "Esperando pago",
+        "pending": "Confirmando en red",
+        "pending internal": "Procesando",
         "confirming": "Confirmando en red",
         "confirmed": "Confirmado",
         "sending": "Procesando",
         "partially_paid": "Pago parcial",
         "finished": "Completado",
+        "completed": "Completado",
+        "mismatch": "Pagado (exceso)",
         "failed": "Fallido",
+        "error": "Error",
         "refunded": "Reembolsado",
-        "expired": "Expirado"
+        "expired": "Expirado",
+        "cancelled": "Cancelado",
+        "cancelled duplicate": "Cancelado (moneda cambiada)"
       }
     }
   },
@@ -722,12 +1317,17 @@
           "title": "Marketplace y más",
           "body": "En el Marketplace puedes vender máquinas a otros jugadores. Arriba ves el balance, cupones y recompensas acumuladas.",
           "tab": "Marketplace"
+        },
+        "jobs": {
+          "title": "Trabajos — granjas ajenas",
+          "body": "Contrata trabajadores o ofrécete para operar granjas de otros. Aquí gestionas ofertas y turnos.",
+          "tab": "Trabajos"
         }
       },
       "areas": {
         "bank": {
           "title": "Banco — tu capital",
-          "body": "Recarga MCM con cripto (USDT BSC, TRC20 o Bitcoin) para comprar mineros y pagar energía."
+          "body": "Recarga MCM con cripto (USDT BEP20 o Bitcoin) para comprar mineros y pagar energía."
         },
         "shop": {
           "title": "Tienda — compra ASIC",
@@ -741,9 +1341,17 @@
           "title": "Fusión — evoluciona",
           "body": "Con dos máquinas idénticas del mismo nivel, combínalas para subir de nivel y producción."
         },
+        "inventory": {
+          "title": "Inventario — almacén",
+          "body": "Guarda máquinas y cajas sin abrir cuando la granja está llena. Instala equipos o abre cajas desde aquí."
+        },
         "marketplace": {
           "title": "Marketplace",
           "body": "Vende máquinas a otros jugadores o compra equipos listados. El balance, cupones y recompensas están arriba."
+        },
+        "jobs": {
+          "title": "Trabajos",
+          "body": "Contrata trabajadores para tu granja o ofrécete para operar la de otros. Acepta ofertas y ejecuta turnos aquí."
         }
       }
     }
@@ -753,19 +1361,108 @@
     "deactivate": "Desactivar",
     "blizzard": {
       "name": "Nevada",
-      "effect": "Minado pausado · energía ×2 · reanudar manualmente"
+      "effect": "Minado pausado · energía ×2 · reanudar manualmente",
+      "shieldActive": "Protección total · escudo activado"
     },
     "storm": {
       "name": "Tormenta eléctrica",
-      "effect": "Producción −50%"
+      "effect": "Producción −50% (o refugio con contramedida)",
+      "shieldActive": "Protección total · escudo activado"
     },
     "sandstorm": {
       "name": "Tormenta de arena",
-      "effect": "Al activar: durabilidad al 20% · reparar cada 3 h"
+      "effect": "Al activar: durabilidad al 20% · reparar cada 3 h",
+      "shieldActive": "Protección total · escudo activado"
     },
     "tornado": {
       "name": "Tornado",
-      "effect": "−30% durabilidad en todos los equipos"
+      "effect": "−30% durabilidad · ráfagas cada 6 h",
+      "shieldActive": "Protección total · escudo activado"
+    },
+    "countermeasures": {
+      "title": "Protocolos operativos",
+      "activate": "Activar protocolo",
+      "activeLabel": "Protocolo activo",
+      "panelHint": "Elige cómo operar la granja durante el evento. Una opción por desastre.",
+      "estimatedSavings": "Est. ahorro operativo: ~{{amount}} MCM",
+      "benefitShelterFree": "Protocolo sin coste · operación segura",
+      "benefitStormShelter": "Protege durabilidad · alternativa al 50% de producción",
+      "benefitStormCard": "Producción al 100% · consume 1 escudo del inventario",
+      "benefitBlizzardCard": "Energía normal · sin congelamientos · consume 1 manta del inventario",
+      "benefitTornadoCard": "Ancla equipos y restaura 20% durabilidad · consume 1 tarjeta",
+      "benefitHeatingNeutral": "Evita paradas y pagos de energía ×2",
+      "benefitFiltersNeutral": "Mantenimiento preventivo frente a reparaciones recurrentes",
+      "benefitEmergencyNeutral": "Un solo ticket de taller vs varias intervenciones",
+      "benefitShieldNeutral": "Refuerzo estructural · menos idas al taller",
+      "costFree": "Sin coste de protocolo",
+      "costMcm": "Inversión: {{amount}} MCM",
+      "costCoupons": "Stock: {{count}} cupones",
+      "costInventoryOwned": "Tarjeta en inventario: {{count}}",
+      "costInventoryMissing": "Sin tarjeta en inventario",
+      "alreadyActive": "Ya activaste una contramedida en este desastre",
+      "invalid": "Contramedida no válida para este desastre",
+      "insufficientMcm": "Necesitas {{need}} MCM",
+      "insufficientCoupons": "Necesitas {{need}} cupones de energía",
+      "shelterBlocksResume": "Con refugio activo no puedes reanudar máquinas hasta que termine el desastre",
+      "heatingNoResume": "Con calefacción activa las máquinas no deberían estar congeladas",
+      "benefitSandstormCard": "Bloquea reparaciones forzadas cada 3 h",
+      "stormDefaultHint": "Sin protocolo sigues operando al 50% de producción",
+      "sandstormDefaultHint": "Sin protocolo la flota sigue recibiendo daño cada 3 h",
+      "blizzard_use_card": {
+        "name": "Usar manta térmica",
+        "desc": "Consume 1 manta térmica del inventario. Anula energía ×2 y congelamientos hasta que termine la nevada.",
+        "activated": "Manta térmica activa: granja protegida sin penalización de energía"
+      },
+      "blizzard_hibernate": {
+        "name": "Modo hibernación",
+        "desc": "Protocolo de apagado total hasta que termine el evento. Sin producción ni paradas.",
+        "activated": "Hibernación activa hasta que pase la nevada"
+      },
+      "storm_shelter": {
+        "name": "Modo refugio",
+        "desc": "Apaga la granja de forma controlada. Sin desgaste por reclamaciones.",
+        "activated": "Refugio activo: granja protegida y apagada"
+      },
+      "storm_use_card": {
+        "name": "Usar escudo anti-tormenta",
+        "desc": "Consume 1 escudo anti-tormenta del inventario. Anula la penalización −50% hasta que termine el evento.",
+        "activated": "Escudo anti-tormenta activo: producción protegida al 100%"
+      },
+      "sandstorm_use_card": {
+        "name": "Usar tarjeta anti-arena",
+        "desc": "Consume 1 filtro anti-arena del inventario. Evita reparaciones forzadas hasta que termine el evento.",
+        "activated": "Filtros anti-arena activos: flota protegida del polvo recurrente"
+      },
+      "sandstorm_shelter": {
+        "name": "Apagar equipos",
+        "desc": "Apaga la granja de forma controlada. Los equipos dejan de dañarse mientras dure la tormenta de arena.",
+        "activated": "Equipos apagados: granja a resguardo hasta que pase la tormenta"
+      },
+      "sandstorm_filters": {
+        "name": "Filtros antipolvo",
+        "desc": "Mantenimiento preventivo. Evita reparaciones forzadas cada 3 h.",
+        "activated": "Filtros instalados: flota protegida del polvo recurrente"
+      },
+      "sandstorm_emergency_repair": {
+        "name": "Taller de campo",
+        "desc": "Intervención única: repara toda la flota y contiene el evento.",
+        "activated": "Taller de campo completado: flota operativa y arena contenida"
+      },
+      "tornado_shield": {
+        "name": "Refuerzo estructural",
+        "desc": "Ancla los equipos frente al tornado. Restaura 20% durabilidad. Coste: 50 MCM.",
+        "activated": "Refuerzo activo: equipos anclados frente al tornado"
+      },
+      "tornado_use_card": {
+        "name": "Usar refuerzo estructural",
+        "desc": "Consume 1 tarjeta de refuerzo del inventario. Ancla equipos y bloquea ráfagas del tornado.",
+        "activated": "Refuerzo estructural activo: flota protegida frente al tornado"
+      },
+      "tornado_shelter": {
+        "name": "Evacuación controlada",
+        "desc": "Apaga la granja de forma segura. Inmune a ráfagas del tornado.",
+        "activated": "Evacuación activa: granja a resguardo"
+      }
     }
   },
   "audio": {
@@ -890,6 +1587,11 @@
       "accountCreated": "Cuenta creada correctamente",
       "fusionSuccess": "Evolucionaste 2x {{from}} → {{to}}",
       "transferSuccess": "Equipo enviado a {{email}} · comisión {{fee}} MCM",
+      "transferPending": "Envío en proceso a {{email}} · comisión {{fee}} MCM",
+      "sendMcmSuccess": "Enviaste {{amount}} MCM a {{recipient}}",
+      "sendMcmFailed": "No se pudo enviar MCM",
+      "invalidMcmTransferAmount": "Monto no válido para enviar MCM",
+      "mcmTransferAgeLock": "Solo puedes enviar MCM tras {{days}} día(s) más de antigüedad en el juego",
       "profileSaved": "Perfil guardado",
       "tutorialCompleted": "Tutorial completado",
       "listingPublished": "Anuncio publicado en el marketplace",
@@ -905,6 +1607,7 @@
       "mcmCredited": "MCM acreditados",
       "paymentPending": "Pago pendiente",
       "withdrawRequested": "Retiro solicitado: recibirás {{net}} MCM (comisión {{fee}} MCM). Procesado en ~{{hours}} h.",
+      "withdrawRequestedImmediate": "Retiro enviado: recibirás ~{{net}} USD en crypto (comisión {{fee}} MCM). Envío automático inmediato.",
       "insufficientBalance": "Saldo insuficiente",
       "insufficientBalanceRepair": "Saldo insuficiente para reparar",
       "insufficientBalanceEnergy": "Saldo insuficiente para pagar energía",
@@ -919,13 +1622,13 @@
       "alreadyListed": "Esta máquina ya está en el marketplace",
       "cannotBuyOwn": "No puedes comprar tu propio anuncio",
       "invalidPrice": "Indica un precio válido",
-      "invalidRecipient": "Indica un correo de destinatario válido",
+      "invalidRecipient": "Indica un correo o nickname de destinatario válido",
       "cannotSendSelf": "No puedes enviarte equipos a ti mismo",
       "invalidBirthdate": "Fecha de nacimiento inválida",
       "futureBirthdate": "La fecha no puede ser futura",
       "minAge": "Debes tener al menos 13 años",
       "invalidNationality": "Nacionalidad no válida",
-      "invalidAsset": "Activo inválido. Usa TRX, USDT TRC20, USDT BSC o BTC.",
+      "invalidAsset": "Activo inválido. Usa USDT BSC o BTC.",
       "depositNotFound": "Depósito no encontrado",
       "notYourDeposit": "No es tu depósito",
       "invalidWithdrawAmount": "Importe neto inválido tras la comisión.",
@@ -959,12 +1662,13 @@
       "fusedInto": "Fusionaste en {{type}}",
       "cancelListingFirst": "Cancela el anuncio del marketplace antes de vender al sistema",
       "machineNotInFarm": "Máquina no encontrada en tu granja",
-      "waitBeforeSystemSell": "Espera 24 h tras comprar o fusionar antes de vender al sistema",
+      "waitBeforeSystemSell": "Espera 5 min tras comprar o fusionar antes de vender",
       "cannotSellToSystem": "Esta máquina no se puede vender al sistema",
       "listingNotFound": "Anuncio no encontrado",
       "cancelOwnOnly": "Solo puedes cancelar tus propios anuncios",
       "insufficientBuyBalance": "Saldo insuficiente",
-      "invalidRecipientEmail": "Indica un correo de destinatario válido",
+      "invalidRecipientEmail": "Indica un correo o nickname de destinatario válido",
+      "recipientNotFound": "No hay ninguna cuenta con ese correo o nickname",
       "cancelBeforeSend": "Cancela el anuncio del marketplace antes de enviar",
       "insufficientTransferFee": "Saldo insuficiente · comisión de envío: {{fee}} MCM",
       "feeCalcFailed": "No se pudo calcular la comisión de envío",
@@ -991,10 +1695,20 @@
       "claimFailed": "No se pudieron reclamar recompensas",
       "fuseFailed": "No se pudo fusionar",
       "openBoxFailed": "No se pudo abrir la caja",
+      "buyBoxFailed": "No se pudo comprar la caja",
+      "buyExtraFailed": "No se pudo comprar el artículo",
+      "useStormShieldFailed": "No se pudo activar el escudo anti-tormenta",
+      "useTornadoShieldFailed": "No se pudo activar el refuerzo estructural",
+      "useBlizzardShieldFailed": "No se pudo activar la manta térmica",
+      "useSandstormShieldFailed": "No se pudo activar los filtros anti-arena",
+      "lootSpinFailed": "No se pudo girar la ruleta",
+      "rouletteUnavailable": "Ruleta no disponible",
+      "lootSpinWon": "¡Premio de ruleta: {{label}}!",
       "metaBotPurchaseFailed": "No se pudo activar Meta Bot",
       "metaBotActivated": "Meta Bot activado",
       "metaBotSyncFailed": "No se pudo ejecutar Meta Bot",
       "metaBotAlreadyRan": "Meta Bot ya corrió hoy",
+      "metaBotNothingToClaim": "Meta Bot: no hay recompensas listas para reclamar",
       "metaBotRunComplete": "Meta Bot: {{summary}}",
       "farmSlotPurchaseFailed": "No se pudo comprar el espacio",
       "farmSlotPurchased": "Espacio comprado · {{capacity}} espacios totales",
@@ -1008,19 +1722,47 @@
       "notAvailable": "No disponible",
       "localOnly": "Solo en modo local",
       "withdrawRequestFailed": "No se pudo solicitar el retiro",
+      "setupWithdrawPinFailed": "No se pudo crear el PIN de retiro",
+      "withdrawPinRequired": "Debes crear un PIN de retiro antes de continuar.",
+      "withdrawPinIncorrect": "PIN de retiro incorrecto.",
+      "withdrawPinAlreadySet": "Ya tienes un PIN de retiro configurado.",
+      "withdrawDailyLimit": "No se pudo procesar el retiro en este momento. Inténtalo más tarde.",
+      "withdrawNewAccountLock": "Las cuentas nuevas pueden retirar tras 3 días. Te faltan {{days}} día(s).",
+      "withdrawalsBlocked": "Los retiros están bloqueados para esta cuenta.",
+      "withdrawRateLimit": "Límite de retiros alcanzado ({{limit}} cada {{days}} días). Próximo disponible: {{date}}.",
+      "withdrawAutomationNotConfigured": "Retiros automáticos no disponibles temporalmente. Contacta con soporte.",
+      "payout2faSecretTooShort": "Error de configuración del servidor: el secreto 2FA de payouts es demasiado corto. Contacta con soporte.",
+      "payout2faSecretInvalid": "Error de configuración del servidor: el secreto 2FA de payouts no es válido. Contacta con soporte.",
       "syncWithdrawalsFailed": "No se pudo sincronizar retiros",
       "loadWithdrawConfigFailed": "No se pudo cargar configuración de retiros",
       "saveWithdrawPayoutFailed": "No se pudo guardar la dirección de retiro",
       "claimReferralRewardFailed": "No se pudo reclamar la recompensa de referidos",
+      "linkReferralFailed": "No se pudo vincular el referido",
+      "getMyReferralsFailed": "No se pudieron cargar tus referidos",
+      "claimReferralProductionFailed": "No se pudo reclamar el MCM de referidos",
       "listAsicFailed": "No se pudo publicar el anuncio",
       "sellToSystemFailed": "No se pudo vender al sistema",
       "cancelListingFailed": "No se pudo cancelar el anuncio",
       "buyListingFailed": "No se pudo comprar el anuncio",
       "createDepositFailed": "No se pudo crear el depósito",
+      "depositProviderIpBlocked": "Depósitos temporalmente no disponibles. El servidor de pagos no está autorizado; contacta soporte.",
+      "depositNotConfigured": "Depósitos no configurados en el servidor.",
+      "regenerateDepositFailed": "No se pudo regenerar el pago",
       "verifyDepositFailed": "No se pudo verificar el depósito",
       "loadConfigFailed": "No se pudo cargar configuración",
       "transferFailed": "No se pudo enviar la máquina",
-      "completeTutorialFailed": "No se pudo completar el tutorial"
+      "completeTutorialFailed": "No se pudo completar el tutorial",
+      "farmJobAvailabilityFailed": "No se pudo actualizar disponibilidad de trabajador",
+      "farmJobListFailed": "No se pudo cargar la lista de jugadores",
+      "farmJobRequestFailed": "No se pudo enviar la solicitud de trabajo",
+      "farmJobRespondFailed": "No se pudo responder a la solicitud",
+      "farmJobCancelFailed": "No se pudo cancelar el contrato",
+      "farmJobStateFailed": "No se pudo cargar el estado de trabajos",
+      "farmJobTurnFailed": "No se pudo ejecutar el turno",
+      "fcmTokenFailed": "No se pudo registrar el token push",
+      "fcmTokenRegistered": "Token push registrado",
+      "farmJobAvailable": "Ahora puedes recibir ofertas de trabajo",
+      "farmJobUnavailable": "Ya no recibes ofertas"
     }
   },
   "nationalities": {
@@ -1065,6 +1807,7 @@
     "withdrawalsProcessed": "{{count}} withdrawal(s) processed.",
     "noWithdrawalsReady": "No withdrawals ready to process.",
     "simulated24h": "+24 h simulated · {{count}} machine(s) can claim{{disaster}}",
+    "simulatedReferral": "Referido {{nickname}} creado · {{pending}} MCM pendiente ({{machine}}, +1 pt, +3 cupones)",
     "disasterActivated": "{{icon}} {{name}} activated",
     "noActiveDisaster": "No active disaster",
     "disasterDeactivated": "{{icon}} {{name}} deactivated",
@@ -1089,14 +1832,14 @@
     "cancelListingFirst": "Cancel marketplace listing before selling to system",
     "machineNotInFarm": "Machine not found in your farm",
     "resumeBeforeSell": "Resume the machine before selling",
-    "waitBeforeSystemSell": "Wait 24 h after buy or fusion before selling to system",
+    "waitBeforeSystemSell": "Espera 5 min tras comprar o fusionar antes de vender",
     "cannotSellToSystem": "This machine cannot be sold to the system",
     "invalidPrice": "Enter a valid price",
     "alreadyListed": "This machine is already on the marketplace",
     "listingNotFound": "Listing not found",
     "cancelOwnOnly": "You can only cancel your own listings",
     "cannotBuyOwn": "You cannot buy your own listing",
-    "invalidRecipient": "Enter a valid recipient email",
+    "invalidRecipient": "Indica un correo o nickname de destinatario válido",
     "cannotSendSelf": "You cannot send equipment to yourself",
     "cancelBeforeSend": "Cancel marketplace listing before sending",
     "insufficientTransferFee": "Insufficient balance · transfer fee: {{fee}} MCM",
@@ -1180,7 +1923,7 @@
       "evolutionFragments": "Fragmentos de evolución",
       "capApplied": "Tope aplicado: máx. 85 % del catálogo",
       "sellToSystem": "Vender al sistema · {{price}} MCM",
-      "cooldown": "Disponible en {{hours}} (cooldown 24 h)",
+      "cooldown": "Disponible en {{time}} (espera 5 min tras comprar o fusionar)",
       "yourPrice": "Tu precio de venta (marketplace)",
       "useSuggested": "Usar precio sugerido",
       "publish": "Publicar en marketplace"
@@ -1192,9 +1935,9 @@
       "catalogPrice": "Precio de catálogo",
       "feePercent": "Comisión ({{percent}} %)",
       "yourBalance": "Tu saldo",
-      "recipientEmail": "Correo del destinatario",
-      "recipientPlaceholder": "amigo@ejemplo.com",
-      "localHint": "Modo local: prueba con {{email}} (cuenta demo en el registro).",
+      "recipientEmail": "Correo o nickname del destinatario",
+      "recipientPlaceholder": "amigo@ejemplo.com o miner_42",
+      "localHint": "Modo local: correo {{email}} o nickname de otra cuenta del registro local.",
       "insufficientFee": "Saldo insuficiente para pagar la comisión.",
       "send": "Enviar · {{fee}} MCM"
     },
@@ -1210,9 +1953,25 @@
       "boxesOpened": "{{count}} cajas abiertas",
       "boxOpened": "Caja abierta",
       "opening": "Abriendo…",
+      "rouletteSpinning": "Girando la ruleta…",
       "obtained": "¡Obtuviste {{count}} fragmentos!",
       "obtainedBulk": " ({{boxes}} cajas × 3)",
       "awesome": "¡Genial!"
+    },
+    "shopExtraUsed": {
+      "badge": "Tarjeta usada",
+      "deploying": "Activando…",
+      "effectsHeading": "Efectos activos",
+      "continue": "Continuar"
+    },
+    "lootRoulette": {
+      "spinning": "Girando…",
+      "won": "¡Premio obtenido!",
+      "kindFragment": "Fragmento",
+      "kindBox": "Caja sorpresa",
+      "kindMachine": "Máquina ASIC",
+      "machineAdded": "Añadida a tu granja automáticamente.",
+      "boxContents": "{{count}} fragmentos dentro de la caja"
     },
     "shopDetail": {
       "price": "Precio",
@@ -1247,6 +2006,8 @@
     "subtitle": "Gestión del juego · acceso verificado en servidor",
     "loading": "Comprobando acceso de administrador…",
     "loadingUsers": "Cargando usuarios…",
+    "searchingUsers": "Buscando…",
+    "loadingStats": "Cargando estadísticas globales…",
     "backToGame": "Volver al juego",
     "logout": "Cerrar sesión",
     "search": "Buscar",
@@ -1263,87 +2024,196 @@
     "stats": {
       "totalUsers": "Usuarios totales",
       "totalMcm": "MCM en circulación",
-      "activeMachines": "Máquinas activas"
+      "totalDeposited": "Total depositado",
+      "activeMachines": "Máquinas minando",
+      "totalNetDaily": "Neto plataforma/día"
     },
     "custody": {
-      "title": "Custodia NOWPayments",
+      "title": "Error leyendo custodia Plisio",
       "okTitle": "Saldo de custodia OK",
-      "okBody": "Los fondos disponibles cubren los retiros pendientes con margen de seguridad.",
+      "okBody": "Los fondos USDT en Plisio cubren los retiros pendientes con margen de seguridad.",
       "lowTitle": "Saldo de custodia bajo",
-      "lowBody": "La custodia de NOWPayments puede no cubrir los retiros pendientes. Recarga custodia o pausa retiros.",
+      "lowBody": "La custodia Plisio puede no cubrir los retiros pendientes. Recarga USDT en Plisio o pausa retiros.",
       "available": "Disponible",
       "pending": "Pendiente",
       "openWithdrawals": "Retiros abiertos",
       "coverage": "Cobertura vs MCM",
-      "sandbox": "Sandbox",
-      "live": "Producción",
-      "invalidIpTitle": "Lista blanca de IP de NOWPayments bloqueó la consulta",
-      "invalidIpBody": "Las Cloud Functions usan IPs de salida dinámicas por defecto. Tu clave API de NOWPayments tiene restricción por IP activada, por eso falló la lectura del balance.",
-      "invalidIpRejected": "IP rechazada: {{ip}}",
-      "invalidIpStep1": "Abre el panel de NOWPayments → Settings → Payments → IP addresses (o Settings → Whitelist → Whitelist IPs).",
-      "invalidIpStep2": "Añade la IP rechazada arriba, o desactiva la lista blanca de IP en esa clave API (escribe a whitelist@nowpayments.io si la opción está bloqueada en el panel).",
-      "invalidIpStep3": "Para una IP estable a largo plazo, configura las funciones Gen2 con VPC + Cloud NAT; sin eso, cada despliegue puede usar IPs distintas."
+      "provider": "Plisio",
+      "refresh": "Actualizar",
+      "lastUpdated": "Actualizado {{time}}"
+    },
+    "payoutAutomation": {
+      "title": "Retiros automáticos desactivados",
+      "body": "Los jugadores ven «Retiros automáticos no configurados». Falta la clave API de Plisio en Firebase Secrets:",
+      "secretKey": "PLISIO_SECRET_KEY no configurada",
+      "hint": "Tras corregir: firebase functions:secrets:set PLISIO_SECRET_KEY y firebase deploy --only functions"
     },
     "table": {
       "email": "Correo",
       "nickname": "Apodo",
       "balance": "Saldo",
+      "totalDeposited": "Depositado",
+      "grossDaily": "Bruto/día",
+      "grossDailyHint": "Producción sin descontar energía",
+      "netDaily": "Neto/día",
+      "netDailyHint": "Bruto − energía (solo minando)",
       "machines": "Máquinas",
+      "referralCount": "Referidos",
+      "referralProduction": "Prod. referidos",
+      "referralProductionHint": "MCM acumulado (reclamado + pendiente)",
       "metaBot": "Meta Bot",
       "access": "Acceso",
       "created": "Registro",
       "actions": "Acciones"
     },
+    "sortingUsers": "Cargando y ordenando todos los usuarios…",
+    "download": {
+      "preparing": "Preparando descarga de datos del panel…",
+      "stats": "Descargando estadísticas globales…",
+      "users": "Descargando usuarios: {{loaded}} / {{total}}",
+      "usersUnknownTotal": "Descargando usuarios: {{loaded}}",
+      "complete": "Descarga completa — {{count}} usuarios",
+      "hint": "No cierres esta pantalla hasta que termine la descarga."
+    },
     "access": {
       "active": "Activo",
-      "blocked": "Bloqueado"
+      "blocked": "Bloqueado",
+      "blockedMultiaccounts": "Bloq. · multicuentas"
     },
     "block": {
       "block": "Bloquear",
+      "blockMultiaccounts": "Multicuentas",
       "unblock": "Desbloquear",
       "confirmBlock": "¿Bloquear el acceso de {{email}}? No podrá iniciar sesión ni jugar.",
+      "confirmBlockMultiaccounts": "¿Bloquear a {{email}} por multicuentas? Verá un aviso de incumplimiento de Términos y Condiciones al intentar entrar.",
       "confirmUnblock": "¿Restaurar el acceso de {{email}}?",
       "successBlock": "Acceso bloqueado",
+      "successBlockMultiaccounts": "Acceso bloqueado por multicuentas",
       "successUnblock": "Acceso restaurado",
       "failed": "No se pudo actualizar el acceso",
       "cannotBlockAdmin": "No se puede bloquear una cuenta de administrador",
-      "cannotBlockSelf": "No puedes bloquear tu propia cuenta"
+      "cannotBlockSelf": "No puedes bloquear tu propia cuenta",
+      "reason": {
+        "multicuentas": "Multicuentas (Términos y Condiciones)"
+      }
+    },
+    "withdrawals": {
+      "title": "Retiros",
+      "subtitle": "Bloquear impide solicitar retiros. Pausar pagos congela retiros en curso sin cambiar lo que ve el jugador. La exención omite la regla de 3 días.",
+      "block": "Bloquear retiros",
+      "unblock": "Permitir retiros",
+      "pausePayout": "Pausar pagos de retiro",
+      "resumePayout": "Reanudar pagos de retiro",
+      "enableBypass": "Habilitar sin espera 3 días",
+      "revokeBypass": "Quitar exención 3 días",
+      "confirmBlock": "¿Bloquear retiros de {{email}}? Podrá seguir jugando y depositando.",
+      "confirmUnblock": "¿Permitir retiros de {{email}}?",
+      "confirmPausePayout": "¿Pausar los pagos de retiro de {{email}}? El jugador seguirá viendo sus retiros en espera, pero no se pagarán hasta reanudar.",
+      "confirmResumePayout": "¿Reanudar los pagos de retiro de {{email}}? El sistema volverá a procesar sus retiros pendientes.",
+      "confirmBypassOn": "¿Habilitar retiros inmediatos (sin 3 días) para {{email}}?",
+      "confirmBypassOff": "¿Quitar la exención de 3 días para {{email}}?",
+      "successBlock": "Retiros bloqueados",
+      "successUnblock": "Retiros permitidos",
+      "successPausePayout": "Pagos de retiro pausados para la cuenta",
+      "successResumePayout": "Pagos de retiro reanudados para la cuenta",
+      "successBypassOn": "Exención de 3 días activada",
+      "successBypassOff": "Exención de 3 días retirada",
+      "successUpdated": "Política de retiros actualizada",
+      "statusAllowed": "Retiros permitidos",
+      "statusBlocked": "Retiros bloqueados",
+      "statusPayoutPaused": "Pagos pausados",
+      "statusBypass": "Exento · 3 días",
+      "blockedSince": "Retiros bloqueados desde {{date}}",
+      "payoutPausedSince": "Pagos de retiro pausados desde {{date}}",
+      "bypassSince": "Exención activa desde {{date}}"
     },
     "recharge": {
-      "button": "Recargar MCM",
-      "title": "Recargar MCM",
-      "amount": "Cantidad (MCM)",
+      "button": "Editar saldo",
+      "title": "Editar saldo MCM",
+      "modeAdd": "Añadir",
+      "modeSet": "Establecer",
+      "amount": "Cantidad a añadir (MCM)",
+      "amountSet": "Nuevo saldo (MCM)",
       "note": "Nota (opcional)",
       "currentBalance": "Saldo actual: {{balance}}",
-      "confirm": "¿Añadir {{amount}} MCM a {{email}}?",
+      "confirm": "¿Añadir {{amount}} MCM a {{nickname}} ({{email}})?",
+      "confirmSet": "¿Establecer saldo en {{amount}} MCM para {{nickname}} ({{email}})? Saldo actual: {{current}}",
       "submit": "Confirmar recarga",
+      "submitSet": "Confirmar saldo",
       "cancel": "Cancelar",
       "success": "Se añadieron {{amount}} MCM",
-      "invalidAmount": "Introduce una cantidad válida (0.01 – 1.000.000)"
+      "successSet": "Saldo actualizado a {{amount}} MCM",
+      "invalidAmount": "Introduce una cantidad válida (0.01 – 1.000.000)",
+      "invalidBalance": "Introduce un saldo válido (0 – 10.000.000)"
+    },
+    "coupons": {
+      "button": "Editar cupones",
+      "title": "Editar cupones de energía",
+      "modeAdd": "Añadir",
+      "modeSet": "Establecer",
+      "amount": "Cupones a añadir",
+      "amountSet": "Nuevo total de cupones",
+      "note": "Nota (opcional)",
+      "currentCoupons": "Cupones actuales: {{count}}",
+      "confirm": "¿Añadir {{amount}} cupones de energía a {{nickname}} ({{email}})?",
+      "confirmSet": "¿Establecer cupones en {{amount}} para {{nickname}} ({{email}})? Actual: {{current}}",
+      "submit": "Confirmar añadir",
+      "submitSet": "Confirmar total",
+      "cancel": "Cancelar",
+      "success": "Se añadieron {{amount}} cupones de energía",
+      "successSet": "Cupones actualizados a {{amount}}",
+      "invalidAmount": "Introduce una cantidad válida (1 – 1.000)",
+      "invalidBalance": "Introduce un total válido (0 – 10.000)"
+    },
+    "telegramSim": {
+      "title": "Telegram · prueba",
+      "subtitle": "Envía notificaciones de depósito o retiro simulado (50 MCM) con el nickname del jugador.",
+      "deposit": "Simular depósito",
+      "withdraw": "Simular retiro",
+      "depositSent": "Notificación de depósito enviada · {{nickname}}",
+      "withdrawSent": "Notificación de retiro enviada · {{nickname}}",
+      "failed": "No se pudo enviar la notificación a Telegram"
     },
     "metaBot": {
       "running": "Activo",
       "paused": "Pausado",
       "inactive": "Inactivo"
     },
+    "referralMetrics": {
+      "title": "Métricas de referidos",
+      "subtitle": "Actividad generada por cuentas que se registraron con el apodo de este jugador.",
+      "referralCount": "Cuentas con su referido",
+      "qualifiedCount": "Con primera compra",
+      "qualifiedCountHint": "Referidos que compraron al menos una máquina",
+      "referredDepositTotal": "Ingresos por referidos",
+      "referredDepositTotalHint": "Total MCM depositado en la plataforma por sus referidos",
+      "referralProduction": "Producción compartida",
+      "referralProductionHint": "MCM acumulado por producción de referidos (reclamado + pendiente)"
+    },
     "detail": {
       "title": "Detalle de usuario",
       "close": "Cerrar",
       "loading": "Cargando detalle…",
+      "invalidUid": "No se pudo abrir la cuenta: falta el identificador del usuario.",
       "farm": "Granja",
       "coupons": "Cupones",
+      "totalDeposited": "Total depositado",
       "hasRecharged": "Ha recargado",
       "totalMachines": "Total",
+      "mining": "Minando",
       "active": "Activas",
       "offline": "Apagadas",
       "broken": "Rotas",
-      "production": "Producción",
+      "production": "Producción bruta",
       "energy": "Coste energía",
+      "netDaily": "Producción neta/día",
+      "netDailyFormula": "Cálculo (bruto − energía)",
       "deposits": "Depósitos",
       "withdrawals": "Retiros",
       "listings": "Anuncios",
       "accessStatus": "Estado de acceso",
-      "blockedAt": "Bloqueado el"
+      "blockedAt": "Bloqueado el",
+      "blockedReason": "Motivo de bloqueo"
     },
     "errors": {
       "checkFailed": "No se pudo verificar el acceso de administrador",
@@ -1351,18 +2221,55 @@
       "detailFailed": "No se pudo cargar el detalle del usuario",
       "userNotFound": "Usuario no encontrado",
       "blockFailed": "No se pudo cambiar el estado de acceso",
-      "rechargeFailed": "No se pudo recargar MCM"
+      "withdrawAccessFailed": "No se pudo actualizar la política de retiros",
+      "rechargeFailed": "No se pudo recargar MCM",
+      "setBalanceFailed": "No se pudo actualizar el saldo",
+      "adjustCouponsFailed": "No se pudieron actualizar los cupones",
+      "custodyFailed": "No se pudo leer el saldo de Plisio"
     },
     "simPlayers": {
       "title": "Jugadores simulados",
       "subtitle": "Población ficticia para presencia en servidores y visitas de granja. No afecta la economía real.",
+      "population": {
+        "title": "Población por servidor",
+        "subtitle": "Granjas visibles en el ranking de cada región.",
+        "totalFarms": "Total listado",
+        "real": "{{count}} reales",
+        "sim": "{{count}} simulados",
+        "uniqueReal": "Jugadores reales únicos: {{count}}",
+        "totalSim": "Simulados activos: {{count}}"
+      },
       "createTitle": "Crear jugador simulado",
       "bulkTitle": "Generación masiva",
       "nicknamePlaceholder": "Apodo (3–16 caracteres)",
+      "translateTarget": "Idioma destino",
+      "translateButton": "Traducir apodo",
+      "translateHint": "Escribe el apodo en español. Al pulsar «Traducir apodo», el campo se sustituye por la traducción en el idioma elegido.",
+      "translateSuccess": "Apodo traducido y aplicado al campo",
       "metaBot": "Meta Bot activo",
       "createButton": "Crear",
       "bulkCount": "Cantidad (1–100)",
       "bulkPrefix": "Prefijo de nombre (opcional)",
+      "bulkLanguage": "Idioma de los apodos",
+      "bulkLanguageNone": "Latino (sin traducir)",
+      "bulkLanguageHint": "Apodos realistas aleatorios según el idioma elegido.",
+      "bulkPreviewButton": "Previsualizar lote",
+      "bulkPreviewTitle": "Vista previa del lote",
+      "bulkPreviewSubtitle": "{{count}} jugadores simulados listos para crear",
+      "bulkPreviewEditable": "Puedes editar apodo, servidor, máquinas y Meta Bot antes de confirmar.",
+      "bulkPickMachines": "Elegir máquinas…",
+      "bulkHideMachines": "Cerrar selector",
+      "bulkRegenerate": "Regenerar nombres",
+      "bulkConfirmCreate": "Confirmar y crear {{count}}",
+      "bulkMachinesRandom": "Equipos aleatorios",
+      "bulkMachinesFixed": "Elegir equipos y evolución",
+      "bulkMachinesHighProduction": "Alta producción",
+      "bulkMachinesHighProductionHint": "Granjas top con producción diaria entre $80 y $200.",
+      "bulkMachinesHighProductionRandom": "Alta producción aleatoria",
+      "bulkMachinesHighProductionRandomHint": "Cada jugador recibe un equipo top distinto, elegido al azar ($80–$200/día).",
+      "dailyAutoActive": "Automático diario: entre {{min}} y {{max}} bots de alta producción (servidor aleatorio).",
+      "dailyAutoActiveWithLast": "Última generación automática: {{count}} bots el {{date}}. Rango diario: {{min}}–{{max}}.",
+      "dailyAutoDisabled": "Generación automática diaria desactivada.",
       "bulkRandomServer": "Servidor aleatorio",
       "bulkButton": "Generar lote",
       "bulkConfirm": "¿Generar {{count}} jugadores simulados?",
@@ -1371,6 +2278,22 @@
       "delete": "Eliminar",
       "deleteConfirm": "¿Eliminar jugador simulado {{nickname}}?",
       "deleteSuccess": "Jugador simulado eliminado",
+      "selectAll": "Seleccionar todos",
+      "selectRow": "Seleccionar {{nickname}}",
+      "selectHint": "Marca bots para eliminarlos en masa",
+      "selectedCount": "{{count}} seleccionados",
+      "bulkDeleteButton": "Eliminar seleccionados ({{count}})",
+      "bulkDeleteModalTitle": "Eliminar bots en masa",
+      "bulkDeleteModalWarning": "Esta acción no se puede deshacer.",
+      "bulkDeleteConfirmButton": "Sí, eliminar {{count}}",
+      "bulkDeleteConfirm": "Vas a eliminar {{count}} jugadores simulados.",
+      "bulkDeleteInProgress": "Eliminando…",
+      "bulkDeleteDoneTitle": "Eliminación completada",
+      "bulkDeleteProgressBar": "Progreso de borrado",
+      "bulkDeleteProgressLabel": "{{processed}} de {{total}} procesados",
+      "bulkDeleteProgressCount": "{{deleted}} eliminados · {{failed}} fallidos",
+      "bulkDeleteSuccess": "Se eliminaron {{count}} jugadores simulados",
+      "bulkDeletePartial": "Se eliminaron {{deleted}}; {{failed}} no se pudieron borrar",
       "enabled": "Activo",
       "disabled": "Inactivo",
       "loading": "Cargando jugadores simulados…",
@@ -1384,6 +2307,7 @@
         "nickname": "Apodo",
         "server": "Servidor",
         "machines": "Máquinas",
+        "production": "Prod./día",
         "metaBot": "Meta Bot",
         "lastActive": "Última actividad",
         "enabled": "Estado",
@@ -1394,12 +2318,510 @@
         "createFailed": "No se pudo crear el jugador simulado",
         "updateFailed": "No se pudo actualizar el jugador simulado",
         "deleteFailed": "No se pudo eliminar el jugador simulado",
+        "bulkDeleteFailed": "No se pudieron eliminar los jugadores seleccionados",
         "bulkFailed": "No se pudo generar el lote",
         "presenceFailed": "No se pudo cargar la presencia de servidores",
         "nicknameRequired": "Introduce un apodo",
         "machinesRequired": "Selecciona al menos una máquina",
-        "invalidCount": "Introduce una cantidad entre 1 y 100"
+        "invalidCount": "Introduce una cantidad entre 1 y 100",
+        "translateFailed": "No se pudo traducir el apodo",
+        "invalidPreviewNickname": "Apodo inválido en la fila {{line}} (3–16 caracteres, letras/números/_)",
+        "duplicatePreviewNickname": "Apodo duplicado en la fila {{line}}",
+        "nicknameTaken": "El apodo de la fila {{line}} ya existe"
       }
+    },
+    "machineTransfers": {
+      "title": "Envíos de máquinas",
+      "subtitle": "Solicitudes de transferencia entre cuentas. Aprueba para entregar al destinatario o rechaza para devolver la máquina y la comisión al remitente.",
+      "summary": "{{total}} solicitudes · {{pending}} pendientes",
+      "refresh": "Actualizar",
+      "loading": "Cargando envíos…",
+      "empty": "No hay solicitudes de envío de máquinas",
+      "approve": "Aprobar",
+      "reject": "Rechazar",
+      "approved": "Envío aprobado",
+      "rejected": "Envío rechazado · máquina y comisión devueltas al remitente",
+      "confirmApprove": "¿Aprobar el envío de {{machine}} de {{sender}} a {{recipient}}?",
+      "confirmReject": "¿Rechazar el envío de {{machine}} de {{sender}} a {{recipient}}? La máquina y la comisión volverán al remitente.",
+      "filters": {
+        "pending": "Pendientes",
+        "approved": "Aprobadas",
+        "rejected": "Rechazadas",
+        "all": "Todas"
+      },
+      "status": {
+        "pending": "Pendiente",
+        "approved": "Aprobada",
+        "rejected": "Rechazada"
+      },
+      "table": {
+        "date": "Fecha",
+        "machine": "Máquina",
+        "sender": "Remitente",
+        "recipient": "Destinatario",
+        "fee": "Comisión",
+        "status": "Estado",
+        "actions": "Acciones"
+      },
+      "errors": {
+        "loadFailed": "No se pudieron cargar los envíos de máquinas",
+        "reviewFailed": "No se pudo procesar la solicitud de envío"
+      }
+    },
+    "creatorApplications": {
+      "title": "Solicitudes de creadores",
+      "subtitle": "Postulaciones recibidas desde la landing del programa de creadores.",
+      "summary": "{{total}} solicitudes · {{pending}} pendientes",
+      "refresh": "Actualizar",
+      "loading": "Cargando solicitudes…",
+      "empty": "Aún no hay solicitudes de creadores",
+      "viewDetails": "Ver detalle",
+      "hideDetails": "Ocultar detalle",
+      "changeStatus": "Cambiar estado",
+      "statusUpdated": "Estado actualizado",
+      "status": {
+        "pending": "Pendiente",
+        "reviewed": "Revisada",
+        "accepted": "Aceptada",
+        "rejected": "Rechazada"
+      },
+      "table": {
+        "date": "Fecha",
+        "email": "Email",
+        "telegram": "Telegram",
+        "youtube": "YouTube",
+        "tiktok": "TikTok",
+        "status": "Estado",
+        "actions": "Acciones",
+        "pitch": "Motivación",
+        "locale": "Idioma",
+        "updated": "Actualizado"
+      },
+      "errors": {
+        "loadFailed": "No se pudieron cargar las solicitudes de creadores",
+        "updateFailed": "No se pudo actualizar el estado de la solicitud"
+      }
+    },
+    "referralFirstPurchasePromo": {
+      "title": "Promo 10% primera compra",
+      "subtitle": "Usuarios en esta lista otorgan 10% de descuento en la primera máquina a quien se registre con su referido.",
+      "summary": "{{total}} usuarios con promo activa",
+      "refresh": "Actualizar",
+      "nicknameLabel": "Nickname del referidor",
+      "nicknamePlaceholder": "Ej: MiNickname",
+      "add": "Agregar a la lista",
+      "added": "{{nickname}} agregado a la promo",
+      "removed": "Usuario eliminado de la promo",
+      "remove": "Quitar",
+      "empty": "No hay usuarios en la lista promo",
+      "colNickname": "Nickname",
+      "colAdded": "Agregado",
+      "errors": {
+        "loadFailed": "No se pudo cargar la lista promo",
+        "addFailed": "No se pudo agregar el usuario",
+        "removeFailed": "No se pudo quitar el usuario"
+      }
+    },
+    "bugs": {
+      "title": "Reportes de bugs",
+      "subtitle": "Problemas enviados desde la pantalla de login.",
+      "summary": "{{total}} reportes · {{pending}} pendientes",
+      "refresh": "Actualizar",
+      "loading": "Cargando reportes…",
+      "empty": "Aún no hay reportes de bugs",
+      "viewDetails": "Ver detalle",
+      "hideDetails": "Ocultar detalle",
+      "changeStatus": "Cambiar estado",
+      "statusUpdated": "Estado actualizado",
+      "status": {
+        "pending": "Pendiente",
+        "reviewed": "Revisado",
+        "resolved": "Resuelto",
+        "dismissed": "Descartado"
+      },
+      "table": {
+        "date": "Fecha",
+        "description": "Descripción",
+        "telegram": "Telegram",
+        "page": "Página",
+        "status": "Estado",
+        "actions": "Acciones"
+      },
+      "errors": {
+        "loadFailed": "No se pudieron cargar los reportes de bugs",
+        "updateFailed": "No se pudo actualizar el estado del reporte"
+      }
+    },
+    "withdrawalsHistory": {
+      "title": "Historial de retiros",
+      "subtitle": "Todos los retiros de usuarios. Edita monto y fecha; los cambios se reflejan en la cuenta del jugador.",
+      "summary": "{{count}} retiros recientes",
+      "refresh": "Actualizar",
+      "loading": "Cargando retiros…",
+      "empty": "No hay retiros registrados",
+      "save": "Guardar",
+      "openUser": "Ver cuenta",
+      "saveSuccess": "Retiro actualizado para {{user}}",
+      "feeBalance": "Comisión {{fee}} · Saldo tras solicitar: {{balance}} MCM",
+      "statusPending": "Pendiente",
+      "statusProcessing": "En proceso",
+      "statusCompleted": "Enviado",
+      "statusFailed": "Fallido",
+      "statusFailedRefunded": "Fallido · saldo reembolsado",
+      "table": {
+        "user": "Usuario",
+        "amount": "Monto bruto",
+        "net": "Neto",
+        "date": "Fecha",
+        "status": "Estado",
+        "actions": "Acciones"
+      },
+      "errors": {
+        "loadFailed": "No se pudo cargar el historial de retiros",
+        "saveFailed": "No se pudo guardar el retiro",
+        "invalidAmount": "Monto inválido",
+        "invalidDate": "Fecha inválida"
+      }
+    },
+    "liquidityWithdrawals": {
+      "title": "Retiros pendientes por liquidez",
+      "subtitle": "Retiros en espera por falta de liquidez en custodia. Puedes cancelarlos para devolver el saldo MCM al jugador.",
+      "summary": "{{count}} retiros · {{total}} netos pendientes de pago",
+      "refresh": "Actualizar",
+      "loading": "Cargando retiros…",
+      "empty": "No hay retiros pendientes por liquidez",
+      "cancel": "Cancelar retiro",
+      "pause": "Pausar retiro",
+      "resume": "Reanudar retiro",
+      "pauseUser": "Pausar cuenta",
+      "resumeUser": "Reanudar cuenta",
+      "systemPausedBadge": "Pausado (sistema)",
+      "userPausedBadge": "Pausado (cuenta)",
+      "retryPaused": "Pausado por operador",
+      "retryUserPaused": "Cuenta pausada",
+      "openUser": "Ver cuenta",
+      "confirmCancel": "¿Cancelar el retiro de {{amount}} de {{user}}? El saldo MCM se devolverá a su cuenta.",
+      "confirmPause": "¿Pausar el retiro de {{amount}} de {{user}}? El jugador seguirá viéndolo en proceso, pero el sistema dejará de intentar pagarlo.",
+      "confirmResume": "¿Reanudar el retiro de {{amount}} de {{user}}? El sistema volverá a intentar el pago.",
+      "confirmPauseUser": "¿Pausar todos los pagos de retiro de {{user}}? El jugador seguirá viendo retiros en espera, pero no se pagarán hasta reanudar la cuenta.",
+      "confirmResumeUser": "¿Reanudar los pagos de retiro de {{user}}?",
+      "cancelSuccess": "Retiro cancelado. Se devolvieron {{amount}} a {{user}}.",
+      "pauseSuccess": "Retiro pausado a nivel de sistema.",
+      "resumeSuccess": "Retiro reanudado. El sistema volverá a intentar el pago.",
+      "pauseUserSuccess": "Pagos de retiro pausados para {{user}}.",
+      "resumeUserSuccess": "Pagos de retiro reanudados para {{user}}.",
+      "retryCount": "{{count}} reintentos",
+      "table": {
+        "date": "Fecha",
+        "user": "Usuario",
+        "amount": "Bruto",
+        "net": "Neto",
+        "network": "Red / dirección",
+        "retry": "Próximo reintento",
+        "actions": "Acciones"
+      },
+      "errors": {
+        "loadFailed": "No se pudieron cargar los retiros pendientes",
+        "cancelFailed": "No se pudo cancelar el retiro",
+        "pauseFailed": "No se pudo pausar el retiro",
+        "resumeFailed": "No se pudo reanudar el retiro"
+      }
+    },
+    "disasters": {
+      "title": "Desastres naturales",
+      "subtitle": "Activa un evento global de 24 h para todas las granjas. Solo puede haber uno activo a la vez.",
+      "refresh": "Actualizar",
+      "clear": "Finalizar desastre",
+      "noneActive": "No hay desastre activo.",
+      "activeSummary": "{{disaster}} activo · termina {{ends}}",
+      "confirmTrigger": "¿Activar {{disaster}} para todas las granjas durante 24 horas?",
+      "confirmClear": "¿Finalizar el desastre activo y restaurar las granjas afectadas?",
+      "triggerSuccess": "{{disaster}} activado · {{farms}} granja(s) actualizada(s)",
+      "clearSuccess": "Desastre finalizado",
+      "errors": {
+        "loadFailed": "No se pudo cargar el estado del desastre",
+        "triggerFailed": "No se pudo activar el desastre",
+        "clearFailed": "No se pudo finalizar el desastre"
+      }
+    },
+    "mcmTransfer": {
+      "title": "Envío de MCM",
+      "subtitle": "Por defecto solo se puede enviar MCM tras 3 meses de antigüedad. La exención permite transferir antes.",
+      "enableBypass": "Habilitar sin espera 3 meses",
+      "revokeBypass": "Quitar exención 3 meses",
+      "confirmBypassOn": "¿Habilitar envío de MCM (sin 3 meses) para {{email}}?",
+      "confirmBypassOff": "¿Quitar la exención de envío de MCM para {{email}}?",
+      "successBypassOn": "Exención de 3 meses para envío MCM activada",
+      "successBypassOff": "Exención de 3 meses para envío MCM retirada",
+      "statusBypass": "Exento · 3 meses",
+      "statusLocked": "Requiere 3 meses",
+      "bypassSince": "Exención activa desde {{date}}",
+      "errors": {
+        "updateFailed": "No se pudo actualizar la política de envío MCM"
+      }
+    },
+    "withdrawSecurity": {
+      "title": "Wallet y PIN de retiro",
+      "subtitle": "Consulta o modifica la dirección registrada para retiros y el PIN de seguridad del jugador.",
+      "registeredNetwork": "Red registrada",
+      "registeredAddress": "Dirección registrada",
+      "notConfigured": "Sin configurar",
+      "pinStatus": "PIN de retiro",
+      "pinConfigured": "Configurado · {{date}}",
+      "pinNotConfigured": "Sin PIN",
+      "pinHashedNotice": "El PIN se guarda cifrado: no es posible ver el valor actual, solo establecer uno nuevo o resetearlo.",
+      "editWallet": "Modificar wallet de retiro",
+      "saveWallet": "Guardar wallet",
+      "editPin": "Modificar PIN de retiro",
+      "newPinPlaceholder": "Nuevo PIN (6 dígitos)",
+      "savePin": "Establecer PIN",
+      "resetPin": "Resetear PIN",
+      "recentPayouts": "Retiros recientes (red / dirección)",
+      "confirmWallet": "¿Actualizar la wallet de retiro de {{email}}?",
+      "confirmPin": "¿Establecer un nuevo PIN de retiro para {{email}}?",
+      "confirmResetPin": "¿Resetear el PIN de retiro de {{email}}? El jugador deberá crear uno nuevo.",
+      "walletSaved": "Wallet de retiro actualizada",
+      "pinSaved": "PIN de retiro actualizado",
+      "pinReset": "PIN de retiro reseteado",
+      "errors": {
+        "invalidWallet": "Red o dirección de wallet no válida",
+        "invalidPin": "El PIN debe tener exactamente 6 dígitos",
+        "setWalletFailed": "No se pudo actualizar la wallet",
+        "setPinFailed": "No se pudo establecer el PIN",
+        "resetPinFailed": "No se pudo resetear el PIN"
+      },
+      "sharedWalletTitle": "Wallet compartida · {{count}} cuentas",
+      "sharedWalletHint": "Esta dirección de retiro también está registrada en otras cuentas. Puede indicar multicuentas."
+    },
+    "withdrawDuplicates": {
+      "title": "Wallets de retiro duplicadas",
+      "subtitle": "Detecta la misma dirección de retiro registrada en más de una cuenta (misma red).",
+      "refresh": "Actualizar",
+      "loading": "Analizando wallets…",
+      "empty": "No hay wallets duplicadas",
+      "noneFound": "Ninguna wallet aparece en más de una cuenta.",
+      "summary": "{{groups}} wallet(s) duplicada(s) · {{accounts}} cuentas implicadas",
+      "accountCount": "{{count}} cuentas",
+      "blocked": "bloqueada",
+      "openUser": "Ver cuenta",
+      "errors": {
+        "loadFailed": "No se pudieron cargar las wallets duplicadas"
+      }
+    }
+  },
+  "landing": {
+    "brand": "Cripto Machine",
+    "navAria": "Navegación principal",
+    "navNews": "Noticias",
+    "navUpdates": "Actualizaciones",
+    "navCreators": "Creadores",
+    "navBulletin": "Boletín",
+    "playNow": "Jugar",
+    "installOrPlay": "Instalar / Jugar",
+    "heroAria": "Presentación de Cripto Machine",
+    "heroKicker": "Simulador de granja ASIC · Protocolo MCM",
+    "heroTitle": "Enciende tu granja virtual",
+    "heroSubtitle": "Compra máquinas, gestiona energía, evoluciona tu flota y compite en el ecosistema MCM. Noticias, parches y próximas actualizaciones, aquí.",
+    "viewNews": "Ver noticias",
+    "viewAll": "Ver todo",
+    "newsLabel": "Destacado",
+    "newsTitle": "Noticias del juego",
+    "newsIntro": "Lo último del protocolo MCM: lanzamientos, funciones y avances del simulador.",
+    "patchesLabel": "Parches",
+    "patchesTitle": "Actualizaciones y correcciones",
+    "patchesIntro": "Balance, bugs corregidos y mejoras recientes del cliente y del servidor.",
+    "updatesLabel": "Historial",
+    "updatesTitle": "Próximas y recientes actualizaciones",
+    "ctaTitle": "¿Listo para minar en el universo MCM?",
+    "ctaBody": "Entra al juego, elige servidor y empieza con tu primera ASIC.",
+    "loading": "Cargando noticias…",
+    "footer": "© Cripto Machine · Protocolo MCM",
+    "footerCreators": "Programa de creadores",
+    "footerBulletin": "Boletín completo",
+    "footerHome": "Inicio",
+    "creators": {
+      "label": "Programa oficial",
+      "title": "Programa para creadores de contenido",
+      "intro": "Graba, transmite y comparte Cripto Machine con tu audiencia. Accede a material promocional, visibilidad en la comunidad y ventajas del programa de referidos para hacer crecer tu canal mientras construyes tu granja.",
+      "benefitsTitle": "Qué incluye",
+      "benefits": {
+        "earlyAccess": {
+          "icon": "⚡",
+          "title": "Acceso anticipado",
+          "body": "Noticias, parches y funciones antes del anuncio público para preparar tu contenido."
+        },
+        "referral": {
+          "icon": "🔗",
+          "title": "Enlace de referido",
+          "body": "Tu enlace personal integrado con el programa de referidos del juego: gana puntos y recompensas por cada jugador que se una."
+        },
+        "assets": {
+          "icon": "🎬",
+          "title": "Kit para creadores",
+          "body": "Logos, capturas, clips oficiales y guías rápidas para videos, shorts y directos."
+        },
+        "visibility": {
+          "icon": "📣",
+          "title": "Visibilidad",
+          "body": "Posibilidad de aparecer en el boletín, redes oficiales y destacados de la comunidad MCM."
+        }
+      },
+      "howTitle": "Cómo funciona",
+      "steps": {
+        "apply": {
+          "title": "Envía tu solicitud",
+          "body": "Cuéntanos tu canal, plataforma principal y audiencia aproximada."
+        },
+        "review": {
+          "title": "Revisamos tu perfil",
+          "body": "Valoramos calidad de contenido, constancia y encaje con el universo MCM."
+        },
+        "kit": {
+          "title": "Recibe tu kit",
+          "body": "Te enviamos material, enlace de referido y directrices de marca."
+        },
+        "publish": {
+          "title": "Publica y crece",
+          "body": "Crea contenido, invita a tu comunidad y escala tu granja junto a tus seguidores."
+        }
+      },
+      "applyTitle": "¿Quieres unirte al programa?",
+      "applyBody": "Buscamos creadores de YouTube, TikTok, Twitch y otras plataformas que quieran mostrar la experiencia de minería virtual de Cripto Machine.",
+      "requirements": [
+        "Canal activo con contenido de gaming, simulación o cripto",
+        "Mínimo recomendado: 500 seguidores o comunidad recurrente en directo",
+        "Compromiso con menciones honestas y cumplimiento de las normas del juego"
+      ],
+      "monetization": "Monetiza con nosotros según tu alcance.",
+      "applyButton": "Solicitar acceso",
+      "applyEmailSubject": "Programa de creadores — Cripto Machine",
+      "form": {
+        "email": "Correo electrónico",
+        "emailPlaceholder": "tu@email.com",
+        "telegram": "Telegram",
+        "telegramPlaceholder": "@usuario o enlace t.me/…",
+        "youtube": "Canal de YouTube",
+        "youtubePlaceholder": "https://youtube.com/@…",
+        "tiktok": "Canal de TikTok",
+        "tiktokPlaceholder": "https://tiktok.com/@…",
+        "pitch": "¿Por qué quieres formar parte del universo MCM?",
+        "pitchPlaceholder": "Cuéntanos brevemente tu estilo de contenido, audiencia y qué te gustaría crear sobre Cripto Machine…",
+        "submitting": "Enviando…",
+        "success": "¡Solicitud enviada! Revisaremos tu perfil y te contactaremos por correo o Telegram.",
+        "sendAnother": "Enviar otra solicitud",
+        "errors": {
+          "emailRequired": "Indica tu correo electrónico.",
+          "emailInvalid": "El correo no es válido.",
+          "telegramRequired": "Indica tu usuario o enlace de Telegram.",
+          "telegramInvalid": "Telegram demasiado corto.",
+          "channelRequired": "Indica al menos un canal de YouTube o TikTok.",
+          "pitchRequired": "Cuéntanos por qué quieres unirte.",
+          "pitchTooShort": "Escribe al menos 20 caracteres.",
+          "generic": "No se pudo enviar la solicitud. Inténtalo de nuevo.",
+          "unavailable": "El formulario no está disponible en este momento."
+        }
+      }
+    }
+  },
+  "news": {
+    "brand": "Boletín MCM",
+    "tagline": "Actualizaciones y avances de Cripto Machine",
+    "shortLabel": "Boletín",
+    "openAria": "Abrir boletín informativo",
+    "languageAria": "Idioma",
+    "languages": {
+      "en": "EN",
+      "es": "ES",
+      "ru": "RU"
+    },
+    "playGame": "Jugar",
+    "playCta": "¿Listo para poner en marcha tu granja virtual?",
+    "bulletinLabel": "Boletín oficial",
+    "bulletinHeadline": "Actualizaciones del juego y noticias del proyecto",
+    "bulletinIntro": "Notas de versión, hitos y avances de Cripto Machine desde marzo de 2021. Cada entrada documenta una actualización mayor del simulador.",
+    "updatesTitle": "Historial de actualizaciones",
+    "patchesTitle": "Actualizaciones, bugs y correcciones",
+    "patchesIntro": "Parches recientes de balance, correcciones de errores y mejoras del cliente y del servidor.",
+    "latestUpdate": "Última actualización",
+    "readUpdate": "Leer actualización",
+    "backToGame": "Volver al juego",
+    "backToNews": "Volver al boletín",
+    "notFound": "Actualización no encontrada",
+    "related": "Más actualizaciones",
+    "footer": "Cripto Machine · Boletín informativo oficial",
+    "loading": "Cargando boletín…",
+    "error": "No se pudo cargar el boletín",
+    "retry": "Reintentar",
+    "empty": "Aún no hay actualizaciones publicadas",
+    "tags": {
+      "milestone": "Hito",
+      "overview": "Presentación",
+      "update": "Actualización",
+      "launch": "Lanzamiento",
+      "economy": "Economía",
+      "feature": "Función",
+      "expansion": "Expansión",
+      "patch": "Parche",
+      "ui": "Interfaz"
+    },
+    "sentiment": {
+      "positive": "Alcista",
+      "negative": "Bajista",
+      "neutral": "Neutral"
+    },
+    "filters": {
+      "all": "Todo",
+      "bitcoin": "Bitcoin",
+      "ethereum": "Ethereum",
+      "rub": "Rublo"
+    },
+    "categories": {
+      "markets": "Mercados",
+      "finance": "Finanzas",
+      "policy": "Política",
+      "tech": "Tecnología",
+      "opinion": "Opinión",
+      "press": "Prensa"
+    }
+  },
+  "nfts": {
+    "brand": "NFTS",
+    "tagline": "GameFi · Web3 Gaming",
+    "shortLabel": "NFTS",
+    "openAria": "Abrir sección NFTS y GameFi",
+    "languageAria": "Idioma",
+    "languages": {
+      "en": "EN",
+      "ru": "RU"
+    },
+    "polkanNews": "Polkan News",
+    "navAria": "Secciones NFTS",
+    "latestTitle": "Últimas noticias GameFi",
+    "featured": "Destacado",
+    "trending": "Tendencia",
+    "related": "Más en NFTS",
+    "backToNfts": "Volver a NFTS",
+    "notFound": "Artículo no encontrado",
+    "loading": "Cargando NFTS…",
+    "error": "No se pudieron cargar las noticias gaming",
+    "retry": "Reintentar",
+    "refresh": "Actualizar",
+    "refreshing": "Actualizando…",
+    "empty": "Sin noticias gaming por ahora",
+    "readFull": "Leer el artículo completo en",
+    "sourceLine": "GameFi vía",
+    "syncedAt": "Actualizado {{time}}",
+    "footer": "NFTS · GameFi, play-to-earn y coleccionables",
+    "partnersLabel": "Socios del sector",
+    "p2eDek": "Recompensas en tokens, guilds y economías play-to-earn en Web3 gaming.",
+    "mcmStories": "Cripto Machine",
+    "mcmStoriesDek": "Cobertura editorial del equipo y socios mineros, aparte del wire diario de GameFi.",
+    "sections": {
+      "all": "Todo",
+      "gamefi": "GameFi",
+      "p2e": "Play-to-Earn",
+      "collectibles": "Coleccionables",
+      "spotlight": "Destacado"
     }
   }
 }
