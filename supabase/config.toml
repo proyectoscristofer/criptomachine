@@ -1,0 +1,25 @@
+# Supabase configuration
+# Docs: https://supabase.com/docs/guides/cli/config
+
+project_id = "meta-crypto-machine"
+
+# Edge Functions
+[functions]
+enabled = true
+verify_jwt = true
+
+# Auth
+[auth]
+enabled = true
+site_url = "https://criptomachine.com"
+additional_redirect_urls = ["http://localhost:5173", "https://criptomachine.com"]
+jwt_expiry = 3600
+enable_signup = true
+
+# Storage
+[storage]
+enabled = true
+
+# Realtime
+[realtime]
+enabled = true
