@@ -1,108 +1,210 @@
 import * as admin from 'firebase-admin';
-import { onRequest } from 'firebase-functions/v2/https';
 import { logger } from 'firebase-functions/v2';
-import { generateSync } from 'otplib';
 import type { WithdrawalNetworkId } from './config/withdrawalPayout';
 import {
   PAYOUT_FAILED_STATUSES,
-  PAYOUT_FINISHED_STATUSES,
+  WITHDRAWAL_NETWORK_PAYOUT,
   WITHDRAWAL_NETWORK_CURRENCY,
+  isPaykassaWithdrawalFinished,
+  type PaykassaWithdrawalSnapshot,
 } from './config/withdrawPayoutConfig';
 import {
-  authenticateNowPayments,
-  createNowPayout,
-  getNowPaymentsPayout2faSecret,
-  getPayoutWebhookUrl,
-  verifyNowPaymentsSignature,
-  verifyNowPayout,
-  getNowPayoutStatus,
-} from './nowpayments';
+  PAYKASSA_SECRETS,
+  convertUsdToPaykassaCrypto,
+  createPaykassaPayout,
+  getPaykassaAutomationDiagnostics,
+  getPaykassaPayoutStatus,
+  getPaykassaPayoutTxUrl,
+  type PaykassaPayoutResult,
+} from './paykassa';
 import { round2 } from './security';
 import type { WithdrawalDoc } from './withdrawals';
+import { WITHDRAW_PAYOUT_RETRY_MS } from './config/withdrawConfig';
+import { canPayoutWithdrawal } from './custodyBalance';
+import {
+  fireTelegramNotify,
+  notifyWithdrawalCompleted,
+  notifyWithdrawalLiquidityDeferred,
+} from './telegramNotifications';
+import { createUserNotification } from './userNotifications';
 
-const NOWPAYMENTS_WITHDRAWAL_SECRETS = [
-  'NOWPAYMENTS_API_KEY',
-  'NOWPAYMENTS_IPN_SECRET',
-  'NOWPAYMENTS_SANDBOX',
-  'NOWPAYMENTS_EMAIL',
-  'NOWPAYMENTS_PASSWORD',
-  'NOWPAYMENTS_PAYOUT_2FA_SECRET',
-] as const;
+/** Firebase/GCP egress path — secrets de PayKassa (SCI + API). */
+export const PAYKASSA_WITHDRAWAL_SECRETS = [...PAYKASSA_SECRETS] as const;
 
 function getDb() {
   return admin.firestore();
 }
 
-function payout2faCode(): string {
-  const secret = getNowPaymentsPayout2faSecret();
-  if (!secret) {
-    throw new Error('NOWPAYMENTS_PAYOUT_2FA_SECRET not configured');
-  }
-  return generateSync({ secret });
-}
-
 export function isPayoutAutomationConfigured(): boolean {
-  return Boolean(
-    process.env.NOWPAYMENTS_API_KEY?.trim() &&
-      process.env.NOWPAYMENTS_EMAIL?.trim() &&
-      process.env.NOWPAYMENTS_PASSWORD?.trim() &&
-      process.env.NOWPAYMENTS_PAYOUT_2FA_SECRET?.trim()
-  );
+  return getPaykassaAutomationDiagnostics().configured;
 }
 
-export async function submitWithdrawalToNowPayments(
+export type PayoutAutomationDiagnostics = ReturnType<typeof getPaykassaAutomationDiagnostics>;
+
+export function getPayoutAutomationDiagnostics(): PayoutAutomationDiagnostics {
+  return getPaykassaAutomationDiagnostics();
+}
+
+const INSUFFICIENT_LIQUIDITY_RE =
+  /insufficient|not enough|low balance|balance too low|exceeds balance|insufficient funds|fondos insuficientes|saldo insuficiente/i;
+
+export function isInsufficientLiquidityError(message: string): boolean {
+  return INSUFFICIENT_LIQUIDITY_RE.test(message);
+}
+
+export type PayoutAttemptResult = 'submitted' | 'deferred';
+
+export async function deferWithdrawalForLiquidity(
+  withdrawalRef: admin.firestore.DocumentReference,
   withdrawalId: string,
   withdrawal: WithdrawalDoc,
-  executeAtMs: number
-): Promise<{ batchId: string; payoutItemId: string; payoutStatus: string }> {
+  reason: string
+): Promise<void> {
+  const now = Date.now();
+  const retryAt = now + WITHDRAW_PAYOUT_RETRY_MS;
+  const isRetry = withdrawal.liquidityDeferred === true;
+  const retryCount = (withdrawal.payoutRetryCount ?? 0) + (isRetry ? 1 : 0);
+
+  await withdrawalRef.update({
+    status: 'processing',
+    liquidityDeferred: true,
+    payoutDeferredReason: reason.slice(0, 500),
+    payoutRetryAt: retryAt,
+    payoutRetryCount: retryCount,
+    updatedAt: now,
+  });
+
+  if (!withdrawal.liquidityNotifySent) {
+    await withdrawalRef.update({ liquidityNotifySent: true, updatedAt: Date.now() });
+    fireTelegramNotify(
+      () =>
+        notifyWithdrawalLiquidityDeferred(withdrawalId, withdrawal, {
+          retryAt,
+          reason,
+        }),
+      'liquidityDeferred'
+    );
+  }
+
+  logger.info('Withdrawal deferred for pool liquidity', {
+    withdrawalId,
+    retryAt,
+    retryCount,
+  });
+}
+
+export async function executeWithdrawalPayout(
+  withdrawalId: string,
+  withdrawal: WithdrawalDoc
+): Promise<PayoutAttemptResult> {
+  if (withdrawal.payoutSystemPaused === true) {
+    logger.info('Withdrawal payout skipped: paused by operator', { withdrawalId });
+    return 'deferred';
+  }
+  if (withdrawal.payoutUserPaused === true) {
+    logger.info('Withdrawal payout skipped: user account paused by operator', { withdrawalId });
+    return 'deferred';
+  }
+
+  const ref = getDb().collection('withdrawals').doc(withdrawalId);
+  const network = withdrawal.payoutNetwork;
+
+  if (network) {
+    const canPay = await canPayoutWithdrawal(withdrawal.netMcm, network);
+    if (!canPay) {
+      await deferWithdrawalForLiquidity(
+        ref,
+        withdrawalId,
+        withdrawal,
+        'Liquidez insuficiente en el pool de custodia'
+      );
+      return 'deferred';
+    }
+  }
+
+  try {
+    const created = await submitWithdrawalToPaykassa(withdrawalId, withdrawal);
+    const txUrl = getPaykassaPayoutTxUrl(created);
+
+    await ref.update({
+      status: 'processing',
+      liquidityDeferred: admin.firestore.FieldValue.delete(),
+      payoutRetryAt: admin.firestore.FieldValue.delete(),
+      payoutDeferredReason: admin.firestore.FieldValue.delete(),
+      payoutBatchId: created.transaction,
+      payoutItemId: created.transaction,
+      payoutStatus: created.txid ? 'completed' : 'pending',
+      ...(txUrl ? { payoutTxHash: txUrl } : {}),
+      updatedAt: Date.now(),
+    });
+
+    await syncWithdrawalPayoutStatus(withdrawalId, {
+      status: created.txid ? 'completed' : 'pending',
+      tx_id: created.txid ? [created.txid] : undefined,
+      tx_url: txUrl,
+    });
+    return 'submitted';
+  } catch (err) {
+    const message = err instanceof Error ? err.message : 'Payout submission failed';
+    if (isInsufficientLiquidityError(message)) {
+      await deferWithdrawalForLiquidity(ref, withdrawalId, withdrawal, message);
+      return 'deferred';
+    }
+    throw err;
+  }
+}
+
+export async function processDeferredWithdrawalsBatch(): Promise<number> {
+  const now = Date.now();
+  const snap = await getDb()
+    .collection('withdrawals')
+    .where('liquidityDeferred', '==', true)
+    .limit(50)
+    .get();
+
+  let updated = 0;
+  for (const doc of snap.docs) {
+    const data = doc.data() as WithdrawalDoc;
+    if (data.status !== 'pending' && data.status !== 'processing') continue;
+    if (data.payoutItemId) continue;
+    if (data.payoutSystemPaused === true || data.payoutUserPaused === true) continue;
+    if ((data.payoutRetryAt ?? 0) > now) continue;
+
+    try {
+      await executeWithdrawalPayout(doc.id, data);
+      updated++;
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Payout submission failed';
+      logger.error('Deferred withdrawal payout failed', { id: doc.id, message });
+      await refundFailedWithdrawal(doc.ref, message);
+    }
+  }
+  return updated;
+}
+
+export async function submitWithdrawalToPaykassa(
+  withdrawalId: string,
+  withdrawal: WithdrawalDoc
+): Promise<PaykassaPayoutResult> {
   const network = withdrawal.payoutNetwork;
   const address = withdrawal.payoutAddress?.trim();
   if (!network || !address) {
     throw new Error('Missing payout address');
   }
 
+  const systemId = WITHDRAWAL_NETWORK_PAYOUT[network as WithdrawalNetworkId];
   const currency = WITHDRAWAL_NETWORK_CURRENCY[network as WithdrawalNetworkId];
-  if (!currency) {
+  if (!systemId || !currency) {
     throw new Error(`Unsupported payout network: ${network}`);
   }
 
-  const jwt = await authenticateNowPayments();
-  const executeAt = new Date(executeAtMs).toISOString();
-  const callbackUrl = getPayoutWebhookUrl();
-
-  const created = await createNowPayout(
-    {
-      ipn_callback_url: callbackUrl,
-      execute_at: executeAt,
-      interval: 'ONETIME',
-      withdrawals: [
-        {
-          address,
-          currency,
-          fiat_amount: withdrawal.netMcm,
-          fiat_currency: 'usd',
-          ipn_callback_url: callbackUrl,
-          unique_external_id: withdrawalId,
-          payout_description: `Cripto Machine withdrawal ${withdrawalId}`,
-        },
-      ],
-    },
-    jwt
-  );
-
-  const item = created.withdrawals[0];
-  if (!item?.id) {
-    throw new Error('NOWPayments payout missing withdrawal item id');
-  }
-
-  const verificationCode = payout2faCode();
-  await verifyNowPayout(created.id, verificationCode, jwt);
-
-  return {
-    batchId: created.id,
-    payoutItemId: item.id,
-    payoutStatus: item.status,
-  };
+  const amountCrypto = await convertUsdToPaykassaCrypto(systemId, currency, withdrawal.netMcm);
+  return createPaykassaPayout({
+    systemId,
+    currency,
+    address,
+    amountCrypto,
+  });
 }
 
 export async function markWithdrawalCompleted(
@@ -140,6 +242,18 @@ export async function markWithdrawalCompleted(
     });
 
     return true;
+  }).then(async (updated) => {
+    if (updated) {
+      await createUserNotification({
+        uid: data.uid,
+        type: 'withdrawal_completed',
+        params: {
+          amount: data.amountMcm,
+          netMcm: data.netMcm,
+        },
+      });
+    }
+    return updated;
   });
 }
 
@@ -187,27 +301,51 @@ export async function refundFailedWithdrawal(
       createdAt: admin.firestore.FieldValue.serverTimestamp(),
     });
 
-    return true;
+    return data;
+  }).then(async (refundedUser) => {
+    if (refundedUser) {
+      await createUserNotification({
+        uid: refundedUser.uid,
+        type: 'withdrawal_failed',
+        params: {
+          amount: refundedUser.amountMcm,
+          reason: reason.slice(0, 120),
+        },
+      });
+    }
+    return Boolean(refundedUser);
   });
 }
 
 export async function syncWithdrawalPayoutStatus(
   withdrawalId: string,
-  remoteStatus: string,
-  txHash?: string | null
+  remote: PaykassaWithdrawalSnapshot
 ): Promise<'completed' | 'failed' | 'unchanged'> {
   const ref = getDb().collection('withdrawals').doc(withdrawalId);
   const snap = await ref.get();
   if (!snap.exists) return 'unchanged';
 
   const data = snap.data() as WithdrawalDoc;
-  const status = remoteStatus.toUpperCase();
+  const remoteStatus = remote.status;
+  const status = remoteStatus.toLowerCase();
 
-  if (PAYOUT_FINISHED_STATUSES.has(status) || PAYOUT_FINISHED_STATUSES.has(remoteStatus)) {
+  if (isPaykassaWithdrawalFinished(remote)) {
+    const txHash = getPaykassaSnapshotTxUrl(remote);
     const ok = await markWithdrawalCompleted(ref, data, {
-      txHash: txHash ?? undefined,
+      txHash,
       payoutStatus: remoteStatus,
     });
+    if (ok) {
+      fireTelegramNotify(
+        () =>
+          notifyWithdrawalCompleted(withdrawalId, {
+            ...data,
+            payoutTxHash: txHash ?? data.payoutTxHash,
+            payoutStatus: remoteStatus,
+          }),
+        'withdrawal'
+      );
+    }
     return ok ? 'completed' : 'unchanged';
   }
 
@@ -220,11 +358,32 @@ export async function syncWithdrawalPayoutStatus(
     return ok ? 'failed' : 'unchanged';
   }
 
+  const txUrl = getPaykassaSnapshotTxUrl(remote);
   await ref.update({
     payoutStatus: remoteStatus,
+    ...(txUrl ? { payoutTxHash: txUrl } : {}),
     updatedAt: Date.now(),
   });
   return 'unchanged';
+}
+
+function getPaykassaSnapshotTxUrl(op: PaykassaWithdrawalSnapshot): string | undefined {
+  const direct = op.tx_url?.trim();
+  if (direct) return direct;
+  if (Array.isArray(op.tx)) {
+    for (const row of op.tx) {
+      const url = row.tx_url?.trim() || row.url?.trim();
+      if (url) return url;
+      const txid = row.txid?.trim();
+      if (txid) return txid;
+    }
+  }
+  if (typeof op.tx_id === 'string' && op.tx_id.trim()) return op.tx_id.trim();
+  if (Array.isArray(op.tx_id)) {
+    const txid = op.tx_id.find((v) => typeof v === 'string' && v.trim())?.trim();
+    if (txid) return txid;
+  }
+  return undefined;
 }
 
 export async function pollProcessingWithdrawal(withdrawalId: string): Promise<void> {
@@ -233,66 +392,9 @@ export async function pollProcessingWithdrawal(withdrawalId: string): Promise<vo
   if (!snap.exists) return;
 
   const data = snap.data() as WithdrawalDoc;
-  if (data.status !== 'processing' || !data.payoutItemId) return;
+  if (data.status === 'completed' || data.status === 'failed') return;
+  if (!data.payoutItemId) return;
 
-  const remote = await getNowPayoutStatus(data.payoutItemId);
-  await syncWithdrawalPayoutStatus(withdrawalId, remote.status, remote.hash);
+  const remote = await getPaykassaPayoutStatus(data.payoutItemId);
+  await syncWithdrawalPayoutStatus(withdrawalId, remote);
 }
-
-async function findWithdrawalIdFromIpn(body: Record<string, unknown>): Promise<string | null> {
-  const external = body.unique_external_id;
-  if (typeof external === 'string' && external.trim()) return external.trim();
-
-  const payoutItemId = body.id;
-  if (typeof payoutItemId === 'string' || typeof payoutItemId === 'number') {
-    const snap = await getDb()
-      .collection('withdrawals')
-      .where('payoutItemId', '==', String(payoutItemId))
-      .limit(1)
-      .get();
-    if (!snap.empty) return snap.docs[0].id;
-  }
-
-  return null;
-}
-
-export const nowPaymentsPayoutWebhook = onRequest(
-  {
-    cors: false,
-    invoker: 'public',
-    region: 'us-central1',
-    secrets: [...NOWPAYMENTS_WITHDRAWAL_SECRETS],
-  },
-  async (req, res) => {
-    if (req.method !== 'POST') {
-      res.status(405).send('Method not allowed');
-      return;
-    }
-
-    const body = req.body as Record<string, unknown>;
-    const sig = req.get('x-nowpayments-sig');
-
-    if (!verifyNowPaymentsSignature(body, sig)) {
-      logger.warn('Payout IPN signature invalid');
-      res.status(401).send('Invalid signature');
-      return;
-    }
-
-    const withdrawalId = await findWithdrawalIdFromIpn(body);
-    const status = String(body.status ?? '');
-    const txHash = body.hash != null ? String(body.hash) : null;
-
-    if (!withdrawalId || !status) {
-      res.status(400).send('Missing withdrawal reference or status');
-      return;
-    }
-
-    try {
-      await syncWithdrawalPayoutStatus(withdrawalId, status, txHash);
-      res.status(200).send('OK');
-    } catch (err) {
-      logger.error('Payout IPN handler error', { withdrawalId, err });
-      res.status(500).send('Error');
-    }
-  }
-);

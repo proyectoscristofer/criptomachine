@@ -60,7 +60,7 @@ function getDb() {
   return admin.firestore();
 }
 
-async function findUserByNickname(nickname: string): Promise<UserDoc | null> {
+export async function findUserByNickname(nickname: string): Promise<UserDoc | null> {
   const trimmed = nickname.trim();
   if (!USER_NICKNAME_RE.test(trimmed)) {
     return null;

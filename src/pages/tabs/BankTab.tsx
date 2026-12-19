@@ -16,7 +16,8 @@ import { CryptoNetworkIcon } from '../../components/icons/CryptoNetworkIcons';
 import {
   ALLOWED_WALLETS,
   WITHDRAWAL_NETWORKS,
-  isWithdrawalNetworkId,
+  normalizeWithdrawalNetwork,
+  isLegacyWithdrawalNetwork,
   validateWithdrawalAddress,
   type WithdrawalNetworkId,
 } from '../../config/withdrawalPayout';
@@ -27,8 +28,8 @@ import {
 import { canAddMachineToFarm } from '../../config/farmSlots';
 import { Badge } from '../../components/ui/Badge';
 import { TransactionHistoryPanel } from '../../components/TransactionHistoryPanel';
-
-const GAME_URL = 'https://criptomachine.com';
+import { SendMcmPanel } from '../../components/SendMcmPanel';
+import { buildReferralLink } from '../../utils/referralStorage';
 
 interface BankTabProps {
   userData: User | null;
@@ -45,7 +46,7 @@ function parseAmount(raw: string): number | null {
 }
 
 const inputClass =
-  'flex-1 rounded-xl bg-slate-900/80 border border-white/10 px-4 py-2.5 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-cyan-500/40';
+  'flex-1 rounded-xl bg-slate-900/45 backdrop-blur-sm border border-white/10 px-4 py-2.5 text-sm text-white placeholder:text-slate-600 focus:outline-none focus:border-cyan-500/40';
 
 const BankTab: React.FC<BankTabProps> = ({
   userData,
@@ -56,7 +57,7 @@ const BankTab: React.FC<BankTabProps> = ({
   const [payoutSaving, setPayoutSaving] = useState(false);
   const [claimingReferral, setClaimingReferral] = useState(false);
   const [customDeposit, setCustomDeposit] = useState('');
-  const [payoutNetwork, setPayoutNetwork] = useState<WithdrawalNetworkId>('TRC20');
+  const [payoutNetwork, setPayoutNetwork] = useState<WithdrawalNetworkId>('BEP20');
   const [payoutAddress, setPayoutAddress] = useState('');
   const { t } = useTranslation();
   const { showToast } = useToast();
@@ -65,19 +66,19 @@ const BankTab: React.FC<BankTabProps> = ({
   const referralPoints = userData?.referralPoints ?? 0;
   const referralNickname = userData?.nickname?.trim();
   const hasReferralLink = Boolean(referralNickname);
-  const referralLink = hasReferralLink
-    ? `${GAME_URL}?ref=${encodeURIComponent(referralNickname!)}`
-    : '';
+  const referralLink = referralNickname ? buildReferralLink(referralNickname) ?? '' : '';
   const farmHasSpace = canAddMachineToFarm(farmMachineCount, userData?.farmExtraSlots ?? 0);
   const canClaimSpark = referralPoints >= REFERRAL_POINTS_FOR_REWARD && farmHasSpace;
   const local = isLocalSession();
 
   useEffect(() => {
     const network = userData?.withdrawalNetwork;
-    if (network && isWithdrawalNetworkId(network)) {
-      setPayoutNetwork(network);
+    setPayoutNetwork(normalizeWithdrawalNetwork(network));
+    if (isLegacyWithdrawalNetwork(network)) {
+      setPayoutAddress('');
+    } else {
+      setPayoutAddress(userData?.withdrawalAddress ?? '');
     }
-    setPayoutAddress(userData?.withdrawalAddress ?? '');
   }, [userData?.withdrawalNetwork, userData?.withdrawalAddress]);
 
   const handleClaimReferralReward = async () => {
@@ -171,11 +172,18 @@ const BankTab: React.FC<BankTabProps> = ({
 
       {!local && <CryptoDepositPanel userData={userData} />}
 
-      <WithdrawPanel
-        balance={balance}
-        withdrawalHistory={withdrawalHistory}
-        devMode={local}
-      />
+      {!local && (
+        <WithdrawPanel
+          balance={balance}
+          withdrawalHistory={withdrawalHistory}
+          withdrawalNetwork={userData?.withdrawalNetwork}
+          withdrawalAddress={userData?.withdrawalAddress}
+          accountCreatedAt={userData?.createdAt}
+          withdrawalsBlocked={userData?.withdrawalsBlocked}
+          withdrawBypassNewAccountLock={userData?.withdrawBypassNewAccountLock}
+          hasWithdrawPin={Boolean(userData?.withdrawPinSetAt)}
+        />
+      )}
 
       {local && (
         <Card glow="none" className="border-amber-500/30 border-dashed">
@@ -301,88 +309,96 @@ const BankTab: React.FC<BankTabProps> = ({
             </dd>
           </div>
 
-          <div className="border-b border-white/5 pb-4 space-y-3">
-            <dt className="text-slate-500 mb-2">{t('bank.withdrawalNetwork')}</dt>
-            <dd>
-              <div className="flex flex-wrap gap-2">
-                {WITHDRAWAL_NETWORKS.map((n) => {
-                  const selected = payoutNetwork === n.id;
-                  return (
-                    <button
-                      key={n.id}
-                      type="button"
-                      onClick={() => setPayoutNetwork(n.id)}
-                      className={`inline-flex items-center gap-2 rounded-xl px-3 py-2 text-left border transition-all ${
-                        selected
-                          ? 'border-cyan-500/60 bg-cyan-500/10 text-cyan-200'
-                          : 'border-white/10 bg-slate-900/30 text-slate-400 hover:border-white/25'
-                      }`}
-                    >
-                      <CryptoNetworkIcon assetId={n.assetId} size={28} />
-                      <span className="text-xs font-semibold">{t(n.labelKey)}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </dd>
-          </div>
-
-          <div className="border-b border-white/5 pb-4 space-y-2">
-            <dt className="text-slate-500">{t('bank.withdrawalAddress')}</dt>
-            <dd className="flex flex-col sm:flex-row gap-2">
-              <input
-                type="text"
-                value={payoutAddress}
-                onChange={(e) => setPayoutAddress(e.target.value)}
-                placeholder={t('bank.withdrawalAddressPlaceholder')}
-                className={inputClass}
-                spellCheck={false}
-                autoComplete="off"
-              />
-              <Button
-                variant="secondary"
-                size="sm"
-                loading={payoutSaving}
-                onClick={handleSavePayout}
-              >
-                {t('bank.savePayout')}
-              </Button>
-            </dd>
-            <p className="text-[11px] text-slate-500">{t('bank.withdrawalAddressHint')}</p>
-          </div>
-
-          <div className="border-b border-white/5 pb-4 space-y-2">
-            <dt className="text-slate-500">{t('bank.allowedWallets')}</dt>
-            <dd className="flex flex-wrap gap-2">
-              {ALLOWED_WALLETS.map((w) => (
-                <span
-                  key={w.id}
-                  className="inline-flex items-center rounded-lg border border-purple-500/25 bg-purple-500/10 px-3 py-1.5 text-xs font-medium text-purple-200"
-                >
-                  {t(w.labelKey)}
-                </span>
-              ))}
-            </dd>
-          </div>
-
-          <div className="space-y-2">
-            <dt className="text-slate-500">{t('bank.availableNetworks')}</dt>
-            <dd className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {WITHDRAWAL_NETWORKS.map((n) => (
-                <div
-                  key={n.id}
-                  className="flex items-center gap-2 rounded-xl border border-white/10 bg-slate-900/30 px-3 py-2"
-                >
-                  <CryptoNetworkIcon assetId={n.assetId} size={32} />
-                  <div className="min-w-0">
-                    <p className="text-xs font-semibold text-white">{t(n.labelKey)}</p>
-                    <p className="text-[10px] text-slate-500">{t(n.subtitleKey)}</p>
+          {!local && (
+            <>
+              <div className="border-b border-white/5 pb-4 space-y-3">
+                <dt className="text-slate-500 mb-2">{t('bank.withdrawalNetwork')}</dt>
+                <dd>
+                  <div className="flex flex-wrap gap-2">
+                    {WITHDRAWAL_NETWORKS.map((n) => {
+                      const selected = payoutNetwork === n.id;
+                      return (
+                        <button
+                          key={n.id}
+                          type="button"
+                          onClick={() => setPayoutNetwork(n.id)}
+                          className={`inline-flex items-center gap-2 rounded-xl px-3 py-2 text-left border transition-all ${
+                            selected
+                              ? 'border-cyan-500/60 bg-cyan-500/10 text-cyan-200'
+                              : 'border-white/10 bg-slate-900/30 text-slate-400 hover:border-white/25'
+                          }`}
+                        >
+                          <CryptoNetworkIcon assetId={n.assetId} size={28} />
+                          <span className="text-xs font-semibold">{t(n.labelKey)}</span>
+                        </button>
+                      );
+                    })}
                   </div>
-                </div>
-              ))}
-            </dd>
-          </div>
+                </dd>
+              </div>
+
+              <div className="border-b border-white/5 pb-4 space-y-2">
+                <dt className="text-slate-500">{t('bank.withdrawalAddress')}</dt>
+                <dd className="flex flex-col sm:flex-row gap-2">
+                  <input
+                    type="text"
+                    value={payoutAddress}
+                    onChange={(e) => setPayoutAddress(e.target.value)}
+                    placeholder={t('bank.withdrawalAddressPlaceholder')}
+                    className={inputClass}
+                    spellCheck={false}
+                    autoComplete="off"
+                  />
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    loading={payoutSaving}
+                    onClick={handleSavePayout}
+                  >
+                    {t('bank.savePayout')}
+                  </Button>
+                </dd>
+                <p className="text-[11px] text-slate-500">{t('bank.withdrawalAddressHint')}</p>
+              </div>
+
+              <div className="border-b border-white/5 pb-4 space-y-2">
+                <dt className="text-slate-500">{t('bank.allowedWallets')}</dt>
+                <dd className="flex flex-wrap gap-2">
+                  {ALLOWED_WALLETS.map((w) => (
+                    <span
+                      key={w.id}
+                      className="inline-flex items-center rounded-lg border border-purple-500/25 bg-purple-500/10 px-3 py-1.5 text-xs font-medium text-purple-200"
+                    >
+                      {t(w.labelKey)}
+                    </span>
+                  ))}
+                </dd>
+              </div>
+
+              <div className="space-y-2">
+                <dt className="text-slate-500">{t('bank.availableNetworks')}</dt>
+                <dd className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {WITHDRAWAL_NETWORKS.map((n) => (
+                    <div
+                      key={n.id}
+                      className="flex items-center gap-2 rounded-xl border border-white/10 bg-slate-900/30 px-3 py-2"
+                    >
+                      <CryptoNetworkIcon assetId={n.assetId} size={32} />
+                      <div className="min-w-0">
+                        <p className="text-xs font-semibold text-white">{t(n.labelKey)}</p>
+                        <p className="text-[10px] text-slate-500">{t(n.subtitleKey)}</p>
+                      </div>
+                    </div>
+                  ))}
+                </dd>
+              </div>
+            </>
+          )}
         </dl>
+
+        <div className="mt-6 pt-6 border-t border-white/5">
+          <SendMcmPanel userData={userData} />
+        </div>
 
         <div className="mt-6 pt-6 border-t border-white/5">
           <TransactionHistoryPanel

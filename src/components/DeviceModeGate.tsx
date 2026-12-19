@@ -56,8 +56,8 @@ function DeviceModePicker() {
 
   return (
     <GameShell>
-      <div className="min-h-[100dvh] flex items-center justify-center p-4 sm:p-6 safe-area-inset">
-        <div className="mcm-glass mcm-device-gate max-w-md w-full rounded-2xl border border-cyan-500/25 p-5 sm:p-8 text-center">
+      <div className="mcm-gate-screen">
+        <div className="mcm-gate-card mcm-glass mcm-device-gate max-w-md rounded-2xl border border-cyan-500/25 p-5 sm:p-8 text-center">
           <p className="text-[10px] uppercase tracking-[0.2em] text-cyan-400/90 font-semibold mb-2">
             {t('gates.deviceMode.step')}
           </p>

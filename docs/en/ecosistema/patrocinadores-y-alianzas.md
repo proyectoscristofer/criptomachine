@@ -65,4 +65,4 @@ The four MCM marketing pillars map to real game systems:
 
 ---
 
-Next: [Frequently asked questions](../faq/preguntas-frecuentes.md)
+Next: [Internal system operation](funcionamiento-interno.md)

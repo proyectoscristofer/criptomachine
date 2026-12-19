@@ -4,8 +4,10 @@ import { motion } from 'framer-motion';
 import { Button } from './Button';
 import { Badge } from './ui/Badge';
 import { CardParticleField } from './effects/CardParticleField';
-import metaBotImg from '../assets/meta-bot.png';
+import { getBoxCardBackground, getBoxCardParticleDensity } from '../config/boxCardAssets';
+import { getCardTheme } from '../config/machineCardThemes';
 import { calcMetaBotDailyFee, isMetaBotActive, isMetaBotRunning } from '../config/metaBot';
+import { MetaBotSprite } from './MetaBotSprite';
 
 interface MetaBotCardProps {
   totalProduction: number;
@@ -30,6 +32,8 @@ export const MetaBotCard: React.FC<MetaBotCardProps> = ({
   const purchased = isMetaBotActive(metaBotExpiresAt);
   const running = isMetaBotRunning(metaBotExpiresAt, metaBotEnabled);
   const dailyFee = calcMetaBotDailyFee(totalProduction);
+  const sparkTheme = getCardTheme(0, 'active', 'spark');
+  const sparkBg = getBoxCardBackground('spark');
 
   const formatMcm = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(2));
 
@@ -40,32 +44,48 @@ export const MetaBotCard: React.FC<MetaBotCardProps> = ({
       className="mcm-shop-tile h-full"
     >
       <div
-        className="relative flex flex-col h-full overflow-hidden rounded-2xl border border-cyan-500/25 ring-1 ring-cyan-500/10"
+        className="relative flex flex-col h-full mcm-hud-card-shell overflow-hidden border-cyan-500/25 ring-1 ring-cyan-500/10"
         style={{ '--card-glow': '34, 211, 238' } as React.CSSProperties}
       >
-        <div className="mcm-shop-tile-hero relative h-[200px] sm:h-[220px] shrink-0 overflow-hidden bg-gradient-to-br from-[#041018] via-[#062030] to-[#030712]">
+        <div className="mcm-shop-tile-hero mcm-box-card-hero relative h-[200px] sm:h-[220px] shrink-0 overflow-hidden">
+          <img
+            src={sparkBg}
+            alt=""
+            className="absolute inset-0 w-full h-full object-cover object-center scale-105"
+            draggable={false}
+            aria-hidden
+          />
           <div
-            className="absolute inset-0 opacity-50"
+            className="absolute inset-0 bg-gradient-to-t from-[#030712] via-[#030712]/55 to-[#030712]/20"
+            aria-hidden
+          />
+          <div
+            className="absolute inset-0 opacity-40 mix-blend-color"
             style={{
-              background:
-                'radial-gradient(ellipse at 50% 70%, rgba(34, 211, 238, 0.35), transparent 65%)',
+              background: `radial-gradient(ellipse at 50% 80%, rgba(${sparkTheme.glowRgb}, 0.45), transparent 65%)`,
             }}
             aria-hidden
           />
           <CardParticleField
-            colors={['#22d3ee', '#06b6d4', '#67e8f9']}
+            colors={sparkTheme.particles}
             seed="meta-bot"
             active={running}
-            density={22}
+            density={getBoxCardParticleDensity('spark')}
           />
-          <div className="absolute inset-0 flex items-end justify-center z-[2] pointer-events-none pb-2">
-            <motion.img
-              src={metaBotImg}
-              alt=""
-              aria-hidden
-              className="h-[88%] w-auto max-w-[85%] object-contain object-bottom drop-shadow-[0_8px_24px_rgba(34,211,238,0.35)]"
-              animate={running ? { y: [0, -6, 0] } : undefined}
-              transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
+          <div
+            className="mcm-card-glow-floor absolute bottom-6 left-1/2 -translate-x-1/2 w-2/3 h-12 rounded-full blur-2xl pointer-events-none z-[1]"
+            style={{ background: `rgba(${sparkTheme.glowRgb}, 0.5)` }}
+            aria-hidden
+          />
+          <div className="absolute inset-x-0 bottom-0 top-2 z-[2] pointer-events-none overflow-hidden drop-shadow-[0_8px_24px_rgba(34,211,238,0.35)]">
+            <MetaBotSprite
+              playing
+              className="h-full w-full"
+              maxHeight="100%"
+              fillContainer
+              alignBottom
+              anchor="top"
+              visualScale={1}
             />
           </div>
           <div className="absolute top-3 left-3 right-3 flex justify-between items-start z-[3]">
@@ -91,9 +111,6 @@ export const MetaBotCard: React.FC<MetaBotCardProps> = ({
 
           <ul className="text-xs text-slate-400 space-y-1">
             <li>{t('shop.metaBot.featureClaim')}</li>
-            <li>{t('shop.metaBot.featureResume')}</li>
-            <li>{t('shop.metaBot.featureRepair')}</li>
-            <li>{t('shop.metaBot.featureEnergy')}</li>
           </ul>
 
           <p className="text-[11px] text-slate-500">

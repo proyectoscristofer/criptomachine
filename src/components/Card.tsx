@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { HudFrame, type HudFrameAccent } from './ui/HudFrame';
 
 interface CardProps {
   children: React.ReactNode;
@@ -10,6 +11,12 @@ interface CardProps {
   padding?: 'sm' | 'md' | 'lg';
 }
 
+const glowAccent: Record<NonNullable<CardProps['glow']>, HudFrameAccent> = {
+  cyan: 'cyan',
+  purple: 'purple',
+  none: 'cyan',
+};
+
 export const Card: React.FC<CardProps> = ({
   children,
   className = '',
@@ -19,26 +26,22 @@ export const Card: React.FC<CardProps> = ({
   padding = 'md',
 }) => {
   const paddingClass = { sm: 'p-4', md: 'p-6', lg: 'p-8' }[padding];
-  const glowClass =
-    glow === 'cyan'
-      ? 'shadow-[var(--shadow-neon-cyan)]'
-      : glow === 'purple'
-        ? 'shadow-[var(--shadow-neon-purple)]'
-        : '';
 
   return (
     <motion.div
       whileHover={hover ? { y: -4, transition: { duration: 0.2 } } : {}}
       onClick={onClick}
-      className={`
-        relative mcm-glass rounded-2xl ${paddingClass}
-        ${hover ? 'mcm-glass-hover cursor-pointer' : ''}
-        ${glowClass}
-        transition-all duration-300
-        ${className}
-      `}
+      className={`${hover ? 'cursor-pointer' : ''} ${className}`.trim()}
     >
-      {children}
+      <HudFrame
+        variant="panel"
+        accent={glowAccent[glow]}
+        decor={glow !== 'none'}
+        className="h-full"
+        surfaceClassName={`${paddingClass} ${hover ? 'mcm-hud-card--hover' : ''}`.trim()}
+      >
+        {children}
+      </HudFrame>
     </motion.div>
   );
 };

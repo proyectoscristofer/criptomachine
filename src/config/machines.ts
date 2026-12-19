@@ -1,5 +1,6 @@
 import type { MachineConfig, MachineType } from '../types';
 import { REPAIR_CYCLE_DAYS, buildMachineConfigsFromSeries, getFusionResultConfig } from './machineBalance';
+import { buildIndustrialFusionMap } from './industrialMachines';
 
 export {
   FUSION_PRODUCTION_BONUS,
@@ -48,6 +49,7 @@ export const FUSION_BY_BASE: Record<string, MachineType> = {
   'GenesisPrime-V2': 'GenesisPrime-V3',
   'GenesisPrime-V3': 'GenesisPrime-V4',
   'GenesisPrime-V4': 'GenesisPrime-V5',
+  ...buildIndustrialFusionMap(),
   'AntMiner-Alpha': 'Fusion-Level2-Alpha',
   'WhatsMiner-Beta': 'Nebula-V2',
 };

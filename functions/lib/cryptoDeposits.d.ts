@@ -1,5 +1,5 @@
 import { type CryptoDepositAsset } from './config/depositConfig';
-export type CryptoDepositStatus = 'waiting' | 'confirming' | 'confirmed' | 'sending' | 'partially_paid' | 'finished' | 'failed' | 'refunded' | 'expired';
+export type CryptoDepositStatus = string;
 export interface CryptoDepositDoc {
     uid: string;
     orderId: string;
@@ -15,17 +15,24 @@ export interface CryptoDepositDoc {
     credited: boolean;
     creditedAt?: number;
     invoiceUrl?: string;
-    sandbox?: boolean;
+    provider?: 'paykassa';
     expiresAt: number;
     createdAt: number;
     updatedAt: number;
+    cancelledAt?: number;
+    replacedByDepositId?: string;
+    replacesDepositId?: string;
 }
 export declare const createCryptoDeposit: import("firebase-functions/v2/https").CallableFunction<any, Promise<{
     success?: boolean;
     data?: Record<string, unknown>;
 }>, unknown>;
+export declare const regenerateCryptoDeposit: import("firebase-functions/v2/https").CallableFunction<any, Promise<{
+    success?: boolean;
+    data?: Record<string, unknown>;
+}>, unknown>;
 export declare const getCryptoPaymentConfig: import("firebase-functions/v2/https").CallableFunction<any, Promise<unknown>, unknown>;
-export declare const nowPaymentsWebhook: import("firebase-functions/v2/https").HttpsFunction;
+export declare const paykassaPaymentWebhook: import("firebase-functions/v2/https").HttpsFunction;
 export declare const syncCryptoDeposit: import("firebase-functions/v2/https").CallableFunction<any, Promise<{
     success?: boolean;
     data?: Record<string, unknown>;

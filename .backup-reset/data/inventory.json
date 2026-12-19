@@ -1,0 +1,229 @@
+[
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/inventory/HsoxWpcaGFdSBWEh2v2KUYVBpTU2",
+    "fields": {
+      "unopenedBoxes": {
+        "mapValue": {}
+      },
+      "uid": {
+        "stringValue": "HsoxWpcaGFdSBWEh2v2KUYVBpTU2"
+      },
+      "machines": {
+        "arrayValue": {
+          "values": [
+            {
+              "mapValue": {
+                "fields": {
+                  "id": {
+                    "stringValue": "Spark-V2-1785249729143"
+                  },
+                  "type": {
+                    "stringValue": "Spark-V2"
+                  },
+                  "level": {
+                    "integerValue": "2"
+                  },
+                  "status": {
+                    "stringValue": "offline"
+                  },
+                  "durability": {
+                    "doubleValue": 88.59
+                  },
+                  "maxDurability": {
+                    "doubleValue": 88.59
+                  },
+                  "energyCost": {
+                    "doubleValue": 0.678
+                  },
+                  "production": {
+                    "doubleValue": 1.8
+                  },
+                  "lastClaim": {
+                    "integerValue": "1788302036937"
+                  },
+                  "lastEnergyPaid": {
+                    "integerValue": "1788302034463"
+                  },
+                  "profitMultiplier": {
+                    "doubleValue": 0.88
+                  },
+                  "createdAt": {
+                    "integerValue": "1785249729143"
+                  },
+                  "boughtAt": {
+                    "integerValue": "1785249729143"
+                  },
+                  "nextRepairDue": {
+                    "integerValue": "1788906860710"
+                  },
+                  "offlineSince": {
+                    "integerValue": "1788399553433"
+                  },
+                  "inventoryPaused": {
+                    "booleanValue": true
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "updatedAt": {
+        "integerValue": "1788610441541"
+      }
+    },
+    "createTime": "2026-07-17T15:11:24.703300Z",
+    "updateTime": "2026-09-05T12:14:01.592622Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/inventory/Mrf3WmQaT7QLNMlZMTGBHxUCQtB2",
+    "fields": {
+      "unopenedBoxes": {
+        "mapValue": {}
+      },
+      "uid": {
+        "stringValue": "Mrf3WmQaT7QLNMlZMTGBHxUCQtB2"
+      },
+      "machines": {
+        "arrayValue": {}
+      },
+      "updatedAt": {
+        "integerValue": "1786562297978"
+      }
+    },
+    "createTime": "2026-08-12T19:17:31.026543Z",
+    "updateTime": "2026-08-12T19:18:18.069326Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/inventory/NuiY2FizkWcyCfi3WFYBEZ9VBHj1",
+    "fields": {
+      "unopenedBoxes": {
+        "mapValue": {}
+      },
+      "updatedAt": {
+        "integerValue": "1784308346510"
+      },
+      "uid": {
+        "stringValue": "NuiY2FizkWcyCfi3WFYBEZ9VBHj1"
+      },
+      "machines": {
+        "arrayValue": {}
+      }
+    },
+    "createTime": "2026-07-17T17:12:15.615134Z",
+    "updateTime": "2026-07-17T17:12:26.570529Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/inventory/enIFaagqA2PFDS57ni7AJeq02lq2",
+    "fields": {
+      "unopenedBoxes": {
+        "mapValue": {}
+      },
+      "uid": {
+        "stringValue": "enIFaagqA2PFDS57ni7AJeq02lq2"
+      },
+      "updatedAt": {
+        "integerValue": "1784853602379"
+      },
+      "machines": {
+        "arrayValue": {}
+      }
+    },
+    "createTime": "2026-07-21T18:33:32.443010Z",
+    "updateTime": "2026-07-24T00:40:02.486627Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/inventory/obX3HOJHelOGJl8XwyqJip35RmE3",
+    "fields": {
+      "updatedAt": {
+        "integerValue": "1784434315323"
+      },
+      "unopenedBoxes": {
+        "mapValue": {}
+      },
+      "machines": {
+        "arrayValue": {}
+      },
+      "uid": {
+        "stringValue": "obX3HOJHelOGJl8XwyqJip35RmE3"
+      }
+    },
+    "createTime": "2026-07-19T04:09:52.953707Z",
+    "updateTime": "2026-07-19T04:11:55.374543Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/inventory/t0nd1PXUUwdW3MEXLdAkNE0cF942",
+    "fields": {
+      "consumables": {
+        "mapValue": {}
+      },
+      "machines": {
+        "arrayValue": {}
+      },
+      "updatedAt": {
+        "integerValue": "1784584841706"
+      },
+      "uid": {
+        "stringValue": "t0nd1PXUUwdW3MEXLdAkNE0cF942"
+      },
+      "unopenedBoxes": {
+        "mapValue": {}
+      }
+    },
+    "createTime": "2026-07-20T22:00:32.634614Z",
+    "updateTime": "2026-07-20T22:00:41.941847Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/inventory/uBavzwDQ9fNKf0YFB8Ezc7zliQl2",
+    "fields": {
+      "machines": {
+        "arrayValue": {}
+      },
+      "updatedAt": {
+        "integerValue": "1786334924979"
+      },
+      "uid": {
+        "stringValue": "uBavzwDQ9fNKf0YFB8Ezc7zliQl2"
+      },
+      "unopenedBoxes": {
+        "mapValue": {}
+      },
+      "consumables": {
+        "mapValue": {
+          "fields": {
+            "sandstorm_shield": {
+              "integerValue": "1"
+            },
+            "tornado_shield": {
+              "integerValue": "1"
+            },
+            "blizzard_shield": {
+              "integerValue": "1"
+            }
+          }
+        }
+      }
+    },
+    "createTime": "2026-07-20T20:31:46.970851Z",
+    "updateTime": "2026-08-10T04:08:45.032160Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/inventory/xzlUXfRoAIW3LF2ApyD5AX6Qc5W2",
+    "fields": {
+      "unopenedBoxes": {
+        "mapValue": {}
+      },
+      "uid": {
+        "stringValue": "xzlUXfRoAIW3LF2ApyD5AX6Qc5W2"
+      },
+      "machines": {
+        "arrayValue": {}
+      },
+      "updatedAt": {
+        "integerValue": "1785346401927"
+      }
+    },
+    "createTime": "2026-07-29T17:32:35.814960Z",
+    "updateTime": "2026-07-29T17:33:21.998209Z"
+  }
+]

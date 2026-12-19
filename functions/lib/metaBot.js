@@ -8,164 +8,31 @@ const callable_1 = require("./callable");
 const security_1 = require("./security");
 const machines_1 = require("./machines");
 const asicEconomy_1 = require("./asicEconomy");
-const machineBalance_1 = require("./machineBalance");
-const energyCycle_1 = require("./energyCycle");
 const metaBot_1 = require("./config/metaBot");
 const firebaseAdmin_1 = require("./firebaseAdmin");
+const farmJobs_1 = require("./farmJobs");
+const farmAutomation_1 = require("./farmAutomation");
 function isMetaBotEnabled(enabled) {
     return enabled !== false;
 }
-function recalcFarmTotalsFromAsics(asics) {
-    const active = asics.filter((a) => a.status === 'active');
-    return {
-        totalProduction: (0, security_1.round2)(active.reduce((s, a) => s + a.production, 0)),
-        totalEnergyCost: (0, security_1.round2)(active.reduce((s, a) => s + a.energyCost, 0)),
-    };
-}
-/** Máquinas que reclamará el bot tras reanudar + pagar energía */
-function estimateClaimableRewards(asics, now) {
-    return (0, security_1.round2)(asics.reduce((sum, asic) => {
-        const timeSinceLastClaim = now - asic.lastClaim;
-        const canClaimAfterPrep = (asic.status === 'active' || asic.status === 'offline') &&
-            !asic.disasterPaused &&
-            timeSinceLastClaim >= metaBot_1.ONE_DAY_MS;
-        if (canClaimAfterPrep) {
-            return sum + asic.production;
-        }
-        return sum;
-    }, 0));
-}
-function claimBotRewards(asics, now) {
-    let rewardsClaimed = 0;
-    const updated = asics.map((asic) => {
-        const timeSinceLastClaim = now - asic.lastClaim;
-        const energyPaidForClaim = (0, energyCycle_1.hasEnergyForClaim)(asic, now);
-        if (asic.status === 'active' &&
-            !asic.disasterPaused &&
-            timeSinceLastClaim >= metaBot_1.ONE_DAY_MS &&
-            energyPaidForClaim) {
-            rewardsClaimed = (0, security_1.round2)(rewardsClaimed + asic.production);
-            const next = { ...asic, lastClaim: now };
-            (0, asicEconomy_1.applyClaimWear)(next);
-            return next;
-        }
-        return asic;
-    });
-    return { asics: updated, rewardsClaimed };
-}
 function runBotActions(userData, farmData, now) {
-    const farm = (0, asicEconomy_1.syncFarmEconomyFromConfig)(farmData);
-    (0, energyCycle_1.applyEnergyShutdown)(farm.asics, now);
-    const totals = recalcFarmTotalsFromAsics(farm.asics);
-    farm.totalProduction = totals.totalProduction;
-    farm.totalEnergyCost = totals.totalEnergyCost;
-    const serviceFee = (0, metaBot_1.calcMetaBotDailyFee)(farm.totalProduction);
-    const claimablePreview = estimateClaimableRewards(farm.asics, now);
-    if (serviceFee > 0 && (0, security_1.round2)(userData.balance + claimablePreview) < serviceFee) {
-        return {
-            user: userData,
-            farm,
-            summary: {
-                skipped: true,
-                skipReason: 'insufficient_balance_for_fee',
-                serviceFee,
-            },
-        };
-    }
-    let balance = (0, security_1.round2)(userData.balance);
-    let coupons = userData.coupons;
-    const summary = {
-        skipped: false,
-        serviceFee,
-        rewardsClaimed: 0,
-        resumed: 0,
-        repaired: 0,
-        energyPaid: 0,
-        energyCost: 0,
-    };
-    // 1. Resume disaster-paused machines
-    farm.asics = farm.asics.map((asic) => {
-        if (!asic.disasterPaused || asic.durability < 5)
-            return asic;
-        const resumed = { ...asic, disasterPaused: false, status: 'active' };
-        (0, energyCycle_1.resumeOfflinePause)(resumed, now);
-        summary.resumed = (summary.resumed ?? 0) + 1;
-        return resumed;
-    });
-    // 2. Repair maintenance machines (while balance allows)
-    const maintenance = farm.asics.filter((a) => a.status === 'maintenance');
-    for (const asic of maintenance) {
-        const machineConfig = machines_1.MACHINE_CONFIGS[asic.type];
-        if (!machineConfig)
-            continue;
-        const repairCost = machineConfig.repairCost;
-        if (balance < repairCost)
-            break;
-        balance = (0, security_1.round2)(balance - repairCost);
-        const idx = farm.asics.findIndex((a) => a.id === asic.id);
-        if (idx < 0)
-            continue;
-        const repaired = (0, asicEconomy_1.applyRepairPenalties)({
-            ...farm.asics[idx],
-            status: 'active',
-            nextRepairDue: now + machineBalance_1.REPAIR_CYCLE_MS,
-        });
-        farm.asics[idx] = repaired;
-        summary.repaired = (summary.repaired ?? 0) + 1;
-    }
-    // 3. Pay energy (coupons first, then balance) — before claim so offline machines reactivate
-    const energyTargets = (0, energyCycle_1.selectEnergyPaymentTargets)(farm.asics, undefined, {
-        includeOffline: true,
-    });
-    let totalEnergyCost = energyTargets.reduce((s, a) => s + a.energyCost, 0);
-    totalEnergyCost = (0, security_1.round2)(totalEnergyCost);
-    if (totalEnergyCost > 0) {
-        let couponsUsed = 0;
-        let balanceDeduction = totalEnergyCost;
-        if (coupons > 0) {
-            couponsUsed = Math.min(coupons, totalEnergyCost);
-            balanceDeduction = (0, security_1.round2)(totalEnergyCost - couponsUsed);
-        }
-        if (balance >= balanceDeduction) {
-            balance = (0, security_1.round2)(balance - balanceDeduction);
-            coupons = (0, security_1.round2)(coupons - couponsUsed);
-            for (const target of energyTargets) {
-                const idx = farm.asics.findIndex((a) => a.id === target.id);
-                if (idx < 0)
-                    continue;
-                const next = { ...farm.asics[idx] };
-                (0, energyCycle_1.applyEnergyPayment)(next, now);
-                farm.asics[idx] = next;
-            }
-            summary.energyPaid = energyTargets.length;
-            summary.energyCost = totalEnergyCost;
-        }
-    }
-    // 4. Claim rewards (after energy — machines must be active with coverage)
-    const claimResult = claimBotRewards(farm.asics, now);
-    farm.asics = claimResult.asics;
-    summary.rewardsClaimed = claimResult.rewardsClaimed;
-    balance = (0, security_1.round2)(balance + summary.rewardsClaimed);
-    balance = (0, security_1.round2)(balance - serviceFee);
-    const finalTotals = recalcFarmTotalsFromAsics(farm.asics);
-    farm.totalProduction = finalTotals.totalProduction;
-    farm.totalEnergyCost = finalTotals.totalEnergyCost;
-    farm.updatedAt = now;
-    (0, security_1.assertBalance)(balance);
+    const result = (0, farmAutomation_1.runFarmAutomationActions)({
+        balance: userData.balance,
+        coupons: userData.coupons,
+        updatedAt: userData.updatedAt,
+        metaBotLastRunAt: userData.metaBotLastRunAt,
+    }, farmData, now, { chargeServiceFee: true });
     return {
-        user: {
-            ...userData,
-            balance,
-            coupons,
-            metaBotLastRunAt: now,
-            updatedAt: now,
-        },
-        farm,
-        summary,
+        user: { ...userData, ...result.user },
+        farm: result.farm,
+        summary: result.summary,
     };
 }
 async function runMetaBotForUser(uid) {
     const now = Date.now();
+    if (await (0, farmJobs_1.hasActiveFarmWorker)(uid)) {
+        return { skipped: true, skipReason: 'farm_worker_active' };
+    }
     return firebaseAdmin_1.db.runTransaction(async (transaction) => {
         const userRef = firebaseAdmin_1.db.collection('users').doc(uid);
         const farmRef = firebaseAdmin_1.db.collection('farms').doc(uid);
@@ -191,13 +58,21 @@ async function runMetaBotForUser(uid) {
         const farmData = (0, asicEconomy_1.syncFarmEconomyFromConfig)(farmSnap.data());
         (0, security_1.assertFarmIntegrity)(farmData.asics, machines_1.MACHINE_CONFIGS);
         const { user, farm, summary } = runBotActions(userData, farmData, now);
-        if (!summary.skipped) {
-            transaction.update(userRef, {
+        const shouldPersist = !summary.skipped ||
+            (summary.energyPaid ?? 0) > 0 ||
+            (summary.repaired ?? 0) > 0 ||
+            user.balance !== userData.balance ||
+            user.coupons !== userData.coupons;
+        if (shouldPersist) {
+            const userPatch = {
                 balance: user.balance,
                 coupons: user.coupons,
-                metaBotLastRunAt: user.metaBotLastRunAt,
                 updatedAt: user.updatedAt,
-            });
+            };
+            if (summary.cooldownAdvanced && user.metaBotLastRunAt != null) {
+                userPatch.metaBotLastRunAt = user.metaBotLastRunAt;
+            }
+            transaction.update(userRef, userPatch);
             transaction.update(farmRef, {
                 asics: farm.asics,
                 totalProduction: farm.totalProduction,
@@ -285,9 +160,27 @@ exports.syncMetaBot = (0, callable_1.economyOnCall)('syncMetaBot', async (_data,
         if (summary.skipped && summary.skipReason === 'disabled') {
             throw new callable_1.HttpsError('failed-precondition', 'Meta Bot is disabled');
         }
+        if (summary.skipped && summary.skipReason === 'nothing_to_claim') {
+            return {
+                success: true,
+                message: 'Meta Bot: no hay acciones pendientes en la granja',
+                data: { summary },
+            };
+        }
+        const parts = [];
+        if ((summary.repaired ?? 0) > 0) {
+            parts.push(`repair ${summary.repaired} (${summary.repairCostTotal} MCM)`);
+        }
+        if ((summary.energyPaid ?? 0) > 0) {
+            parts.push(`energy ${summary.energyCost} MCM (${summary.energyPaid} machines)`);
+        }
+        if ((summary.rewardsClaimed ?? 0) > 0) {
+            parts.push(`claim ${summary.rewardsClaimed} MCM`);
+        }
+        const detail = parts.length ? parts.join(' · ') : 'completed';
         return {
             success: true,
-            message: summary.skipped ? 'Meta Bot already ran today' : 'Meta Bot completed daily run',
+            message: summary.skipped ? 'Meta Bot already ran today' : `Meta Bot: ${detail}`,
             data: { summary },
         };
     }
@@ -356,11 +249,9 @@ exports.processMetaBot = (0, scheduler_1.onSchedule)({
         processed++;
         try {
             const summary = await runMetaBotForUser(doc.id);
-            if (!summary.skipped || summary.skipReason !== 'already_ran_today') {
-                if (!summary.skipped)
-                    ran++;
-            }
-            if (!summary.skipped) {
+            if (!summary.skipped)
+                ran++;
+            if (!summary.skipped || (summary.energyPaid ?? 0) > 0 || (summary.repaired ?? 0) > 0) {
                 logger_1.logger.info('processMetaBot ran for user', { uid: doc.id, summary });
             }
         }

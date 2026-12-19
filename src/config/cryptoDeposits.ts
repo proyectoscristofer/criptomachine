@@ -1,20 +1,10 @@
 import i18n from '../i18n';
 
-export const MIN_DEPOSIT_USD = 3;
+export const MIN_DEPOSIT_USD = 4;
 export const MAX_DEPOSIT_USD = 5000;
 export const MAX_ACTIVE_CRYPTO_DEPOSITS = 1;
 
 export const CRYPTO_DEPOSIT_ASSETS = [
-  {
-    id: 'TRX' as const,
-    label: 'TRX',
-    network: 'Tron · TRC20',
-  },
-  {
-    id: 'USDT_TRC20' as const,
-    label: 'USDT',
-    network: 'TRC20 · Tron',
-  },
   {
     id: 'USDT_BSC' as const,
     label: 'USDT',
@@ -28,9 +18,7 @@ export const CRYPTO_DEPOSIT_ASSETS = [
 ];
 
 const ASSET_HINT_KEYS: Record<string, string> = {
-  TRX: 'deposit.crypto.assets.trx.hint',
   USDT_BSC: 'deposit.crypto.assets.usdtBsc.hint',
-  USDT_TRC20: 'deposit.crypto.assets.usdtTrc20.hint',
   BTC: 'deposit.crypto.assets.btc.hint',
 };
 
@@ -48,12 +36,44 @@ export function getDepositStatusLabel(status: string): string {
 export function depositAssetLabel(asset: string): string {
   const found = CRYPTO_DEPOSIT_ASSETS.find((a) => a.id === asset);
   if (found) return `${found.label} · ${found.network}`;
-  if (asset === 'USDT') return 'USDT · TRC20';
+  if (asset === 'USDT' || asset === 'USDT_TRC20' || asset === 'TRX') {
+    return 'USDT · BSC · BEP20';
+  }
   return asset;
 }
 
+const INACTIVE_DEPOSIT_STATUSES = new Set([
+  'failed',
+  'error',
+  'refunded',
+  'expired',
+  'cancelled',
+  'cancelled duplicate',
+  'completed',
+  'mismatch',
+]);
+
 export function isDepositActive(status: string, credited: boolean, expiresAt: number): boolean {
   if (credited) return false;
-  if (['failed', 'refunded', 'expired'].includes(status)) return false;
+  if (INACTIVE_DEPOSIT_STATUSES.has(status)) return false;
   return expiresAt > Date.now();
+}
+
+const CONFIRMING_DEPOSIT_STATUSES = new Set([
+  'pending',
+  'pending internal',
+  'confirming',
+  'confirmed',
+  'sending',
+  'partially_paid',
+]);
+
+export function isDepositConfirming(status: string, credited: boolean): boolean {
+  if (credited) return false;
+  return CONFIRMING_DEPOSIT_STATUSES.has(status);
+}
+
+export function isDepositAwaitingPayment(status: string, credited: boolean): boolean {
+  if (credited) return false;
+  return !isDepositConfirming(status, credited);
 }

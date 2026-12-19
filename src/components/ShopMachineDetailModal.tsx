@@ -21,6 +21,7 @@ import { titanGridSeries } from '../config/titanGrid';
 import { voidRunnerSeries } from '../config/voidRunner';
 import { genesisPrimeSeries } from '../config/genesisPrime';
 import { getCardTheme } from '../config/machineCardThemes';
+import { MachineHeroBackground } from './MachineHeroBackground';
 import {
   calculateNetDailyProfit,
   calculateROI,
@@ -37,6 +38,8 @@ interface ShopMachineDetailModalProps {
   canAfford: boolean;
   balance: number;
   loading?: boolean;
+  firstPurchaseDiscountActive?: boolean;
+  discountedPrice?: number;
   onBuy: (type: MachineType) => void;
   onClose: () => void;
 }
@@ -65,6 +68,8 @@ export const ShopMachineDetailModal: React.FC<ShopMachineDetailModalProps> = ({
   canAfford,
   balance,
   loading = false,
+  firstPurchaseDiscountActive = false,
+  discountedPrice,
   onBuy,
   onClose,
 }) => {
@@ -105,9 +110,18 @@ export const ShopMachineDetailModal: React.FC<ShopMachineDetailModalProps> = ({
   const roi = calculateROI(machine.type);
   const netDaily = calculateNetDailyProfit(machine.type);
   const config = MACHINE_CONFIGS[machine.type];
+  const displayPrice =
+    firstPurchaseDiscountActive && discountedPrice != null ? discountedPrice : machine.price;
 
   const heroTags = [
-    { label: t('shop.detail.price'), value: `${machine.price} MCM`, accent: 'text-white', highlight: true },
+    {
+      label: t('shop.detail.price'),
+      value: firstPurchaseDiscountActive
+        ? `${displayPrice} MCM (−10%)`
+        : `${machine.price} MCM`,
+      accent: 'text-white',
+      highlight: true,
+    },
     { label: t('shop.detail.production'), value: `${machine.production}${t('shop.detail.perDay')}`, accent: theme.statProd },
     { label: t('shop.detail.energy'), value: `${machine.energyCost} MCM${t('shop.detail.perDay')}`, accent: theme.statEnergy },
     { label: t('shop.detail.netPerDay'), value: `${netDaily.toFixed(2)} MCM`, accent: 'text-cyan-400' },
@@ -121,7 +135,8 @@ export const ShopMachineDetailModal: React.FC<ShopMachineDetailModalProps> = ({
   const EvoRow = isMobileModal ? 'div' : motion.div;
   const panelBody = (
     <>
-      <div className={`mcm-shop-modal-hero mcm-modal-hero h-72 sm:h-80 shrink-0 ${theme.hero}`}>
+      <div className={`mcm-shop-modal-hero mcm-modal-hero relative h-72 sm:h-80 shrink-0 overflow-hidden ${theme.hero}`}>
+        <MachineHeroBackground line={line} theme={theme} />
         {!isMobileModal && (
           <CardParticleField
             colors={theme.particles}
@@ -140,7 +155,10 @@ export const ShopMachineDetailModal: React.FC<ShopMachineDetailModalProps> = ({
           ×
         </button>
 
-        <div className="absolute top-3 left-3 z-10 flex gap-2">
+        <div className="absolute top-3 left-3 z-10 flex gap-2 flex-wrap">
+          {firstPurchaseDiscountActive && (
+            <Badge variant="green">{t('shop.firstPurchaseDiscountActive', { percent: 10 })}</Badge>
+          )}
           {machine.featured && <Badge variant="purple">{t('shop.detail.mostPopular')}</Badge>}
           <Badge variant="cyan">{machine.tag}</Badge>
         </div>
@@ -196,11 +214,11 @@ export const ShopMachineDetailModal: React.FC<ShopMachineDetailModalProps> = ({
           variant={canAfford ? 'primary' : 'ghost'}
           onClick={() => onBuy(machine.type)}
         >
-          {canAfford ? t('shop.detail.buy', { price: machine.price }) : t('shop.detail.insufficientBalance')}
+          {canAfford ? t('shop.detail.buy', { price: displayPrice }) : t('shop.detail.insufficientBalance')}
         </Button>
         {!canAfford && balance > 0 && (
           <p className="text-center text-red-400/90 text-xs font-mono">
-            {t('shop.detail.shortfall', { amount: (machine.price - balance).toFixed(2) })}
+            {t('shop.detail.shortfall', { amount: (displayPrice - balance).toFixed(2) })}
           </p>
         )}
         <Button variant="ghost" fullWidth onClick={onClose}>

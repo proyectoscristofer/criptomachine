@@ -34,7 +34,9 @@ interface GameServerContextType {
   isConnecting: boolean;
   connectingServer: GameServerId | null;
   connectDurationMs: number;
+  awaitingConnectAck: boolean;
   selectServer: (serverId: GameServerId) => void;
+  acknowledgeConnection: () => void;
   clearServer: () => void;
   getLoadPercent: (serverId: GameServerId) => number;
 }
@@ -51,6 +53,7 @@ export const GameServerProvider: React.FC<{ children: React.ReactNode }> = ({ ch
   const [isConnecting, setIsConnecting] = useState(false);
   const [connectingServer, setConnectingServer] = useState<GameServerId | null>(null);
   const [connectDurationMs, setConnectDurationMs] = useState(0);
+  const [awaitingConnectAck, setAwaitingConnectAck] = useState(false);
   const [loadTick, setLoadTick] = useState(() => Date.now());
   const [serverPresence, setServerPresence] = useState<ServerPresenceData | null>(null);
   const connectTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -77,6 +80,7 @@ export const GameServerProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       setIsConnecting(false);
       setConnectingServer(null);
       setConnectDurationMs(0);
+      setAwaitingConnectAck(false);
       setServerPresence(null);
       setReady(true);
       return;
@@ -90,9 +94,15 @@ export const GameServerProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     setIsConnecting(false);
     setConnectingServer(null);
     setConnectDurationMs(0);
+    setAwaitingConnectAck(false);
     setReady(true);
     void fetchPresence();
   }, [currentUser?.uid, clearConnectTimer, fetchPresence]);
+
+  useEffect(() => {
+    if (!currentUser || !selectedServer) return;
+    void cloudFunctionsService.syncGameServer(selectedServer);
+  }, [currentUser?.uid, selectedServer]);
 
   useEffect(() => {
     if (!currentUser) return;
@@ -115,19 +125,27 @@ export const GameServerProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       setConnectingServer(serverId);
       setConnectDurationMs(duration);
       setIsConnecting(true);
+      setAwaitingConnectAck(false);
 
       connectTimerRef.current = setTimeout(() => {
         if (!currentUser) return;
         setStoredGameServer(currentUser.uid, serverId);
         confirmServerForSession(currentUser.uid);
-        setSelectedServer(serverId);
         setIsConnecting(false);
-        setConnectingServer(null);
+        setAwaitingConnectAck(true);
         connectTimerRef.current = null;
       }, duration);
     },
     [currentUser, isConnecting, clearConnectTimer]
   );
+
+  const acknowledgeConnection = useCallback(() => {
+    if (!connectingServer) return;
+    setSelectedServer(connectingServer);
+    setConnectingServer(null);
+    setAwaitingConnectAck(false);
+    setConnectDurationMs(0);
+  }, [connectingServer]);
 
   const clearServer = useCallback(() => {
     clearConnectTimer();
@@ -140,6 +158,7 @@ export const GameServerProvider: React.FC<{ children: React.ReactNode }> = ({ ch
     setIsConnecting(false);
     setConnectingServer(null);
     setConnectDurationMs(0);
+    setAwaitingConnectAck(false);
   }, [currentUser, clearConnectTimer]);
 
   const getLoadPercent = useCallback(
@@ -161,7 +180,9 @@ export const GameServerProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       isConnecting,
       connectingServer,
       connectDurationMs,
+      awaitingConnectAck,
       selectServer,
+      acknowledgeConnection,
       clearServer,
       getLoadPercent,
     }),
@@ -172,7 +193,9 @@ export const GameServerProvider: React.FC<{ children: React.ReactNode }> = ({ ch
       isConnecting,
       connectingServer,
       connectDurationMs,
+      awaitingConnectAck,
       selectServer,
+      acknowledgeConnection,
       clearServer,
       getLoadPercent,
     ]

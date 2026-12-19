@@ -1,4 +1,7 @@
-/** HTML mockups for PWA install guide screenshots (Android Chrome + iOS Safari). */
+/**
+ * HTML mockups for PWA install guide screenshots (Android Chrome + iOS Safari).
+ * Uses live game screenshots as phone backgrounds when available.
+ */
 
 const BRAND = 'Cripto Machine';
 const URL = 'criptomachine.com';
@@ -29,6 +32,7 @@ function shell(title, body) {
     background: #000;
     position: relative;
   }
+  .flex-col { display: flex; flex-direction: column; height: 100%; position: relative; }
   .status {
     height: 44px;
     display: flex;
@@ -38,13 +42,28 @@ function shell(title, body) {
     font-size: 14px;
     font-weight: 600;
     color: #fff;
+    position: relative;
+    z-index: 4;
+    background: rgba(0,0,0,.35);
   }
+  .game-bg {
+    position: absolute;
+    inset: 44px 0 56px;
+    background-size: cover;
+    background-position: top center;
+    background-repeat: no-repeat;
+    z-index: 0;
+  }
+  .game-bg--android { inset: 88px 0 0; }
+  .dim { position: absolute; inset: 0; background: rgba(0,0,0,.45); z-index: 1; }
   .chrome-bar {
     background: #1f2937;
     padding: 8px 10px;
     display: flex;
     align-items: center;
     gap: 8px;
+    position: relative;
+    z-index: 4;
   }
   .chrome-url {
     flex: 1;
@@ -74,40 +93,141 @@ function shell(title, body) {
     background: #e2e8f0;
     border-radius: 50%;
   }
-  .safari-bar {
+  .ios-chrome {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 56px;
     background: #1c1c1e;
-    padding: 6px 12px 10px;
-    text-align: center;
-    font-size: 13px;
-    color: #fff;
-    border-bottom: 1px solid #333;
+    border-top: 1px solid #333;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 10px;
+    z-index: 4;
   }
-  .safari-url { color: #8e8e93; font-size: 12px; margin-top: 2px; }
-  .content {
+  .ios-back { color: #0a84ff; font-size: 28px; line-height: 1; padding: 0 4px; }
+  .ios-url {
     flex: 1;
-    background: linear-gradient(180deg, #030712 0%, #0f172a 100%);
+    background: #2c2c2e;
+    border-radius: 12px;
+    padding: 8px 12px;
+    font-size: 13px;
+    color: #ebebf5;
     display: flex;
-    flex-direction: column;
     align-items: center;
-    justify-content: center;
-    padding: 24px;
+    gap: 6px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+  .ios-url small { color: #8e8e93; font-size: 11px; }
+  .ios-menu {
+    color: #0a84ff;
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    padding: 4px 8px;
+    line-height: 1;
+  }
+  .hl {
+    outline: 3px solid #ef4444;
+    outline-offset: 2px;
+    border-radius: 8px;
+  }
+  .ios-popup {
+    position: absolute;
+    right: 12px;
+    bottom: 64px;
+    width: 240px;
+    background: rgba(44,44,46,.96);
+    backdrop-filter: blur(12px);
+    border-radius: 14px;
+    overflow: hidden;
+    z-index: 5;
+    box-shadow: 0 12px 40px rgba(0,0,0,.5);
+  }
+  .ios-popup-item {
+    padding: 14px 16px;
+    color: #fff;
+    font-size: 17px;
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .ios-popup-item:last-child { border-bottom: none; }
+  .ios-popup-item.hl { background: rgba(239,68,68,.15); }
+  .share-sheet {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: 120px;
+    background: #1c1c1e;
+    border-radius: 14px 14px 0 0;
+    z-index: 5;
+    padding: 12px 0 24px;
+    overflow: hidden;
+  }
+  .share-head {
     text-align: center;
-    min-height: 520px;
+    padding: 8px 16px 14px;
+    border-bottom: 1px solid #333;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
   }
-  .logo {
-    width: 72px;
-    height: 72px;
-    border-radius: 18px;
-    background: linear-gradient(135deg, #06b6d4, #0891b2);
+  .share-head span { display: block; color: #8e8e93; font-size: 11px; font-weight: 400; margin-top: 2px; }
+  .share-row {
     display: flex;
     align-items: center;
-    justify-content: center;
-    font-size: 28px;
-    margin-bottom: 16px;
-    box-shadow: 0 0 24px rgba(34,211,238,.35);
+    gap: 14px;
+    padding: 14px 20px;
+    color: #fff;
+    font-size: 17px;
   }
-  .content h1 { color: #fff; font-size: 22px; margin-bottom: 8px; }
-  .content p { color: #94a3b8; font-size: 14px; line-height: 1.5; }
+  .share-row.hl { background: rgba(239,68,68,.12); outline: 2px solid #ef4444; outline-offset: -2px; }
+  .confirm-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    background: #1c1c1e;
+    color: #0a84ff;
+    font-size: 17px;
+    position: relative;
+    z-index: 4;
+  }
+  .confirm-nav strong { color: #fff; font-weight: 600; }
+  .confirm-nav .add { font-weight: 700; }
+  .confirm-nav .add.hl { outline: 3px solid #ef4444; border-radius: 8px; padding: 2px 6px; }
+  .confirm-body {
+    flex: 1;
+    background: #000;
+    padding: 24px 20px;
+    position: relative;
+    z-index: 2;
+  }
+  .confirm-row {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    background: #1c1c1e;
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 16px;
+  }
+  .confirm-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 14px;
+    object-fit: cover;
+    background: linear-gradient(135deg, #06b6d4, #0891b2);
+  }
+  .confirm-name { color: #fff; font-size: 17px; font-weight: 600; }
+  .confirm-url { color: #8e8e93; font-size: 12px; margin-top: 4px; }
+  .confirm-hint { color: #8e8e93; font-size: 13px; line-height: 1.45; }
   .sheet {
     position: absolute;
     left: 0;
@@ -117,6 +237,7 @@ function shell(title, body) {
     border-radius: 16px 16px 0 0;
     padding: 12px 0 28px;
     box-shadow: 0 -8px 32px rgba(0,0,0,.4);
+    z-index: 5;
   }
   .sheet-item {
     display: flex;
@@ -131,54 +252,30 @@ function shell(title, body) {
     border-left: 3px solid #22d3ee;
   }
   .sheet-icon { font-size: 22px; width: 28px; text-align: center; }
-  .safari-toolbar {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    height: 52px;
-    background: #1c1c1e;
-    border-top: 1px solid #333;
+  .home-icons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    padding: 40px 24px;
+    min-height: 520px;
+    align-content: start;
+    position: relative;
+    z-index: 2;
+  }
+  .app-icon { text-align: center; }
+  .app-icon .icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 14px;
+    margin: 0 auto 6px;
     display: flex;
     align-items: center;
-    justify-content: space-around;
-    color: #0a84ff;
-    font-size: 22px;
+    justify-content: center;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(34,211,238,.3);
   }
-  .safari-share-ring {
-    position: absolute;
-    bottom: 58px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 56px;
-    height: 56px;
-    border: 3px solid #22d3ee;
-    border-radius: 50%;
-    box-shadow: 0 0 0 4px rgba(34,211,238,.25);
-  }
-  .ios-sheet {
-    position: absolute;
-    bottom: 52px;
-    left: 0;
-    right: 0;
-    background: #2c2c2e;
-    border-radius: 14px 14px 0 0;
-    padding: 16px;
-    max-height: 340px;
-  }
-  .ios-sheet h3 { color: #fff; text-align: center; font-size: 13px; margin-bottom: 12px; font-weight: 600; }
-  .ios-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px;
-    background: #3a3a3c;
-    border-radius: 12px;
-    color: #fff;
-    font-size: 16px;
-    margin-bottom: 8px;
-  }
-  .ios-row.highlight { outline: 2px solid #22d3ee; }
+  .app-icon .icon img { width: 100%; height: 100%; object-fit: cover; }
+  .app-icon span { color: #fff; font-size: 11px; }
   .badge {
     position: absolute;
     top: 56px;
@@ -192,39 +289,34 @@ function shell(title, body) {
     border-radius: 999px;
     text-transform: uppercase;
     letter-spacing: .06em;
-    z-index: 5;
+    z-index: 6;
   }
-  .home-icons {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 20px;
-    padding: 40px 24px;
-    min-height: 520px;
-    align-content: start;
+  .placeholder-content {
+    flex: 1;
+    background: linear-gradient(180deg, #030712 0%, #0f172a 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
   }
-  .app-icon { text-align: center; }
-  .app-icon .icon {
-    width: 60px;
-    height: 60px;
-    border-radius: 14px;
+  .logo {
+    width: 72px;
+    height: 72px;
+    border-radius: 18px;
     background: linear-gradient(135deg, #06b6d4, #0891b2);
-    margin: 0 auto 6px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 24px;
-    box-shadow: 0 4px 12px rgba(34,211,238,.3);
-  }
-  .app-icon span { color: #fff; font-size: 11px; }
-  .flex-col { display: flex; flex-direction: column; height: 100%; }
-  .arrow {
-    position: absolute;
-    color: #22d3ee;
     font-size: 28px;
-    font-weight: bold;
-    z-index: 6;
-    text-shadow: 0 2px 8px rgba(0,0,0,.8);
+    margin-bottom: 16px;
+    box-shadow: 0 0 24px rgba(34,211,238,.35);
+    overflow: hidden;
   }
+  .logo img { width: 100%; height: 100%; object-fit: cover; }
+  .placeholder-content h1 { color: #fff; font-size: 22px; margin-bottom: 8px; }
+  .placeholder-content p { color: #94a3b8; font-size: 14px; line-height: 1.5; }
 </style>
 <title>${title}</title>
 </head>
@@ -236,133 +328,153 @@ ${body}
 </html>`;
 }
 
-export const INSTALL_MOCKS = {
-  'android-01-open': shell('Android 1', `
-    <div class="badge">Paso 1</div>
-    <div class="flex-col">
+function gameBg(file, android = false) {
+  if (!file) return '';
+  const cls = android ? 'game-bg game-bg--android' : 'game-bg';
+  return `<div class="${cls}" style="background-image:url('${file}')"></div>`;
+}
+
+function iconImg(file) {
+  if (file) return `<img src="${file}" alt="${BRAND}" />`;
+  return '⛏️';
+}
+
+export function buildInstallMocks({ gameScreenIos, gameScreenAndroid, pwaIcon } = {}) {
+  const iosBg = gameScreenIos ? gameBg(gameScreenIos) : '';
+  const androidBg = gameScreenAndroid ? gameBg(gameScreenAndroid, true) : '';
+  const icon = iconImg(pwaIcon);
+
+  const fallbackContent = `
+    <div class="placeholder-content">
+      <div class="logo">${icon}</div>
+      <h1>${BRAND}</h1>
+      <p>Granja ASIC · Inicia sesión o crea cuenta</p>
+    </div>`;
+
+  return {
+    'android-01-open': shell('Android 1', `
+      <div class="badge">Paso 1</div>
+      <div class="flex-col">
+        <div class="status"><span>9:41</span><span>📶 🔋</span></div>
+        <div class="chrome-bar">
+          <div class="chrome-url"><span class="lock">🔒</span> ${URL}</div>
+          <div class="chrome-menu"><span></span><span></span><span></span></div>
+        </div>
+        ${androidBg || fallbackContent}
+      </div>
+    `),
+    'android-02-menu': shell('Android 2', `
+      <div class="badge">Paso 2</div>
+      <div class="flex-col">
+        <div class="status"><span>9:41</span><span>📶 🔋</span></div>
+        <div class="chrome-bar">
+          <div class="chrome-url"><span class="lock">🔒</span> ${URL}</div>
+          <div class="chrome-menu hl"><span></span><span></span><span></span></div>
+        </div>
+        ${androidBg}<div class="dim"></div>
+        <div class="sheet">
+          <div class="sheet-item"><span class="sheet-icon">🔄</span> Actualizar</div>
+          <div class="sheet-item"><span class="sheet-icon">📤</span> Compartir</div>
+          <div class="sheet-item highlight"><span class="sheet-icon">📲</span> Instalar aplicación</div>
+          <div class="sheet-item"><span class="sheet-icon">⭐</span> Añadir a pantalla de inicio</div>
+        </div>
+      </div>
+    `),
+    'android-03-confirm': shell('Android 3', `
+      <div class="badge">Paso 3</div>
+      <div class="flex-col">
+        <div class="status"><span>9:41</span><span>📶 🔋</span></div>
+        <div class="chrome-bar">
+          <div class="chrome-url"><span class="lock">🔒</span> ${URL}</div>
+          <div class="chrome-menu"><span></span><span></span><span></span></div>
+        </div>
+        <div class="placeholder-content">
+          <div class="logo">${icon}</div>
+          <h1>¿Instalar ${BRAND}?</h1>
+          <p style="margin-top:12px;padding:16px;background:#1e293b;border-radius:12px;text-align:left">
+            Se añadirá un acceso directo a tu pantalla de inicio.<br/><br/>
+            <strong style="color:#22d3ee">Instalar</strong> &nbsp; Cancelar
+          </p>
+        </div>
+      </div>
+    `),
+    'android-04-home': shell('Android 4', `
+      <div class="badge">Paso 4</div>
       <div class="status"><span>9:41</span><span>📶 🔋</span></div>
-      <div class="chrome-bar">
-        <div class="chrome-url"><span class="lock">🔒</span> ${URL}</div>
-        <div class="chrome-menu"><span></span><span></span><span></span></div>
+      <div class="home-icons">
+        <div class="app-icon"><div class="icon hl">${icon}</div><span>${BRAND}</span></div>
+        <div class="app-icon"><div class="icon" style="background:#334155">📧</div><span>Correo</span></div>
+        <div class="app-icon"><div class="icon" style="background:#334155">📷</div><span>Cámara</span></div>
+        <div class="app-icon"><div class="icon" style="background:#334155">🌐</div><span>Chrome</span></div>
       </div>
-      <div class="content">
-        <div class="logo">⛏️</div>
-        <h1>${BRAND}</h1>
-        <p>Granja ASIC · Inicia sesión o crea cuenta</p>
+    `),
+    'ios-01-menu': shell('iOS 1', `
+      <div class="badge">Paso 1</div>
+      <div class="flex-col">
+        <div class="status"><span>9:41</span><span>📶 🔋</span></div>
+        ${iosBg || fallbackContent}
+        <div class="ios-chrome">
+          <span class="ios-back">‹</span>
+          <div class="ios-url"><span>🔒</span> ${URL} <small>⟳</small></div>
+          <span class="ios-menu hl">⋯</span>
+        </div>
       </div>
-    </div>
-  `),
-  'android-02-menu': shell('Android 2', `
-    <div class="badge">Paso 2</div>
-    <div class="flex-col">
-      <div class="status"><span>9:41</span><span>📶 🔋</span></div>
-      <div class="chrome-bar">
-        <div class="chrome-url"><span class="lock">🔒</span> ${URL}</div>
-        <div class="chrome-menu" style="outline:2px solid #22d3ee;border-radius:6px"><span></span><span></span><span></span></div>
+    `),
+    'ios-02-share': shell('iOS 2', `
+      <div class="badge">Paso 2</div>
+      <div class="flex-col">
+        <div class="status"><span>9:41</span><span>📶 🔋</span></div>
+        ${iosBg}<div class="dim"></div>
+        <div class="ios-popup">
+          <div class="ios-popup-item hl"><span>↗</span> Compartir</div>
+          <div class="ios-popup-item"><span>♡</span> Añadir a Favoritos</div>
+          <div class="ios-popup-item"><span>🔖</span> Añadir marcador</div>
+          <div class="ios-popup-item"><span>➕</span> Nueva pestaña</div>
+        </div>
+        <div class="ios-chrome">
+          <span class="ios-back">‹</span>
+          <div class="ios-url"><span>🔒</span> ${URL}</div>
+          <span class="ios-menu">⋯</span>
+        </div>
       </div>
-      <div class="content" style="opacity:.35;min-height:280px"></div>
-      <div class="sheet">
-        <div class="sheet-item"><span class="sheet-icon">🔄</span> Actualizar</div>
-        <div class="sheet-item"><span class="sheet-icon">📤</span> Compartir</div>
-        <div class="sheet-item highlight"><span class="sheet-icon">📲</span> Instalar aplicación</div>
-        <div class="sheet-item"><span class="sheet-icon">⭐</span> Añadir a pantalla de inicio</div>
+    `),
+    'ios-03-add-home': shell('iOS 3', `
+      <div class="badge">Paso 3</div>
+      <div class="flex-col">
+        <div class="status"><span>9:41</span><span>📶 🔋</span></div>
+        ${iosBg}<div class="dim"></div>
+        <div class="share-sheet">
+          <div class="share-head">${BRAND}<span>${URL}</span></div>
+          <div class="share-row"><span>♡</span> Añadir a Favoritos</div>
+          <div class="share-row"><span>📝</span> Añadir a Notas</div>
+          <div class="share-row hl"><span>➕</span> Añadir a pantalla de inicio</div>
+          <div class="share-row"><span>🖨</span> Imprimir</div>
+        </div>
       </div>
-    </div>
-    <span class="arrow" style="top:52px;right:18px">↓</span>
-  `),
-  'android-03-confirm': shell('Android 3', `
-    <div class="badge">Paso 3</div>
-    <div class="flex-col">
-      <div class="status"><span>9:41</span><span>📶 🔋</span></div>
-      <div class="chrome-bar">
-        <div class="chrome-url"><span class="lock">🔒</span> ${URL}</div>
-        <div class="chrome-menu"><span></span><span></span><span></span></div>
+    `),
+    'ios-04-confirm': shell('iOS 4', `
+      <div class="badge">Paso 4</div>
+      <div class="flex-col">
+        <div class="status"><span>9:41</span><span>📶 🔋</span></div>
+        <div class="confirm-nav">
+          <span>Cancelar</span>
+          <strong>Añadir a inicio</strong>
+          <span class="add hl">Añadir</span>
+        </div>
+        <div class="confirm-body">
+          <div class="confirm-row">
+            <div class="confirm-icon">${icon}</div>
+            <div>
+              <div class="confirm-name">${BRAND}</div>
+              <div class="confirm-url">https://${URL}/</div>
+            </div>
+          </div>
+          <p class="confirm-hint">Se añadirá un icono en tu pantalla de inicio para acceder rápidamente a este sitio web.</p>
+        </div>
       </div>
-      <div class="content">
-        <div class="logo">⛏️</div>
-        <h1>¿Instalar ${BRAND}?</h1>
-        <p style="margin-top:12px;padding:16px;background:#1e293b;border-radius:12px;text-align:left">
-          Se añadirá un acceso directo a tu pantalla de inicio.<br/><br/>
-          <strong style="color:#22d3ee">Instalar</strong> &nbsp; Cancelar
-        </p>
-      </div>
-    </div>
-  `),
-  'android-04-home': shell('Android 4', `
-    <div class="badge">Paso 4</div>
-    <div class="status"><span>9:41</span><span>📶 🔋</span></div>
-    <div class="home-icons">
-      <div class="app-icon"><div class="icon" style="outline:3px solid #22d3ee">⛏️</div><span>${BRAND}</span></div>
-      <div class="app-icon"><div class="icon" style="background:#334155">📧</div><span>Correo</span></div>
-      <div class="app-icon"><div class="icon" style="background:#334155">📷</div><span>Cámara</span></div>
-      <div class="app-icon"><div class="icon" style="background:#334155">🌐</div><span>Chrome</span></div>
-    </div>
-  `),
-  'ios-01-open': shell('iOS 1', `
-    <div class="badge">Paso 1</div>
-    <div class="flex-col">
-      <div class="status"><span>9:41</span><span>📶 🔋</span></div>
-      <div class="safari-bar">Safari<div class="safari-url">${URL}</div></div>
-      <div class="content">
-        <div class="logo">⛏️</div>
-        <h1>${BRAND}</h1>
-        <p>Granja ASIC · Inicia sesión o crea cuenta</p>
-      </div>
-      <div class="safari-toolbar"><span>←</span><span>→</span><span>□</span><span>📖</span><span>↑</span></div>
-    </div>
-  `),
-  'ios-02-share': shell('iOS 2', `
-    <div class="badge">Paso 2</div>
-    <div class="flex-col">
-      <div class="status"><span>9:41</span><span>📶 🔋</span></div>
-      <div class="safari-bar">Safari<div class="safari-url">${URL}</div></div>
-      <div class="content" style="opacity:.3;min-height:320px"></div>
-      <div class="safari-share-ring"></div>
-      <div class="safari-toolbar"><span>←</span><span>→</span><span>□</span><span>📖</span><span style="color:#22d3ee">↑</span></div>
-    </div>
-    <span class="arrow" style="bottom:64px;left:50%;transform:translateX(-50%)">↑</span>
-  `),
-  'ios-03-add-home': shell('iOS 3', `
-    <div class="badge">Paso 3</div>
-    <div class="flex-col">
-      <div class="status"><span>9:41</span><span>📶 🔋</span></div>
-      <div class="safari-bar">Safari<div class="safari-url">${URL}</div></div>
-      <div class="content" style="opacity:.25;min-height:200px"></div>
-      <div class="ios-sheet">
-        <h3>Compartir</h3>
-        <div class="ios-row"><span>📋</span> Copiar</div>
-        <div class="ios-row highlight"><span>➕</span> Añadir a pantalla de inicio</div>
-        <div class="ios-row"><span>🔖</span> Añadir marcador</div>
-      </div>
-      <div class="safari-toolbar"><span>←</span><span>→</span><span>□</span><span>📖</span><span>↑</span></div>
-    </div>
-  `),
-  'ios-04-confirm': shell('iOS 4', `
-    <div class="badge">Paso 4</div>
-    <div class="flex-col">
-      <div class="status"><span>9:41</span><span>📶 🔋</span></div>
-      <div style="background:#1c1c1e;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;color:#0a84ff;font-size:17px">
-        <span>Cancelar</span>
-        <span style="color:#fff;font-weight:600">Añadir a inicio</span>
-        <span style="font-weight:600">Añadir</span>
-      </div>
-      <div class="content">
-        <div class="logo">⛏️</div>
-        <h1>${BRAND}</h1>
-        <p style="margin-top:16px;color:#64748b">Nombre del icono</p>
-        <p style="color:#fff;font-size:18px;margin-top:4px">${BRAND}</p>
-      </div>
-    </div>
-    <span class="arrow" style="top:56px;right:20px">← Añadir</span>
-  `),
-  'ios-05-home': shell('iOS 5', `
-    <div class="badge">Paso 5</div>
-    <div class="status"><span>9:41</span><span>📶 🔋</span></div>
-    <div class="home-icons">
-      <div class="app-icon"><div class="icon" style="outline:3px solid #22d3ee">⛏️</div><span>${BRAND}</span></div>
-      <div class="app-icon"><div class="icon" style="background:#334155">💬</div><span>Mensajes</span></div>
-      <div class="app-icon"><div class="icon" style="background:#334155">📞</div><span>Teléfono</span></div>
-      <div class="app-icon"><div class="icon" style="background:#334155">⚙️</div><span>Ajustes</span></div>
-    </div>
-  `),
-};
+    `),
+  };
+}
+
+/** @deprecated use buildInstallMocks() */
+export const INSTALL_MOCKS = buildInstallMocks();

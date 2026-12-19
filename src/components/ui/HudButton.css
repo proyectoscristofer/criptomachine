@@ -1,0 +1,414 @@
+/* ── Sci-fi action buttons ── */
+.mcm-hud-btn {
+  --btn-rgb: 34, 211, 238;
+  position: relative;
+  display: inline-flex;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  isolation: isolate;
+  vertical-align: middle;
+}
+
+.mcm-hud-btn--full {
+  width: 100%;
+}
+
+.mcm-hud-btn--disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.mcm-hud-btn--secondary {
+  --btn-rgb: 168, 85, 247;
+}
+
+.mcm-hud-btn--success {
+  --btn-rgb: 52, 211, 153;
+}
+
+.mcm-hud-btn--danger {
+  --btn-rgb: 248, 113, 113;
+}
+
+.mcm-hud-btn--ghost {
+  --btn-rgb: 148, 163, 184;
+}
+
+.mcm-hud-btn__surface {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  overflow: hidden;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #fff;
+  clip-path: polygon(
+    10px 0,
+    100% 0,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    0 100%,
+    0 10px
+  );
+  border: 1px solid rgba(var(--btn-rgb), 0.55);
+  background: linear-gradient(
+    135deg,
+    rgba(var(--btn-rgb), 0.35) 0%,
+    rgba(var(--btn-rgb), 0.12) 45%,
+    rgba(3, 7, 18, 0.85) 100%
+  );
+  box-shadow:
+    0 0 18px rgba(var(--btn-rgb), 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition:
+    box-shadow 0.22s ease,
+    border-color 0.22s ease,
+    transform 0.18s ease;
+}
+
+.mcm-hud-btn--ghost .mcm-hud-btn__surface {
+  color: rgb(203, 213, 225);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(3, 7, 18, 0.75) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.mcm-hud-btn--sm .mcm-hud-btn__surface {
+  padding: 0.45rem 0.85rem;
+  font-size: 0.8125rem;
+}
+
+.mcm-hud-btn--md .mcm-hud-btn__surface {
+  padding: 0.6rem 1.15rem;
+  font-size: 0.875rem;
+}
+
+.mcm-hud-btn--lg .mcm-hud-btn__surface {
+  padding: 0.75rem 1.35rem;
+  font-size: 1rem;
+}
+
+.mcm-hud-btn__corner {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.mcm-hud-btn__corner--tl {
+  top: 3px;
+  left: 3px;
+  width: 10px;
+  height: 10px;
+  border-top: 2px solid rgba(var(--btn-rgb), 0.9);
+  border-left: 2px solid rgba(var(--btn-rgb), 0.9);
+}
+
+.mcm-hud-btn__corner--br {
+  right: 3px;
+  bottom: 3px;
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid rgba(var(--btn-rgb), 0.45);
+  border-bottom: 2px solid rgba(var(--btn-rgb), 0.45);
+}
+
+.mcm-hud-btn__scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  overflow: hidden;
+  clip-path: polygon(
+    10px 0,
+    100% 0,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    0 100%,
+    0 10px
+  );
+}
+
+.mcm-hud-btn__scan::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 42%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 58%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.55s ease;
+}
+
+.mcm-hud-btn:not(.mcm-hud-btn--disabled):hover .mcm-hud-btn__surface {
+  border-color: rgba(var(--btn-rgb), 0.9);
+  box-shadow:
+    0 0 28px rgba(var(--btn-rgb), 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  transform: translateY(-1px);
+}
+
+.mcm-hud-btn:not(.mcm-hud-btn--disabled):hover .mcm-hud-btn__scan::after {
+  transform: translateX(130%);
+}
+
+.mcm-hud-btn:not(.mcm-hud-btn--disabled):active .mcm-hud-btn__surface {
+  transform: translateY(0);
+  box-shadow:
+    0 0 14px rgba(var(--btn-rgb), 0.28),
+    inset 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.mcm-hud-btn__spinner {
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: mcm-hud-btn-spin 0.7s linear infinite;
+}
+
+@keyframes mcm-hud-btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Icon buttons ── */
+.mcm-hud-icon-btn {
+  --btn-rgb: 34, 211, 238;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  isolation: isolate;
+  transition: transform 0.18s ease;
+}
+
+.mcm-hud-icon-btn--purple {
+  --btn-rgb: 168, 85, 247;
+}
+
+.mcm-hud-icon-btn--amber {
+  --btn-rgb: 245, 158, 11;
+}
+
+.mcm-hud-icon-btn__surface {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  clip-path: polygon(
+    8px 0,
+    100% 0,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    0 100%,
+    0 8px
+  );
+  border: 1px solid rgba(var(--btn-rgb), 0.5);
+  background: linear-gradient(
+    160deg,
+    rgba(var(--btn-rgb), 0.2) 0%,
+    rgba(3, 7, 18, 0.88) 100%
+  );
+  box-shadow: 0 0 16px rgba(var(--btn-rgb), 0.15);
+  transition:
+    box-shadow 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.mcm-hud-icon-btn--sm .mcm-hud-icon-btn__surface {
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+.mcm-hud-icon-btn--md .mcm-hud-icon-btn__surface {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+.mcm-hud-icon-btn:not(:disabled):hover {
+  transform: scale(1.04);
+}
+
+.mcm-hud-icon-btn:not(:disabled):hover .mcm-hud-icon-btn__surface {
+  border-color: rgba(var(--btn-rgb), 0.85);
+  box-shadow: 0 0 24px rgba(var(--btn-rgb), 0.35);
+}
+
+.mcm-hud-icon-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ── Segment / toggle buttons ── */
+.mcm-hud-segment {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  background: rgba(3, 7, 18, 0.4);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(34, 211, 238, 0.22);
+  clip-path: polygon(
+    8px 0,
+    100% 0,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    0 100%,
+    0 8px
+  );
+}
+
+.mcm-hud-segment__btn {
+  flex: 1;
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  font-family: var(--font-mono);
+}
+
+.mcm-hud-segment__btn-surface {
+  display: block;
+  padding: 0.4rem 0.5rem;
+  text-align: center;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: rgb(100, 116, 139);
+  clip-path: polygon(
+    6px 0,
+    100% 0,
+    100% calc(100% - 6px),
+    calc(100% - 6px) 100%,
+    0 100%,
+    0 6px
+  );
+  transition:
+    color 0.2s ease,
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.mcm-hud-segment__btn--compact .mcm-hud-segment__btn-surface {
+  padding: 0.35rem 0.35rem;
+  font-size: 0.625rem;
+}
+
+.mcm-hud-segment__btn:not(.mcm-hud-segment__btn--active):hover .mcm-hud-segment__btn-surface {
+  color: rgb(203, 213, 225);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.mcm-hud-segment__btn--active .mcm-hud-segment__btn-surface {
+  color: rgb(103, 232, 249);
+  background: linear-gradient(
+    135deg,
+    rgba(34, 211, 238, 0.22) 0%,
+    rgba(34, 211, 238, 0.06) 100%
+  );
+  border: 1px solid rgba(34, 211, 238, 0.55);
+  box-shadow:
+    0 0 14px rgba(34, 211, 238, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* ── Tab navigation buttons ── */
+.mcm-hud-tab-btn {
+  position: relative;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  font-family: var(--font-sans);
+}
+
+.mcm-hud-tab-btn .mcm-tab-active {
+  clip-path: polygon(
+    8px 0,
+    100% 0,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    0 100%,
+    0 8px
+  );
+  background: linear-gradient(
+    135deg,
+    rgba(34, 211, 238, 0.28) 0%,
+    rgba(59, 130, 246, 0.14) 100%
+  ) !important;
+  border: 1px solid rgba(34, 211, 238, 0.55) !important;
+  box-shadow:
+    0 0 18px rgba(34, 211, 238, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+}
+
+.mcm-hud-tab-btn .mcm-tab-active--bottom {
+  clip-path: polygon(
+    6px 0,
+    100% 0,
+    100% calc(100% - 6px),
+    calc(100% - 6px) 100%,
+    0 100%,
+    0 6px
+  );
+  background: linear-gradient(
+    180deg,
+    rgba(34, 211, 238, 0.2) 0%,
+    rgba(59, 130, 246, 0.08) 100%
+  ) !important;
+  border: 1px solid rgba(34, 211, 238, 0.45) !important;
+  box-shadow: 0 0 14px rgba(34, 211, 238, 0.2) !important;
+}
+
+.mcm-hud-tab-btn:not(:has(.mcm-tab-active)):hover {
+  color: rgb(226, 232, 240);
+}
+
+.mcm-hud-tab-btn:not(:has(.mcm-tab-active)):hover::before {
+  content: '';
+  position: absolute;
+  inset: 2px;
+  clip-path: polygon(
+    6px 0,
+    100% 0,
+    100% calc(100% - 6px),
+    calc(100% - 6px) 100%,
+    0 100%,
+    0 6px
+  );
+  background: rgba(255, 255, 255, 0.04);
+  pointer-events: none;
+}
+
+.mcm-low-performance .mcm-hud-btn__surface,
+.mcm-low-performance .mcm-hud-icon-btn__surface,
+.mcm-low-performance .mcm-hud-segment,
+.mcm-low-performance .mcm-hud-segment__btn-surface,
+.mcm-low-performance .mcm-hud-tab-btn .mcm-tab-active {
+  clip-path: none;
+  border-radius: 0.65rem;
+}
+
+.mcm-low-performance .mcm-hud-btn__corner,
+.mcm-low-performance .mcm-hud-btn__scan {
+  display: none;
+}

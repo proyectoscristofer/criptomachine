@@ -1,0 +1,6625 @@
+[
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/102C2S5dK5UkGW6dkddmleKlPPd2_Qab93wh1fQNyFEBSM73OTOHceek2",
+    "fields": {
+      "referredNickname": {
+        "stringValue": "Miner_01"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "linkedAt": {
+        "integerValue": "1782170022782"
+      },
+      "referrerId": {
+        "stringValue": "102C2S5dK5UkGW6dkddmleKlPPd2"
+      },
+      "expiresAt": {
+        "integerValue": "1787354022782"
+      },
+      "updatedAt": {
+        "integerValue": "1782841423321"
+      },
+      "totalAccruedMcm": {
+        "doubleValue": 3.99
+      },
+      "createdAt": {
+        "integerValue": "1782170022782"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1782840888259"
+      },
+      "referredUid": {
+        "stringValue": "Qab93wh1fQNyFEBSM73OTOHceek2"
+      }
+    },
+    "createTime": "2026-06-22T23:13:42.838113Z",
+    "updateTime": "2026-06-30T17:43:43.516431Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/2AdntnAnaFVjK4RshiVocz4xkp03_I9o5xXjKzfUyc3TNy5dz8GRwrbH3",
+    "fields": {
+      "linkedAt": {
+        "integerValue": "1782561083871"
+      },
+      "expiresAt": {
+        "integerValue": "1787745083871"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1782561083871"
+      },
+      "updatedAt": {
+        "integerValue": "1782854041152"
+      },
+      "referredNickname": {
+        "stringValue": "Stev27"
+      },
+      "createdAt": {
+        "integerValue": "1782561083871"
+      },
+      "referrerId": {
+        "stringValue": "2AdntnAnaFVjK4RshiVocz4xkp03"
+      },
+      "referredUid": {
+        "stringValue": "I9o5xXjKzfUyc3TNy5dz8GRwrbH3"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "pendingMcm": {
+        "doubleValue": 2.35
+      }
+    },
+    "createTime": "2026-06-27T11:51:23.928816Z",
+    "updateTime": "2026-06-30T21:14:02.336452Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/2AdntnAnaFVjK4RshiVocz4xkp03_MGqdUOTmHqbW5lsL49569J056En1",
+    "fields": {
+      "updatedAt": {
+        "integerValue": "1782854041152"
+      },
+      "createdAt": {
+        "integerValue": "1782603289800"
+      },
+      "referredNickname": {
+        "stringValue": "Tony19"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1782603289800"
+      },
+      "linkedAt": {
+        "integerValue": "1782603289800"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredUid": {
+        "stringValue": "MGqdUOTmHqbW5lsL49569J056En1"
+      },
+      "referrerId": {
+        "stringValue": "2AdntnAnaFVjK4RshiVocz4xkp03"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "expiresAt": {
+        "integerValue": "1787787289800"
+      }
+    },
+    "createTime": "2026-06-27T23:34:49.902102Z",
+    "updateTime": "2026-06-30T21:14:02.336452Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/2AdntnAnaFVjK4RshiVocz4xkp03_NLUHTHuDrgeNgY1XsXBEPjRjcup2",
+    "fields": {
+      "expiresAt": {
+        "integerValue": "1787745425930"
+      },
+      "pendingMcm": {
+        "doubleValue": 17.03
+      },
+      "linkedAt": {
+        "integerValue": "1782561425930"
+      },
+      "referrerId": {
+        "stringValue": "2AdntnAnaFVjK4RshiVocz4xkp03"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1782561425930"
+      },
+      "referredNickname": {
+        "stringValue": "Jose75"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "updatedAt": {
+        "integerValue": "1782854041152"
+      },
+      "createdAt": {
+        "integerValue": "1782561425930"
+      },
+      "referredUid": {
+        "stringValue": "NLUHTHuDrgeNgY1XsXBEPjRjcup2"
+      }
+    },
+    "createTime": "2026-06-27T11:57:05.983692Z",
+    "updateTime": "2026-06-30T21:14:02.336452Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/2AdntnAnaFVjK4RshiVocz4xkp03_P5sjS3OgiCgt3da171N9BI3BShT2",
+    "fields": {
+      "pendingMcm": {
+        "doubleValue": 19.99
+      },
+      "createdAt": {
+        "integerValue": "1782357132736"
+      },
+      "referredUid": {
+        "stringValue": "P5sjS3OgiCgt3da171N9BI3BShT2"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "updatedAt": {
+        "integerValue": "1782854041152"
+      },
+      "referredNickname": {
+        "stringValue": "mathi4"
+      },
+      "referrerId": {
+        "stringValue": "2AdntnAnaFVjK4RshiVocz4xkp03"
+      },
+      "linkedAt": {
+        "integerValue": "1782357132736"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1782357132736"
+      },
+      "expiresAt": {
+        "integerValue": "1787541132736"
+      }
+    },
+    "createTime": "2026-06-25T03:12:12.797264Z",
+    "updateTime": "2026-06-30T21:14:02.336452Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/2AdntnAnaFVjK4RshiVocz4xkp03_VDmn9ioHricxvj4bHYdE3P7WkbR2",
+    "fields": {
+      "pendingMcm": {
+        "doubleValue": 8.8
+      },
+      "expiresAt": {
+        "integerValue": "1787789102864"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1782605102864"
+      },
+      "referredUid": {
+        "stringValue": "VDmn9ioHricxvj4bHYdE3P7WkbR2"
+      },
+      "referredNickname": {
+        "stringValue": "Luz05"
+      },
+      "referrerId": {
+        "stringValue": "2AdntnAnaFVjK4RshiVocz4xkp03"
+      },
+      "linkedAt": {
+        "integerValue": "1782605102864"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "createdAt": {
+        "integerValue": "1782605102864"
+      },
+      "updatedAt": {
+        "integerValue": "1782854041152"
+      }
+    },
+    "createTime": "2026-06-28T00:05:02.921001Z",
+    "updateTime": "2026-06-30T21:14:02.336452Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/2AdntnAnaFVjK4RshiVocz4xkp03_XvrSvFdLGwRJttmKfwl1AC3Ebw32",
+    "fields": {
+      "referredNickname": {
+        "stringValue": "Jeff08"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1782362995864"
+      },
+      "linkedAt": {
+        "integerValue": "1782362995864"
+      },
+      "pendingMcm": {
+        "doubleValue": 17.49
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referrerId": {
+        "stringValue": "2AdntnAnaFVjK4RshiVocz4xkp03"
+      },
+      "createdAt": {
+        "integerValue": "1782362995864"
+      },
+      "updatedAt": {
+        "integerValue": "1782854041152"
+      },
+      "expiresAt": {
+        "integerValue": "1787546995864"
+      },
+      "referredUid": {
+        "stringValue": "XvrSvFdLGwRJttmKfwl1AC3Ebw32"
+      }
+    },
+    "createTime": "2026-06-25T04:49:55.912947Z",
+    "updateTime": "2026-06-30T21:14:02.336452Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/2AdntnAnaFVjK4RshiVocz4xkp03_enIFaagqA2PFDS57ni7AJeq02lq2",
+    "fields": {
+      "expiresAt": {
+        "integerValue": "1787745865748"
+      },
+      "referredUid": {
+        "stringValue": "enIFaagqA2PFDS57ni7AJeq02lq2"
+      },
+      "linkedAt": {
+        "integerValue": "1782561865748"
+      },
+      "referredNickname": {
+        "stringValue": "Bella08"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referrerId": {
+        "stringValue": "2AdntnAnaFVjK4RshiVocz4xkp03"
+      },
+      "updatedAt": {
+        "integerValue": "1782854041152"
+      },
+      "createdAt": {
+        "integerValue": "1782561865748"
+      },
+      "pendingMcm": {
+        "doubleValue": 19.86
+      },
+      "lastAccrualAt": {
+        "integerValue": "1782561865748"
+      }
+    },
+    "createTime": "2026-06-27T12:04:25.909732Z",
+    "updateTime": "2026-06-30T21:14:02.336452Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/2AdntnAnaFVjK4RshiVocz4xkp03_n9AwgeP95WZynnFOltjB158iJAk1",
+    "fields": {
+      "expiresAt": {
+        "integerValue": "1787458005562"
+      },
+      "totalAccruedMcm": {
+        "doubleValue": 19.99
+      },
+      "lastAccrualAt": {
+        "integerValue": "1782364020449"
+      },
+      "referredUid": {
+        "stringValue": "n9AwgeP95WZynnFOltjB158iJAk1"
+      },
+      "referredNickname": {
+        "stringValue": "Fer28"
+      },
+      "linkedAt": {
+        "integerValue": "1782274005562"
+      },
+      "referrerId": {
+        "stringValue": "2AdntnAnaFVjK4RshiVocz4xkp03"
+      },
+      "createdAt": {
+        "integerValue": "1782274005562"
+      },
+      "pendingMcm": {
+        "doubleValue": 19.99
+      },
+      "updatedAt": {
+        "integerValue": "1782854041152"
+      }
+    },
+    "createTime": "2026-06-24T04:06:45.626718Z",
+    "updateTime": "2026-06-30T21:14:02.336452Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/2AdntnAnaFVjK4RshiVocz4xkp03_vERS1Wr0IwUGVYdw6KCqv2btQqj1",
+    "fields": {
+      "referredNickname": {
+        "stringValue": "—"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "linkedAt": {
+        "integerValue": "1782269151756"
+      },
+      "createdAt": {
+        "integerValue": "1782269151756"
+      },
+      "referrerId": {
+        "stringValue": "2AdntnAnaFVjK4RshiVocz4xkp03"
+      },
+      "updatedAt": {
+        "integerValue": "1782854041152"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1782269151756"
+      },
+      "referredUid": {
+        "stringValue": "vERS1Wr0IwUGVYdw6KCqv2btQqj1"
+      },
+      "expiresAt": {
+        "integerValue": "1787453151756"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      }
+    },
+    "createTime": "2026-06-24T02:45:51.833317Z",
+    "updateTime": "2026-06-30T21:14:02.336452Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/2AdntnAnaFVjK4RshiVocz4xkp03_wQUkfvPflVfSJ69MBPTYL7f5wHt2",
+    "fields": {
+      "createdAt": {
+        "integerValue": "1782303140298"
+      },
+      "referrerId": {
+        "stringValue": "2AdntnAnaFVjK4RshiVocz4xkp03"
+      },
+      "referredNickname": {
+        "stringValue": "Fercho01"
+      },
+      "updatedAt": {
+        "integerValue": "1782854041152"
+      },
+      "pendingMcm": {
+        "doubleValue": 19.99
+      },
+      "lastAccrualAt": {
+        "integerValue": "1782303140298"
+      },
+      "referredUid": {
+        "stringValue": "wQUkfvPflVfSJ69MBPTYL7f5wHt2"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "expiresAt": {
+        "integerValue": "1787487140298"
+      },
+      "linkedAt": {
+        "integerValue": "1782303140298"
+      }
+    },
+    "createTime": "2026-06-24T12:12:20.374664Z",
+    "updateTime": "2026-06-30T21:14:02.336452Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/7KDowXVWVlZjuCjcIUxhhf0FhGA2_OLqW02MbfYcMJobH2gIKllpCUXl1",
+    "fields": {
+      "createdAt": {
+        "integerValue": "1786580429601"
+      },
+      "referrerId": {
+        "stringValue": "7KDowXVWVlZjuCjcIUxhhf0FhGA2"
+      },
+      "updatedAt": {
+        "integerValue": "1795994782597"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1786580429601"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredNickname": {
+        "stringValue": "Palax"
+      },
+      "referredUid": {
+        "stringValue": "OLqW02MbfYcMJobH2gIKllpCUXl1"
+      },
+      "linkedAt": {
+        "integerValue": "1786580429601"
+      },
+      "expiresAt": {
+        "integerValue": "1794356429601"
+      }
+    },
+    "createTime": "2026-08-13T00:20:29.659894Z",
+    "updateTime": "2026-11-29T23:26:22.847524Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/AqBpUPgpkkXApg9GlDNy6M00B202_1IaFPxI7JPVtutPsK2Dwy0lw9Gx2",
+    "fields": {
+      "expiresAt": {
+        "integerValue": "1789553778254"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredNickname": {
+        "stringValue": "Genius55"
+      },
+      "referredUid": {
+        "stringValue": "1IaFPxI7JPVtutPsK2Dwy0lw9Gx2"
+      },
+      "referrerId": {
+        "stringValue": "AqBpUPgpkkXApg9GlDNy6M00B202"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784369778254"
+      },
+      "updatedAt": {
+        "integerValue": "1784558207256"
+      },
+      "createdAt": {
+        "integerValue": "1784369778254"
+      },
+      "linkedAt": {
+        "integerValue": "1784369778254"
+      }
+    },
+    "createTime": "2026-07-18T10:16:18.332038Z",
+    "updateTime": "2026-07-20T14:36:48.739172Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/AqBpUPgpkkXApg9GlDNy6M00B202_66qk72leUXgDaO7tefxH2UmsJeF3",
+    "fields": {
+      "createdAt": {
+        "integerValue": "1784433251347"
+      },
+      "updatedAt": {
+        "integerValue": "1784558207256"
+      },
+      "expiresAt": {
+        "integerValue": "1789617251347"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784433251347"
+      },
+      "referrerId": {
+        "stringValue": "AqBpUPgpkkXApg9GlDNy6M00B202"
+      },
+      "referredUid": {
+        "stringValue": "66qk72leUXgDaO7tefxH2UmsJeF3"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredNickname": {
+        "stringValue": "yaroslav60"
+      },
+      "linkedAt": {
+        "integerValue": "1784433251347"
+      }
+    },
+    "createTime": "2026-07-19T03:54:11.406652Z",
+    "updateTime": "2026-07-20T14:36:48.739172Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/AqBpUPgpkkXApg9GlDNy6M00B202_DOBPR8WjekZYlCou2eqCdHMZP8S2",
+    "fields": {
+      "createdAt": {
+        "integerValue": "1784404183975"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "linkedAt": {
+        "integerValue": "1784404183975"
+      },
+      "updatedAt": {
+        "integerValue": "1784558207256"
+      },
+      "referredUid": {
+        "stringValue": "DOBPR8WjekZYlCou2eqCdHMZP8S2"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredNickname": {
+        "stringValue": "niltonjr"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784404183975"
+      },
+      "expiresAt": {
+        "integerValue": "1789588183975"
+      },
+      "referrerId": {
+        "stringValue": "AqBpUPgpkkXApg9GlDNy6M00B202"
+      }
+    },
+    "createTime": "2026-07-18T19:49:44.034424Z",
+    "updateTime": "2026-07-20T14:36:48.739172Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/AqBpUPgpkkXApg9GlDNy6M00B202_DR4M8VQhL3PdkujQng1EYJQ21YI3",
+    "fields": {
+      "createdAt": {
+        "integerValue": "1784390819375"
+      },
+      "referrerId": {
+        "stringValue": "AqBpUPgpkkXApg9GlDNy6M00B202"
+      },
+      "updatedAt": {
+        "integerValue": "1784558207256"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "linkedAt": {
+        "integerValue": "1784390819375"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referredUid": {
+        "stringValue": "DR4M8VQhL3PdkujQng1EYJQ21YI3"
+      },
+      "expiresAt": {
+        "integerValue": "1789574819375"
+      },
+      "referredNickname": {
+        "stringValue": "Lancer"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784390819375"
+      }
+    },
+    "createTime": "2026-07-18T16:06:59.431109Z",
+    "updateTime": "2026-07-20T14:36:48.739172Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/AqBpUPgpkkXApg9GlDNy6M00B202_FlWfPOpKmNQxg8F4X9RgqVMkNfo2",
+    "fields": {
+      "updatedAt": {
+        "integerValue": "1784558207256"
+      },
+      "createdAt": {
+        "integerValue": "1784467324400"
+      },
+      "referredNickname": {
+        "stringValue": "Joao_Ricardo"
+      },
+      "referredUid": {
+        "stringValue": "FlWfPOpKmNQxg8F4X9RgqVMkNfo2"
+      },
+      "referrerId": {
+        "stringValue": "AqBpUPgpkkXApg9GlDNy6M00B202"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "linkedAt": {
+        "integerValue": "1784467324400"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "expiresAt": {
+        "integerValue": "1789651324400"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784467324400"
+      }
+    },
+    "createTime": "2026-07-19T13:22:04.540041Z",
+    "updateTime": "2026-07-20T14:36:48.739172Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/AqBpUPgpkkXApg9GlDNy6M00B202_IHQ8Xo4WDncgcW0b6MWEnqB7tMu1",
+    "fields": {
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referredNickname": {
+        "stringValue": "unix"
+      },
+      "expiresAt": {
+        "integerValue": "1789566534144"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784382534144"
+      },
+      "linkedAt": {
+        "integerValue": "1784382534144"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "updatedAt": {
+        "integerValue": "1784558207256"
+      },
+      "referredUid": {
+        "stringValue": "IHQ8Xo4WDncgcW0b6MWEnqB7tMu1"
+      },
+      "createdAt": {
+        "integerValue": "1784382534144"
+      },
+      "referrerId": {
+        "stringValue": "AqBpUPgpkkXApg9GlDNy6M00B202"
+      }
+    },
+    "createTime": "2026-07-18T13:48:54.191507Z",
+    "updateTime": "2026-07-20T14:36:48.739172Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/AqBpUPgpkkXApg9GlDNy6M00B202_NlOOtHY3f2WmYAo7ETM1OY1GI7n2",
+    "fields": {
+      "expiresAt": {
+        "integerValue": "1789566491561"
+      },
+      "referredUid": {
+        "stringValue": "NlOOtHY3f2WmYAo7ETM1OY1GI7n2"
+      },
+      "linkedAt": {
+        "integerValue": "1784382491561"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784382491561"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredNickname": {
+        "stringValue": "Legko2026"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "updatedAt": {
+        "integerValue": "1784558207256"
+      },
+      "createdAt": {
+        "integerValue": "1784382491561"
+      },
+      "referrerId": {
+        "stringValue": "AqBpUPgpkkXApg9GlDNy6M00B202"
+      }
+    },
+    "createTime": "2026-07-18T13:48:11.615874Z",
+    "updateTime": "2026-07-20T14:36:48.739172Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/AqBpUPgpkkXApg9GlDNy6M00B202_NpzGCKP9SAVVG8B50PKcz640vD42",
+    "fields": {
+      "referredNickname": {
+        "stringValue": "jordanshin"
+      },
+      "referredUid": {
+        "stringValue": "NpzGCKP9SAVVG8B50PKcz640vD42"
+      },
+      "createdAt": {
+        "integerValue": "1784450310483"
+      },
+      "updatedAt": {
+        "integerValue": "1784558207256"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784450310483"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referrerId": {
+        "stringValue": "AqBpUPgpkkXApg9GlDNy6M00B202"
+      },
+      "linkedAt": {
+        "integerValue": "1784450310483"
+      },
+      "expiresAt": {
+        "integerValue": "1789634310483"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      }
+    },
+    "createTime": "2026-07-19T08:38:30.538021Z",
+    "updateTime": "2026-07-20T14:36:48.739172Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/AqBpUPgpkkXApg9GlDNy6M00B202_OIt6XlNiolUYY4DDDbkWdJYN8fB2",
+    "fields": {
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referrerId": {
+        "stringValue": "AqBpUPgpkkXApg9GlDNy6M00B202"
+      },
+      "expiresAt": {
+        "integerValue": "1789622912083"
+      },
+      "linkedAt": {
+        "integerValue": "1784438912083"
+      },
+      "createdAt": {
+        "integerValue": "1784438912083"
+      },
+      "updatedAt": {
+        "integerValue": "1784558207256"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referredNickname": {
+        "stringValue": "Vados"
+      },
+      "referredUid": {
+        "stringValue": "OIt6XlNiolUYY4DDDbkWdJYN8fB2"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784438912083"
+      }
+    },
+    "createTime": "2026-07-19T05:28:32.129632Z",
+    "updateTime": "2026-07-20T14:36:48.739172Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/AqBpUPgpkkXApg9GlDNy6M00B202_PM8Peefv7xMLqHA0Ws0uDMWqXub2",
+    "fields": {
+      "referredNickname": {
+        "stringValue": "Padri"
+      },
+      "referredUid": {
+        "stringValue": "PM8Peefv7xMLqHA0Ws0uDMWqXub2"
+      },
+      "expiresAt": {
+        "integerValue": "1789573622209"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "linkedAt": {
+        "integerValue": "1784389622209"
+      },
+      "createdAt": {
+        "integerValue": "1784389622209"
+      },
+      "updatedAt": {
+        "integerValue": "1784558207256"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referrerId": {
+        "stringValue": "AqBpUPgpkkXApg9GlDNy6M00B202"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784389622209"
+      }
+    },
+    "createTime": "2026-07-18T15:47:02.373916Z",
+    "updateTime": "2026-07-20T14:36:48.739172Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/AqBpUPgpkkXApg9GlDNy6M00B202_Y2ZCxElVSCXvJxOrS6dJAjxN5mD3",
+    "fields": {
+      "createdAt": {
+        "integerValue": "1784401588758"
+      },
+      "referrerId": {
+        "stringValue": "AqBpUPgpkkXApg9GlDNy6M00B202"
+      },
+      "referredUid": {
+        "stringValue": "Y2ZCxElVSCXvJxOrS6dJAjxN5mD3"
+      },
+      "updatedAt": {
+        "integerValue": "1784558207256"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredNickname": {
+        "stringValue": "—"
+      },
+      "expiresAt": {
+        "integerValue": "1789585588758"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784401588758"
+      },
+      "linkedAt": {
+        "integerValue": "1784401588758"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      }
+    },
+    "createTime": "2026-07-18T19:06:28.803317Z",
+    "updateTime": "2026-07-20T14:36:48.739172Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/AqBpUPgpkkXApg9GlDNy6M00B202_gmEu731txZSaWoyrtFyA1WZzPsG2",
+    "fields": {
+      "referredNickname": {
+        "stringValue": "iringa324"
+      },
+      "referrerId": {
+        "stringValue": "AqBpUPgpkkXApg9GlDNy6M00B202"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "updatedAt": {
+        "integerValue": "1784558207256"
+      },
+      "linkedAt": {
+        "integerValue": "1784391535977"
+      },
+      "createdAt": {
+        "integerValue": "1784391535977"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "expiresAt": {
+        "integerValue": "1789575535977"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784391535977"
+      },
+      "referredUid": {
+        "stringValue": "gmEu731txZSaWoyrtFyA1WZzPsG2"
+      }
+    },
+    "createTime": "2026-07-18T16:18:56.025807Z",
+    "updateTime": "2026-07-20T14:36:48.739172Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/AqBpUPgpkkXApg9GlDNy6M00B202_jX4XQRXDrsYYXhhnj6Ze3XnlBuy1",
+    "fields": {
+      "referredNickname": {
+        "stringValue": "Aliksz"
+      },
+      "referrerId": {
+        "stringValue": "AqBpUPgpkkXApg9GlDNy6M00B202"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "createdAt": {
+        "integerValue": "1784401475386"
+      },
+      "updatedAt": {
+        "integerValue": "1784558207256"
+      },
+      "linkedAt": {
+        "integerValue": "1784401475385"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784401475385"
+      },
+      "expiresAt": {
+        "integerValue": "1789585475385"
+      },
+      "referredUid": {
+        "stringValue": "jX4XQRXDrsYYXhhnj6Ze3XnlBuy1"
+      }
+    },
+    "createTime": "2026-07-18T19:04:35.435795Z",
+    "updateTime": "2026-07-20T14:36:48.739172Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/AqBpUPgpkkXApg9GlDNy6M00B202_nQBJHF3gleW2cq81DmTdf7LirM43",
+    "fields": {
+      "expiresAt": {
+        "integerValue": "1789536732926"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784352732926"
+      },
+      "linkedAt": {
+        "integerValue": "1784352732926"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referredNickname": {
+        "stringValue": "Flatearth"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "updatedAt": {
+        "integerValue": "1784558207256"
+      },
+      "createdAt": {
+        "integerValue": "1784352732926"
+      },
+      "referredUid": {
+        "stringValue": "nQBJHF3gleW2cq81DmTdf7LirM43"
+      },
+      "referrerId": {
+        "stringValue": "AqBpUPgpkkXApg9GlDNy6M00B202"
+      }
+    },
+    "createTime": "2026-07-18T05:32:12.984182Z",
+    "updateTime": "2026-07-20T14:36:48.739172Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/AqBpUPgpkkXApg9GlDNy6M00B202_pK4vuAdfBtbWiwTMpzEgYU7Fhfa2",
+    "fields": {
+      "expiresAt": {
+        "integerValue": "1789555543621"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredUid": {
+        "stringValue": "pK4vuAdfBtbWiwTMpzEgYU7Fhfa2"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "linkedAt": {
+        "integerValue": "1784371543621"
+      },
+      "referrerId": {
+        "stringValue": "AqBpUPgpkkXApg9GlDNy6M00B202"
+      },
+      "referredNickname": {
+        "stringValue": "mocudi"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784371543621"
+      },
+      "createdAt": {
+        "integerValue": "1784371543621"
+      },
+      "updatedAt": {
+        "integerValue": "1784558207256"
+      }
+    },
+    "createTime": "2026-07-18T10:45:43.674077Z",
+    "updateTime": "2026-07-20T14:36:48.739172Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/AqBpUPgpkkXApg9GlDNy6M00B202_szrc97QtXxNtuz2D52P8HkeaQZX2",
+    "fields": {
+      "lastAccrualAt": {
+        "integerValue": "1784369387796"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "linkedAt": {
+        "integerValue": "1784369387796"
+      },
+      "referrerId": {
+        "stringValue": "AqBpUPgpkkXApg9GlDNy6M00B202"
+      },
+      "updatedAt": {
+        "integerValue": "1784558207256"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "createdAt": {
+        "integerValue": "1784369387797"
+      },
+      "referredNickname": {
+        "stringValue": "ravikm_99"
+      },
+      "expiresAt": {
+        "integerValue": "1789553387796"
+      },
+      "referredUid": {
+        "stringValue": "szrc97QtXxNtuz2D52P8HkeaQZX2"
+      }
+    },
+    "createTime": "2026-07-18T10:09:47.883114Z",
+    "updateTime": "2026-07-20T14:36:48.739172Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/AqBpUPgpkkXApg9GlDNy6M00B202_vCQLCxHqvFdZMBwOcJvoX6B06KI3",
+    "fields": {
+      "updatedAt": {
+        "integerValue": "1784558207256"
+      },
+      "createdAt": {
+        "integerValue": "1784366859169"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referredUid": {
+        "stringValue": "vCQLCxHqvFdZMBwOcJvoX6B06KI3"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784366859169"
+      },
+      "linkedAt": {
+        "integerValue": "1784366859169"
+      },
+      "referrerId": {
+        "stringValue": "AqBpUPgpkkXApg9GlDNy6M00B202"
+      },
+      "expiresAt": {
+        "integerValue": "1789550859169"
+      },
+      "referredNickname": {
+        "stringValue": "sauravchicken"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      }
+    },
+    "createTime": "2026-07-18T09:27:39.222064Z",
+    "updateTime": "2026-07-20T14:36:48.739172Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/AqBpUPgpkkXApg9GlDNy6M00B202_ydCFNF7YkKVT1y5f43IZL5oXemH2",
+    "fields": {
+      "referredUid": {
+        "stringValue": "ydCFNF7YkKVT1y5f43IZL5oXemH2"
+      },
+      "expiresAt": {
+        "integerValue": "1789622534588"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "linkedAt": {
+        "integerValue": "1784438534588"
+      },
+      "referrerId": {
+        "stringValue": "AqBpUPgpkkXApg9GlDNy6M00B202"
+      },
+      "referredNickname": {
+        "stringValue": "domlesua"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784438534588"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "createdAt": {
+        "integerValue": "1784438534589"
+      },
+      "updatedAt": {
+        "integerValue": "1784558207256"
+      }
+    },
+    "createTime": "2026-07-19T05:22:14.639577Z",
+    "updateTime": "2026-07-20T14:36:48.739172Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/AqBpUPgpkkXApg9GlDNy6M00B202_zp1NLroNpsh1JdDNqapxMA0Ffsk2",
+    "fields": {
+      "referredNickname": {
+        "stringValue": "B412US"
+      },
+      "referredUid": {
+        "stringValue": "zp1NLroNpsh1JdDNqapxMA0Ffsk2"
+      },
+      "expiresAt": {
+        "integerValue": "1789573403449"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referrerId": {
+        "stringValue": "AqBpUPgpkkXApg9GlDNy6M00B202"
+      },
+      "linkedAt": {
+        "integerValue": "1784389403449"
+      },
+      "updatedAt": {
+        "integerValue": "1784558207256"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784389403449"
+      },
+      "createdAt": {
+        "integerValue": "1784389403449"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      }
+    },
+    "createTime": "2026-07-18T15:43:23.504729Z",
+    "updateTime": "2026-07-20T14:36:48.739172Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DJNp7Hfk2dMt3jn9ikxdK4xHFf52_MdsVD4auoeXhdSuk2RjO7Otwl6E3",
+    "fields": {
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "expiresAt": {
+        "integerValue": "1796239738256"
+      },
+      "referrerId": {
+        "stringValue": "DJNp7Hfk2dMt3jn9ikxdK4xHFf52"
+      },
+      "referredUid": {
+        "stringValue": "MdsVD4auoeXhdSuk2RjO7Otwl6E3"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1788463738256"
+      },
+      "createdAt": {
+        "integerValue": "1788463738256"
+      },
+      "updatedAt": {
+        "integerValue": "1788463927077"
+      },
+      "referredNickname": {
+        "stringValue": "Luis23"
+      },
+      "linkedAt": {
+        "integerValue": "1788463738256"
+      }
+    },
+    "createTime": "2026-09-03T19:28:58.316845Z",
+    "updateTime": "2026-09-03T19:32:07.397776Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_1CV8FFckwdURRdOCi7PWdH7QRMJ2",
+    "fields": {
+      "updatedAt": {
+        "integerValue": "1785423954381"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "createdAt": {
+        "integerValue": "1785423954381"
+      },
+      "referredNickname": {
+        "stringValue": "Minero_fag"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "linkedAt": {
+        "integerValue": "1785423954381"
+      },
+      "referredUid": {
+        "stringValue": "1CV8FFckwdURRdOCi7PWdH7QRMJ2"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "expiresAt": {
+        "integerValue": "1793199954381"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785423954381"
+      }
+    },
+    "createTime": "2026-07-30T15:05:54.445447Z",
+    "updateTime": "2026-07-30T15:05:54.445447Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_38dSiX20K0bY6cR7Wgkt8af0phl1",
+    "fields": {
+      "referredNickname": {
+        "stringValue": "edwimantonio@gmail.com"
+      },
+      "expiresAt": {
+        "integerValue": "1793066481199"
+      },
+      "linkedAt": {
+        "integerValue": "1785290481199"
+      },
+      "referredUid": {
+        "stringValue": "38dSiX20K0bY6cR7Wgkt8af0phl1"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "createdAt": {
+        "integerValue": "1785290481199"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785290481199"
+      },
+      "updatedAt": {
+        "integerValue": "1785290481199"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      }
+    },
+    "createTime": "2026-07-29T02:01:21.269191Z",
+    "updateTime": "2026-07-29T02:01:21.269191Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_3oB9jka9OQWfUWnmzh0RilHIdXX2",
+    "fields": {
+      "expiresAt": {
+        "integerValue": "1793180312805"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "linkedAt": {
+        "integerValue": "1785404312805"
+      },
+      "referredUid": {
+        "stringValue": "3oB9jka9OQWfUWnmzh0RilHIdXX2"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785404312805"
+      },
+      "referredNickname": {
+        "stringValue": "apariciocarlos425@gmail.com"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "updatedAt": {
+        "integerValue": "1785404312805"
+      },
+      "createdAt": {
+        "integerValue": "1785404312805"
+      }
+    },
+    "createTime": "2026-07-30T09:38:32.858237Z",
+    "updateTime": "2026-07-30T09:38:32.858237Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_3onpZ33eFsMAtQZqX2MmWvhtFxA2",
+    "fields": {
+      "lastAccrualAt": {
+        "integerValue": "1785865801342"
+      },
+      "updatedAt": {
+        "integerValue": "1785865801342"
+      },
+      "linkedAt": {
+        "integerValue": "1785865801342"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "createdAt": {
+        "integerValue": "1785865801342"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredNickname": {
+        "stringValue": "vlado225622@gmail.com"
+      },
+      "referredUid": {
+        "stringValue": "3onpZ33eFsMAtQZqX2MmWvhtFxA2"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "expiresAt": {
+        "integerValue": "1793641801342"
+      }
+    },
+    "createTime": "2026-08-04T17:50:01.405158Z",
+    "updateTime": "2026-08-04T17:50:01.405158Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_4QWQ2D9DhHZJPcmkMedyv7qVYWx1",
+    "fields": {
+      "lastAccrualAt": {
+        "integerValue": "1785359632012"
+      },
+      "referredNickname": {
+        "stringValue": "skywish1@gmail.com"
+      },
+      "expiresAt": {
+        "integerValue": "1793135632012"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "referredUid": {
+        "stringValue": "4QWQ2D9DhHZJPcmkMedyv7qVYWx1"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "createdAt": {
+        "integerValue": "1785359632012"
+      },
+      "updatedAt": {
+        "integerValue": "1785359632012"
+      },
+      "linkedAt": {
+        "integerValue": "1785359632012"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      }
+    },
+    "createTime": "2026-07-29T21:13:52.066973Z",
+    "updateTime": "2026-07-29T21:13:52.066973Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_58Is0unv6fhW5UWv27U60BKZhMe2",
+    "fields": {
+      "referredNickname": {
+        "stringValue": "tradesoto4@gmail.com"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785285939650"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "createdAt": {
+        "integerValue": "1785285939650"
+      },
+      "updatedAt": {
+        "integerValue": "1785285939650"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "linkedAt": {
+        "integerValue": "1785285939650"
+      },
+      "expiresAt": {
+        "integerValue": "1793061939650"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referredUid": {
+        "stringValue": "58Is0unv6fhW5UWv27U60BKZhMe2"
+      }
+    },
+    "createTime": "2026-07-29T00:45:39.713652Z",
+    "updateTime": "2026-07-29T00:45:39.713652Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_5dgrI7Oy0fcsK95GmeafEXiFwwD2",
+    "fields": {
+      "lastAccrualAt": {
+        "integerValue": "1785802882299"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "createdAt": {
+        "integerValue": "1785802882299"
+      },
+      "linkedAt": {
+        "integerValue": "1785802882299"
+      },
+      "updatedAt": {
+        "integerValue": "1785802882299"
+      },
+      "referredUid": {
+        "stringValue": "5dgrI7Oy0fcsK95GmeafEXiFwwD2"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referredNickname": {
+        "stringValue": "garayhotmail160@gmail.com"
+      },
+      "expiresAt": {
+        "integerValue": "1793578882299"
+      }
+    },
+    "createTime": "2026-08-04T00:21:22.426892Z",
+    "updateTime": "2026-08-04T00:21:22.426892Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_6ulAqPFLEDfZ4UDTigxva7LeHrm2",
+    "fields": {
+      "linkedAt": {
+        "integerValue": "1784234505877"
+      },
+      "expiresAt": {
+        "integerValue": "1789418505877"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredNickname": {
+        "stringValue": "Antoyr"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referredUid": {
+        "stringValue": "6ulAqPFLEDfZ4UDTigxva7LeHrm2"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784234505877"
+      },
+      "updatedAt": {
+        "integerValue": "1785262766394"
+      },
+      "createdAt": {
+        "integerValue": "1784234505878"
+      }
+    },
+    "createTime": "2026-07-16T20:41:45.918257Z",
+    "updateTime": "2026-07-28T18:19:27.810840Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_7rgumY7HjpcX2UtCMWiw0EIZoVM2",
+    "fields": {
+      "expiresAt": {
+        "integerValue": "1793046716045"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785270716045"
+      },
+      "referredUid": {
+        "stringValue": "7rgumY7HjpcX2UtCMWiw0EIZoVM2"
+      },
+      "createdAt": {
+        "integerValue": "1785270716045"
+      },
+      "updatedAt": {
+        "integerValue": "1785270716045"
+      },
+      "linkedAt": {
+        "integerValue": "1785270716045"
+      },
+      "referredNickname": {
+        "stringValue": "karlsifer1@gmail.com"
+      }
+    },
+    "createTime": "2026-07-28T20:31:56.092536Z",
+    "updateTime": "2026-07-28T20:31:56.092536Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_8bTBHVSWkeRigedED2alFvG8x7F2",
+    "fields": {
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "linkedAt": {
+        "integerValue": "1785281034404"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "updatedAt": {
+        "integerValue": "1785281034404"
+      },
+      "referredUid": {
+        "stringValue": "8bTBHVSWkeRigedED2alFvG8x7F2"
+      },
+      "createdAt": {
+        "integerValue": "1785281034404"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "expiresAt": {
+        "integerValue": "1793057034404"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785281034404"
+      },
+      "referredNickname": {
+        "stringValue": "ramirogp1991@gmail.com"
+      }
+    },
+    "createTime": "2026-07-28T23:23:54.458880Z",
+    "updateTime": "2026-07-28T23:23:54.458880Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_8q3w3WIzDhXoZTO80t17h90FmXa2",
+    "fields": {
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "referredUid": {
+        "stringValue": "8q3w3WIzDhXoZTO80t17h90FmXa2"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784238077975"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "updatedAt": {
+        "integerValue": "1785262766394"
+      },
+      "linkedAt": {
+        "integerValue": "1784238077975"
+      },
+      "createdAt": {
+        "integerValue": "1784238077975"
+      },
+      "expiresAt": {
+        "integerValue": "1789422077975"
+      },
+      "referredNickname": {
+        "stringValue": "lat0rr3"
+      }
+    },
+    "createTime": "2026-07-16T21:41:18.114347Z",
+    "updateTime": "2026-07-28T18:19:27.810840Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_99CSLfKtXmZebmyUjSGDTDTmiAo1",
+    "fields": {
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredNickname": {
+        "stringValue": "victorelevenjuan.vjv52@gmail.com"
+      },
+      "expiresAt": {
+        "integerValue": "1793090665048"
+      },
+      "referredUid": {
+        "stringValue": "99CSLfKtXmZebmyUjSGDTDTmiAo1"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "linkedAt": {
+        "integerValue": "1785314665048"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785314665048"
+      },
+      "createdAt": {
+        "integerValue": "1785314665048"
+      },
+      "updatedAt": {
+        "integerValue": "1785314665048"
+      }
+    },
+    "createTime": "2026-07-29T08:44:25.105737Z",
+    "updateTime": "2026-07-29T08:44:25.105737Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_9vJbU7DOhrTs9tgCoSugGsjAYcs1",
+    "fields": {
+      "createdAt": {
+        "integerValue": "1784991870699"
+      },
+      "updatedAt": {
+        "integerValue": "1785262766394"
+      },
+      "linkedAt": {
+        "integerValue": "1784991870699"
+      },
+      "referredUid": {
+        "stringValue": "9vJbU7DOhrTs9tgCoSugGsjAYcs1"
+      },
+      "expiresAt": {
+        "integerValue": "1792767870699"
+      },
+      "referredNickname": {
+        "stringValue": "samueparedes_24"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784991870699"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      }
+    },
+    "createTime": "2026-07-25T15:04:30.743798Z",
+    "updateTime": "2026-07-28T18:19:27.810840Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_AciiuEAPurcAbZoa02EClTkuZQ43",
+    "fields": {
+      "linkedAt": {
+        "integerValue": "1784232152152"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784232152152"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "expiresAt": {
+        "integerValue": "1789416152152"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "updatedAt": {
+        "integerValue": "1785262766394"
+      },
+      "createdAt": {
+        "integerValue": "1784232152152"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "referredNickname": {
+        "stringValue": "migue"
+      },
+      "referredUid": {
+        "stringValue": "AciiuEAPurcAbZoa02EClTkuZQ43"
+      }
+    },
+    "createTime": "2026-07-16T20:02:32.199048Z",
+    "updateTime": "2026-07-28T18:19:27.810840Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_B2XrrmVv8bM8prLvdwxUK2STcpZ2",
+    "fields": {
+      "updatedAt": {
+        "integerValue": "1786934588941"
+      },
+      "createdAt": {
+        "integerValue": "1786934588941"
+      },
+      "referredNickname": {
+        "stringValue": "ianlopezforcano9@gmail.com"
+      },
+      "expiresAt": {
+        "integerValue": "1794710588941"
+      },
+      "referredUid": {
+        "stringValue": "B2XrrmVv8bM8prLvdwxUK2STcpZ2"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1786934588941"
+      },
+      "linkedAt": {
+        "integerValue": "1786934588941"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      }
+    },
+    "createTime": "2026-08-17T02:43:08.992362Z",
+    "updateTime": "2026-08-17T02:43:08.992362Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_B7YijNdFYURcbz66H3zVycYWUoJ3",
+    "fields": {
+      "updatedAt": {
+        "integerValue": "1785271262458"
+      },
+      "createdAt": {
+        "integerValue": "1785271262458"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785271262458"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referredUid": {
+        "stringValue": "B7YijNdFYURcbz66H3zVycYWUoJ3"
+      },
+      "referredNickname": {
+        "stringValue": "martinilopez91@gmail.com"
+      },
+      "linkedAt": {
+        "integerValue": "1785271262458"
+      },
+      "expiresAt": {
+        "integerValue": "1793047262458"
+      }
+    },
+    "createTime": "2026-07-28T20:41:02.510373Z",
+    "updateTime": "2026-07-28T20:41:02.510373Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_BS5qPnxfoOa3u3JfnXAIM1Ngh8n1",
+    "fields": {
+      "updatedAt": {
+        "integerValue": "1785706503861"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "createdAt": {
+        "integerValue": "1785706503861"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referredUid": {
+        "stringValue": "BS5qPnxfoOa3u3JfnXAIM1Ngh8n1"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785706503861"
+      },
+      "referredNickname": {
+        "stringValue": "gatonico655@gmail.com"
+      },
+      "expiresAt": {
+        "integerValue": "1793482503861"
+      },
+      "linkedAt": {
+        "integerValue": "1785706503861"
+      }
+    },
+    "createTime": "2026-08-02T21:35:03.942544Z",
+    "updateTime": "2026-08-02T21:35:03.942544Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_Eip9nsAp0hgN30tlEXePUPTnwiB2",
+    "fields": {
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "linkedAt": {
+        "integerValue": "1784230971599"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "createdAt": {
+        "integerValue": "1784230971599"
+      },
+      "updatedAt": {
+        "integerValue": "1785262766394"
+      },
+      "expiresAt": {
+        "integerValue": "1789414971599"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784230971599"
+      },
+      "referredNickname": {
+        "stringValue": "LFonseca"
+      },
+      "referredUid": {
+        "stringValue": "Eip9nsAp0hgN30tlEXePUPTnwiB2"
+      }
+    },
+    "createTime": "2026-07-16T19:42:51.665508Z",
+    "updateTime": "2026-07-28T18:19:27.810840Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_EqVc1HF80lRUHRA9ph92DjeYv402",
+    "fields": {
+      "lastAccrualAt": {
+        "integerValue": "1787535041642"
+      },
+      "expiresAt": {
+        "integerValue": "1795311041642"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referredUid": {
+        "stringValue": "EqVc1HF80lRUHRA9ph92DjeYv402"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "updatedAt": {
+        "integerValue": "1787535041643"
+      },
+      "createdAt": {
+        "integerValue": "1787535041643"
+      },
+      "referredNickname": {
+        "stringValue": "zbenamar53@gmail.com"
+      },
+      "linkedAt": {
+        "integerValue": "1787535041642"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      }
+    },
+    "createTime": "2026-08-24T01:30:41.697749Z",
+    "updateTime": "2026-08-24T01:30:41.697749Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_EqiKukOqsETmXULAWqyAiSQHL3F2",
+    "fields": {
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "referredNickname": {
+        "stringValue": "Maxi"
+      },
+      "createdAt": {
+        "integerValue": "1784244881927"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "updatedAt": {
+        "integerValue": "1785262766394"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredUid": {
+        "stringValue": "EqiKukOqsETmXULAWqyAiSQHL3F2"
+      },
+      "linkedAt": {
+        "integerValue": "1784244881927"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784244881927"
+      },
+      "expiresAt": {
+        "integerValue": "1789428881927"
+      }
+    },
+    "createTime": "2026-07-16T23:34:41.982253Z",
+    "updateTime": "2026-07-28T18:19:27.810840Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_Fmr4BjRhFJUEsJnMfWmSotP96ft1",
+    "fields": {
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "linkedAt": {
+        "integerValue": "1785287169032"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785287169032"
+      },
+      "referredNickname": {
+        "stringValue": "marcosgonzalez2207@gmail.com"
+      },
+      "updatedAt": {
+        "integerValue": "1785287169032"
+      },
+      "createdAt": {
+        "integerValue": "1785287169032"
+      },
+      "referredUid": {
+        "stringValue": "Fmr4BjRhFJUEsJnMfWmSotP96ft1"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "expiresAt": {
+        "integerValue": "1793063169032"
+      }
+    },
+    "createTime": "2026-07-29T01:06:09.092463Z",
+    "updateTime": "2026-07-29T01:06:09.092463Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_G1TrPmRAYOWQs45VMmaTA4lsPfM2",
+    "fields": {
+      "referredUid": {
+        "stringValue": "G1TrPmRAYOWQs45VMmaTA4lsPfM2"
+      },
+      "createdAt": {
+        "integerValue": "1785340617614"
+      },
+      "updatedAt": {
+        "integerValue": "1785340617614"
+      },
+      "linkedAt": {
+        "integerValue": "1785340617614"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "expiresAt": {
+        "integerValue": "1793116617614"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredNickname": {
+        "stringValue": "octavioeduardotitafviu@gmail.com"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785340617614"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      }
+    },
+    "createTime": "2026-07-29T15:56:57.663949Z",
+    "updateTime": "2026-07-29T15:56:57.663949Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_G3OEROGMnsXM2MG2DvtlK66a2Oh1",
+    "fields": {
+      "expiresAt": {
+        "integerValue": "1793265006953"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785489006953"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referredUid": {
+        "stringValue": "G3OEROGMnsXM2MG2DvtlK66a2Oh1"
+      },
+      "linkedAt": {
+        "integerValue": "1785489006953"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "createdAt": {
+        "integerValue": "1785489006953"
+      },
+      "referredNickname": {
+        "stringValue": "fakuyama0531@gmail.com"
+      },
+      "updatedAt": {
+        "integerValue": "1785489006953"
+      }
+    },
+    "createTime": "2026-07-31T09:10:07.231187Z",
+    "updateTime": "2026-07-31T09:10:07.231187Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_GcazCyqmaohcWUPoKWVVHFInowm1",
+    "fields": {
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredUid": {
+        "stringValue": "GcazCyqmaohcWUPoKWVVHFInowm1"
+      },
+      "linkedAt": {
+        "integerValue": "1785947066639"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "updatedAt": {
+        "integerValue": "1785947066639"
+      },
+      "referredNickname": {
+        "stringValue": "thuxdj@gmail.com"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "createdAt": {
+        "integerValue": "1785947066639"
+      },
+      "expiresAt": {
+        "integerValue": "1793723066639"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785947066639"
+      }
+    },
+    "createTime": "2026-08-05T16:24:26.705975Z",
+    "updateTime": "2026-08-05T16:24:26.705975Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_Gvqj2uMOj2ewp7oXnqlJhM8RLBo2",
+    "fields": {
+      "expiresAt": {
+        "integerValue": "1793623930730"
+      },
+      "linkedAt": {
+        "integerValue": "1785847930730"
+      },
+      "referredNickname": {
+        "stringValue": "yy6jmr@gmail.com"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredUid": {
+        "stringValue": "Gvqj2uMOj2ewp7oXnqlJhM8RLBo2"
+      },
+      "createdAt": {
+        "integerValue": "1785847930730"
+      },
+      "updatedAt": {
+        "integerValue": "1785847930730"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785847930730"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      }
+    },
+    "createTime": "2026-08-04T12:52:10.786072Z",
+    "updateTime": "2026-08-04T12:52:10.786072Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_H1uIKwqQqUSa38VhhWMjBsezgIH3",
+    "fields": {
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785288046814"
+      },
+      "linkedAt": {
+        "integerValue": "1785288046814"
+      },
+      "referredNickname": {
+        "stringValue": "cruzmachado456@gmail.com"
+      },
+      "expiresAt": {
+        "integerValue": "1793064046814"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "createdAt": {
+        "integerValue": "1785288046814"
+      },
+      "updatedAt": {
+        "integerValue": "1785288046814"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "referredUid": {
+        "stringValue": "H1uIKwqQqUSa38VhhWMjBsezgIH3"
+      }
+    },
+    "createTime": "2026-07-29T01:20:46.871504Z",
+    "updateTime": "2026-07-29T01:20:46.871504Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_H7RIxW50RlXmlWPLFeTWT7cuaNW2",
+    "fields": {
+      "referredUid": {
+        "stringValue": "H7RIxW50RlXmlWPLFeTWT7cuaNW2"
+      },
+      "referredNickname": {
+        "stringValue": "Favio1969"
+      },
+      "expiresAt": {
+        "integerValue": "1793204015790"
+      },
+      "linkedAt": {
+        "integerValue": "1785428015790"
+      },
+      "updatedAt": {
+        "integerValue": "1785428685690"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "createdAt": {
+        "integerValue": "1785428015790"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785428015790"
+      }
+    },
+    "createTime": "2026-07-30T16:13:35.840869Z",
+    "updateTime": "2026-07-30T16:24:45.867960Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_H7T6KP41NHN4igjiZAd7L6VViU52",
+    "fields": {
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "updatedAt": {
+        "integerValue": "1785881080247"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785881080247"
+      },
+      "createdAt": {
+        "integerValue": "1785881080247"
+      },
+      "referredNickname": {
+        "stringValue": "Ramirez650"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "referredUid": {
+        "stringValue": "H7T6KP41NHN4igjiZAd7L6VViU52"
+      },
+      "linkedAt": {
+        "integerValue": "1785881080247"
+      },
+      "expiresAt": {
+        "integerValue": "1793657080247"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      }
+    },
+    "createTime": "2026-08-04T22:04:40.317516Z",
+    "updateTime": "2026-08-04T22:04:40.317516Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_HkpzQV4dDqbtBaEyZF4qsola8Dh2",
+    "fields": {
+      "referredNickname": {
+        "stringValue": "osca59286@gmail.com"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "expiresAt": {
+        "integerValue": "1793294638216"
+      },
+      "linkedAt": {
+        "integerValue": "1785518638216"
+      },
+      "referredUid": {
+        "stringValue": "HkpzQV4dDqbtBaEyZF4qsola8Dh2"
+      },
+      "updatedAt": {
+        "integerValue": "1785518638217"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "createdAt": {
+        "integerValue": "1785518638217"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785518638216"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      }
+    },
+    "createTime": "2026-07-31T17:23:58.377346Z",
+    "updateTime": "2026-07-31T17:23:58.377346Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_IGn2e241Y0XMP1Erq9PqbY4XkQC3",
+    "fields": {
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "createdAt": {
+        "integerValue": "1785443561572"
+      },
+      "updatedAt": {
+        "integerValue": "1785443561572"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785443561572"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referredUid": {
+        "stringValue": "IGn2e241Y0XMP1Erq9PqbY4XkQC3"
+      },
+      "linkedAt": {
+        "integerValue": "1785443561572"
+      },
+      "referredNickname": {
+        "stringValue": "losadasergio@gmail.com"
+      },
+      "expiresAt": {
+        "integerValue": "1793219561572"
+      }
+    },
+    "createTime": "2026-07-30T20:32:41.633194Z",
+    "updateTime": "2026-07-30T20:32:41.633194Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_J6u79zKe2uTCJoS0snQ8qCxRiMp2",
+    "fields": {
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785277539431"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "linkedAt": {
+        "integerValue": "1785277539431"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "updatedAt": {
+        "integerValue": "1785277539432"
+      },
+      "referredUid": {
+        "stringValue": "J6u79zKe2uTCJoS0snQ8qCxRiMp2"
+      },
+      "createdAt": {
+        "integerValue": "1785277539432"
+      },
+      "referredNickname": {
+        "stringValue": "freddyemarti1997@gmail.com"
+      },
+      "expiresAt": {
+        "integerValue": "1793053539431"
+      }
+    },
+    "createTime": "2026-07-28T22:25:39.471270Z",
+    "updateTime": "2026-07-28T22:25:39.471270Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_JfW3GhjoTjeuPY1CVHKCFWg7GO62",
+    "fields": {
+      "createdAt": {
+        "integerValue": "1784258402387"
+      },
+      "updatedAt": {
+        "integerValue": "1785262766394"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784258402387"
+      },
+      "referredUid": {
+        "stringValue": "JfW3GhjoTjeuPY1CVHKCFWg7GO62"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredNickname": {
+        "stringValue": "CoreanoManc0"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "expiresAt": {
+        "integerValue": "1789442402387"
+      },
+      "linkedAt": {
+        "integerValue": "1784258402387"
+      }
+    },
+    "createTime": "2026-07-17T03:20:02.737190Z",
+    "updateTime": "2026-07-28T18:19:27.810840Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_KcoLHGjtaqNEH4GW1Mas9dEBQmp2",
+    "fields": {
+      "linkedAt": {
+        "integerValue": "1785307302631"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "referredUid": {
+        "stringValue": "KcoLHGjtaqNEH4GW1Mas9dEBQmp2"
+      },
+      "updatedAt": {
+        "integerValue": "1785307302631"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "createdAt": {
+        "integerValue": "1785307302631"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "expiresAt": {
+        "integerValue": "1793083302631"
+      },
+      "referredNickname": {
+        "stringValue": "nerdminer.ptg@gmail.com"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785307302631"
+      }
+    },
+    "createTime": "2026-07-29T06:41:42.684005Z",
+    "updateTime": "2026-07-29T06:41:42.684005Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_LT0m4RXOvwP1gjkIeszpknfpK4r2",
+    "fields": {
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785298495722"
+      },
+      "linkedAt": {
+        "integerValue": "1785298495722"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "expiresAt": {
+        "integerValue": "1793074495722"
+      },
+      "referredNickname": {
+        "stringValue": "yordanialvarezb@gmail.com"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredUid": {
+        "stringValue": "LT0m4RXOvwP1gjkIeszpknfpK4r2"
+      },
+      "createdAt": {
+        "integerValue": "1785298495722"
+      },
+      "updatedAt": {
+        "integerValue": "1785298495722"
+      }
+    },
+    "createTime": "2026-07-29T04:14:55.767714Z",
+    "updateTime": "2026-07-29T04:14:55.767714Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_LUK8j7H4ekTWBpXVV9r0zrWqLsV2",
+    "fields": {
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "updatedAt": {
+        "integerValue": "1785262766394"
+      },
+      "createdAt": {
+        "integerValue": "1784326745019"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referredNickname": {
+        "stringValue": "Bryamjm01"
+      },
+      "linkedAt": {
+        "integerValue": "1784326745018"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784326745018"
+      },
+      "referredUid": {
+        "stringValue": "LUK8j7H4ekTWBpXVV9r0zrWqLsV2"
+      },
+      "expiresAt": {
+        "integerValue": "1789510745018"
+      }
+    },
+    "createTime": "2026-07-17T22:19:05.178907Z",
+    "updateTime": "2026-07-28T18:19:27.810840Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_LaHIRVlPpES5LdufFEwnMc6HJIp1",
+    "fields": {
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "expiresAt": {
+        "integerValue": "1789450386400"
+      },
+      "linkedAt": {
+        "integerValue": "1784266386400"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784266386400"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredUid": {
+        "stringValue": "LaHIRVlPpES5LdufFEwnMc6HJIp1"
+      },
+      "updatedAt": {
+        "integerValue": "1785262766394"
+      },
+      "createdAt": {
+        "integerValue": "1784266386400"
+      },
+      "referredNickname": {
+        "stringValue": "Rajita"
+      }
+    },
+    "createTime": "2026-07-17T05:33:06.462722Z",
+    "updateTime": "2026-07-28T18:19:27.810840Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_NgIbwqwo6SeGzUAHNgwki9VUhhC2",
+    "fields": {
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "expiresAt": {
+        "integerValue": "1789443006243"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784259006243"
+      },
+      "linkedAt": {
+        "integerValue": "1784259006243"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "referredNickname": {
+        "stringValue": "Winjavic23"
+      },
+      "updatedAt": {
+        "integerValue": "1785262766394"
+      },
+      "createdAt": {
+        "integerValue": "1784259006243"
+      },
+      "referredUid": {
+        "stringValue": "NgIbwqwo6SeGzUAHNgwki9VUhhC2"
+      }
+    },
+    "createTime": "2026-07-17T03:30:06.385844Z",
+    "updateTime": "2026-07-28T18:19:27.810840Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_NjDNcSNeABOifftnG8ZsLCr2vaw2",
+    "fields": {
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784294651697"
+      },
+      "expiresAt": {
+        "integerValue": "1789478651697"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "linkedAt": {
+        "integerValue": "1784294651697"
+      },
+      "referredNickname": {
+        "stringValue": "Cryptobit"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "createdAt": {
+        "integerValue": "1784294651697"
+      },
+      "updatedAt": {
+        "integerValue": "1785262766394"
+      },
+      "referredUid": {
+        "stringValue": "NjDNcSNeABOifftnG8ZsLCr2vaw2"
+      }
+    },
+    "createTime": "2026-07-17T13:24:11.754178Z",
+    "updateTime": "2026-07-28T18:19:27.810840Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_OJuuSoFwMxSKHgQeu84RWuggI4U2",
+    "fields": {
+      "referredUid": {
+        "stringValue": "OJuuSoFwMxSKHgQeu84RWuggI4U2"
+      },
+      "referredNickname": {
+        "stringValue": "L0nerK1d"
+      },
+      "createdAt": {
+        "integerValue": "1784231993044"
+      },
+      "updatedAt": {
+        "integerValue": "1785262766394"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784231993044"
+      },
+      "linkedAt": {
+        "integerValue": "1784231993044"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "expiresAt": {
+        "integerValue": "1789415993044"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      }
+    },
+    "createTime": "2026-07-16T19:59:53.131380Z",
+    "updateTime": "2026-07-28T18:19:27.810840Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_OxmbuzkGRvYb46jNF5HydF8IhTT2",
+    "fields": {
+      "expiresAt": {
+        "integerValue": "1794889797887"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1787113797887"
+      },
+      "referredNickname": {
+        "stringValue": "camiloass098@gmail.com"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "linkedAt": {
+        "integerValue": "1787113797887"
+      },
+      "referredUid": {
+        "stringValue": "OxmbuzkGRvYb46jNF5HydF8IhTT2"
+      },
+      "updatedAt": {
+        "integerValue": "1787113797887"
+      },
+      "createdAt": {
+        "integerValue": "1787113797887"
+      }
+    },
+    "createTime": "2026-08-19T04:29:57.988600Z",
+    "updateTime": "2026-08-19T04:29:57.988600Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_PkKrOWOcbMgBS8HyKBvxt6OX6wX2",
+    "fields": {
+      "referredNickname": {
+        "stringValue": "miner_42"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "updatedAt": {
+        "integerValue": "1785262766394"
+      },
+      "createdAt": {
+        "integerValue": "1784234428295"
+      },
+      "expiresAt": {
+        "integerValue": "1789418428295"
+      },
+      "referredUid": {
+        "stringValue": "PkKrOWOcbMgBS8HyKBvxt6OX6wX2"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "linkedAt": {
+        "integerValue": "1784234428295"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784234428295"
+      }
+    },
+    "createTime": "2026-07-16T20:40:28.428802Z",
+    "updateTime": "2026-07-28T18:19:27.810840Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_QAgTxvKdFQeiJZUsPKqRBGR9agT2",
+    "fields": {
+      "referredUid": {
+        "stringValue": "QAgTxvKdFQeiJZUsPKqRBGR9agT2"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784245822708"
+      },
+      "updatedAt": {
+        "integerValue": "1785262766394"
+      },
+      "createdAt": {
+        "integerValue": "1784245822708"
+      },
+      "expiresAt": {
+        "integerValue": "1789429822708"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referredNickname": {
+        "stringValue": "S1gfr1ed"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "linkedAt": {
+        "integerValue": "1784245822708"
+      }
+    },
+    "createTime": "2026-07-16T23:50:22.747901Z",
+    "updateTime": "2026-07-28T18:19:27.810840Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_RxDTSgjqUWcyg8ISOwLBNA0vSE53",
+    "fields": {
+      "referredNickname": {
+        "stringValue": "ChrisxRoyale"
+      },
+      "expiresAt": {
+        "integerValue": "1789458172869"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "linkedAt": {
+        "integerValue": "1784274172869"
+      },
+      "referredUid": {
+        "stringValue": "RxDTSgjqUWcyg8ISOwLBNA0vSE53"
+      },
+      "createdAt": {
+        "integerValue": "1784274172869"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784274172869"
+      },
+      "updatedAt": {
+        "integerValue": "1785262766394"
+      }
+    },
+    "createTime": "2026-07-17T07:42:52.928264Z",
+    "updateTime": "2026-07-28T18:19:27.810840Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_RyAE6Pza49gw7ssDNKptOyQO7Lo2",
+    "fields": {
+      "createdAt": {
+        "integerValue": "1786046547543"
+      },
+      "updatedAt": {
+        "integerValue": "1786046547543"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1786046547543"
+      },
+      "expiresAt": {
+        "integerValue": "1793822547543"
+      },
+      "referredNickname": {
+        "stringValue": "ademann24@gmail.com"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "referredUid": {
+        "stringValue": "RyAE6Pza49gw7ssDNKptOyQO7Lo2"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "linkedAt": {
+        "integerValue": "1786046547543"
+      }
+    },
+    "createTime": "2026-08-06T20:02:27.698328Z",
+    "updateTime": "2026-08-06T20:02:27.698328Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_S2aTT8QYeuOjLyvSTviu1DGyUfG3",
+    "fields": {
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "linkedAt": {
+        "integerValue": "1784239344736"
+      },
+      "referredNickname": {
+        "stringValue": "marceton"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784239344736"
+      },
+      "referredUid": {
+        "stringValue": "S2aTT8QYeuOjLyvSTviu1DGyUfG3"
+      },
+      "createdAt": {
+        "integerValue": "1784239344737"
+      },
+      "updatedAt": {
+        "integerValue": "1785262766394"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "expiresAt": {
+        "integerValue": "1789423344736"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      }
+    },
+    "createTime": "2026-07-16T22:02:24.790592Z",
+    "updateTime": "2026-07-28T18:19:27.810840Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_TI10crQ8YcghcIvSLgTqD5UdxOC3",
+    "fields": {
+      "referredUid": {
+        "stringValue": "TI10crQ8YcghcIvSLgTqD5UdxOC3"
+      },
+      "referredNickname": {
+        "stringValue": "y.colebrook86@gmail.com"
+      },
+      "linkedAt": {
+        "integerValue": "1785428958043"
+      },
+      "expiresAt": {
+        "integerValue": "1793204958043"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785428958043"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "createdAt": {
+        "integerValue": "1785428958043"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "updatedAt": {
+        "integerValue": "1785428958043"
+      }
+    },
+    "createTime": "2026-07-30T16:29:18.098075Z",
+    "updateTime": "2026-07-30T16:29:18.098075Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_UjEvtcy05FSupqR8c8lYzRdDs1F3",
+    "fields": {
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "linkedAt": {
+        "integerValue": "1787338251654"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "createdAt": {
+        "integerValue": "1787338251655"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredNickname": {
+        "stringValue": "gvelasco09@gmail.com"
+      },
+      "updatedAt": {
+        "integerValue": "1787338251655"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1787338251654"
+      },
+      "expiresAt": {
+        "integerValue": "1795114251654"
+      },
+      "referredUid": {
+        "stringValue": "UjEvtcy05FSupqR8c8lYzRdDs1F3"
+      }
+    },
+    "createTime": "2026-08-21T18:50:51.773664Z",
+    "updateTime": "2026-08-21T18:50:51.773664Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_UtN63OO2sXfCtKxHazyMd3pKryP2",
+    "fields": {
+      "updatedAt": {
+        "integerValue": "1785262766394"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "createdAt": {
+        "integerValue": "1784351607725"
+      },
+      "linkedAt": {
+        "integerValue": "1784351607724"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784351607724"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredUid": {
+        "stringValue": "UtN63OO2sXfCtKxHazyMd3pKryP2"
+      },
+      "expiresAt": {
+        "integerValue": "1789535607724"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "referredNickname": {
+        "stringValue": "carlos3nt"
+      }
+    },
+    "createTime": "2026-07-18T05:13:27.784665Z",
+    "updateTime": "2026-07-28T18:19:27.810840Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_V9XHWq02GRPlAzzxebmCWwvQiEg2",
+    "fields": {
+      "expiresAt": {
+        "integerValue": "1793195718400"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785419718400"
+      },
+      "referredUid": {
+        "stringValue": "V9XHWq02GRPlAzzxebmCWwvQiEg2"
+      },
+      "linkedAt": {
+        "integerValue": "1785419718400"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "createdAt": {
+        "integerValue": "1785419718400"
+      },
+      "updatedAt": {
+        "integerValue": "1785419718400"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredNickname": {
+        "stringValue": "vagemajoindonesia@gmail.com"
+      }
+    },
+    "createTime": "2026-07-30T13:55:18.444840Z",
+    "updateTime": "2026-07-30T13:55:18.444840Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_Vl9ZRA7X2gSKdfX9n6nZ8uEG65v1",
+    "fields": {
+      "expiresAt": {
+        "integerValue": "1789437854776"
+      },
+      "referredNickname": {
+        "stringValue": "Tay777"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784253854776"
+      },
+      "referredUid": {
+        "stringValue": "Vl9ZRA7X2gSKdfX9n6nZ8uEG65v1"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "linkedAt": {
+        "integerValue": "1784253854776"
+      },
+      "updatedAt": {
+        "integerValue": "1785262766394"
+      },
+      "createdAt": {
+        "integerValue": "1784253854776"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      }
+    },
+    "createTime": "2026-07-17T02:04:14.835223Z",
+    "updateTime": "2026-07-28T18:19:27.810840Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_WclO9IkhlrZm9Pl3cNHqAinOREa2",
+    "fields": {
+      "expiresAt": {
+        "integerValue": "1795188595153"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "linkedAt": {
+        "integerValue": "1787412595153"
+      },
+      "referredNickname": {
+        "stringValue": "fer.tikelyfanti@gmail.com"
+      },
+      "referredUid": {
+        "stringValue": "WclO9IkhlrZm9Pl3cNHqAinOREa2"
+      },
+      "createdAt": {
+        "integerValue": "1787412595153"
+      },
+      "updatedAt": {
+        "integerValue": "1787412595153"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1787412595153"
+      }
+    },
+    "createTime": "2026-08-22T15:29:55.222567Z",
+    "updateTime": "2026-08-22T15:29:55.222567Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_WvFF9pDNOkhAADdmJbij06LBlHz1",
+    "fields": {
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "updatedAt": {
+        "integerValue": "1785884756643"
+      },
+      "createdAt": {
+        "integerValue": "1785884756643"
+      },
+      "linkedAt": {
+        "integerValue": "1785884756643"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785884756643"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredUid": {
+        "stringValue": "WvFF9pDNOkhAADdmJbij06LBlHz1"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "expiresAt": {
+        "integerValue": "1793660756643"
+      },
+      "referredNickname": {
+        "stringValue": "hemgerber@gmail.com"
+      }
+    },
+    "createTime": "2026-08-04T23:05:56.780597Z",
+    "updateTime": "2026-08-04T23:05:56.780597Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_X29MiwC5PSVRPrE7FhqLkWFeAK12",
+    "fields": {
+      "linkedAt": {
+        "integerValue": "1784921872408"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784921872408"
+      },
+      "referredUid": {
+        "stringValue": "X29MiwC5PSVRPrE7FhqLkWFeAK12"
+      },
+      "expiresAt": {
+        "integerValue": "1792697872408"
+      },
+      "referredNickname": {
+        "stringValue": "Joseb10"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "updatedAt": {
+        "integerValue": "1785262766394"
+      },
+      "createdAt": {
+        "integerValue": "1784921872408"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      }
+    },
+    "createTime": "2026-07-24T19:37:52.464070Z",
+    "updateTime": "2026-07-28T18:19:27.810840Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_Y3ZT2lOgJUfPLfjRPEDLeMn0eFE3",
+    "fields": {
+      "referredUid": {
+        "stringValue": "Y3ZT2lOgJUfPLfjRPEDLeMn0eFE3"
+      },
+      "updatedAt": {
+        "integerValue": "1785262766394"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "createdAt": {
+        "integerValue": "1784307121968"
+      },
+      "referredNickname": {
+        "stringValue": "cliccenter"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784307121967"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "linkedAt": {
+        "integerValue": "1784307121967"
+      },
+      "expiresAt": {
+        "integerValue": "1789491121967"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      }
+    },
+    "createTime": "2026-07-17T16:52:02.140370Z",
+    "updateTime": "2026-07-28T18:19:27.810840Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_YFOX4tPo7RX6n8kAK1gBhiDZitL2",
+    "fields": {
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785334100633"
+      },
+      "expiresAt": {
+        "integerValue": "1793110100633"
+      },
+      "createdAt": {
+        "integerValue": "1785334100634"
+      },
+      "linkedAt": {
+        "integerValue": "1785334100633"
+      },
+      "updatedAt": {
+        "integerValue": "1785334100634"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referredNickname": {
+        "stringValue": "loreprinses68@gmail.com"
+      },
+      "referredUid": {
+        "stringValue": "YFOX4tPo7RX6n8kAK1gBhiDZitL2"
+      }
+    },
+    "createTime": "2026-07-29T14:08:20.696126Z",
+    "updateTime": "2026-07-29T14:08:20.696126Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_Z8iBFaA3kHfufOOUIUJNtN009W93",
+    "fields": {
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784828276914"
+      },
+      "linkedAt": {
+        "integerValue": "1784828276914"
+      },
+      "expiresAt": {
+        "integerValue": "1792604276914"
+      },
+      "referredUid": {
+        "stringValue": "Z8iBFaA3kHfufOOUIUJNtN009W93"
+      },
+      "referredNickname": {
+        "stringValue": "Anngel1970"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "updatedAt": {
+        "integerValue": "1785262766394"
+      },
+      "createdAt": {
+        "integerValue": "1784828276914"
+      }
+    },
+    "createTime": "2026-07-23T17:37:56.965413Z",
+    "updateTime": "2026-07-28T18:19:27.810840Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_a85DxYQ3WeOrruPj0ctUR4pEpHp1",
+    "fields": {
+      "referredUid": {
+        "stringValue": "a85DxYQ3WeOrruPj0ctUR4pEpHp1"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784229910306"
+      },
+      "expiresAt": {
+        "integerValue": "1789413910306"
+      },
+      "referredNickname": {
+        "stringValue": "pigc2025"
+      },
+      "linkedAt": {
+        "integerValue": "1784229910306"
+      },
+      "updatedAt": {
+        "integerValue": "1785262766394"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "createdAt": {
+        "integerValue": "1784229910307"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      }
+    },
+    "createTime": "2026-07-16T19:25:10.357127Z",
+    "updateTime": "2026-07-28T18:19:27.810840Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_aKpV6940dtVqkKC5EvQWdl0qEBO2",
+    "fields": {
+      "referredUid": {
+        "stringValue": "aKpV6940dtVqkKC5EvQWdl0qEBO2"
+      },
+      "referredNickname": {
+        "stringValue": "aofalberylium@gmail.com"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "expiresAt": {
+        "integerValue": "1794134842424"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "updatedAt": {
+        "integerValue": "1786358842425"
+      },
+      "createdAt": {
+        "integerValue": "1786358842425"
+      },
+      "linkedAt": {
+        "integerValue": "1786358842424"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1786358842424"
+      }
+    },
+    "createTime": "2026-08-10T10:47:22.479347Z",
+    "updateTime": "2026-08-10T10:47:22.479347Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_c855BMLpKuQOQHxQ8nTUOWN3uWa2",
+    "fields": {
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "referredUid": {
+        "stringValue": "c855BMLpKuQOQHxQ8nTUOWN3uWa2"
+      },
+      "linkedAt": {
+        "integerValue": "1784235064656"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "createdAt": {
+        "integerValue": "1784235064656"
+      },
+      "updatedAt": {
+        "integerValue": "1785262766394"
+      },
+      "referredNickname": {
+        "stringValue": "ALEQ"
+      },
+      "expiresAt": {
+        "integerValue": "1789419064656"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784235064656"
+      }
+    },
+    "createTime": "2026-07-16T20:51:04.724729Z",
+    "updateTime": "2026-07-28T18:19:27.810840Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_cpqvgjEUKfas80FKNeUpS7QNZod2",
+    "fields": {
+      "referredUid": {
+        "stringValue": "cpqvgjEUKfas80FKNeUpS7QNZod2"
+      },
+      "updatedAt": {
+        "integerValue": "1785262766394"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784384412734"
+      },
+      "linkedAt": {
+        "integerValue": "1784384412734"
+      },
+      "createdAt": {
+        "integerValue": "1784384412734"
+      },
+      "expiresAt": {
+        "integerValue": "1789568412734"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "referredNickname": {
+        "stringValue": "Torogoxi"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      }
+    },
+    "createTime": "2026-07-18T14:20:12.778630Z",
+    "updateTime": "2026-07-28T18:19:27.810840Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_dCsZWJbgrnT3HNk9nA78ESuRSil1",
+    "fields": {
+      "createdAt": {
+        "integerValue": "1784309867591"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784309867591"
+      },
+      "updatedAt": {
+        "integerValue": "1785262766394"
+      },
+      "linkedAt": {
+        "integerValue": "1784309867591"
+      },
+      "referredNickname": {
+        "stringValue": "drex"
+      },
+      "expiresAt": {
+        "integerValue": "1789493867591"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredUid": {
+        "stringValue": "dCsZWJbgrnT3HNk9nA78ESuRSil1"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      }
+    },
+    "createTime": "2026-07-17T17:37:47.645168Z",
+    "updateTime": "2026-07-28T18:19:27.810840Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_eeS5HUQ2ppdaLSCvPErjFoyBNcj2",
+    "fields": {
+      "createdAt": {
+        "integerValue": "1785762877037"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785762877037"
+      },
+      "updatedAt": {
+        "integerValue": "1785762877037"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "referredUid": {
+        "stringValue": "eeS5HUQ2ppdaLSCvPErjFoyBNcj2"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredNickname": {
+        "stringValue": "luiszabala080@gmail.com"
+      },
+      "expiresAt": {
+        "integerValue": "1793538877037"
+      },
+      "linkedAt": {
+        "integerValue": "1785762877037"
+      }
+    },
+    "createTime": "2026-08-03T13:14:37.107238Z",
+    "updateTime": "2026-08-03T13:14:37.107238Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_gFNjY3AmvGhkGHlNHa0kPIFe6G92",
+    "fields": {
+      "referredNickname": {
+        "stringValue": "ebarifinance@gmail.com"
+      },
+      "expiresAt": {
+        "integerValue": "1793110896708"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785334896708"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "updatedAt": {
+        "integerValue": "1785334896708"
+      },
+      "createdAt": {
+        "integerValue": "1785334896708"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "linkedAt": {
+        "integerValue": "1785334896708"
+      },
+      "referredUid": {
+        "stringValue": "gFNjY3AmvGhkGHlNHa0kPIFe6G92"
+      }
+    },
+    "createTime": "2026-07-29T14:21:36.773565Z",
+    "updateTime": "2026-07-29T14:21:36.773565Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_gf8ZaotxlHVt3eXnPIwErLSYrmO2",
+    "fields": {
+      "referredNickname": {
+        "stringValue": "iF2026"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "createdAt": {
+        "integerValue": "1784266038006"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "updatedAt": {
+        "integerValue": "1785262766394"
+      },
+      "linkedAt": {
+        "integerValue": "1784266038006"
+      },
+      "expiresAt": {
+        "integerValue": "1789450038006"
+      },
+      "referredUid": {
+        "stringValue": "gf8ZaotxlHVt3eXnPIwErLSYrmO2"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784266038006"
+      }
+    },
+    "createTime": "2026-07-17T05:27:18.064917Z",
+    "updateTime": "2026-07-28T18:19:27.810840Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_hngUxy9NKDWSxGALdtyuuMg2ooj1",
+    "fields": {
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "createdAt": {
+        "integerValue": "1785276143485"
+      },
+      "updatedAt": {
+        "integerValue": "1785276143486"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785276143485"
+      },
+      "linkedAt": {
+        "integerValue": "1785276143485"
+      },
+      "referredNickname": {
+        "stringValue": "febg4242@gmail.com"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredUid": {
+        "stringValue": "hngUxy9NKDWSxGALdtyuuMg2ooj1"
+      },
+      "expiresAt": {
+        "integerValue": "1793052143485"
+      }
+    },
+    "createTime": "2026-07-28T22:02:23.534797Z",
+    "updateTime": "2026-07-28T22:02:23.534797Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_iOfc1IW5jwSeHUaAIPyEwe2TKoH2",
+    "fields": {
+      "referredUid": {
+        "stringValue": "iOfc1IW5jwSeHUaAIPyEwe2TKoH2"
+      },
+      "expiresAt": {
+        "integerValue": "1793088219534"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "linkedAt": {
+        "integerValue": "1785312219534"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "updatedAt": {
+        "integerValue": "1785312219534"
+      },
+      "createdAt": {
+        "integerValue": "1785312219534"
+      },
+      "referredNickname": {
+        "stringValue": "zeddflyff@gmail.com"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785312219534"
+      }
+    },
+    "createTime": "2026-07-29T08:03:39.597227Z",
+    "updateTime": "2026-07-29T08:03:39.597227Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_ilCCl1yncHb5QiD5CCsLr2Cpyd42",
+    "fields": {
+      "referredUid": {
+        "stringValue": "ilCCl1yncHb5QiD5CCsLr2Cpyd42"
+      },
+      "expiresAt": {
+        "integerValue": "1793645108809"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "updatedAt": {
+        "integerValue": "1785869108809"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "createdAt": {
+        "integerValue": "1785869108809"
+      },
+      "referredNickname": {
+        "stringValue": "trendtee20@gmail.com"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "linkedAt": {
+        "integerValue": "1785869108809"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785869108809"
+      }
+    },
+    "createTime": "2026-08-04T18:45:08.858072Z",
+    "updateTime": "2026-08-04T18:45:08.858072Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_kAnZxD8ev8Uor70DxZ8mMr8GSwh1",
+    "fields": {
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "linkedAt": {
+        "integerValue": "1784277193760"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784277193760"
+      },
+      "updatedAt": {
+        "integerValue": "1785262766394"
+      },
+      "createdAt": {
+        "integerValue": "1784277193760"
+      },
+      "expiresAt": {
+        "integerValue": "1789461193760"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "referredNickname": {
+        "stringValue": "ayoze486"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredUid": {
+        "stringValue": "kAnZxD8ev8Uor70DxZ8mMr8GSwh1"
+      }
+    },
+    "createTime": "2026-07-17T08:33:13.821811Z",
+    "updateTime": "2026-07-28T18:19:27.810840Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_kJRDVZbBq4YChgB3l0DDM0N4bRn2",
+    "fields": {
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "expiresAt": {
+        "integerValue": "1789435646636"
+      },
+      "referredNickname": {
+        "stringValue": "sasato"
+      },
+      "referredUid": {
+        "stringValue": "kJRDVZbBq4YChgB3l0DDM0N4bRn2"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "createdAt": {
+        "integerValue": "1784251646636"
+      },
+      "updatedAt": {
+        "integerValue": "1785262766394"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784251646636"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "linkedAt": {
+        "integerValue": "1784251646636"
+      }
+    },
+    "createTime": "2026-07-17T01:27:26.697655Z",
+    "updateTime": "2026-07-28T18:19:27.810840Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_krUcxoaDYEbbeiEaYF0wBEpfKSr1",
+    "fields": {
+      "referredUid": {
+        "stringValue": "krUcxoaDYEbbeiEaYF0wBEpfKSr1"
+      },
+      "referredNickname": {
+        "stringValue": "Selimmartinz"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784373512350"
+      },
+      "createdAt": {
+        "integerValue": "1784373512350"
+      },
+      "updatedAt": {
+        "integerValue": "1785262766394"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "linkedAt": {
+        "integerValue": "1784373512350"
+      },
+      "expiresAt": {
+        "integerValue": "1789557512350"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      }
+    },
+    "createTime": "2026-07-18T11:18:32.392861Z",
+    "updateTime": "2026-07-28T18:19:27.810840Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_l8ooEdWezydJixdVPrq4X3x322e2",
+    "fields": {
+      "referredNickname": {
+        "stringValue": "Dragonloco"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredUid": {
+        "stringValue": "l8ooEdWezydJixdVPrq4X3x322e2"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784314358201"
+      },
+      "expiresAt": {
+        "integerValue": "1789498358201"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "updatedAt": {
+        "integerValue": "1785262766394"
+      },
+      "createdAt": {
+        "integerValue": "1784314358201"
+      },
+      "linkedAt": {
+        "integerValue": "1784314358201"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      }
+    },
+    "createTime": "2026-07-17T18:52:38.261508Z",
+    "updateTime": "2026-07-28T18:19:27.810840Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_l9HCvqgPCQhw8eB5LgT399goLlj2",
+    "fields": {
+      "referredUid": {
+        "stringValue": "l9HCvqgPCQhw8eB5LgT399goLlj2"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "expiresAt": {
+        "integerValue": "1792360199734"
+      },
+      "linkedAt": {
+        "integerValue": "1784584199734"
+      },
+      "referredNickname": {
+        "stringValue": "FAG69"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784584199734"
+      },
+      "updatedAt": {
+        "integerValue": "1785262766394"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "createdAt": {
+        "integerValue": "1784584199734"
+      }
+    },
+    "createTime": "2026-07-20T21:49:59.789834Z",
+    "updateTime": "2026-07-28T18:19:27.810840Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_lCHD61j83pZH8d7IUSaRIHU20Tr1",
+    "fields": {
+      "referredUid": {
+        "stringValue": "lCHD61j83pZH8d7IUSaRIHU20Tr1"
+      },
+      "linkedAt": {
+        "integerValue": "1785607525701"
+      },
+      "expiresAt": {
+        "integerValue": "1793383525701"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785607525701"
+      },
+      "createdAt": {
+        "integerValue": "1785607525702"
+      },
+      "updatedAt": {
+        "integerValue": "1785607525702"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredNickname": {
+        "stringValue": "astridsan24@gmail.com"
+      }
+    },
+    "createTime": "2026-08-01T18:05:25.775355Z",
+    "updateTime": "2026-08-01T18:05:25.775355Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_m4K51lTHm8b6EyBm4za5Du3U8eV2",
+    "fields": {
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "expiresAt": {
+        "integerValue": "1789422004950"
+      },
+      "referredNickname": {
+        "stringValue": "palomo80"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "linkedAt": {
+        "integerValue": "1784238004950"
+      },
+      "referredUid": {
+        "stringValue": "m4K51lTHm8b6EyBm4za5Du3U8eV2"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784238004950"
+      },
+      "updatedAt": {
+        "integerValue": "1785262766394"
+      },
+      "createdAt": {
+        "integerValue": "1784238004950"
+      }
+    },
+    "createTime": "2026-07-16T21:40:05.003974Z",
+    "updateTime": "2026-07-28T18:19:27.810840Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_mzxIBjveY5WwNZlTz1brFovYVrV2",
+    "fields": {
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "expiresAt": {
+        "integerValue": "1794345409019"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "updatedAt": {
+        "integerValue": "1786569409020"
+      },
+      "referredNickname": {
+        "stringValue": "rodrigo1993cfc@hotmail.com"
+      },
+      "createdAt": {
+        "integerValue": "1786569409020"
+      },
+      "linkedAt": {
+        "integerValue": "1786569409019"
+      },
+      "referredUid": {
+        "stringValue": "mzxIBjveY5WwNZlTz1brFovYVrV2"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1786569409019"
+      }
+    },
+    "createTime": "2026-08-12T21:16:49.077396Z",
+    "updateTime": "2026-08-12T21:16:49.077396Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_oekuF0hjkGWUOuV9cGwPeuR4Nwy1",
+    "fields": {
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "linkedAt": {
+        "integerValue": "1784232204491"
+      },
+      "totalAccruedMcm": {
+        "doubleValue": 0.18
+      },
+      "createdAt": {
+        "integerValue": "1784232204491"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "updatedAt": {
+        "integerValue": "1785262766394"
+      },
+      "referredUid": {
+        "stringValue": "oekuF0hjkGWUOuV9cGwPeuR4Nwy1"
+      },
+      "expiresAt": {
+        "integerValue": "1789416204491"
+      },
+      "referredNickname": {
+        "stringValue": "flower"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785262747792"
+      }
+    },
+    "createTime": "2026-07-16T20:03:24.515840Z",
+    "updateTime": "2026-07-28T18:19:27.810840Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_pshfznh8kJP2wxux52R5yydSXwM2",
+    "fields": {
+      "linkedAt": {
+        "integerValue": "1784275365615"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "expiresAt": {
+        "integerValue": "1789459365615"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "updatedAt": {
+        "integerValue": "1785262766394"
+      },
+      "referredUid": {
+        "stringValue": "pshfznh8kJP2wxux52R5yydSXwM2"
+      },
+      "referredNickname": {
+        "stringValue": "BetoW3_DATA"
+      },
+      "createdAt": {
+        "integerValue": "1784275365615"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784275365615"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      }
+    },
+    "createTime": "2026-07-17T08:02:45.667257Z",
+    "updateTime": "2026-07-28T18:19:27.810840Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_qSbHmzF2B8aUhv1E9GWfbL8w3fh1",
+    "fields": {
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredUid": {
+        "stringValue": "qSbHmzF2B8aUhv1E9GWfbL8w3fh1"
+      },
+      "linkedAt": {
+        "integerValue": "1785419356505"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785419356505"
+      },
+      "expiresAt": {
+        "integerValue": "1793195356505"
+      },
+      "referredNickname": {
+        "stringValue": "Vagemajo"
+      },
+      "createdAt": {
+        "integerValue": "1785419356506"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "updatedAt": {
+        "integerValue": "1785419356506"
+      }
+    },
+    "createTime": "2026-07-30T13:49:16.658433Z",
+    "updateTime": "2026-07-30T13:49:16.658433Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_qeTm0K1DDyWfGf2CYYZ3Q18NM1q2",
+    "fields": {
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "referredNickname": {
+        "stringValue": "ganadores.app1@gmail.com"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "expiresAt": {
+        "integerValue": "1793137356901"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referredUid": {
+        "stringValue": "qeTm0K1DDyWfGf2CYYZ3Q18NM1q2"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785361356901"
+      },
+      "createdAt": {
+        "integerValue": "1785361356901"
+      },
+      "updatedAt": {
+        "integerValue": "1785361356901"
+      },
+      "linkedAt": {
+        "integerValue": "1785361356901"
+      }
+    },
+    "createTime": "2026-07-29T21:42:36.945587Z",
+    "updateTime": "2026-07-29T21:42:36.945587Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_r4hZusccovOhtnLBRlsbSkLotwt2",
+    "fields": {
+      "referredUid": {
+        "stringValue": "r4hZusccovOhtnLBRlsbSkLotwt2"
+      },
+      "expiresAt": {
+        "integerValue": "1793069665405"
+      },
+      "referredNickname": {
+        "stringValue": "meza_344@hotmail.com"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785293665405"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "linkedAt": {
+        "integerValue": "1785293665405"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "createdAt": {
+        "integerValue": "1785293665405"
+      },
+      "updatedAt": {
+        "integerValue": "1785293665405"
+      }
+    },
+    "createTime": "2026-07-29T02:54:25.454662Z",
+    "updateTime": "2026-07-29T02:54:25.454662Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_rLegbGjc0get5CTdHkkoagm3k873",
+    "fields": {
+      "expiresAt": {
+        "integerValue": "1793401981013"
+      },
+      "referredUid": {
+        "stringValue": "rLegbGjc0get5CTdHkkoagm3k873"
+      },
+      "referredNickname": {
+        "stringValue": "faviosua@gmail.com"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "createdAt": {
+        "integerValue": "1785625981013"
+      },
+      "updatedAt": {
+        "integerValue": "1785625981013"
+      },
+      "linkedAt": {
+        "integerValue": "1785625981013"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785625981013"
+      }
+    },
+    "createTime": "2026-08-01T23:13:01.063092Z",
+    "updateTime": "2026-08-01T23:13:01.063092Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_rf4hx5XlSWPDpNZylG2CZa49Gl22",
+    "fields": {
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredUid": {
+        "stringValue": "rf4hx5XlSWPDpNZylG2CZa49Gl22"
+      },
+      "expiresAt": {
+        "integerValue": "1793413217276"
+      },
+      "linkedAt": {
+        "integerValue": "1785637217276"
+      },
+      "referredNickname": {
+        "stringValue": "amilkar1066179252@gmail.com"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785637217276"
+      },
+      "createdAt": {
+        "integerValue": "1785637217277"
+      },
+      "updatedAt": {
+        "integerValue": "1785637217277"
+      }
+    },
+    "createTime": "2026-08-02T02:20:17.332867Z",
+    "updateTime": "2026-08-02T02:20:17.332867Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_ruYsWXjpuRXh6qiTHGbdMBMZ3RZ2",
+    "fields": {
+      "referredUid": {
+        "stringValue": "ruYsWXjpuRXh6qiTHGbdMBMZ3RZ2"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "expiresAt": {
+        "integerValue": "1789415107851"
+      },
+      "linkedAt": {
+        "integerValue": "1784231107851"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784231107851"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "referredNickname": {
+        "stringValue": "NadirMiner"
+      },
+      "createdAt": {
+        "integerValue": "1784231107851"
+      },
+      "updatedAt": {
+        "integerValue": "1785262766394"
+      }
+    },
+    "createTime": "2026-07-16T19:45:07.901848Z",
+    "updateTime": "2026-07-28T18:19:27.810840Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_sLUJFRv2vbaBC1zE197c9TZ4cyH2",
+    "fields": {
+      "createdAt": {
+        "integerValue": "1784245695467"
+      },
+      "updatedAt": {
+        "integerValue": "1785262766394"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784245695467"
+      },
+      "referredUid": {
+        "stringValue": "sLUJFRv2vbaBC1zE197c9TZ4cyH2"
+      },
+      "linkedAt": {
+        "integerValue": "1784245695467"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "expiresAt": {
+        "integerValue": "1789429695467"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredNickname": {
+        "stringValue": "rospe_10"
+      }
+    },
+    "createTime": "2026-07-16T23:48:15.523054Z",
+    "updateTime": "2026-07-28T18:19:27.810840Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_suLRUadSiobCFHkqSfxoMAzR9aI3",
+    "fields": {
+      "referredNickname": {
+        "stringValue": "caos.torres1@gmail.com"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785304580811"
+      },
+      "expiresAt": {
+        "integerValue": "1793080580811"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "referredUid": {
+        "stringValue": "suLRUadSiobCFHkqSfxoMAzR9aI3"
+      },
+      "createdAt": {
+        "integerValue": "1785304580811"
+      },
+      "updatedAt": {
+        "integerValue": "1785304580811"
+      },
+      "linkedAt": {
+        "integerValue": "1785304580811"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      }
+    },
+    "createTime": "2026-07-29T05:56:20.862096Z",
+    "updateTime": "2026-07-29T05:56:20.862096Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_t4fdhs5Z2PTQYwVft7kctiQRjxe2",
+    "fields": {
+      "updatedAt": {
+        "integerValue": "1785262766394"
+      },
+      "createdAt": {
+        "integerValue": "1784341985332"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784341985332"
+      },
+      "referredUid": {
+        "stringValue": "t4fdhs5Z2PTQYwVft7kctiQRjxe2"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "linkedAt": {
+        "integerValue": "1784341985332"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "expiresAt": {
+        "integerValue": "1789525985332"
+      },
+      "referredNickname": {
+        "stringValue": "liu77"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      }
+    },
+    "createTime": "2026-07-18T02:33:05.401097Z",
+    "updateTime": "2026-07-28T18:19:27.810840Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_todMEH4WtegBFm5WIW7iWErDEtm2",
+    "fields": {
+      "linkedAt": {
+        "integerValue": "1785617239554"
+      },
+      "referredNickname": {
+        "stringValue": "kelevra.redmi@gmail.com"
+      },
+      "expiresAt": {
+        "integerValue": "1793393239554"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785617239554"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "updatedAt": {
+        "integerValue": "1785617239554"
+      },
+      "createdAt": {
+        "integerValue": "1785617239554"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "referredUid": {
+        "stringValue": "todMEH4WtegBFm5WIW7iWErDEtm2"
+      }
+    },
+    "createTime": "2026-08-01T20:47:19.595010Z",
+    "updateTime": "2026-08-01T20:47:19.595010Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_tvupwY1a8Ngs0qFCRB10bVuW3H02",
+    "fields": {
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "linkedAt": {
+        "integerValue": "1786174131273"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1786174131273"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredUid": {
+        "stringValue": "tvupwY1a8Ngs0qFCRB10bVuW3H02"
+      },
+      "expiresAt": {
+        "integerValue": "1793950131273"
+      },
+      "updatedAt": {
+        "integerValue": "1786174131273"
+      },
+      "createdAt": {
+        "integerValue": "1786174131273"
+      },
+      "referredNickname": {
+        "stringValue": "chavesbren@gmail.com"
+      }
+    },
+    "createTime": "2026-08-08T07:28:51.373274Z",
+    "updateTime": "2026-08-08T07:28:51.373274Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_v3iVwqCNe7Y7ebOsQhQlC8zv6mx1",
+    "fields": {
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "updatedAt": {
+        "integerValue": "1785262766394"
+      },
+      "linkedAt": {
+        "integerValue": "1784232054632"
+      },
+      "createdAt": {
+        "integerValue": "1784232054632"
+      },
+      "referredUid": {
+        "stringValue": "v3iVwqCNe7Y7ebOsQhQlC8zv6mx1"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "expiresAt": {
+        "integerValue": "1789416054632"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784232054632"
+      },
+      "referredNickname": {
+        "stringValue": "—"
+      }
+    },
+    "createTime": "2026-07-16T20:00:54.782114Z",
+    "updateTime": "2026-07-28T18:19:27.810840Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_vWXEemiwrtdmcKR9YNG356FTflk2",
+    "fields": {
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "expiresAt": {
+        "integerValue": "1793132051803"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785356051803"
+      },
+      "referredNickname": {
+        "stringValue": "aularperez77@gmail.com"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "updatedAt": {
+        "integerValue": "1785356051803"
+      },
+      "referredUid": {
+        "stringValue": "vWXEemiwrtdmcKR9YNG356FTflk2"
+      },
+      "createdAt": {
+        "integerValue": "1785356051803"
+      },
+      "linkedAt": {
+        "integerValue": "1785356051803"
+      }
+    },
+    "createTime": "2026-07-29T20:14:11.855355Z",
+    "updateTime": "2026-07-29T20:14:11.855355Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_w2n2vDZRFFfUDmtL1ycKCVJYmYC2",
+    "fields": {
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "expiresAt": {
+        "integerValue": "1792397016769"
+      },
+      "referredUid": {
+        "stringValue": "w2n2vDZRFFfUDmtL1ycKCVJYmYC2"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784621016769"
+      },
+      "linkedAt": {
+        "integerValue": "1784621016769"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "referredNickname": {
+        "stringValue": "darknes83"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "updatedAt": {
+        "integerValue": "1785262766394"
+      },
+      "createdAt": {
+        "integerValue": "1784621016769"
+      }
+    },
+    "createTime": "2026-07-21T08:03:36.840812Z",
+    "updateTime": "2026-07-28T18:19:27.810840Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_wMnDCyd0YRVGU008OrsLnfLvDr03",
+    "fields": {
+      "updatedAt": {
+        "integerValue": "1785286223370"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "createdAt": {
+        "integerValue": "1785286223370"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785286223370"
+      },
+      "referredNickname": {
+        "stringValue": "rennyrodriguezgil@gmail.com"
+      },
+      "referredUid": {
+        "stringValue": "wMnDCyd0YRVGU008OrsLnfLvDr03"
+      },
+      "linkedAt": {
+        "integerValue": "1785286223370"
+      },
+      "expiresAt": {
+        "integerValue": "1793062223370"
+      }
+    },
+    "createTime": "2026-07-29T00:50:23.415824Z",
+    "updateTime": "2026-07-29T00:50:23.415824Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_yeAymnqSDIMbuolmh1ZATAmHKTo2",
+    "fields": {
+      "referredUid": {
+        "stringValue": "yeAymnqSDIMbuolmh1ZATAmHKTo2"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785278374763"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "expiresAt": {
+        "integerValue": "1793054374763"
+      },
+      "referredNickname": {
+        "stringValue": "cristeamhs@gmail.com"
+      },
+      "createdAt": {
+        "integerValue": "1785278374764"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "updatedAt": {
+        "integerValue": "1785278374764"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "linkedAt": {
+        "integerValue": "1785278374763"
+      }
+    },
+    "createTime": "2026-07-28T22:39:34.812550Z",
+    "updateTime": "2026-07-28T22:39:34.812550Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/DZ5QlT9ULASCaVdZI2UVo7MVn3l1_zKdYgHWMeneFshsJkTDtvEf3Ml13",
+    "fields": {
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "linkedAt": {
+        "integerValue": "1787790810771"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referrerId": {
+        "stringValue": "DZ5QlT9ULASCaVdZI2UVo7MVn3l1"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1787790810771"
+      },
+      "referredUid": {
+        "stringValue": "zKdYgHWMeneFshsJkTDtvEf3Ml13"
+      },
+      "referredNickname": {
+        "stringValue": "blancoemmanuelail708@gmail.com"
+      },
+      "expiresAt": {
+        "integerValue": "1795566810771"
+      },
+      "createdAt": {
+        "integerValue": "1787790810771"
+      },
+      "updatedAt": {
+        "integerValue": "1787790810771"
+      }
+    },
+    "createTime": "2026-08-27T00:33:30.837750Z",
+    "updateTime": "2026-08-27T00:33:30.837750Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/L1PB1URMygXTdwBN4e6GCYQwyLR2_mE5Kx1I5wQcqMPfCasyefBeqtCo1",
+    "fields": {
+      "linkedAt": {
+        "integerValue": "1791860994808"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredNickname": {
+        "stringValue": "rendaextradowyllien@gmail.com"
+      },
+      "updatedAt": {
+        "integerValue": "1791860994808"
+      },
+      "createdAt": {
+        "integerValue": "1791860994808"
+      },
+      "referrerId": {
+        "stringValue": "L1PB1URMygXTdwBN4e6GCYQwyLR2"
+      },
+      "expiresAt": {
+        "integerValue": "1799636994808"
+      },
+      "referredUid": {
+        "stringValue": "mE5Kx1I5wQcqMPfCasyefBeqtCo1"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1791860994808"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      }
+    },
+    "createTime": "2026-10-13T03:09:54.858963Z",
+    "updateTime": "2026-10-13T03:09:54.858963Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/Mrf3WmQaT7QLNMlZMTGBHxUCQtB2_yC4bRUZMohRyhUBiIFWAd4R8cx63",
+    "fields": {
+      "expiresAt": {
+        "integerValue": "1787493904279"
+      },
+      "linkedAt": {
+        "integerValue": "1782309904279"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1782309904279"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referredUid": {
+        "stringValue": "yC4bRUZMohRyhUBiIFWAd4R8cx63"
+      },
+      "referrerId": {
+        "stringValue": "Mrf3WmQaT7QLNMlZMTGBHxUCQtB2"
+      },
+      "updatedAt": {
+        "integerValue": "1792528134763"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "createdAt": {
+        "integerValue": "1782309904279"
+      },
+      "referredNickname": {
+        "stringValue": "Betodasilva2"
+      }
+    },
+    "createTime": "2026-06-24T14:05:04.352693Z",
+    "updateTime": "2026-10-20T20:28:55.019932Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/Qab93wh1fQNyFEBSM73OTOHceek2_e6CZphG5y1PXHmApjZakckaq39x2",
+    "fields": {
+      "referredUid": {
+        "stringValue": "e6CZphG5y1PXHmApjZakckaq39x2"
+      },
+      "totalAccruedMcm": {
+        "doubleValue": 15.25
+      },
+      "createdAt": {
+        "integerValue": "1786049537573"
+      },
+      "updatedAt": {
+        "integerValue": "1790860276445"
+      },
+      "linkedAt": {
+        "integerValue": "1786049537573"
+      },
+      "referrerId": {
+        "stringValue": "Qab93wh1fQNyFEBSM73OTOHceek2"
+      },
+      "referredNickname": {
+        "stringValue": "Mariela"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1790860275544"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "expiresAt": {
+        "integerValue": "1793825537573"
+      }
+    },
+    "createTime": "2026-08-06T20:52:17.628596Z",
+    "updateTime": "2026-10-01T13:11:16.925619Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/Qab93wh1fQNyFEBSM73OTOHceek2_e9x8WD4hH1VBMHhpoY71b6Jlinf2",
+    "fields": {
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referredNickname": {
+        "stringValue": "valentina"
+      },
+      "updatedAt": {
+        "integerValue": "1790860276445"
+      },
+      "createdAt": {
+        "integerValue": "1782861881212"
+      },
+      "linkedAt": {
+        "integerValue": "1782861881212"
+      },
+      "referrerId": {
+        "stringValue": "Qab93wh1fQNyFEBSM73OTOHceek2"
+      },
+      "expiresAt": {
+        "integerValue": "1788045881212"
+      },
+      "referredUid": {
+        "stringValue": "e9x8WD4hH1VBMHhpoY71b6Jlinf2"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1782861881212"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      }
+    },
+    "createTime": "2026-06-30T23:24:41.284579Z",
+    "updateTime": "2026-10-01T13:11:16.925619Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/Qab93wh1fQNyFEBSM73OTOHceek2_wZKcUOjQEjRM1lss3qHc0KiednA3",
+    "fields": {
+      "linkedAt": {
+        "integerValue": "1782868602109"
+      },
+      "expiresAt": {
+        "integerValue": "1788052602109"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1782868602109"
+      },
+      "referredUid": {
+        "stringValue": "wZKcUOjQEjRM1lss3qHc0KiednA3"
+      },
+      "referrerId": {
+        "stringValue": "Qab93wh1fQNyFEBSM73OTOHceek2"
+      },
+      "referredNickname": {
+        "stringValue": "socatira11"
+      },
+      "updatedAt": {
+        "integerValue": "1790860276445"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "createdAt": {
+        "integerValue": "1782868602109"
+      }
+    },
+    "createTime": "2026-07-01T01:16:42.184450Z",
+    "updateTime": "2026-10-01T13:11:16.925619Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/ZFN6thHgaBWEz7NR3P5B8qpr6GQ2_35LEYR1rmzWeBYRxIj05NFdN4o53",
+    "fields": {
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "createdAt": {
+        "integerValue": "1788145018759"
+      },
+      "referrerId": {
+        "stringValue": "ZFN6thHgaBWEz7NR3P5B8qpr6GQ2"
+      },
+      "updatedAt": {
+        "integerValue": "1788145018759"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1788145018759"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "linkedAt": {
+        "integerValue": "1788145018759"
+      },
+      "referredUid": {
+        "stringValue": "35LEYR1rmzWeBYRxIj05NFdN4o53"
+      },
+      "expiresAt": {
+        "integerValue": "1795921018759"
+      },
+      "referredNickname": {
+        "stringValue": "dineronline1809@gmail.com"
+      }
+    },
+    "createTime": "2026-08-31T02:56:58.801872Z",
+    "updateTime": "2026-08-31T02:56:58.801872Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/ZFN6thHgaBWEz7NR3P5B8qpr6GQ2_8Ao2A1WNneP4PDmeVIYJbL3HQ8s2",
+    "fields": {
+      "expiresAt": {
+        "integerValue": "1792875773552"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredUid": {
+        "stringValue": "8Ao2A1WNneP4PDmeVIYJbL3HQ8s2"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referrerId": {
+        "stringValue": "ZFN6thHgaBWEz7NR3P5B8qpr6GQ2"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785099773552"
+      },
+      "createdAt": {
+        "integerValue": "1785099773552"
+      },
+      "updatedAt": {
+        "integerValue": "1788052503634"
+      },
+      "referredNickname": {
+        "stringValue": "LordThek"
+      },
+      "linkedAt": {
+        "integerValue": "1785099773552"
+      }
+    },
+    "createTime": "2026-07-26T21:02:53.603432Z",
+    "updateTime": "2026-08-30T01:15:07.943846Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/ZFN6thHgaBWEz7NR3P5B8qpr6GQ2_BtFz8q0gQOeDvfGDN9VqUGxXBCX2",
+    "fields": {
+      "updatedAt": {
+        "integerValue": "1788052503634"
+      },
+      "referredUid": {
+        "stringValue": "BtFz8q0gQOeDvfGDN9VqUGxXBCX2"
+      },
+      "createdAt": {
+        "integerValue": "1786351354789"
+      },
+      "referrerId": {
+        "stringValue": "ZFN6thHgaBWEz7NR3P5B8qpr6GQ2"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1786351354789"
+      },
+      "linkedAt": {
+        "integerValue": "1786351354789"
+      },
+      "expiresAt": {
+        "integerValue": "1794127354789"
+      },
+      "referredNickname": {
+        "stringValue": "Javolan2"
+      }
+    },
+    "createTime": "2026-08-10T08:42:34.843529Z",
+    "updateTime": "2026-08-30T01:15:07.943846Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/ZFN6thHgaBWEz7NR3P5B8qpr6GQ2_D8kXw6xm5XaB8CHFbJ19dpgx68f2",
+    "fields": {
+      "referredUid": {
+        "stringValue": "D8kXw6xm5XaB8CHFbJ19dpgx68f2"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785781101860"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referrerId": {
+        "stringValue": "ZFN6thHgaBWEz7NR3P5B8qpr6GQ2"
+      },
+      "updatedAt": {
+        "integerValue": "1788052503634"
+      },
+      "createdAt": {
+        "integerValue": "1785781101860"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredNickname": {
+        "stringValue": "hender25"
+      },
+      "expiresAt": {
+        "integerValue": "1793557101860"
+      },
+      "linkedAt": {
+        "integerValue": "1785781101860"
+      }
+    },
+    "createTime": "2026-08-03T18:18:21.928759Z",
+    "updateTime": "2026-08-30T01:15:07.943846Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/ZFN6thHgaBWEz7NR3P5B8qpr6GQ2_Doyg1p0uYtQ0zYTbI2Yxgoh5OGS2",
+    "fields": {
+      "referredUid": {
+        "stringValue": "Doyg1p0uYtQ0zYTbI2Yxgoh5OGS2"
+      },
+      "createdAt": {
+        "integerValue": "1786410903268"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1786410903268"
+      },
+      "linkedAt": {
+        "integerValue": "1786410903268"
+      },
+      "updatedAt": {
+        "integerValue": "1788052503634"
+      },
+      "referrerId": {
+        "stringValue": "ZFN6thHgaBWEz7NR3P5B8qpr6GQ2"
+      },
+      "referredNickname": {
+        "stringValue": "franks22"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "expiresAt": {
+        "integerValue": "1794186903268"
+      }
+    },
+    "createTime": "2026-08-11T01:15:03.341197Z",
+    "updateTime": "2026-08-30T01:15:07.943846Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/ZFN6thHgaBWEz7NR3P5B8qpr6GQ2_F19Gch3zPYcGwQdkWFhHkKMtJSs1",
+    "fields": {
+      "lastAccrualAt": {
+        "integerValue": "1785940406607"
+      },
+      "referrerId": {
+        "stringValue": "ZFN6thHgaBWEz7NR3P5B8qpr6GQ2"
+      },
+      "createdAt": {
+        "integerValue": "1785940406607"
+      },
+      "updatedAt": {
+        "integerValue": "1788052503634"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "linkedAt": {
+        "integerValue": "1785940406607"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "expiresAt": {
+        "integerValue": "1793716406607"
+      },
+      "referredUid": {
+        "stringValue": "F19Gch3zPYcGwQdkWFhHkKMtJSs1"
+      },
+      "referredNickname": {
+        "stringValue": "Nymandor"
+      }
+    },
+    "createTime": "2026-08-05T14:33:26.691773Z",
+    "updateTime": "2026-08-30T01:15:07.943846Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/ZFN6thHgaBWEz7NR3P5B8qpr6GQ2_F8J3ZVZc3RRPNzjA47B5rtSmBhu2",
+    "fields": {
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785824650991"
+      },
+      "expiresAt": {
+        "integerValue": "1793600650991"
+      },
+      "linkedAt": {
+        "integerValue": "1785824650991"
+      },
+      "referrerId": {
+        "stringValue": "ZFN6thHgaBWEz7NR3P5B8qpr6GQ2"
+      },
+      "referredUid": {
+        "stringValue": "F8J3ZVZc3RRPNzjA47B5rtSmBhu2"
+      },
+      "updatedAt": {
+        "integerValue": "1788052503634"
+      },
+      "createdAt": {
+        "integerValue": "1785824650991"
+      },
+      "referredNickname": {
+        "stringValue": "taube"
+      }
+    },
+    "createTime": "2026-08-04T06:24:11.044130Z",
+    "updateTime": "2026-08-30T01:15:07.943846Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/ZFN6thHgaBWEz7NR3P5B8qpr6GQ2_GtamVygwwuYjKhUCV25DFH86Uck2",
+    "fields": {
+      "referrerId": {
+        "stringValue": "ZFN6thHgaBWEz7NR3P5B8qpr6GQ2"
+      },
+      "totalAccruedMcm": {
+        "doubleValue": 0.48
+      },
+      "linkedAt": {
+        "integerValue": "1784886646329"
+      },
+      "referredUid": {
+        "stringValue": "GtamVygwwuYjKhUCV25DFH86Uck2"
+      },
+      "referredNickname": {
+        "stringValue": "b0sketar"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "createdAt": {
+        "integerValue": "1784886646329"
+      },
+      "updatedAt": {
+        "integerValue": "1788052503634"
+      },
+      "expiresAt": {
+        "integerValue": "1792662646329"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1786422480964"
+      }
+    },
+    "createTime": "2026-07-24T09:50:46.389693Z",
+    "updateTime": "2026-08-30T01:15:07.943846Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/ZFN6thHgaBWEz7NR3P5B8qpr6GQ2_L0QR3Wqe3OOoK7veIgzRSa6Bzvq2",
+    "fields": {
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referredNickname": {
+        "stringValue": "RataSucia"
+      },
+      "referrerId": {
+        "stringValue": "ZFN6thHgaBWEz7NR3P5B8qpr6GQ2"
+      },
+      "createdAt": {
+        "integerValue": "1784690999849"
+      },
+      "updatedAt": {
+        "integerValue": "1788052503634"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784690999849"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "linkedAt": {
+        "integerValue": "1784690999849"
+      },
+      "expiresAt": {
+        "integerValue": "1792466999849"
+      },
+      "referredUid": {
+        "stringValue": "L0QR3Wqe3OOoK7veIgzRSa6Bzvq2"
+      }
+    },
+    "createTime": "2026-07-22T03:29:59.964205Z",
+    "updateTime": "2026-08-30T01:15:07.943846Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/ZFN6thHgaBWEz7NR3P5B8qpr6GQ2_M4s4DApB04ggyEjhwIhGHnhy4ws1",
+    "fields": {
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredNickname": {
+        "stringValue": "LordeLucifer"
+      },
+      "referrerId": {
+        "stringValue": "ZFN6thHgaBWEz7NR3P5B8qpr6GQ2"
+      },
+      "expiresAt": {
+        "integerValue": "1792466847245"
+      },
+      "createdAt": {
+        "integerValue": "1784690847245"
+      },
+      "updatedAt": {
+        "integerValue": "1788052503634"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784690847245"
+      },
+      "linkedAt": {
+        "integerValue": "1784690847245"
+      },
+      "referredUid": {
+        "stringValue": "M4s4DApB04ggyEjhwIhGHnhy4ws1"
+      }
+    },
+    "createTime": "2026-07-22T03:27:27.296035Z",
+    "updateTime": "2026-08-30T01:15:07.943846Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/ZFN6thHgaBWEz7NR3P5B8qpr6GQ2_N06l9VHvfFMCLBvubqbCs5cfXb63",
+    "fields": {
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredUid": {
+        "stringValue": "N06l9VHvfFMCLBvubqbCs5cfXb63"
+      },
+      "referredNickname": {
+        "stringValue": "JorgitoCripto"
+      },
+      "linkedAt": {
+        "integerValue": "1785987200102"
+      },
+      "referrerId": {
+        "stringValue": "ZFN6thHgaBWEz7NR3P5B8qpr6GQ2"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1787967162862"
+      },
+      "updatedAt": {
+        "integerValue": "1788052503634"
+      },
+      "createdAt": {
+        "integerValue": "1785987200102"
+      },
+      "expiresAt": {
+        "integerValue": "1793763200102"
+      },
+      "totalAccruedMcm": {
+        "doubleValue": 4.95
+      }
+    },
+    "createTime": "2026-08-06T03:33:20.179837Z",
+    "updateTime": "2026-08-30T01:15:07.943846Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/ZFN6thHgaBWEz7NR3P5B8qpr6GQ2_QpzGXy98zwWH0yJhKUEP04M0hGB2",
+    "fields": {
+      "lastAccrualAt": {
+        "integerValue": "1784904533470"
+      },
+      "referrerId": {
+        "stringValue": "ZFN6thHgaBWEz7NR3P5B8qpr6GQ2"
+      },
+      "referredNickname": {
+        "stringValue": "zeya29"
+      },
+      "createdAt": {
+        "integerValue": "1784904533470"
+      },
+      "updatedAt": {
+        "integerValue": "1788052503634"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "linkedAt": {
+        "integerValue": "1784904533470"
+      },
+      "expiresAt": {
+        "integerValue": "1792680533470"
+      },
+      "referredUid": {
+        "stringValue": "QpzGXy98zwWH0yJhKUEP04M0hGB2"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      }
+    },
+    "createTime": "2026-07-24T14:48:53.537750Z",
+    "updateTime": "2026-08-30T01:15:07.943846Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/ZFN6thHgaBWEz7NR3P5B8qpr6GQ2_QqVE4MSpdoNdh4Yd6e1zoeRUEcd2",
+    "fields": {
+      "linkedAt": {
+        "integerValue": "1786334868467"
+      },
+      "updatedAt": {
+        "integerValue": "1788052503634"
+      },
+      "referredNickname": {
+        "stringValue": "floky"
+      },
+      "createdAt": {
+        "integerValue": "1786334868467"
+      },
+      "referrerId": {
+        "stringValue": "ZFN6thHgaBWEz7NR3P5B8qpr6GQ2"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referredUid": {
+        "stringValue": "QqVE4MSpdoNdh4Yd6e1zoeRUEcd2"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "expiresAt": {
+        "integerValue": "1794110868467"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1786334868467"
+      }
+    },
+    "createTime": "2026-08-10T04:07:48.532172Z",
+    "updateTime": "2026-08-30T01:15:07.943846Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/ZFN6thHgaBWEz7NR3P5B8qpr6GQ2_TsU5UUrfFBaOowSoi8pKQdnAxPJ2",
+    "fields": {
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referredUid": {
+        "stringValue": "TsU5UUrfFBaOowSoi8pKQdnAxPJ2"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1786513427115"
+      },
+      "linkedAt": {
+        "integerValue": "1786513427115"
+      },
+      "createdAt": {
+        "integerValue": "1786513427115"
+      },
+      "updatedAt": {
+        "integerValue": "1788052503634"
+      },
+      "referrerId": {
+        "stringValue": "ZFN6thHgaBWEz7NR3P5B8qpr6GQ2"
+      },
+      "expiresAt": {
+        "integerValue": "1794289427115"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredNickname": {
+        "stringValue": "Kelssyn"
+      }
+    },
+    "createTime": "2026-08-12T05:43:47.168466Z",
+    "updateTime": "2026-08-30T01:15:07.943846Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/ZFN6thHgaBWEz7NR3P5B8qpr6GQ2_WjeSQs8ItbNIWjF0BLb6XtpFcZo2",
+    "fields": {
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1786638823559"
+      },
+      "updatedAt": {
+        "integerValue": "1788052503634"
+      },
+      "createdAt": {
+        "integerValue": "1786638823559"
+      },
+      "referredNickname": {
+        "stringValue": "julianescubilla"
+      },
+      "referrerId": {
+        "stringValue": "ZFN6thHgaBWEz7NR3P5B8qpr6GQ2"
+      },
+      "linkedAt": {
+        "integerValue": "1786638823559"
+      },
+      "referredUid": {
+        "stringValue": "WjeSQs8ItbNIWjF0BLb6XtpFcZo2"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "expiresAt": {
+        "integerValue": "1794414823559"
+      }
+    },
+    "createTime": "2026-08-13T16:33:43.647982Z",
+    "updateTime": "2026-08-30T01:15:07.943846Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/ZFN6thHgaBWEz7NR3P5B8qpr6GQ2_WsY08RcE4KSOOygW2LbcqujgiTr1",
+    "fields": {
+      "expiresAt": {
+        "integerValue": "1794875198580"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referrerId": {
+        "stringValue": "ZFN6thHgaBWEz7NR3P5B8qpr6GQ2"
+      },
+      "referredUid": {
+        "stringValue": "WsY08RcE4KSOOygW2LbcqujgiTr1"
+      },
+      "linkedAt": {
+        "integerValue": "1787099198580"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1787099198580"
+      },
+      "referredNickname": {
+        "stringValue": "saike"
+      },
+      "updatedAt": {
+        "integerValue": "1788052503634"
+      },
+      "createdAt": {
+        "integerValue": "1787099198580"
+      }
+    },
+    "createTime": "2026-08-19T00:26:38.642612Z",
+    "updateTime": "2026-08-30T01:15:07.943846Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/ZFN6thHgaBWEz7NR3P5B8qpr6GQ2_XThdDfZsASXR3KwF4h1rP46RV9m2",
+    "fields": {
+      "expiresAt": {
+        "integerValue": "1792693318841"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784917318841"
+      },
+      "referredNickname": {
+        "stringValue": "Fernedis"
+      },
+      "linkedAt": {
+        "integerValue": "1784917318841"
+      },
+      "referredUid": {
+        "stringValue": "XThdDfZsASXR3KwF4h1rP46RV9m2"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "updatedAt": {
+        "integerValue": "1788052503634"
+      },
+      "createdAt": {
+        "integerValue": "1784917318841"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referrerId": {
+        "stringValue": "ZFN6thHgaBWEz7NR3P5B8qpr6GQ2"
+      }
+    },
+    "createTime": "2026-07-24T18:21:58.893895Z",
+    "updateTime": "2026-08-30T01:15:07.943846Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/ZFN6thHgaBWEz7NR3P5B8qpr6GQ2_XoPIR36sJ6T75RaoE93plLFvv0D3",
+    "fields": {
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "expiresAt": {
+        "integerValue": "1793625222885"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredNickname": {
+        "stringValue": "ema22santy"
+      },
+      "referredUid": {
+        "stringValue": "XoPIR36sJ6T75RaoE93plLFvv0D3"
+      },
+      "referrerId": {
+        "stringValue": "ZFN6thHgaBWEz7NR3P5B8qpr6GQ2"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785849222885"
+      },
+      "linkedAt": {
+        "integerValue": "1785849222885"
+      },
+      "createdAt": {
+        "integerValue": "1785849222885"
+      },
+      "updatedAt": {
+        "integerValue": "1788052503634"
+      }
+    },
+    "createTime": "2026-08-04T13:13:42.932695Z",
+    "updateTime": "2026-08-30T01:15:07.943846Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/ZFN6thHgaBWEz7NR3P5B8qpr6GQ2_YRtAJj9wuze4YeBHB1va2M6Y9ZB2",
+    "fields": {
+      "createdAt": {
+        "integerValue": "1785904895961"
+      },
+      "updatedAt": {
+        "integerValue": "1788052503634"
+      },
+      "referredUid": {
+        "stringValue": "YRtAJj9wuze4YeBHB1va2M6Y9ZB2"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referrerId": {
+        "stringValue": "ZFN6thHgaBWEz7NR3P5B8qpr6GQ2"
+      },
+      "linkedAt": {
+        "integerValue": "1785904895961"
+      },
+      "expiresAt": {
+        "integerValue": "1793680895961"
+      },
+      "referredNickname": {
+        "stringValue": "ibanu79"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785904895961"
+      }
+    },
+    "createTime": "2026-08-05T04:41:36.096267Z",
+    "updateTime": "2026-08-30T01:15:07.943846Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/ZFN6thHgaBWEz7NR3P5B8qpr6GQ2_cVxGiDfGtzghXYuC8D2bcpCmGE43",
+    "fields": {
+      "referrerId": {
+        "stringValue": "ZFN6thHgaBWEz7NR3P5B8qpr6GQ2"
+      },
+      "referredNickname": {
+        "stringValue": "jradahhelly"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredUid": {
+        "stringValue": "cVxGiDfGtzghXYuC8D2bcpCmGE43"
+      },
+      "expiresAt": {
+        "integerValue": "1793248984429"
+      },
+      "linkedAt": {
+        "integerValue": "1785472984429"
+      },
+      "updatedAt": {
+        "integerValue": "1788052503634"
+      },
+      "createdAt": {
+        "integerValue": "1785472984430"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785472984429"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      }
+    },
+    "createTime": "2026-07-31T04:43:04.473333Z",
+    "updateTime": "2026-08-30T01:15:07.943846Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/ZFN6thHgaBWEz7NR3P5B8qpr6GQ2_dQhRm4mDNJfStnOqPpTFqI2COGv2",
+    "fields": {
+      "referrerId": {
+        "stringValue": "ZFN6thHgaBWEz7NR3P5B8qpr6GQ2"
+      },
+      "updatedAt": {
+        "integerValue": "1788052503634"
+      },
+      "createdAt": {
+        "integerValue": "1784874180048"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "expiresAt": {
+        "integerValue": "1792650180047"
+      },
+      "referredNickname": {
+        "stringValue": "HorusGG"
+      },
+      "referredUid": {
+        "stringValue": "dQhRm4mDNJfStnOqPpTFqI2COGv2"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "linkedAt": {
+        "integerValue": "1784874180047"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784874180047"
+      }
+    },
+    "createTime": "2026-07-24T06:23:00.171451Z",
+    "updateTime": "2026-08-30T01:15:07.943846Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/ZFN6thHgaBWEz7NR3P5B8qpr6GQ2_h2kE6TPmniYZxr7H2szUcVl4paP2",
+    "fields": {
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "linkedAt": {
+        "integerValue": "1791298105503"
+      },
+      "referrerId": {
+        "stringValue": "ZFN6thHgaBWEz7NR3P5B8qpr6GQ2"
+      },
+      "updatedAt": {
+        "integerValue": "1791298105503"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "createdAt": {
+        "integerValue": "1791298105503"
+      },
+      "referredNickname": {
+        "stringValue": "niko999"
+      },
+      "referredUid": {
+        "stringValue": "h2kE6TPmniYZxr7H2szUcVl4paP2"
+      },
+      "expiresAt": {
+        "integerValue": "1799074105503"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1791298105503"
+      }
+    },
+    "createTime": "2026-10-06T14:48:25.569163Z",
+    "updateTime": "2026-10-06T14:48:25.569163Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/ZFN6thHgaBWEz7NR3P5B8qpr6GQ2_m8ANv2J5ZoQVhuJe9eFSAQOlgZi2",
+    "fields": {
+      "createdAt": {
+        "integerValue": "1784668788315"
+      },
+      "updatedAt": {
+        "integerValue": "1788052503634"
+      },
+      "referredNickname": {
+        "stringValue": "Kate112233"
+      },
+      "referredUid": {
+        "stringValue": "m8ANv2J5ZoQVhuJe9eFSAQOlgZi2"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784668788315"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referrerId": {
+        "stringValue": "ZFN6thHgaBWEz7NR3P5B8qpr6GQ2"
+      },
+      "expiresAt": {
+        "integerValue": "1792444788315"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "linkedAt": {
+        "integerValue": "1784668788315"
+      }
+    },
+    "createTime": "2026-07-21T21:19:48.363062Z",
+    "updateTime": "2026-08-30T01:15:07.943846Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/ZFN6thHgaBWEz7NR3P5B8qpr6GQ2_t8Twjp1NqfagBpuI0kSCjhoasa53",
+    "fields": {
+      "updatedAt": {
+        "integerValue": "1788052503634"
+      },
+      "createdAt": {
+        "integerValue": "1787351410529"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referredNickname": {
+        "stringValue": "Aethelsthan27"
+      },
+      "referrerId": {
+        "stringValue": "ZFN6thHgaBWEz7NR3P5B8qpr6GQ2"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "expiresAt": {
+        "integerValue": "1795127410529"
+      },
+      "linkedAt": {
+        "integerValue": "1787351410529"
+      },
+      "referredUid": {
+        "stringValue": "t8Twjp1NqfagBpuI0kSCjhoasa53"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1787351410529"
+      }
+    },
+    "createTime": "2026-08-21T22:30:10.593148Z",
+    "updateTime": "2026-08-30T01:15:07.943846Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/ZFN6thHgaBWEz7NR3P5B8qpr6GQ2_xtrm6w11ZhgZFftjgmIoiWE7umI3",
+    "fields": {
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "expiresAt": {
+        "integerValue": "1799074337629"
+      },
+      "linkedAt": {
+        "integerValue": "1791298337629"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1791298337629"
+      },
+      "referredUid": {
+        "stringValue": "xtrm6w11ZhgZFftjgmIoiWE7umI3"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referrerId": {
+        "stringValue": "ZFN6thHgaBWEz7NR3P5B8qpr6GQ2"
+      },
+      "updatedAt": {
+        "integerValue": "1791298337629"
+      },
+      "referredNickname": {
+        "stringValue": "martin19kkk@yandex.ru"
+      },
+      "createdAt": {
+        "integerValue": "1791298337629"
+      }
+    },
+    "createTime": "2026-10-06T14:52:17.748890Z",
+    "updateTime": "2026-10-06T14:52:17.748890Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/ZFN6thHgaBWEz7NR3P5B8qpr6GQ2_zq3BAIzhOtPdZZpKVcKEI1bRy373",
+    "fields": {
+      "referrerId": {
+        "stringValue": "ZFN6thHgaBWEz7NR3P5B8qpr6GQ2"
+      },
+      "expiresAt": {
+        "integerValue": "1794173212328"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredUid": {
+        "stringValue": "zq3BAIzhOtPdZZpKVcKEI1bRy373"
+      },
+      "referredNickname": {
+        "stringValue": "Juanjo"
+      },
+      "updatedAt": {
+        "integerValue": "1788052503634"
+      },
+      "createdAt": {
+        "integerValue": "1786397212328"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "linkedAt": {
+        "integerValue": "1786397212328"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1786397212328"
+      }
+    },
+    "createTime": "2026-08-10T21:26:52.403Z",
+    "updateTime": "2026-08-30T01:15:07.943846Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/exHeEWv80nMNw5LYve8bOGc3NV22_AsNkZlc82sSXgmijawEKila49Cj2",
+    "fields": {
+      "lastAccrualAt": {
+        "integerValue": "1785567846125"
+      },
+      "expiresAt": {
+        "integerValue": "1793343846125"
+      },
+      "referrerId": {
+        "stringValue": "exHeEWv80nMNw5LYve8bOGc3NV22"
+      },
+      "linkedAt": {
+        "integerValue": "1785567846125"
+      },
+      "referredNickname": {
+        "stringValue": "krlosnrike"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referredUid": {
+        "stringValue": "AsNkZlc82sSXgmijawEKila49Cj2"
+      },
+      "updatedAt": {
+        "integerValue": "1785611927398"
+      },
+      "createdAt": {
+        "integerValue": "1785567846125"
+      }
+    },
+    "createTime": "2026-08-01T07:04:06.169782Z",
+    "updateTime": "2026-08-01T19:18:47.536490Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/l9HCvqgPCQhw8eB5LgT399goLlj2_6QNhztVXNAe85yIV9yKJ0vCnfgm1",
+    "fields": {
+      "referrerId": {
+        "stringValue": "l9HCvqgPCQhw8eB5LgT399goLlj2"
+      },
+      "linkedAt": {
+        "integerValue": "1784921848470"
+      },
+      "createdAt": {
+        "integerValue": "1784921848471"
+      },
+      "referredUid": {
+        "stringValue": "6QNhztVXNAe85yIV9yKJ0vCnfgm1"
+      },
+      "updatedAt": {
+        "integerValue": "1784921936840"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784921848470"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referredNickname": {
+        "stringValue": "Dieg"
+      },
+      "expiresAt": {
+        "integerValue": "1792697848470"
+      }
+    },
+    "createTime": "2026-07-24T19:37:28.542733Z",
+    "updateTime": "2026-07-24T19:38:57.087656Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/oNlsCcUeGQNISAfPxXROoIsFqkK2_2u5AzwWIMqZ5QSjNCaL79NMXaA32",
+    "fields": {
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referredUid": {
+        "stringValue": "2u5AzwWIMqZ5QSjNCaL79NMXaA32"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referrerId": {
+        "stringValue": "oNlsCcUeGQNISAfPxXROoIsFqkK2"
+      },
+      "referredNickname": {
+        "stringValue": "Eleazar"
+      },
+      "expiresAt": {
+        "integerValue": "1787355713065"
+      },
+      "createdAt": {
+        "integerValue": "1782171713065"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1782171713065"
+      },
+      "updatedAt": {
+        "integerValue": "1783188418480"
+      },
+      "linkedAt": {
+        "integerValue": "1782171713065"
+      }
+    },
+    "createTime": "2026-06-22T23:41:53.119591Z",
+    "updateTime": "2026-07-04T18:06:58.680769Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/oekuF0hjkGWUOuV9cGwPeuR4Nwy1_AqBpUPgpkkXApg9GlDNy6M00B202",
+    "fields": {
+      "expiresAt": {
+        "integerValue": "1789534431114"
+      },
+      "referredNickname": {
+        "stringValue": "Elruth"
+      },
+      "createdAt": {
+        "integerValue": "1784350431114"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784350431114"
+      },
+      "referrerId": {
+        "stringValue": "oekuF0hjkGWUOuV9cGwPeuR4Nwy1"
+      },
+      "referredUid": {
+        "stringValue": "AqBpUPgpkkXApg9GlDNy6M00B202"
+      },
+      "updatedAt": {
+        "integerValue": "1788340938321"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "linkedAt": {
+        "integerValue": "1784350431114"
+      }
+    },
+    "createTime": "2026-07-18T04:53:51.173072Z",
+    "updateTime": "2026-09-02T09:22:18.565704Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/q5KdRVN6ZUbvbYz5MJw46GzqwVI3_LpVMXOMTlodqkKEA619Yx94glaO2",
+    "fields": {
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "updatedAt": {
+        "integerValue": "1784601218785"
+      },
+      "createdAt": {
+        "integerValue": "1784511979593"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referrerId": {
+        "stringValue": "q5KdRVN6ZUbvbYz5MJw46GzqwVI3"
+      },
+      "linkedAt": {
+        "integerValue": "1784511979593"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784511979593"
+      },
+      "expiresAt": {
+        "integerValue": "1789695979593"
+      },
+      "referredNickname": {
+        "stringValue": "Kenibert"
+      },
+      "referredUid": {
+        "stringValue": "LpVMXOMTlodqkKEA619Yx94glaO2"
+      }
+    },
+    "createTime": "2026-07-20T01:46:19.647253Z",
+    "updateTime": "2026-07-21T02:33:39.214661Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/r3RHXwSJtyYO4HV7MaGQIvCNJsr2_1rbugvW8CRXQFLfUxlMwp1MdtL23",
+    "fields": {
+      "lastAccrualAt": {
+        "integerValue": "1785953572648"
+      },
+      "expiresAt": {
+        "integerValue": "1793729572648"
+      },
+      "linkedAt": {
+        "integerValue": "1785953572648"
+      },
+      "referredNickname": {
+        "stringValue": "v3n8n"
+      },
+      "referredUid": {
+        "stringValue": "1rbugvW8CRXQFLfUxlMwp1MdtL23"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "createdAt": {
+        "integerValue": "1785953572648"
+      },
+      "updatedAt": {
+        "integerValue": "1792546534083"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referrerId": {
+        "stringValue": "r3RHXwSJtyYO4HV7MaGQIvCNJsr2"
+      }
+    },
+    "createTime": "2026-08-05T18:12:52.699826Z",
+    "updateTime": "2026-10-21T01:35:35.724646Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/r3RHXwSJtyYO4HV7MaGQIvCNJsr2_E7xuA65IEne7ZkSVjkjperi6qaR2",
+    "fields": {
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referrerId": {
+        "stringValue": "r3RHXwSJtyYO4HV7MaGQIvCNJsr2"
+      },
+      "linkedAt": {
+        "integerValue": "1785202125491"
+      },
+      "createdAt": {
+        "integerValue": "1785202125491"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "updatedAt": {
+        "integerValue": "1792546534083"
+      },
+      "referredUid": {
+        "stringValue": "E7xuA65IEne7ZkSVjkjperi6qaR2"
+      },
+      "expiresAt": {
+        "integerValue": "1792978125491"
+      },
+      "referredNickname": {
+        "stringValue": "Darkcapcom"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785202125491"
+      }
+    },
+    "createTime": "2026-07-28T01:28:45.552913Z",
+    "updateTime": "2026-10-21T01:35:35.724646Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/r3RHXwSJtyYO4HV7MaGQIvCNJsr2_L1PB1URMygXTdwBN4e6GCYQwyLR2",
+    "fields": {
+      "createdAt": {
+        "integerValue": "1786173720937"
+      },
+      "referredNickname": {
+        "stringValue": "magallan11"
+      },
+      "updatedAt": {
+        "integerValue": "1792546534083"
+      },
+      "referrerId": {
+        "stringValue": "r3RHXwSJtyYO4HV7MaGQIvCNJsr2"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredUid": {
+        "stringValue": "L1PB1URMygXTdwBN4e6GCYQwyLR2"
+      },
+      "expiresAt": {
+        "integerValue": "1793949720936"
+      },
+      "linkedAt": {
+        "integerValue": "1786173720936"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1786173720936"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      }
+    },
+    "createTime": "2026-08-08T07:22:00.993893Z",
+    "updateTime": "2026-10-21T01:35:35.724646Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/r3RHXwSJtyYO4HV7MaGQIvCNJsr2_SgSLxBIDx1WYAuSzBDyT1pyaKls1",
+    "fields": {
+      "linkedAt": {
+        "integerValue": "1785272478361"
+      },
+      "referrerId": {
+        "stringValue": "r3RHXwSJtyYO4HV7MaGQIvCNJsr2"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referredUid": {
+        "stringValue": "SgSLxBIDx1WYAuSzBDyT1pyaKls1"
+      },
+      "updatedAt": {
+        "integerValue": "1792546534083"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "createdAt": {
+        "integerValue": "1785272478362"
+      },
+      "referredNickname": {
+        "stringValue": "Pottercito"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785272478361"
+      },
+      "expiresAt": {
+        "integerValue": "1793048478361"
+      }
+    },
+    "createTime": "2026-07-28T21:01:18.421230Z",
+    "updateTime": "2026-10-21T01:35:35.724646Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/r3RHXwSJtyYO4HV7MaGQIvCNJsr2_TCDMYDmPZ8cYEP8xOmp8AiYuHAQ2",
+    "fields": {
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "linkedAt": {
+        "integerValue": "1785205355365"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785205355365"
+      },
+      "referrerId": {
+        "stringValue": "r3RHXwSJtyYO4HV7MaGQIvCNJsr2"
+      },
+      "createdAt": {
+        "integerValue": "1785205355365"
+      },
+      "updatedAt": {
+        "integerValue": "1792546534083"
+      },
+      "referredNickname": {
+        "stringValue": "Chain"
+      },
+      "referredUid": {
+        "stringValue": "TCDMYDmPZ8cYEP8xOmp8AiYuHAQ2"
+      },
+      "expiresAt": {
+        "integerValue": "1792981355365"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      }
+    },
+    "createTime": "2026-07-28T02:22:35.414565Z",
+    "updateTime": "2026-10-21T01:35:35.724646Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/r3RHXwSJtyYO4HV7MaGQIvCNJsr2_UwfVXp5yCYTSSSQzQhraXcIbTu82",
+    "fields": {
+      "lastAccrualAt": {
+        "integerValue": "1785240360954"
+      },
+      "expiresAt": {
+        "integerValue": "1793016360954"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "updatedAt": {
+        "integerValue": "1792546534083"
+      },
+      "referrerId": {
+        "stringValue": "r3RHXwSJtyYO4HV7MaGQIvCNJsr2"
+      },
+      "createdAt": {
+        "integerValue": "1785240360954"
+      },
+      "linkedAt": {
+        "integerValue": "1785240360954"
+      },
+      "referredUid": {
+        "stringValue": "UwfVXp5yCYTSSSQzQhraXcIbTu82"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredNickname": {
+        "stringValue": "Mirkael23"
+      }
+    },
+    "createTime": "2026-07-28T12:06:01.009210Z",
+    "updateTime": "2026-10-21T01:35:35.724646Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/r3RHXwSJtyYO4HV7MaGQIvCNJsr2_exHeEWv80nMNw5LYve8bOGc3NV22",
+    "fields": {
+      "lastAccrualAt": {
+        "integerValue": "1785567257533"
+      },
+      "referredUid": {
+        "stringValue": "exHeEWv80nMNw5LYve8bOGc3NV22"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "createdAt": {
+        "integerValue": "1785567257533"
+      },
+      "updatedAt": {
+        "integerValue": "1792546534083"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "expiresAt": {
+        "integerValue": "1793343257533"
+      },
+      "referredNickname": {
+        "stringValue": "axe22"
+      },
+      "linkedAt": {
+        "integerValue": "1785567257533"
+      },
+      "referrerId": {
+        "stringValue": "r3RHXwSJtyYO4HV7MaGQIvCNJsr2"
+      }
+    },
+    "createTime": "2026-08-01T06:54:17.583242Z",
+    "updateTime": "2026-10-21T01:35:35.724646Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/r3RHXwSJtyYO4HV7MaGQIvCNJsr2_jJr2bOM8bLWg6D547fCGbSJPNgn2",
+    "fields": {
+      "expiresAt": {
+        "integerValue": "1794898927033"
+      },
+      "linkedAt": {
+        "integerValue": "1787122927033"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1787122927033"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referrerId": {
+        "stringValue": "r3RHXwSJtyYO4HV7MaGQIvCNJsr2"
+      },
+      "updatedAt": {
+        "integerValue": "1792546534083"
+      },
+      "referredNickname": {
+        "stringValue": "MaccaTacca"
+      },
+      "referredUid": {
+        "stringValue": "jJr2bOM8bLWg6D547fCGbSJPNgn2"
+      },
+      "createdAt": {
+        "integerValue": "1787122927034"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      }
+    },
+    "createTime": "2026-08-19T07:02:07.079331Z",
+    "updateTime": "2026-10-21T01:35:35.724646Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/r3RHXwSJtyYO4HV7MaGQIvCNJsr2_l3wyIMd9n0SnKKLurIeNHnYhC4B2",
+    "fields": {
+      "referredNickname": {
+        "stringValue": "Frankye"
+      },
+      "updatedAt": {
+        "integerValue": "1792546534083"
+      },
+      "createdAt": {
+        "integerValue": "1785245312513"
+      },
+      "linkedAt": {
+        "integerValue": "1785245312513"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785245312513"
+      },
+      "referredUid": {
+        "stringValue": "l3wyIMd9n0SnKKLurIeNHnYhC4B2"
+      },
+      "expiresAt": {
+        "integerValue": "1793021312513"
+      },
+      "referrerId": {
+        "stringValue": "r3RHXwSJtyYO4HV7MaGQIvCNJsr2"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      }
+    },
+    "createTime": "2026-07-28T13:28:32.572832Z",
+    "updateTime": "2026-10-21T01:35:35.724646Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/r3RHXwSJtyYO4HV7MaGQIvCNJsr2_nrRAthnOF1dInTWPUXjf1FPfcT93",
+    "fields": {
+      "expiresAt": {
+        "integerValue": "1794419634305"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1786643634305"
+      },
+      "referredUid": {
+        "stringValue": "nrRAthnOF1dInTWPUXjf1FPfcT93"
+      },
+      "linkedAt": {
+        "integerValue": "1786643634305"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "createdAt": {
+        "integerValue": "1786643634305"
+      },
+      "referrerId": {
+        "stringValue": "r3RHXwSJtyYO4HV7MaGQIvCNJsr2"
+      },
+      "referredNickname": {
+        "stringValue": "NamelessxD"
+      },
+      "updatedAt": {
+        "integerValue": "1792546534083"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      }
+    },
+    "createTime": "2026-08-13T17:53:54.364900Z",
+    "updateTime": "2026-10-21T01:35:35.724646Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/r3RHXwSJtyYO4HV7MaGQIvCNJsr2_yZrdbiUnsBeojY8z4c7B13MuLNc2",
+    "fields": {
+      "totalAccruedMcm": {
+        "doubleValue": 0.09
+      },
+      "expiresAt": {
+        "integerValue": "1793128624388"
+      },
+      "referredNickname": {
+        "stringValue": "Goodending"
+      },
+      "linkedAt": {
+        "integerValue": "1785352624388"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1786198249892"
+      },
+      "referredUid": {
+        "stringValue": "yZrdbiUnsBeojY8z4c7B13MuLNc2"
+      },
+      "pendingMcm": {
+        "doubleValue": 0.08
+      },
+      "createdAt": {
+        "integerValue": "1785352624388"
+      },
+      "updatedAt": {
+        "integerValue": "1792546534083"
+      },
+      "referrerId": {
+        "stringValue": "r3RHXwSJtyYO4HV7MaGQIvCNJsr2"
+      }
+    },
+    "createTime": "2026-07-29T19:17:04.505220Z",
+    "updateTime": "2026-10-21T01:35:35.724646Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/tuSQXZdCOTf2o2julOBhbIBE36f2_oNlsCcUeGQNISAfPxXROoIsFqkK2",
+    "fields": {
+      "createdAt": {
+        "integerValue": "1782172705705"
+      },
+      "updatedAt": {
+        "integerValue": "1795983810152"
+      },
+      "referredUid": {
+        "stringValue": "oNlsCcUeGQNISAfPxXROoIsFqkK2"
+      },
+      "referrerId": {
+        "stringValue": "tuSQXZdCOTf2o2julOBhbIBE36f2"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1786422295222"
+      },
+      "expiresAt": {
+        "integerValue": "1787356705705"
+      },
+      "linkedAt": {
+        "integerValue": "1782172705705"
+      },
+      "referredNickname": {
+        "stringValue": "Eliezer"
+      },
+      "totalAccruedMcm": {
+        "doubleValue": 0.92
+      }
+    },
+    "createTime": "2026-06-22T23:58:25.763859Z",
+    "updateTime": "2026-11-29T20:23:30.341622Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/uBavzwDQ9fNKf0YFB8Ezc7zliQl2_t0nd1PXUUwdW3MEXLdAkNE0cF942",
+    "fields": {
+      "referrerId": {
+        "stringValue": "uBavzwDQ9fNKf0YFB8Ezc7zliQl2"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785288361264"
+      },
+      "referredUid": {
+        "stringValue": "t0nd1PXUUwdW3MEXLdAkNE0cF942"
+      },
+      "totalAccruedMcm": {
+        "doubleValue": 1.74
+      },
+      "createdAt": {
+        "integerValue": "1784584374593"
+      },
+      "updatedAt": {
+        "integerValue": "1785890610464"
+      },
+      "pendingMcm": {
+        "doubleValue": 1.74
+      },
+      "referredNickname": {
+        "stringValue": "PEDRO"
+      },
+      "linkedAt": {
+        "integerValue": "1784584374593"
+      },
+      "expiresAt": {
+        "integerValue": "1792360374593"
+      }
+    },
+    "createTime": "2026-07-20T21:52:54.668569Z",
+    "updateTime": "2026-08-05T00:43:30.694843Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/uv4lMjleo2b0aXwduVMPNyFZx4I2_FLhAzMA211YmFCVktm8MbC9RTbm1",
+    "fields": {
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredUid": {
+        "stringValue": "FLhAzMA211YmFCVktm8MbC9RTbm1"
+      },
+      "expiresAt": {
+        "integerValue": "1793118561434"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referredNickname": {
+        "stringValue": "jorge26ultra2026@gmail.com"
+      },
+      "referrerId": {
+        "stringValue": "uv4lMjleo2b0aXwduVMPNyFZx4I2"
+      },
+      "createdAt": {
+        "integerValue": "1785342561434"
+      },
+      "updatedAt": {
+        "integerValue": "1785342561434"
+      },
+      "linkedAt": {
+        "integerValue": "1785342561434"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785342561434"
+      }
+    },
+    "createTime": "2026-07-29T16:29:21.492221Z",
+    "updateTime": "2026-07-29T16:29:21.492221Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/uv4lMjleo2b0aXwduVMPNyFZx4I2_IaBEFD7T5FUSWDYOo3fwwh28oMx2",
+    "fields": {
+      "expiresAt": {
+        "integerValue": "1793046142634"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referrerId": {
+        "stringValue": "uv4lMjleo2b0aXwduVMPNyFZx4I2"
+      },
+      "linkedAt": {
+        "integerValue": "1785270142634"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785270142634"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "referredUid": {
+        "stringValue": "IaBEFD7T5FUSWDYOo3fwwh28oMx2"
+      },
+      "createdAt": {
+        "integerValue": "1785270142635"
+      },
+      "referredNickname": {
+        "stringValue": "alexander57379@gmail.com"
+      },
+      "updatedAt": {
+        "integerValue": "1785270142635"
+      }
+    },
+    "createTime": "2026-07-28T20:22:22.683076Z",
+    "updateTime": "2026-07-28T20:22:22.683076Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/uv4lMjleo2b0aXwduVMPNyFZx4I2_nr1B79IrSWQaXalDNScqmSF6FR72",
+    "fields": {
+      "referrerId": {
+        "stringValue": "uv4lMjleo2b0aXwduVMPNyFZx4I2"
+      },
+      "linkedAt": {
+        "integerValue": "1784257965454"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "expiresAt": {
+        "integerValue": "1789441965454"
+      },
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredUid": {
+        "stringValue": "nr1B79IrSWQaXalDNScqmSF6FR72"
+      },
+      "updatedAt": {
+        "integerValue": "1784257965454"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1784257965454"
+      },
+      "createdAt": {
+        "integerValue": "1784257965454"
+      },
+      "referredNickname": {
+        "stringValue": "evert.r11@gmail.com"
+      }
+    },
+    "createTime": "2026-07-17T03:12:45.560623Z",
+    "updateTime": "2026-07-17T03:12:45.560623Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/referral_relations/yZrdbiUnsBeojY8z4c7B13MuLNc2_vQDxPUQWaYPRCS8kZYyZj4T1DTn2",
+    "fields": {
+      "pendingMcm": {
+        "integerValue": "0"
+      },
+      "referredNickname": {
+        "stringValue": "niusiking"
+      },
+      "referrerId": {
+        "stringValue": "yZrdbiUnsBeojY8z4c7B13MuLNc2"
+      },
+      "expiresAt": {
+        "integerValue": "1793308118242"
+      },
+      "linkedAt": {
+        "integerValue": "1785532118242"
+      },
+      "createdAt": {
+        "integerValue": "1785532118242"
+      },
+      "updatedAt": {
+        "integerValue": "1786997924600"
+      },
+      "totalAccruedMcm": {
+        "integerValue": "0"
+      },
+      "lastAccrualAt": {
+        "integerValue": "1785532118242"
+      },
+      "referredUid": {
+        "stringValue": "vQDxPUQWaYPRCS8kZYyZj4T1DTn2"
+      }
+    },
+    "createTime": "2026-07-31T21:08:38.292429Z",
+    "updateTime": "2026-08-17T20:18:44.826810Z"
+  }
+]

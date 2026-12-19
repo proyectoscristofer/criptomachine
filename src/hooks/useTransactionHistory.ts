@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useAuth } from '../context/AuthContext';
 import { isLocalSession } from '../config/devMode';
 import {
   getDevDepositsSnapshot,
@@ -20,16 +21,20 @@ export function useTransactionHistory(
   uid: string | undefined,
   withdrawalHistory: Withdrawal[] = []
 ) {
+  const { currentUser } = useAuth();
+  const effectiveUid = uid ?? currentUser?.uid;
   const { data: deposits, loading: depositsLoading } = useCryptoDeposits(
-    isLocalSession() ? undefined : uid
+    isLocalSession() ? undefined : effectiveUid
   );
   const [marketplaceTx, setMarketplaceTx] = useState<UserTransaction[]>([]);
-  const [marketplaceLoading, setMarketplaceLoading] = useState(Boolean(uid) && !isLocalSession());
+  const [marketplaceLoading, setMarketplaceLoading] = useState(
+    Boolean(effectiveUid) && !isLocalSession()
+  );
   const [devMarketplaceTx, setDevMarketplaceTx] = useState<UserTransaction[]>([]);
   const [devDeposits, setDevDeposits] = useState<ReturnType<typeof getDevDepositsSnapshot>>([]);
 
   useEffect(() => {
-    if (!uid || !isLocalSession()) {
+    if (!effectiveUid || !isLocalSession()) {
       setDevMarketplaceTx([]);
       setDevDeposits([]);
       return;
@@ -39,11 +44,14 @@ export function useTransactionHistory(
       setDevDeposits(getDevDepositsSnapshot());
     };
     sync();
-    return subscribeDevGame(sync);
-  }, [uid]);
+    const unsub = subscribeDevGame(sync);
+    return () => {
+      unsub();
+    };
+  }, [effectiveUid]);
 
   useEffect(() => {
-    if (!uid || isLocalSession()) {
+    if (!effectiveUid || isLocalSession()) {
       setMarketplaceTx([]);
       setMarketplaceLoading(false);
       return;
@@ -61,7 +69,7 @@ export function useTransactionHistory(
 
         const txQuery = query(
           collection(db, 'user_transactions'),
-          where('uid', '==', uid),
+          where('uid', '==', effectiveUid),
           orderBy('createdAt', 'desc'),
           limit(MARKETPLACE_TX_LIMIT)
         );
@@ -98,7 +106,7 @@ export function useTransactionHistory(
       cancelled = true;
       unsubscribe?.();
     };
-  }, [uid]);
+  }, [effectiveUid]);
 
   const items: TransactionHistoryItem[] = useMemo(() => {
     const marketplace = isLocalSession() ? devMarketplaceTx : marketplaceTx;

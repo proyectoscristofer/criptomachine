@@ -4,12 +4,13 @@ import { isLocalSession } from '../config/devMode';
 import {
   getDevUserSnapshot,
   getDevFarmSnapshot,
+  getDevInventorySnapshot,
   getDevWithdrawalHistorySnapshot,
   getDevMarketplaceSnapshot,
   subscribeDevGame,
   syncDevEnergyState,
 } from '../dev/devGameStore';
-import type { User, Farm, Withdrawal, MarketplaceListing } from '../types';
+import type { User, Farm, UserInventory, Withdrawal, MarketplaceListing } from '../types';
 import { applyConfigEnergyToFarm } from '../utils/asicEconomy';
 import i18n from '../i18n';
 import { waitForAuthToken } from '../utils/firebaseAuthReady';
@@ -36,6 +37,7 @@ export const useUserData = () => {
   const { currentUser } = useAuth();
   const [userData, setUserData] = useState<User | null>(null);
   const [farmData, setFarmData] = useState<Farm | null>(null);
+  const [inventoryData, setInventoryData] = useState<UserInventory | null>(null);
   const [withdrawalHistory, setWithdrawalHistory] = useState<Withdrawal[]>([]);
   const [marketplaceListings, setMarketplaceListings] = useState<MarketplaceListing[]>([]);
   const [marketplaceLoading, setMarketplaceLoading] = useState(true);
@@ -47,6 +49,7 @@ export const useUserData = () => {
     if (!currentUser) {
       setUserData(null);
       setFarmData(null);
+      setInventoryData(null);
       setWithdrawalHistory([]);
       setMarketplaceListings([]);
       setMarketplaceLoading(false);
@@ -77,6 +80,7 @@ export const useUserData = () => {
       const sync = () => {
         setUserData(getDevUserSnapshot());
         setFarmData(getDevFarmSnapshot());
+        setInventoryData(getDevInventorySnapshot());
         setWithdrawalHistory(getDevWithdrawalHistorySnapshot());
         setMarketplaceListings(getDevMarketplaceSnapshot());
         setMarketplaceLoading(false);
@@ -99,6 +103,7 @@ export const useUserData = () => {
 
     let unsubscribeUser: (() => void) | undefined;
     let unsubscribeFarm: (() => void) | undefined;
+    let unsubscribeInventory: (() => void) | undefined;
     let unsubscribeMarketplace: (() => void) | undefined;
     let unsubscribeWithdrawals: (() => void) | undefined;
     let initDone = false;
@@ -113,6 +118,7 @@ export const useUserData = () => {
 
         const userRef = doc(db, 'users', currentUser.uid);
         const farmRef = doc(db, 'farms', currentUser.uid);
+        const inventoryRef = doc(db, 'inventory', currentUser.uid);
 
         unsubscribeUser = onSnapshot(
           userRef,
@@ -120,6 +126,11 @@ export const useUserData = () => {
             if (snapshot.exists()) {
               setUserData(snapshot.data() as User);
               finishLoading();
+              return;
+            }
+
+            // Caché vacía al reabrir la PWA no implica cuenta nueva — esperar confirmación del servidor.
+            if (snapshot.metadata.fromCache) {
               return;
             }
 
@@ -170,6 +181,25 @@ export const useUserData = () => {
             console.error('Error fetching farm data:', err);
           }
         );
+
+        unsubscribeInventory = onSnapshot(
+          inventoryRef,
+          (snapshot) => {
+            if (snapshot.exists()) {
+              setInventoryData(snapshot.data() as UserInventory);
+            } else {
+              setInventoryData({
+                uid: currentUser.uid,
+                machines: [],
+                unopenedBoxes: {},
+                updatedAt: Date.now(),
+              });
+            }
+          },
+          (err) => {
+            console.error('Error fetching inventory data:', err);
+          }
+        );
         unsubscribeMarketplace = onSnapshot(
           collection(db, 'marketplace_listings'),
           (snapshot) => {
@@ -208,6 +238,9 @@ export const useUserData = () => {
                     requestedAt: d.data().requestedAt,
                     processAt: d.data().processAt,
                     completedAt: d.data().completedAt,
+                    payoutStatus: d.data().payoutStatus,
+                    payoutTxHash: d.data().payoutTxHash,
+                    failureReason: d.data().failureReason,
                   }) as Withdrawal
               )
             );
@@ -237,6 +270,7 @@ export const useUserData = () => {
       if (initDone) {
         unsubscribeUser?.();
         unsubscribeFarm?.();
+        unsubscribeInventory?.();
         unsubscribeMarketplace?.();
         unsubscribeWithdrawals?.();
       }
@@ -246,6 +280,7 @@ export const useUserData = () => {
   return {
     userData,
     farmData,
+    inventoryData,
     withdrawalHistory,
     marketplaceListings,
     marketplaceLoading,

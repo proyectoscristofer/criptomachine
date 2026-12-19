@@ -65,19 +65,19 @@ Cripto Machine is **not on the App Store or Google Play**. On mobile you install
 
 ### iPhone / iPad (Safari)
 
-#### Step 1 — Open in Safari
+#### Step 1 — Browser menu
 
 1. Open **Safari** (not Chrome or in-app browsers).
 2. Go to **https://criptomachine.com**
-3. Wait for the login screen.
+3. Tap the **⋯** menu bottom-right.
 
-![iOS step 1 — Open in Safari](https://criptomachine.com/docs/gitbook/install/ios-01-open.png)
+![iOS step 1 — Safari menu](https://criptomachine.com/docs/gitbook/install/ios-01-menu.png)
 
-#### Step 2 — Tap Share
+#### Step 2 — Share
 
-1. Tap **Share** (square with arrow up) on Safari's **bottom toolbar**.
+1. In the menu, tap **Share**.
 
-![iOS step 2 — Share button](https://criptomachine.com/docs/gitbook/install/ios-02-share.png)
+![iOS step 2 — Share](https://criptomachine.com/docs/gitbook/install/ios-02-share.png)
 
 #### Step 3 — Add to Home Screen
 
@@ -86,23 +86,15 @@ Cripto Machine is **not on the App Store or Google Play**. On mobile you install
 
 ![iOS step 3 — Add to Home Screen](https://criptomachine.com/docs/gitbook/install/ios-03-add-home.png)
 
-#### Step 4 — Confirm the name
+#### Step 4 — Confirm with Add
 
 1. Check the name is **Cripto Machine**.
 2. Tap **Add** top-right.
 
 ![iOS step 4 — Confirm with Add](https://criptomachine.com/docs/gitbook/install/ios-04-confirm.png)
 
-#### Step 5 — Launch from the icon
-
-1. Go to your **home screen**.
-2. Tap the **Cripto Machine** icon.
-3. Always launch from the icon for the best full-screen experience.
-
-![iOS step 5 — Installed icon](https://criptomachine.com/docs/gitbook/install/ios-05-home.png)
-
 {% hint style="success" %}
-**Done:** always open the game from the home-screen icon so your session and layout work correctly.
+**Done:** open the game from the home-screen icon (not Safari) and rotate your phone to landscape.
 {% endhint %}
 
 ### Troubleshooting

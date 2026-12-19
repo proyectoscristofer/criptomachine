@@ -61,16 +61,17 @@
 
 ### iPhone / iPad (Safari)
 
-#### Шаг 1 — Откройте в Safari
+#### Шаг 1 — Меню браузера
 
 1. Откройте **Safari** (не Chrome).
 2. Перейдите на **https://criptomachine.com**.
+3. Нажмите меню **⋯** в правом нижнем углу.
 
-![iOS шаг 1](https://criptomachine.com/docs/gitbook/install/ios-01-open.png)
+![iOS шаг 1](https://criptomachine.com/docs/gitbook/install/ios-01-menu.png)
 
 #### Шаг 2 — Поделиться
 
-1. Нажмите **Поделиться** (квадрат со стрелкой вверх) на **нижней панели** Safari.
+1. В меню нажмите **Поделиться**.
 
 ![iOS шаг 2](https://criptomachine.com/docs/gitbook/install/ios-02-share.png)
 
@@ -88,15 +89,8 @@
 
 ![iOS шаг 4](https://criptomachine.com/docs/gitbook/install/ios-04-confirm.png)
 
-#### Шаг 5 — Запуск с иконки
-
-1. Вернитесь на **главный экран**.
-2. Нажмите иконку **Cripto Machine**.
-
-![iOS шаг 5](https://criptomachine.com/docs/gitbook/install/ios-05-home.png)
-
 {% hint style="success" %}
-**Готово:** всегда запускайте игру с иконки на главном экране.
+**Готово:** запускайте игру с иконки на главном экране (не Safari) и поверните телефон горизонтально.
 {% endhint %}
 
 ### Частые проблемы

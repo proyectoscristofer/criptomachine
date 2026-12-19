@@ -69,7 +69,7 @@ export const MachineCrossfadeImage: React.FC<MachineCrossfadeImageProps> = ({
       role="img"
     >
       <img
-        src={cleanSrc}
+        src={cleanSrc ?? undefined}
         alt=""
         aria-hidden
         draggable={false}

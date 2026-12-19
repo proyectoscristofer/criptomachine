@@ -7,7 +7,9 @@ import React, {
 } from 'react';
 import type { SoundId } from '../audio/techSounds';
 import {
+  isIntroAudioSuppressed,
   playTechSound,
+  registerAmbientRefresh,
   setAmbientEnabled,
   setAmbientVolume,
   setMasterVolume,
@@ -51,6 +53,18 @@ interface SoundContextType {
 
 const SoundContext = createContext<SoundContextType | null>(null);
 
+const noopSoundContext: SoundContextType = {
+  muted: true,
+  volume: 0,
+  channels: DEFAULT_CHANNELS,
+  setMuted: () => {},
+  setVolume: () => {},
+  setChannelEnabled: () => {},
+  setChannelVolume: () => {},
+  play: () => {},
+  toggleMute: () => {},
+};
+
 export const SoundProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [muted, setMutedState] = useState(() => localStorage.getItem(STORAGE_MUTED) === 'true');
   const [volume, setVolumeState] = useState(() => {
@@ -78,17 +92,34 @@ export const SoundProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     setAmbientEnabled(bg.enabled, bg.volume * volume);
   }, [muted, volume, channels.background]);
 
-  const unlock = useCallback(async () => {
-    if (unlocked) return;
+  useEffect(() => {
+    registerAmbientRefresh(() => {
+      if (muted) {
+        setAmbientEnabled(false);
+        return;
+      }
+      const bg = channels.background;
+      setAmbientEnabled(bg.enabled, bg.volume * volume);
+    });
+    return () => registerAmbientRefresh(null);
+  }, [muted, volume, channels.background]);
+
+  const unlock = useCallback(async (): Promise<boolean> => {
+    if (isIntroAudioSuppressed()) return false;
+    if (unlocked) return true;
     await unlockAudio();
     setUnlocked(true);
+    return true;
   }, [unlocked]);
 
   useEffect(() => {
     const onFirstInteraction = () => {
-      unlock();
-      window.removeEventListener('pointerdown', onFirstInteraction);
-      window.removeEventListener('keydown', onFirstInteraction);
+      void unlock().then((didUnlock) => {
+        if (didUnlock) {
+          window.removeEventListener('pointerdown', onFirstInteraction);
+          window.removeEventListener('keydown', onFirstInteraction);
+        }
+      });
     };
     window.addEventListener('pointerdown', onFirstInteraction);
     window.addEventListener('keydown', onFirstInteraction);
@@ -133,10 +164,11 @@ export const SoundProvider: React.FC<{ children: React.ReactNode }> = ({ childre
 
   const play = useCallback(
     async (id: SoundId) => {
-      if (muted) return;
+      if (muted || isIntroAudioSuppressed()) return;
       const channel = getSoundChannel(id);
       if (!channels[channel].enabled) return;
-      await unlock();
+      const ready = await unlock();
+      if (!ready) return;
       playTechSound(id);
     },
     [muted, unlock, channels]
@@ -163,8 +195,4 @@ export const SoundProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   );
 };
 
-export const useSound = () => {
-  const ctx = useContext(SoundContext);
-  if (!ctx) throw new Error('useSound must be used within SoundProvider');
-  return ctx;
-};
+export const useSound = () => useContext(SoundContext) ?? noopSoundContext;

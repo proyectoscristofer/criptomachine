@@ -1,0 +1,982 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"
+	xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	xmlns:dc="http://purl.org/dc/elements/1.1/"
+	xmlns:atom="http://www.w3.org/2005/Atom"
+	xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	xmlns:media="http://search.yahoo.com/mrss/" >
+
+<channel>
+	<title>News &#8211; Crypto Games</title>
+	<atom:link href="https://cryptogames.gg/category/crypto-games/news/feed/" rel="self" type="application/rss+xml" />
+	<link>https://cryptogames.gg</link>
+	<description>The only Play To Earn &#38; NFT Crypto Games List You nEED</description>
+	<lastBuildDate>Mon, 15 Jun 2026 15:39:20 +0000</lastBuildDate>
+	<language>en-US</language>
+	<sy:updatePeriod>
+	hourly	</sy:updatePeriod>
+	<sy:updateFrequency>
+	1	</sy:updateFrequency>
+	<generator>https://wordpress.org/?v=7.0</generator>
+
+<image>
+	<url>https://cryptogames.gg/wp-content/uploads/2024/07/cropped-crypto-games-gg-logo-transparent-32x32.png</url>
+	<title>News &#8211; Crypto Games</title>
+	<link>https://cryptogames.gg</link>
+	<width>32</width>
+	<height>32</height>
+</image> 
+	<item>
+		<title>Fishing Frenzy shuts down as developer Uncharted closes operations</title>
+		<link>https://cryptogames.gg/fishing-frenzy-shuts-down-as-developer-uncharted-closes-operations/</link>
+					<comments>https://cryptogames.gg/fishing-frenzy-shuts-down-as-developer-uncharted-closes-operations/#respond</comments>
+		
+		<dc:creator><![CDATA[Staycalm4now]]></dc:creator>
+		<pubDate>Mon, 15 Jun 2026 15:39:18 +0000</pubDate>
+				<category><![CDATA[Crypto Games]]></category>
+		<category><![CDATA[News]]></category>
+		<category><![CDATA[All]]></category>
+		<category><![CDATA[FISH Token]]></category>
+		<category><![CDATA[rss]]></category>
+		<category><![CDATA[Uncharted]]></category>
+		<guid isPermaLink="false">https://cryptogames.gg/?p=33635</guid>
+
+					<description><![CDATA[<p>and has open-sourced its dataset for future use by partners.6:38 PMClaude responded: Tweet 1Tweet 1<br />
+Uncharted is shutting down operations and closing Fishing Frenzy after failing to land on a viable business model.<br />
+🛑 @FishingFrenzyCo's servers go offline June 25, 2026</p>
+<p>🪙 FISH token trading already restricted, with assets to be redistributed based on Karma scores</p>
+<p>📂 Team open-sourcing its dataset for future use by partners</p>
+<p>The post <a rel="nofollow" href="https://cryptogames.gg/fishing-frenzy-shuts-down-as-developer-uncharted-closes-operations/">Fishing Frenzy shuts down as developer Uncharted closes operations</a> appeared first on <a rel="nofollow" href="https://cryptogames.gg">Crypto Games</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph"><strong>In Brief:</strong></p>
+
+
+
+<ul class="wp-block-list">
+<li><a href="https://cryptogames.gg/tag/uncharted/" class="st_tag internal_tag " rel="tag" title="Posts tagged with Uncharted">Uncharted</a> is shutting down its operations and the game <em><a href="https://cryptogames.gg/tag/fishing-frenzy/" class="st_tag internal_tag " rel="tag" title="Posts tagged with Fishing Frenzy">Fishing Frenzy</a></em> due to inability to find a viable business model.</li>
+
+
+
+<li>Servers will close on June 25, 2026, with players still able to access the game until then, but trading of the FISH token has been restricted.</li>
+
+
+
+<li>The team plans to redistribute remaining assets based on Karma scores and has open-sourced its dataset for future use by partners.</li>
+</ul>
+
+
+
+<hr class="wp-block-separator has-alpha-channel-opacity">
+
+
+
+<p class="wp-block-paragraph"><strong>Uncharted ends operations</strong></p>
+
+
+
+<p class="wp-block-paragraph">Uncharted is ceasing operations, concluding it cannot sustain itself or its flagship game <em>Fishing Frenzy</em>. Co-founder Derek Lau announced the decision on X, stating the team was unable to demonstrate product-market fit despite their efforts.</p>
+
+
+
+<p class="wp-block-paragraph"><em>Fishing Frenzy</em> launched on Ronin in April 2025, becoming the first permissionless game on the platform. Servers for the game will shut down on June 25, 2026, at 2 a.m. UTC. Players can continue to enjoy the game until closure, but the ability to purchase <a href="https://cryptogames.gg/tag/usdc/" class="st_tag internal_tag " rel="tag" title="Posts tagged with USDC">USDC</a> packages has been removed. The FISH token is now spend-only and untradable, though players can still utilize it in-game.</p>
+
+
+
+<p class="wp-block-paragraph">The team expressed gratitude for community support but acknowledged the challenges in validating their crypto gaming thesis. “I&#8217;m sorry we couldn&#8217;t deliver,” Lau said.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Returning value to the community</strong></p>
+
+
+
+<p class="wp-block-paragraph">In a bid to redistribute remaining value, Uncharted will withdraw USDC from the FISH/USDC liquidity pool. Distributions will be based on Karma scores calculated from a snapshot taken on June 15, 2026. Players with positive Karma will receive an <a href="https://cryptogames.gg/tag/airdrop/" class="st_tag internal_tag " rel="tag" title="Posts tagged with Airdrop">airdrop</a> of USDC in their linked Ronin wallets.</p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://cryptogames.gg/tag/all/" class="st_tag internal_tag " rel="tag" title="Posts tagged with All">All</a> non-diving USDC expenses since the launch of Chapter 3 on May 14 will also be refunded automatically. Proof of Distribution rewards will be managed by Sky Mavis and allocated according to Karma scores.</p>
+
+
+
+<p class="wp-block-paragraph">Uncharted has made its Karma score dataset open-source, inviting other teams to use it for potential rewards in the future. The company plans to share the snapshot with partner projects to honor any commitments to high Karma users.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Future of player assets</strong></p>
+
+
+
+<p class="wp-block-paragraph">Once the servers close, players will lose access to server-side items, including collectibles. Uncharted stated it would maintain a record of these assets, but confirmed there are no immediate plans for a new project.</p>
+
+
+
+<p class="wp-block-paragraph">The <em>Fishing Frenzy</em> Discord will remain open for at least 30 days post-final payout, offering support and answering questions. The project&#8217;s website will remain online but will not be actively managed, while the X account will stay available until the payout process concludes.</p>
+<p>The post <a rel="nofollow" href="https://cryptogames.gg/fishing-frenzy-shuts-down-as-developer-uncharted-closes-operations/">Fishing Frenzy shuts down as developer Uncharted closes operations</a> appeared first on <a rel="nofollow" href="https://cryptogames.gg">Crypto Games</a>.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://cryptogames.gg/fishing-frenzy-shuts-down-as-developer-uncharted-closes-operations/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>Pudgy Party Ends Development To Prioritize Pudgy World Project</title>
+		<link>https://cryptogames.gg/pudgy-party-ends-development-to-prioritize-pudgy-world-project/</link>
+					<comments>https://cryptogames.gg/pudgy-party-ends-development-to-prioritize-pudgy-world-project/#respond</comments>
+		
+		<dc:creator><![CDATA[Staycalm4now]]></dc:creator>
+		<pubDate>Mon, 15 Jun 2026 10:12:32 +0000</pubDate>
+				<category><![CDATA[Crypto Games]]></category>
+		<category><![CDATA[News]]></category>
+		<category><![CDATA[All]]></category>
+		<category><![CDATA[Pudgy Party]]></category>
+		<category><![CDATA[Pudgy Penguins]]></category>
+		<category><![CDATA[Pudgy World]]></category>
+		<category><![CDATA[rss]]></category>
+		<guid isPermaLink="false">https://cryptogames.gg/?p=33614</guid>
+
+					<description><![CDATA[<p>In Brief: Pudgy Party development halts Pudgy Party&#8217;s development has been officially halted, according to an announcement from the team. This decision redirects their gaming efforts toward Pudgy World, which is poised to become the primary gateway into the Pudgy Penguins universe. Rationale behind the shift The Pudgy team cited the scalability, storytelling potential, and [&#8230;]</p>
+<p>The post <a rel="nofollow" href="https://cryptogames.gg/pudgy-party-ends-development-to-prioritize-pudgy-world-project/">Pudgy Party Ends Development To Prioritize Pudgy World Project</a> appeared first on <a rel="nofollow" href="https://cryptogames.gg">Crypto Games</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph"><strong>In Brief:</strong></p>
+
+
+
+<ul class="wp-block-list">
+<li><a href="https://cryptogames.gg/tag/pudgy-party/" class="st_tag internal_tag " rel="tag" title="Posts tagged with Pudgy Party">Pudgy Party</a> is being wound down, with development halted.</li>
+
+
+
+<li>Focus is shifting to <a href="https://cryptogames.gg/tag/pudgy-world/" class="st_tag internal_tag " rel="tag" title="Posts tagged with Pudgy World">Pudgy World</a>, set as the flagship game of the <a href="https://cryptogames.gg/tag/pudgy-penguins/" class="st_tag internal_tag " rel="tag" title="Posts tagged with Pudgy Penguins">Pudgy Penguins</a> universe.</li>
+
+
+
+<li>No timeline for server shutdown or player transitions has been disclosed.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph"><strong>Pudgy Party development halts</strong></p>
+
+
+
+<p class="wp-block-paragraph">Pudgy Party&#8217;s development has been officially halted, according to an announcement from the team. This decision redirects their <a href="https://cryptogames.gg/tag/gaming/" class="st_tag internal_tag " rel="tag" title="Posts tagged with gaming">gaming</a> efforts toward Pudgy World, which is poised to become the primary gateway into the Pudgy Penguins universe.</p>
+
+
+
+<figure class="wp-block-embed is-type-rich is-provider-x wp-block-embed-x"><div class="wp-block-embed__wrapper">
+<blockquote class="twitter-tweet" data-width="550" data-dnt="true"><p lang="en" dir="ltr">Important update: <a href="https://t.co/2fRLp50ifO">pic.twitter.com/2fRLp50ifO</a></p>&mdash; Pudgy Party (@PlayPudgyParty) <a href="https://x.com/PlayPudgyParty/status/2065555998031384917?ref_src=twsrc%5Etfw">June 12, 2026</a></blockquote><script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
+</div></figure>
+
+
+
+<p class="wp-block-paragraph"><strong>Rationale behind the shift</strong></p>
+
+
+
+<p class="wp-block-paragraph">The Pudgy team cited the scalability, storytelling potential, and full ownership capabilities of Pudgy World as key reasons for the transition. They aim to establish it as the flagship gaming product within their ecosystem.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Pudgy Party&#8217;s performance</strong></p>
+
+
+
+<p class="wp-block-paragraph">Pudgy Party had more than one million downloads. However, specific details regarding the timeline for server shutdown or player transition have not been provided. </p>
+
+
+
+<p class="wp-block-paragraph">“We are excited for what this means for the future of our community in Pudgy World,” a spokesperson said.</p>
+<p>The post <a rel="nofollow" href="https://cryptogames.gg/pudgy-party-ends-development-to-prioritize-pudgy-world-project/">Pudgy Party Ends Development To Prioritize Pudgy World Project</a> appeared first on <a rel="nofollow" href="https://cryptogames.gg">Crypto Games</a>.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://cryptogames.gg/pudgy-party-ends-development-to-prioritize-pudgy-world-project/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>LOL Land launches Fun House Club Feature With PvP leaderboard</title>
+		<link>https://cryptogames.gg/lol-land-launches-fun-house-club-feature-with-pvp-leaderboard/</link>
+					<comments>https://cryptogames.gg/lol-land-launches-fun-house-club-feature-with-pvp-leaderboard/#respond</comments>
+		
+		<dc:creator><![CDATA[Staycalm4now]]></dc:creator>
+		<pubDate>Fri, 12 Jun 2026 11:14:48 +0000</pubDate>
+				<category><![CDATA[Crypto Games]]></category>
+		<category><![CDATA[News]]></category>
+		<category><![CDATA[All]]></category>
+		<category><![CDATA[LOL Land]]></category>
+		<category><![CDATA[rss]]></category>
+		<guid isPermaLink="false">https://cryptogames.gg/?p=33593</guid>
+
+					<description><![CDATA[<p>LOL Land launched Fun House, a new club system with real-time chat and PvP competition.<br />
+🏰 @LOLLandGame opens club creation with a 50-member cap<br />
+⚔️ Fun House Frenzy adds a club PvP leaderboard to chase<br />
+🔗 Referral tracking now ties directly to Club IDs</p>
+<p>The post <a rel="nofollow" href="https://cryptogames.gg/lol-land-launches-fun-house-club-feature-with-pvp-leaderboard/">LOL Land launches Fun House Club Feature With PvP leaderboard</a> appeared first on <a rel="nofollow" href="https://cryptogames.gg">Crypto Games</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph"><strong>In Brief:</strong></p>
+
+
+
+<ul class="wp-block-list">
+<li><a href="https://cryptogames.gg/tag/lol-land/" class="st_tag internal_tag " rel="tag" title="Posts tagged with LOL Land">LOL Land</a> launched Fun House, a club system that lets players create or join clubs and engage in real-time chat.</li>
+
+
+
+<li>The update introduces a club PvP leaderboard called Fun House Frenzy and referral tracking linked to Club IDs.</li>
+
+
+
+<li>Clubs can have up to 50 members, and starting a club requires a one-time fee of 1,000 Premium Points.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph"><strong>LOL <a href="https://cryptogames.gg/tag/land-2/" class="st_tag internal_tag " rel="tag" title="Posts tagged with LAND">Land</a> debuts Fun House feature</strong></p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.lol.land/login" target="_blank" data-type="link" data-id="https://www.lol.land/login" data-schema-attribute="about" rel="noreferrer noopener">LOL Land</a> has introduced Fun House, a club system that lets players create or join clubs to enhance gameplay. This new feature facilitates real-time chat via text, emojis, and GIFs, enabling better coordination among club members.</p>
+
+
+
+<p class="wp-block-paragraph">Fun House includes a competitive element with the Fun House Frenzy leaderboard, which tracks the top five clubs during live events. This addition aims to increase player engagement and foster community dynamics within the game.</p>
+
+
+
+<p class="wp-block-paragraph">A referral program is also part of this update. New players can join a club by entering a Club ID or a member&#8217;s personal ID, which contributes to the referral counts. Notably, referral credits are permanently linked to the original club, even if the player later moves to another club.</p>
+
+
+
+<p class="wp-block-paragraph">For players looking to create a club, there is a one-time fee of 1,000 Premium Points. Each club can accommodate up to 50 members, with names restricted to 12 characters. Players interested in joining can do so by inputting a unique four-digit Club ID.</p>
+
+
+
+<p class="wp-block-paragraph">The Fun House feature reflects LOL Land&#8217;s ongoing commitment to enhancing user experience through community-driven initiatives. As the platform evolves, its emphasis on collaboration and competition could reshape player interactions.</p>
+<p>The post <a rel="nofollow" href="https://cryptogames.gg/lol-land-launches-fun-house-club-feature-with-pvp-leaderboard/">LOL Land launches Fun House Club Feature With PvP leaderboard</a> appeared first on <a rel="nofollow" href="https://cryptogames.gg">Crypto Games</a>.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://cryptogames.gg/lol-land-launches-fun-house-club-feature-with-pvp-leaderboard/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>NAKA Merge 2048 Launches: New Dual-Mode Puzzle Game on Polygon</title>
+		<link>https://cryptogames.gg/naka-merge-2048-launches-new-dual-mode-puzzle-game-on-polygon/</link>
+					<comments>https://cryptogames.gg/naka-merge-2048-launches-new-dual-mode-puzzle-game-on-polygon/#respond</comments>
+		
+		<dc:creator><![CDATA[Staycalm4now]]></dc:creator>
+		<pubDate>Fri, 12 Jun 2026 11:11:01 +0000</pubDate>
+				<category><![CDATA[Crypto Games]]></category>
+		<category><![CDATA[News]]></category>
+		<category><![CDATA[All]]></category>
+		<category><![CDATA[Nakamoto Games]]></category>
+		<category><![CDATA[Polygon]]></category>
+		<category><![CDATA[rss]]></category>
+		<guid isPermaLink="false">https://cryptogames.gg/?p=33584</guid>
+
+					<description><![CDATA[<p>Nakamoto Games rolled out NAKA Merge 2048, the latest title in its ecosystem.<br />
+🎮 @NakamotoGames ships both Play-to-Earn and Free-to-Play modes</p>
+<p>🧩 Familiar 2048 mechanic anchors the strategic loop</p>
+<p>🔗 Game runs on Polygon to keep transactions cheap and fast</p>
+<p>The post <a rel="nofollow" href="https://cryptogames.gg/naka-merge-2048-launches-new-dual-mode-puzzle-game-on-polygon/">NAKA Merge 2048 Launches: New Dual-Mode Puzzle Game on Polygon</a> appeared first on <a rel="nofollow" href="https://cryptogames.gg">Crypto Games</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph"><strong>In Brief:</strong></p>
+
+
+
+<ul class="wp-block-list">
+<li>Nakamoto <a href="https://cryptogames.gg/tag/games/" class="st_tag internal_tag " rel="tag" title="Posts tagged with games">Games</a> has launched NAKA Merge 2048, a new game in its ecosystem. </li>
+
+
+
+<li>Offering both <a href="https://cryptogames.gg/tag/play-to-earn/" class="st_tag internal_tag " rel="tag" title="Posts tagged with play-to-earn">Play-to-Earn</a> and Free-to-Play modes, it aims to appeal to a wider audience.</li>
+
+
+
+<li>Built on <a href="https://cryptogames.gg/tag/polygon/" class="st_tag internal_tag " rel="tag" title="Posts tagged with Polygon">Polygon</a>, the game leverages the familiar 2048 mechanic for strategic gameplay.</li>
+</ul>
+
+
+
+<h3 class="wp-block-heading">NAKA Merge 2048 launches in the Nakamoto ecosystem</h3>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.nakamoto.games/" target="_blank" data-type="link" data-id="https://www.nakamoto.games/" data-schema-attribute="about" rel="noreferrer noopener">Nakamoto Games</a> has introduced NAKA Merge 2048, adding to its growing catalog of titles. This new game reimagines the classic 2048 merge-puzzle format, emphasizing both strategy and speed as players seek to combine numbered tiles for higher values.</p>
+
+
+
+<p class="wp-block-paragraph">The game features two modes: Play-to-Earn and Free-to-Play. In Play-to-Earn mode, players can compete for NAKA token rewards, while Free-to-Play mode offers a chance to enjoy the gameplay without financial commitment.</p>
+
+
+
+<h3 class="wp-block-heading">Game mechanics and player engagement</h3>
+
+
+
+<p class="wp-block-paragraph">The core loop encourages quick thinking and strategic merges. Players combine tiles to reach the coveted 2048 value, driving competition through a leaderboard structure. The dual-mode approach is designed to attract both <a href="https://cryptogames.gg/tag/crypto/" class="st_tag internal_tag " rel="tag" title="Posts tagged with Crypto">crypto</a>-native players and those looking for casual entertainment.</p>
+
+
+
+<p class="wp-block-paragraph">The Play-to-Earn mode enhances the competitive aspect, rewarding players based on their performance. Meanwhile, Free-to-Play eliminates the financial layer, making the game accessible to a broader audience, especially newcomers.</p>
+
+
+
+<h3 class="wp-block-heading">Inside Nakamoto Games</h3>
+
+
+
+<p class="wp-block-paragraph">Launched in October 2021, Nakamoto Games operates on the Polygon network, supporting a diverse library of web3 games. Known for its commitment to sustainable gaming, the platform features numerous titles across various genres, each equipped with play-to-earn mechanics. The recent <a href="https://cryptogames.gg/tag/launch/" class="st_tag internal_tag " rel="tag" title="Posts tagged with Launch">launch</a> of the NAKA Mobile App has further enhanced accessibility, allowing players to earn directly from mobile devices.</p>
+
+
+
+<h3 class="wp-block-heading">The NAKA token&#8217;s role</h3>
+
+
+
+<p class="wp-block-paragraph">The NAKA token serves as the backbone of the ecosystem, enabling in-game transactions and rewarding skilled players. Tokenomics include a deflationary mechanism aimed at stabilizing the economy, essential for engaging users effectively. Token holders can also participate in governance, influencing the ecosystem&#8217;s direction.</p>
+
+
+
+<h3 class="wp-block-heading">The significance of dual modes</h3>
+
+
+
+<p class="wp-block-paragraph">The introduction of both gameplay modes illustrates a strategic push for accessibility in crypto gaming. Recognizable mechanics, like 2048, provide an entry point for mainstream players. The free mode allows newcomers to engage with the game first, with the earning model as a follow-up once they&#8217;re comfortable.</p>
+
+
+
+<p class="wp-block-paragraph">Each new release within the increasingly extensive library strengthens Nakamoto&#8217;s position in the crypto gaming space. The consistent dual-mode structure across titles provides players with a familiar experience, encouraging them to explore further.</p>
+
+
+
+<h3 class="wp-block-heading">What players need to know</h3>
+
+
+
+<p class="wp-block-paragraph">NAKA Merge 2048 is available now, allowing players to engage in both modes. Accessible through web and mobile on the Polygon network, the game provides low-cost transactions and fast gameplay, inviting both competitive and casual players to join in.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;Think fast, merge smart, and push your skills to the limit,&#8221; said Nakamoto Games, emphasizing the call to action for players as they navigate this latest offering in the SNAKA ecosystem.</p>
+<p>The post <a rel="nofollow" href="https://cryptogames.gg/naka-merge-2048-launches-new-dual-mode-puzzle-game-on-polygon/">NAKA Merge 2048 Launches: New Dual-Mode Puzzle Game on Polygon</a> appeared first on <a rel="nofollow" href="https://cryptogames.gg">Crypto Games</a>.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://cryptogames.gg/naka-merge-2048-launches-new-dual-mode-puzzle-game-on-polygon/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>Legend of Arcadia shuts down after Season 5, will open a temporary $ARCA withdrawal process</title>
+		<link>https://cryptogames.gg/legend-of-arcadia-shuts-down-after-season-5-will-open-a-temporary-arca-withdrawal-process/</link>
+					<comments>https://cryptogames.gg/legend-of-arcadia-shuts-down-after-season-5-will-open-a-temporary-arca-withdrawal-process/#respond</comments>
+		
+		<dc:creator><![CDATA[Staycalm4now]]></dc:creator>
+		<pubDate>Thu, 11 Jun 2026 13:06:42 +0000</pubDate>
+				<category><![CDATA[Crypto Games]]></category>
+		<category><![CDATA[News]]></category>
+		<category><![CDATA[Uncategorized]]></category>
+		<category><![CDATA[All]]></category>
+		<category><![CDATA[ARCA Token]]></category>
+		<category><![CDATA[Game Shutdown]]></category>
+		<category><![CDATA[Legend of Arcadia]]></category>
+		<category><![CDATA[rss]]></category>
+		<guid isPermaLink="false">https://cryptogames.gg/?p=33588</guid>
+
+					<description><![CDATA[<p>In Brief: Legend of Arcadia is shutting down, the LOA Team announced, ending operations after five seasons and canceling the previously planned Season 6. &#8220;After long internal review, the LOA Team has made the difficult decision to discontinue the operation of Legend of Arcadia,&#8221; the team wrote. The game server is already closed. $ARCA token [&#8230;]</p>
+<p>The post <a rel="nofollow" href="https://cryptogames.gg/legend-of-arcadia-shuts-down-after-season-5-will-open-a-temporary-arca-withdrawal-process/">Legend of Arcadia shuts down after Season 5, will open a temporary $ARCA withdrawal process</a> appeared first on <a rel="nofollow" href="https://cryptogames.gg">Crypto Games</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph"><strong>In Brief:</strong></p>
+
+
+
+<ul class="wp-block-list">
+<li><a href="https://cryptogames.gg/tag/legend-of-arcadia/" class="st_tag internal_tag " rel="tag" title="Posts tagged with Legend of Arcadia">Legend of Arcadia</a> is discontinuing operations. Season 5 was the final season, and the planned Season 6 will not proceed. No new seasons, events or reward campaigns will <a href="https://cryptogames.gg/tag/launch/" class="st_tag internal_tag " rel="tag" title="Posts tagged with Launch">launch</a>.</li>
+
+
+
+<li>The game server is closed. The team is preparing a temporary process for eligible users to transfer in-game $ARCA on-chain, with details to follow in a separate announcement.</li>
+
+
+
+<li>Official market support, liquidity maintenance and operational support for $ARCA will be gradually discontinued. Deposits have already been suspended on supported exchanges.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph">Legend of Arcadia is shutting down, the LOA Team announced, ending operations after five seasons and canceling the previously planned Season 6.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;After long internal review, the LOA Team has made the difficult decision to discontinue the operation of Legend of Arcadia,&#8221; the team wrote.</p>
+
+
+
+<p class="wp-block-paragraph">The game server is already closed.</p>
+
+
+
+<figure class="wp-block-embed is-type-rich is-provider-x wp-block-embed-x"><div class="wp-block-embed__wrapper">
+<blockquote class="twitter-tweet" data-width="550" data-dnt="true"><p lang="en" dir="ltr">Dear Arcadians, <br><br>After long internal review, the LOA Team has made the difficult decision to discontinue the operation of Legend of Arcadia. First, we want to thank every player, creator, guild, Ambassador, partner, and community member who has supported Arcadia throughout this… <a href="https://t.co/irzHK9tLZ0">pic.twitter.com/irzHK9tLZ0</a></p>&mdash; Legend of Arcadia | Tournament S5 &#8211; Live (@LegendofArcadia) <a href="https://x.com/LegendofArcadia/status/2064953834284495245?ref_src=twsrc%5Etfw">June 11, 2026</a></blockquote><script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
+</div></figure>
+
+
+
+<h4 class="wp-block-heading">$ARCA token</h4>
+
+
+
+<p class="wp-block-paragraph">The team is preparing a temporary process for players still holding in-game $ARCA to transfer their balances on-chain. Supported chains, timelines and deadlines will be shared in a follow-up announcement.</p>
+
+
+
+<p class="wp-block-paragraph">Official market support, liquidity maintenance and related operational support for $ARCA will be wound down gradually. Deposits have been suspended on supported exchanges. Further updates on trading, withdrawals and listing status changes will come through official LOA and exchange channels.</p>
+
+
+
+<h4 class="wp-block-heading">NFTs</h4>
+
+
+
+<p class="wp-block-paragraph">LOA <a href="https://cryptogames.gg/tag/nfts/" class="st_tag internal_tag " rel="tag" title="Posts tagged with NFTs">NFTs</a> and on-chain assets remain on-chain. The team said it will do its best to keep <a href="https://cryptogames.gg/tag/nft/" class="st_tag internal_tag " rel="tag" title="Posts tagged with nft">NFT</a> metadata and related asset records accessible. Any future NFT handling, migration or recognition plans will be announced if confirmed.</p>
+
+
+
+<h4 class="wp-block-heading">Safety notice</h4>
+
+
+
+<p class="wp-block-paragraph">The team warned players to follow only official channels and to disregard any requests for <a href="https://cryptogames.gg/tag/seed/" class="st_tag internal_tag " rel="tag" title="Posts tagged with Seed">seed</a> phrases, private keys or transfers to unofficial addresses.</p>
+<p>The post <a rel="nofollow" href="https://cryptogames.gg/legend-of-arcadia-shuts-down-after-season-5-will-open-a-temporary-arca-withdrawal-process/">Legend of Arcadia shuts down after Season 5, will open a temporary $ARCA withdrawal process</a> appeared first on <a rel="nofollow" href="https://cryptogames.gg">Crypto Games</a>.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://cryptogames.gg/legend-of-arcadia-shuts-down-after-season-5-will-open-a-temporary-arca-withdrawal-process/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>Axie Classic Season 15 Kicks Off With a 36,000 bAXS Prize Pool</title>
+		<link>https://cryptogames.gg/axie-classic-season-15-kicks-off-with-a-36000-baxs-prize-pool/</link>
+					<comments>https://cryptogames.gg/axie-classic-season-15-kicks-off-with-a-36000-baxs-prize-pool/#respond</comments>
+		
+		<dc:creator><![CDATA[Staycalm4now]]></dc:creator>
+		<pubDate>Thu, 11 Jun 2026 12:48:35 +0000</pubDate>
+				<category><![CDATA[Crypto Games]]></category>
+		<category><![CDATA[News]]></category>
+		<category><![CDATA[All]]></category>
+		<category><![CDATA[Axie Classic]]></category>
+		<category><![CDATA[Competitive Season]]></category>
+		<category><![CDATA[rss]]></category>
+		<guid isPermaLink="false">https://cryptogames.gg/?p=33578</guid>
+
+					<description><![CDATA[<p>In Brief: Season 15 kicks off with substantial rewards Axie Classic Competitive Season 15 is now live, featuring a total prize pool exceeding 36,000 bAXS. Players can compete from June 11 to July 2, with rewards distributed across several leaderboards. The guild competition rewards the top 30 teams, giving more participants a chance to share [&#8230;]</p>
+<p>The post <a rel="nofollow" href="https://cryptogames.gg/axie-classic-season-15-kicks-off-with-a-36000-baxs-prize-pool/">Axie Classic Season 15 Kicks Off With a 36,000 bAXS Prize Pool</a> appeared first on <a rel="nofollow" href="https://cryptogames.gg">Crypto Games</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph"><strong>In Brief:</strong></p>
+
+
+
+<ul class="wp-block-list">
+<li><strong><a href="https://cryptogames.gg/tag/axie-classic/" class="st_tag internal_tag " rel="tag" title="Posts tagged with Axie Classic">Axie Classic</a> <a href="https://cryptogames.gg/tag/competitive-season/" class="st_tag internal_tag " rel="tag" title="Posts tagged with Competitive Season">Competitive Season</a> 15 is underway</strong>, running from June 11 to July 2, 2023, with a total prize pool of over 36,000 bAXS.</li>
+
+
+
+<li><strong>Top competitors can claim rewards</strong>, with separate prize pools for guilds and individual players; daily mini tournaments also feature 500 bAXS prizes.</li>
+
+
+
+<li><strong>Two spots for the Classic Champions Invitational</strong> are up for grabs, following qualification from Season 14.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph"><strong>Season 15 kicks off with substantial rewards</strong></p>
+
+
+
+<p class="wp-block-paragraph"><a href="https://classic.axieinfinity.com/" target="_blank" data-type="link" data-id="https://classic.axieinfinity.com/" data-schema-attribute="about" rel="noreferrer noopener">Axie Classic</a> Competitive Season 15 is now live, featuring a total prize pool exceeding 36,000 bAXS. Players can compete from June 11 to July 2, with rewards distributed across several leaderboards.</p>
+
+
+
+<p class="wp-block-paragraph">The guild competition rewards the top 30 teams, giving more participants a chance to share in the 14,500 bAXS prize pool. Individual players can vie for their share of 4,500 bAXS, awarded to the top 100 entrants on <a href="https://cryptogames.gg/tag/the-arena/" class="st_tag internal_tag " rel="tag" title="Posts tagged with The Arena">the Arena</a> Leaderboard.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Competition structure and rewards</strong></p>
+
+
+
+<p class="wp-block-paragraph">As the season progresses, competitors can also participate in daily mini tournaments running from June 12 to July 10, each offering a 500 bAXS prize. The overall reward distribution includes:</p>
+
+
+
+<ul class="wp-block-list">
+<li>Guild Leaderboard: 14,500 bAXS</li>
+
+
+
+<li>Season Champion: 3,000 bAXS</li>
+
+
+
+<li>Guild Milestone Rewards: 500 bAXS</li>
+
+
+
+<li>Mini Tournaments: 500 bAXS daily</li>
+
+
+
+<li>Arena Leaderboard: 4,500 bAXS</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph"><strong>Free Battle Pass and Champion qualifications</strong></p>
+
+
+
+<p class="wp-block-paragraph">This season introduces a Free Battle Pass, allowing players to unlock gold, artifact copies, and up to 4,000 Dust through competitive play.</p>
+
+
+
+<p class="wp-block-paragraph">Former Season 14 champ Pau and second-place winner Nerraw have already qualified for the Classic Champions Invitational. Two additional slots remain available for players in this season&#8217;s competition, where another 5,000 bAXS prize pool awaits. </p>
+
+
+
+<p class="wp-block-paragraph">The community awaits to see who will emerge as the top contenders in this season&#8217;s fierce competition.</p>
+<p>The post <a rel="nofollow" href="https://cryptogames.gg/axie-classic-season-15-kicks-off-with-a-36000-baxs-prize-pool/">Axie Classic Season 15 Kicks Off With a 36,000 bAXS Prize Pool</a> appeared first on <a rel="nofollow" href="https://cryptogames.gg">Crypto Games</a>.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://cryptogames.gg/axie-classic-season-15-kicks-off-with-a-36000-baxs-prize-pool/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>YGG Play and Planetarium Labs launch Ragnarok Breaker, second Nine Chronicles IP expansion</title>
+		<link>https://cryptogames.gg/ygg-play-and-planetarium-labs-launch-ragnarok-breaker-second-nine-chronicles-ip-expansion/</link>
+					<comments>https://cryptogames.gg/ygg-play-and-planetarium-labs-launch-ragnarok-breaker-second-nine-chronicles-ip-expansion/#respond</comments>
+		
+		<dc:creator><![CDATA[Staycalm4now]]></dc:creator>
+		<pubDate>Thu, 11 Jun 2026 09:03:52 +0000</pubDate>
+				<category><![CDATA[Crypto Games]]></category>
+		<category><![CDATA[News]]></category>
+		<category><![CDATA[All]]></category>
+		<category><![CDATA[Nine Chronicles]]></category>
+		<category><![CDATA[Roguelike]]></category>
+		<category><![CDATA[rss]]></category>
+		<category><![CDATA[YGG Play]]></category>
+		<category><![CDATA[Yield Guild Games]]></category>
+		<guid isPermaLink="false">https://cryptogames.gg/?p=33580</guid>
+
+					<description><![CDATA[<p>In Brief: YGG Play and Planetarium Labs launched Ragnarok Breaker on June 11, a web-based roguelike auto-shooter and the second official IP expansion of Nine Chronicles. The game pulled over 3,000 pre-registrations ahead of launch, with 58% of sign-ups coming through referrals. YGG attributed the referral rate to demand from competitive guilds already active in [&#8230;]</p>
+<p>The post <a rel="nofollow" href="https://cryptogames.gg/ygg-play-and-planetarium-labs-launch-ragnarok-breaker-second-nine-chronicles-ip-expansion/">YGG Play and Planetarium Labs launch Ragnarok Breaker, second Nine Chronicles IP expansion</a> appeared first on <a rel="nofollow" href="https://cryptogames.gg">Crypto Games</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph"><strong>In Brief:</strong></p>
+
+
+
+<ul class="wp-block-list">
+<li><a href="https://cryptogames.gg/tag/ygg-play/" class="st_tag internal_tag " rel="tag" title="Posts tagged with YGG Play">YGG Play</a> and Planetarium Labs launched Ragnarok Breaker, a web-based roguelike auto-shooter set in the Nine Chronicles universe, on June 11. The game drew over 3,000 pre-registrations, with 58% from referrals.</li>
+
+
+
+<li>The game features five Meta Tag combat archetypes, a four-tier item progression system, 42 collectible pets and two endgame modes: <a href="https://cryptogames.gg/tag/valhalla/" class="st_tag internal_tag " rel="tag" title="Posts tagged with Valhalla">Valhalla</a> Trials (endless PvE) and League (score-based PvP with Ruby Coin rewards).</li>
+
+
+
+<li>Ragnarok Breaker is the first game built entirely on Verse8, Planetarium Labs&#8217; AI-native game creation platform, which shipped the complete 3D shooter from a single prompt in three days.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph"><a href="https://www.yggplay.fun/" target="_blank" data-type="link" data-id="https://www.yggplay.fun/" data-schema-attribute="mentions" rel="noreferrer noopener">YGG Play</a> and Planetarium Labs launched <a href="https://ragnarokbreaker.fun/" data-type="link" data-id="https://ragnarokbreaker.fun/" target="_blank" rel="noopener">Ragnarok Breaker</a> on June 11, a web-based roguelike auto-shooter and the second official IP expansion of Nine Chronicles.</p>
+
+
+
+<p class="wp-block-paragraph">The game pulled over 3,000 pre-registrations ahead of launch, with 58% of sign-ups coming through referrals. <a href="https://cryptogames.gg/tag/ygg/" class="st_tag internal_tag " rel="tag" title="Posts tagged with YGG">YGG</a> attributed the referral rate to demand from competitive guilds already active in the Nine Chronicles ecosystem.</p>
+
+
+
+<h4 class="wp-block-heading">How it plays</h4>
+
+
+
+<p class="wp-block-paragraph">Ragnarok Breaker is built around five Meta Tags that define different combat approaches: Shot, Zone, Life, Bomb and Flow. Build identity comes from Wave Shop choices during runs rather than character class, so two players starting identically can end up with completely different setups.</p>
+
+
+
+<p class="wp-block-paragraph">Items progress across four tiers up to Legendary Crowns, named after Norse artifacts like Mjolnir and Gungnir. Crown-tier items reshape how a build functions rather than just raising stats. A layer of 42 collectible pets can deploy up to 10 at a time, running as a second build system alongside item synergies.</p>
+
+
+
+<p class="wp-block-paragraph">Two endgame modes ship at launch. Valhalla Trials is an endless PvE gauntlet. League is a score-based PvP competition with Ruby Coin rewards.</p>
+
+
+
+<h4 class="wp-block-heading">Built on Verse8</h4>
+
+
+
+<p class="wp-block-paragraph">Ragnarok Breaker is the first game built entirely on Verse8, Planetarium Labs&#8217; AI-native game creation platform. Verse8 demonstrated its development speed by shipping the complete 3D shooter from a single prompt in three days.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;The impressive pre-registration interest we&#8217;ve seen from competitive guilds is a testament to YGG Play&#8217;s user <a href="https://cryptogames.gg/tag/acquisition/" class="st_tag internal_tag " rel="tag" title="Posts tagged with Acquisition">acquisition</a> engine and deep community network,&#8221; JC Kim, CEO of Planetarium Labs, said. &#8220;By pairing our Verse8 AI-native infrastructure with YGG&#8217;s distribution strength, we can rapidly scale polished Web3 experiences to meet this demand. Seeing our development speed match YGG&#8217;s community momentum at launch proves how powerful this collaborative model is for the future of onchain gaming.&#8221;</p>
+
+
+
+<p class="wp-block-paragraph">Earlier this year, YGG Play and Verse8 co-hosted the Casual Degen track of BuidlHack 2026 at Korea Buidl Week, where 120 teams submitted vibe-coded prototypes in under a month. Standout projects are under review for publication by YGG Play.</p>
+
+
+
+<h4 class="wp-block-heading">Nine Chronicles connection</h4>
+
+
+
+<p class="wp-block-paragraph">Nine Chronicles is an onchain MMORPG with an active NCG token economy. YGG guilds active in the game include Allgud, NFT X-Street, Synergy Guild, Sando and AxU.</p>
+
+
+
+<p class="wp-block-paragraph">Activity surged when Nine Chronicles was featured on the Guild Advancement Program (GAP), YGG&#8217;s first questing platform, which ran for 10 seasons before ending in August 2025. Nine Chronicles drew 11,723 quest sign-ups in GAP Season 6, ranking second among <a href="https://cryptogames.gg/tag/all/" class="st_tag internal_tag " rel="tag" title="Posts tagged with All">all</a> eight featured games, and returned for Season 7.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;Ragnarok Breaker shows the power of expanding a strong IP like Nine Chronicles into new, accessible formats,&#8221; Gabby Dizon, co-founder of YGG, said. &#8220;YGG Play is built as a launchpad where developers keep full ownership of their IP, which flips the traditional publisher model on its head. Planetarium Labs has built a great ecosystem here, and now it&#8217;s time to let the players take over.&#8221;</p>
+<p>The post <a rel="nofollow" href="https://cryptogames.gg/ygg-play-and-planetarium-labs-launch-ragnarok-breaker-second-nine-chronicles-ip-expansion/">YGG Play and Planetarium Labs launch Ragnarok Breaker, second Nine Chronicles IP expansion</a> appeared first on <a rel="nofollow" href="https://cryptogames.gg">Crypto Games</a>.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://cryptogames.gg/ygg-play-and-planetarium-labs-launch-ragnarok-breaker-second-nine-chronicles-ip-expansion/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>Mattle Tournament Launches: 2,000 MATTLE Prize Pool and Gib Meme Crossover</title>
+		<link>https://cryptogames.gg/mattle-tournament-launches-2000-mattle-prize-pool-and-gib-meme-crossover/</link>
+					<comments>https://cryptogames.gg/mattle-tournament-launches-2000-mattle-prize-pool-and-gib-meme-crossover/#respond</comments>
+		
+		<dc:creator><![CDATA[Staycalm4now]]></dc:creator>
+		<pubDate>Wed, 10 Jun 2026 19:31:25 +0000</pubDate>
+				<category><![CDATA[Crypto Games]]></category>
+		<category><![CDATA[News]]></category>
+		<category><![CDATA[All]]></category>
+		<category><![CDATA[Mattle Tournament]]></category>
+		<guid isPermaLink="false">https://cryptogames.gg/?p=33567</guid>
+
+					<description><![CDATA[<p>In Brief: Mattle Tournament launches for everyone MattleFun&#8217;s Mattle Tournament is now underway, inviting players to compete with minimal barriers. To participate, players need only three cards to form a deck, allowing newcomers to join without extensive card collections. The tournament offers a prize pool of over 2,000 MATTLE tokens. The low entry requirement is [&#8230;]</p>
+<p>The post <a rel="nofollow" href="https://cryptogames.gg/mattle-tournament-launches-2000-mattle-prize-pool-and-gib-meme-crossover/">Mattle Tournament Launches: 2,000 MATTLE Prize Pool and Gib Meme Crossover</a> appeared first on <a rel="nofollow" href="https://cryptogames.gg">Crypto Games</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph"><strong>In Brief:</strong></p>
+
+
+
+<ul class="wp-block-list">
+<li>MattleFun has launched its Mattle Tournament, open to <a href="https://cryptogames.gg/tag/all/" class="st_tag internal_tag " rel="tag" title="Posts tagged with All">all</a> players with a low entry requirement of just three cards.</li>
+
+
+
+<li>The tournament features a prize pool exceeding 2,000 MATTLE, the platform&#8217;s native token.</li>
+
+
+
+<li>A crossover with Gib Meme allows participants to earn a free co-branded card by completing tournament registration steps.</li>
+</ul>
+
+
+
+<h3 class="wp-block-heading">Mattle Tournament launches for everyone</h3>
+
+
+
+<p class="wp-block-paragraph"><a href="https://x.com/mattlefun" target="_blank" data-type="link" data-id="https://x.com/mattlefun" data-schema-attribute="about" rel="noreferrer noopener">MattleFun&#8217;s</a> Mattle Tournament is now underway, inviting players to compete with minimal barriers. To participate, players need only three cards to form a deck, allowing newcomers to join without extensive card collections. The tournament offers a prize pool of over 2,000 MATTLE tokens.</p>
+
+
+
+<p class="wp-block-paragraph">The low entry requirement is a strategic move to enhance accessibility. Casual and new players can jump in without the pressure of assembling a large deck. Mattle Game Pass holders gain a direct benefit as they receive a free Mattle card upon joining.</p>
+
+
+
+<h3 class="wp-block-heading">Crossover with Gib Meme</h3>
+
+
+
+<p class="wp-block-paragraph">The tournament is paired with a collaboration featuring Gib Meme. Gib Meme players can earn a free MattleFun card this week by engaging in the tournament activities. This co-branded card aims to facilitate interaction between the two communities.</p>
+
+
+
+<p class="wp-block-paragraph">To receive the free co-branded card, Gib Meme players must submit their deck to the Mattle Tournament, activate their Mattle Game Pass, and connect their X account. The requirement for genuine participation emphasizes the goal of fostering active engagement within the Mattle ecosystem.</p>
+
+
+
+<h3 class="wp-block-heading">MattleFun&#8217;s unique gaming model</h3>
+
+
+
+<p class="wp-block-paragraph">MattleFun operates as a Trade-to-Boost <a href="https://cryptogames.gg/tag/gamefi/" class="st_tag internal_tag " rel="tag" title="Posts tagged with gamefi">GameFi</a> ecosystem on Solana, merging <a href="https://cryptogames.gg/tag/gaming/" class="st_tag internal_tag " rel="tag" title="Posts tagged with gaming">gaming</a> with real trading mechanics. Players boost in-game performance through actual trading activity, creating a cycle where game engagement feeds into market participation.</p>
+
+
+
+<p class="wp-block-paragraph">The platform&#8217;s flagship offering, Mattle Run, is a survival game where players can earn in-game points by defeating waves of enemies. Points can be converted into on-chain rewards. Critical to the platform&#8217;s design, in-game strength is influenced by a player&#8217;s trading behavior, tracked through connections to their Solana wallets.</p>
+
+
+
+<h3 class="wp-block-heading">Understanding the MATTLE token</h3>
+
+
+
+<p class="wp-block-paragraph">The MATTLE token serves as the core of MattleFun&#8217;s economy, driving in-game and trading activities. Players can use MATTLE to enhance their stats like Health, Armor, Speed, and Luck. Additionally, holding MATTLE unlocks daily rewards and exclusive quests through a dedicated system, rewarding retention rather than mere transaction activity.</p>
+
+
+
+<p class="wp-block-paragraph">By tying tournament rewards to MATTLE, MattleFun integrates competitive gaming directly with the token&#8217;s utility, reinforcing its role in the ecosystem.</p>
+
+
+
+<h3 class="wp-block-heading">Importance of accessibility</h3>
+
+
+
+<p class="wp-block-paragraph">The decision to limit the deck requirement to three cards addresses the issue of entry barriers prevalent in competitive card <a href="https://cryptogames.gg/tag/games/" class="st_tag internal_tag " rel="tag" title="Posts tagged with games">games</a>. Many similar games often demand extensive collections, deterring new players. MattleFun&#8217;s tournament structure promotes broad participation by making competitive play more approachable.</p>
+
+
+
+<p class="wp-block-paragraph">The crossover with Gib Meme further extends MattleFun&#8217;s reach, inviting a new audience while ensuring that participants actively engage rather than simply claim rewards. This strategy aims to cultivate an active player <a href="https://cryptogames.gg/tag/base/" class="st_tag internal_tag " rel="tag" title="Posts tagged with Base">base</a>, essential for sustaining the platform&#8217;s trade-to-boost economy.</p>
+
+
+
+<h3 class="wp-block-heading">Key details for players</h3>
+
+
+
+<p class="wp-block-paragraph">The Mattle Tournament is currently live and accessible to all. Interested players only need three cards to compete for the substantial MATTLE prize pool. Those joining with a Mattle Game Pass receive a free card, while Gib Meme players can earn a co-branded card by fulfilling specific requirements.</p>
+
+
+
+<p class="wp-block-paragraph">The studio signals an open invitation to compete. With the tournament underway and the promise of upcoming reveals, MattleFun continues to incentivize participation across its expanding ecosystem.</p>
+<p>The post <a rel="nofollow" href="https://cryptogames.gg/mattle-tournament-launches-2000-mattle-prize-pool-and-gib-meme-crossover/">Mattle Tournament Launches: 2,000 MATTLE Prize Pool and Gib Meme Crossover</a> appeared first on <a rel="nofollow" href="https://cryptogames.gg">Crypto Games</a>.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://cryptogames.gg/mattle-tournament-launches-2000-mattle-prize-pool-and-gib-meme-crossover/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>KOMPETE Update: New Lockwood Prison Map and Viper Sniper Rifle</title>
+		<link>https://cryptogames.gg/kompete-update-new-lockwood-prison-map-and-viper-sniper-rifle/</link>
+					<comments>https://cryptogames.gg/kompete-update-new-lockwood-prison-map-and-viper-sniper-rifle/#respond</comments>
+		
+		<dc:creator><![CDATA[Staycalm4now]]></dc:creator>
+		<pubDate>Wed, 10 Jun 2026 12:15:37 +0000</pubDate>
+				<category><![CDATA[Crypto Games]]></category>
+		<category><![CDATA[News]]></category>
+		<category><![CDATA[All]]></category>
+		<category><![CDATA[KOMPETE]]></category>
+		<category><![CDATA[rss]]></category>
+		<category><![CDATA[Viper Sniper]]></category>
+		<guid isPermaLink="false">https://cryptogames.gg/?p=33548</guid>
+
+					<description><![CDATA[<p>KOMPETE rolled out a new update with Lockwood Prison as a playable map and the Viper bolt-action sniper.🔫 @KOMPETEgame's Viper sniper enters the weapon lineup<br />
+🗺️ Lockwood Prison playable in both Blitz Royale and Kart Race modes<br />
+🚀 #KOMPETE keeps its rapid update cadence rolling#Web3Gaming #BattleRoyale</p>
+<p>The post <a rel="nofollow" href="https://cryptogames.gg/kompete-update-new-lockwood-prison-map-and-viper-sniper-rifle/">KOMPETE Update: New Lockwood Prison Map and Viper Sniper Rifle</a> appeared first on <a rel="nofollow" href="https://cryptogames.gg">Crypto Games</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph"><strong>In Brief:</strong></p>
+
+
+
+<ul class="wp-block-list">
+<li><a href="https://cryptogames.gg/tag/kompete/" class="st_tag internal_tag " rel="tag" title="Posts tagged with KOMPETE">KOMPETE</a> has launched its latest update, introducing Lockwood Prison as a playable map and the new Viper bolt-action sniper weapon.</li>
+
+
+
+<li>The map is accessible in both the Blitz Royale and Kart Race modes, enhancing gameplay variety.</li>
+
+
+
+<li>The update continues KOMPETE&#8217;s trend of frequent content releases, ensuring ongoing player engagement.</li>
+</ul>
+
+
+
+<h3 class="wp-block-heading">KOMPETE update introduces Lockwood Prison and new sniper weapon</h3>
+
+
+
+<p class="wp-block-paragraph"><a href="https://kompete.game/" data-type="link" data-id="https://kompete.game/" target="_blank" rel="noopener">KOMPETE</a>&#8216;s latest update is now live on PC and iOS, featuring the new Lockwood Prison map and the Viper bolt-action sniper rifle. This update builds on the game&#8217;s commitment to evolving content, enhancing user experience in multiple modes.</p>
+
+
+
+<p class="wp-block-paragraph">Lockwood Prison is available in two game modes: Blitz Royale and Kart Race. Players can enjoy the same environment tailored for both tactical combat and chaotic racing, which is a strategic move by the developers to maximize content utility. The prison setting boasts an array of architectural features like tight rooftops and open yards, catering to both modes&#8217; gameplay styles.</p>
+
+
+
+<p class="wp-block-paragraph">The addition of the Viper sniper rifle enhances the arsenal for players in Blitz Royale. With its high damage and slower fire rate, it incentivizes precision shooting. This follows KOMPETE&#8217;s focus on regularly tuning its weapons to keep gameplay dynamic.</p>
+
+
+
+<h3 class="wp-block-heading">A multi-mode gaming platform</h3>
+
+
+
+<p class="wp-block-paragraph">Developed on Unreal Engine 5 by Modernize Games, KOMPETE serves as a versatile free-to-play platform featuring various modes, including Blitz Royale, Kart Race, and Social Deduction. Each mode offers distinct challenges, from fast-paced battles to strategic deception games. The introduction of a new map across two modes exemplifies the platform&#8217;s design ethos.</p>
+
+
+
+<p class="wp-block-paragraph">Blitz Royale stands out with its unique mechanics, such as exosuits for enhanced movement and a spawn-item system that adds layers of strategy. Kart Race allows for offensive and defensive maneuvers, while Social Deduction challenges players&#8217; strategic thinking with role-playing mechanics. Proximity chat and <a href="https://cryptogames.gg/tag/cross/" class="st_tag internal_tag " rel="tag" title="Posts tagged with CROSS">cross</a>-progression capabilities enhance player interaction and experience.</p>
+
+
+
+<h3 class="wp-block-heading">Focus on cosmetic ownership</h3>
+
+
+
+<p class="wp-block-paragraph">KOMPETE&#8217;s Web3 model prioritizes cosmetic ownership, distancing itself from traditional <a href="https://cryptogames.gg/tag/play-to-earn/" class="st_tag internal_tag " rel="tag" title="Posts tagged with play-to-earn">play-to-earn</a> structures. Players can own, trade, and customize their cosmetic items using the KOMPETE token and engage in a balanced in-game economy that discourages competitive imbalances. The game allows earning through progression systems like XP and Fame levels without implicating gameplay.</p>
+
+
+
+<p class="wp-block-paragraph">The economy is supported by the KOMPETE Token, enabling transactions in its Bazaar Marketplace, where players buy, sell, and trade cosmetics. Limited Edition items are also available for <a href="https://cryptogames.gg/tag/ethereum/" class="st_tag internal_tag " rel="tag" title="Posts tagged with Ethereum">Ethereum</a> or in-game currencies.</p>
+
+
+
+<h3 class="wp-block-heading">Commitment to constant updates</h3>
+
+
+
+<p class="wp-block-paragraph">KOMPETE has maintained a steady stream of updates throughout its Early Access phase. The studio regularly introduces new content, weapons, and balance tweaks to keep the game fresh and engaging. Past updates have seen the addition of popular weapon types and various quality-of-life improvements.</p>
+
+
+
+<p class="wp-block-paragraph">The Lockwood Prison and Viper update aligns with this committed update strategy, delivering new content across two distinct gameplay experiences in one release. This ensures that both battle royale and kart racing communities receive new material simultaneously.</p>
+
+
+
+<h3 class="wp-block-heading">Why this update matters</h3>
+
+
+
+<p class="wp-block-paragraph">The dual availability of Lockwood Prison highlights KOMPETE&#8217;s strengths as a multi-mode platform, enhancing the players&#8217; experience. The Viper sniper offers new strategic avenues for Blitz Royale, crucial for keeping the game exciting for its competitive players.</p>
+
+
+
+<p class="wp-block-paragraph">KOMPETE thrives on regular updates to maintain player interest. This new content reinforces its appeal as a free-to-play title that keeps offerings fresh and engaging across <a href="https://cryptogames.gg/tag/all/" class="st_tag internal_tag " rel="tag" title="Posts tagged with All">all</a> platforms.</p>
+
+
+
+<h3 class="wp-block-heading">What players need to know</h3>
+
+
+
+<p class="wp-block-paragraph">The new KOMPETE update is available now on PC and iOS, offering Lockwood Prison in both Blitz Royale and Kart Race modes alongside the Viper sniper. As a free-to-play title, it continues to focus on cosmetic ownership through its marketplace, ensuring accessibility for a wide audience. Players are encouraged to explore the new features and enjoy the evolved gameplay experience.</p>
+<p>The post <a rel="nofollow" href="https://cryptogames.gg/kompete-update-new-lockwood-prison-map-and-viper-sniper-rifle/">KOMPETE Update: New Lockwood Prison Map and Viper Sniper Rifle</a> appeared first on <a rel="nofollow" href="https://cryptogames.gg">Crypto Games</a>.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://cryptogames.gg/kompete-update-new-lockwood-prison-map-and-viper-sniper-rifle/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+		<item>
+		<title>The Sandbox announces AI-native game creation platform launch</title>
+		<link>https://cryptogames.gg/the-sandbox-announces-ai-native-game-creation-platform-launch/</link>
+					<comments>https://cryptogames.gg/the-sandbox-announces-ai-native-game-creation-platform-launch/#respond</comments>
+		
+		<dc:creator><![CDATA[Staycalm4now]]></dc:creator>
+		<pubDate>Wed, 10 Jun 2026 12:10:00 +0000</pubDate>
+				<category><![CDATA[Artificial Intelligence (AI)]]></category>
+		<category><![CDATA[Crypto Games]]></category>
+		<category><![CDATA[News]]></category>
+		<category><![CDATA[AI Coding]]></category>
+		<category><![CDATA[All]]></category>
+		<category><![CDATA[Artificial Intelligence]]></category>
+		<category><![CDATA[LAND]]></category>
+		<category><![CDATA[The Sandbox]]></category>
+		<category><![CDATA[The Sandbox Studio]]></category>
+		<guid isPermaLink="false">https://cryptogames.gg/?p=33544</guid>
+
+					<description><![CDATA[<p>In Brief: AI-native game creation The Sandbox Studio is a new game creation platform that allows developers to transform concepts into multiplayer games in under two hours. This environment combines a desktop SDK, visual editor, AI coding agent, and a streamlined publishing pipeline. The platform integrates with established AI development tools like Cursor, Claude Code, [&#8230;]</p>
+<p>The post <a rel="nofollow" href="https://cryptogames.gg/the-sandbox-announces-ai-native-game-creation-platform-launch/">The Sandbox announces AI-native game creation platform launch</a> appeared first on <a rel="nofollow" href="https://cryptogames.gg">Crypto Games</a>.</p>
+]]></description>
+										<content:encoded><![CDATA[
+<p class="wp-block-paragraph"><strong>In Brief:</strong></p>
+
+
+
+<ul class="wp-block-list">
+<li>The Sandbox launched The Sandbox Studio, an AI-native game creation platform enabling rapid game development.</li>
+
+
+
+<li>Applications for the closed alpha are open, with public access slated for Q4 2026.</li>
+
+
+
+<li>The platform integrates various AI tools and features support for multiple distribution channels.</li>
+</ul>
+
+
+
+<p class="wp-block-paragraph"><strong>AI-native game creation</strong></p>
+
+
+
+<p class="wp-block-paragraph">The<a href="https://x.com/TheSandboxGame/article/2064349391389860238" data-type="link" data-id="https://x.com/TheSandboxGame/article/2064349391389860238"> Sandbox Studio</a> is a new game creation platform that allows developers to transform concepts into multiplayer <a href="https://cryptogames.gg/tag/games/" class="st_tag internal_tag " rel="tag" title="Posts tagged with games">games</a> in under two hours. This environment combines a desktop SDK, visual editor, AI coding agent, and a streamlined publishing pipeline.</p>
+
+
+
+<p class="wp-block-paragraph">The platform integrates with established AI development tools like Cursor, Claude Code, and <a href="https://cryptogames.gg/tag/openai/" class="st_tag internal_tag " rel="tag" title="Posts tagged with OpenAI">OpenAI</a> Codex. This synergy facilitates a more efficient game development process.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Distribution and monetization</strong></p>
+
+
+
+<p class="wp-block-paragraph">Games created with The Sandbox Studio will be compatible with several platforms. Telegram Mini Apps are supported, with future compatibility expected for Steam, mobile app stores, and <a href="https://cryptogames.gg/tag/youtube/" class="st_tag internal_tag " rel="tag" title="Posts tagged with Youtube">YouTube</a> Playables. The platform aims to incorporate SAND into its monetization framework to facilitate in-game item sales, subscriptions, and developer exchanges.</p>
+
+
+
+<p class="wp-block-paragraph">Owners of LAND will enjoy benefits such as featured placements and priority access to new games. Additionally, LAND ownership plays a role in supporting the platform&#8217;s decentralized AI compute infrastructure.</p>
+
+
+
+<p class="wp-block-paragraph"><strong>Alpha details and resources</strong></p>
+
+
+
+<p class="wp-block-paragraph">Currently in closed alpha, The Sandbox Studio is now accepting applications. A wider public rollout is aimed for Q4 2026. The platform will <a href="https://cryptogames.gg/tag/launch/" class="st_tag internal_tag " rel="tag" title="Posts tagged with Launch">launch</a> with six TypeScript game templates including first-person shooters and side scrollers. Creators will also gain access to a library featuring over 300,000 voxel assets.</p>
+
+
+
+<p class="wp-block-paragraph">The platform charges a minor revenue share only when creators generate income, though the exact percentage remains undisclosed. Alpha applicants are expected to have prior game development experience along with familiarity with AI coding tools. Those who join the alpha group will receive <a href="https://cryptogames.gg/tag/early-access/" class="st_tag internal_tag " rel="tag" title="Posts tagged with Early Access">early access</a>, participate in game jams, and get AI token grants.</p>
+
+
+
+<p class="wp-block-paragraph">&#8220;This platform is designed to streamline the game development process, making it accessible for creators at various skill levels,&#8221; said The Sandbox in their announcement.</p>
+<p>The post <a rel="nofollow" href="https://cryptogames.gg/the-sandbox-announces-ai-native-game-creation-platform-launch/">The Sandbox announces AI-native game creation platform launch</a> appeared first on <a rel="nofollow" href="https://cryptogames.gg">Crypto Games</a>.</p>
+]]></content:encoded>
+					
+					<wfw:commentRss>https://cryptogames.gg/the-sandbox-announces-ai-native-game-creation-platform-launch/feed/</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+		
+		
+			</item>
+	</channel>
+</rss>

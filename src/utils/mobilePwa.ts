@@ -60,12 +60,37 @@ export async function lockLandscapeOrientation(): Promise<void> {
   }
 }
 
+type FullscreenElement = HTMLElement & {
+  webkitRequestFullscreen?: (options?: unknown) => Promise<void>;
+};
+
 export async function enterFullscreen(): Promise<void> {
-  const el = document.documentElement;
+  if (typeof document === 'undefined') return;
   if (document.fullscreenElement) return;
+
+  const el = document.documentElement as FullscreenElement;
+  const request =
+    el.requestFullscreen?.bind(el) ?? el.webkitRequestFullscreen?.bind(el);
+  if (!request) return;
+
   try {
-    await el.requestFullscreen?.();
+    await request({ navigationUI: 'hide' });
   } catch {
-    /* Safari iOS usa display fullscreen del manifest */
+    try {
+      await request();
+    } catch {
+      /* iOS PWA: display fullscreen del manifest */
+    }
   }
+}
+
+/** Pantalla completa + landscape en móvil (PWA instalada o sesión de juego). */
+export function tryImmersiveAppMode(): void {
+  if (typeof window === 'undefined') return;
+  if (isDesktopPlaySession()) return;
+  if (!isMobileDevice()) return;
+  if (!isInstalledPwa() && !canPlayGame()) return;
+
+  void enterFullscreen();
+  void lockLandscapeOrientation();
 }

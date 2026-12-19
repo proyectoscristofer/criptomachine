@@ -44,7 +44,7 @@ export const ToastProvider: React.FC<{ children: React.ReactNode }> = ({ childre
             initial={{ opacity: 0, y: 40, scale: 0.95 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 20, scale: 0.95 }}
-            className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-[100] mcm-glass px-5 py-3.5 rounded-xl border flex items-center gap-3 text-white text-sm font-medium max-w-[90vw] sm:max-w-md ${styles}`}
+            className={`fixed bottom-6 left-1/2 -translate-x-1/2 z-[500] mcm-glass px-5 py-3.5 rounded-xl border flex items-center gap-3 text-white text-sm font-medium max-w-[90vw] sm:max-w-md ${styles}`}
           >
             <span className="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center text-xs shrink-0">
               {icon}

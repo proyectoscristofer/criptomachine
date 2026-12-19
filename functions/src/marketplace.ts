@@ -12,9 +12,10 @@ import { suggestMarketplacePrice } from './marketplacePricing';
 import {
   getSystemBuybackPrice,
   SYSTEM_SELL_COOLDOWN_MS,
+  SYSTEM_SELL_COOLDOWN_MINUTES,
 } from './systemBuybackPricing';
 import { REPAIR_CYCLE_MS } from './machineBalance';
-import { assertFarmHasSlotForMachine } from './farmSlots';
+import { addMachineToFarmOrInventory } from './inventory';
 import { logUserTransaction } from './userTransactions';
 
 function getDb() {
@@ -113,6 +114,13 @@ export const listAsicForSale = economyOnCall(
       const asic = farm.asics[idx];
       if (asic.disasterPaused) {
         throw new HttpsError('failed-precondition', 'Reanuda la máquina antes de venderla');
+      }
+
+      if (Date.now() - asic.boughtAt < SYSTEM_SELL_COOLDOWN_MS) {
+        throw new HttpsError(
+          'failed-precondition',
+          `Debes esperar ${SYSTEM_SELL_COOLDOWN_MINUTES} min tras comprar o fusionar antes de vender`
+        );
       }
 
       const breakdown = suggestMarketplacePrice(asic);
@@ -216,7 +224,7 @@ export const sellAsicToSystem = economyOnCall(
       if (Date.now() - asic.boughtAt < SYSTEM_SELL_COOLDOWN_MS) {
         throw new HttpsError(
           'failed-precondition',
-          'Debes esperar 24 h tras comprar o fusionar antes de vender al sistema'
+          `Debes esperar ${SYSTEM_SELL_COOLDOWN_MINUTES} min tras comprar o fusionar antes de vender`
         );
       }
 
@@ -303,23 +311,24 @@ export const cancelMarketplaceListing = economyOnCall(
       }
       const user = userSnap.data() as User;
       const farm = farmSnap.data() as Farm;
-      assertFarmHasSlotForMachine(farm.asics.length, user);
       const returned = { ...listing.asic };
-      const updatedAsics = [...farm.asics, returned];
-      assertFarmIntegrity(updatedAsics, MACHINE_CONFIGS);
-      const totals = recalcFarmTotalsFromAsics(updatedAsics);
 
-      transaction.update(farmRef, {
-        asics: updatedAsics,
-        ...totals,
-        updatedAt: Date.now(),
-      });
+      const { destination } = await addMachineToFarmOrInventory(
+        transaction,
+        uid,
+        returned,
+        user
+      );
+
       transaction.delete(listingRef);
 
       return {
         success: true,
-        message: 'Anuncio cancelado · máquina devuelta a tu granja',
-        data: { asicId: returned.id, listingId },
+        message:
+          destination === 'inventory'
+            ? 'Anuncio cancelado · máquina enviada a tu inventario'
+            : 'Anuncio cancelado · máquina devuelta a tu granja',
+        data: { asicId: returned.id, listingId, destination },
       };
     });
 
@@ -378,8 +387,6 @@ export const buyMarketplaceListing = economyOnCall(
         throw new HttpsError('failed-precondition', 'Saldo insuficiente');
       }
 
-      assertFarmHasSlotForMachine(buyerFarm.asics.length, buyer);
-
       const purchased: ASIC = {
         ...listing.asic,
         id: `${listing.asic.type}-bought-${Date.now()}`,
@@ -389,9 +396,12 @@ export const buyMarketplaceListing = economyOnCall(
         nextRepairDue: Date.now() + REPAIR_CYCLE_MS,
       };
 
-      const updatedBuyerAsics = [...buyerFarm.asics, purchased];
-      assertFarmIntegrity(updatedBuyerAsics, MACHINE_CONFIGS);
-      const totals = recalcFarmTotalsFromAsics(updatedBuyerAsics);
+      const { destination } = await addMachineToFarmOrInventory(
+        transaction,
+        buyerUid,
+        purchased,
+        buyer
+      );
 
       const newBuyerBalance = round2(buyer.balance - price);
       const newSellerBalance = round2(seller.balance + price);
@@ -406,16 +416,14 @@ export const buyMarketplaceListing = economyOnCall(
         balance: newSellerBalance,
         updatedAt: Date.now(),
       });
-      transaction.update(buyerFarmRef, {
-        asics: updatedBuyerAsics,
-        ...totals,
-        updatedAt: Date.now(),
-      });
       transaction.delete(listingRef);
 
       return {
         success: true,
-        message: 'Compra realizada · máquina añadida a tu granja',
+        message:
+          destination === 'inventory'
+            ? 'Compra realizada · máquina enviada a tu inventario'
+            : 'Compra realizada · máquina añadida a tu granja',
         data: {
           asicId: purchased.id,
           price,
@@ -424,6 +432,7 @@ export const buyMarketplaceListing = economyOnCall(
           sellerId: listing.sellerId,
           sellerAsicId: listing.asic.id,
           machineType: listing.asic.type,
+          destination,
         },
       };
     });

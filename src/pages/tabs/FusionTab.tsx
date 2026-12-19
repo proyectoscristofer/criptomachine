@@ -23,6 +23,7 @@ import {
   canAffordEvolution,
   getEvolutionFragmentLabel,
   getRequiredFragmentId,
+  seriesUsesFragments,
 } from '../../config/fragments';
 import { FragmentInventory } from '../../components/FragmentInventory';
 import { cloudFunctionsService } from '../../services/cloudFunctionsService';
@@ -124,6 +125,8 @@ const FusionTab: React.FC<FusionTabProps> = ({ farmData, userData }) => {
                 ? 'purple'
                 : 'cyan';
 
+        const usesFragments = seriesUsesFragments(meta.line);
+
         return (
           <div key={meta.line} className="space-y-4">
             <Card glow={glow} className="text-center py-6">
@@ -149,7 +152,9 @@ const FusionTab: React.FC<FusionTabProps> = ({ farmData, userData }) => {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {recipes.map((r) => {
                 const hasMachines = r.owned >= 2;
-                const hasFragments = canAffordEvolution(userData?.fragments, r.from);
+                const hasFragments = usesFragments
+                  ? canAffordEvolution(userData?.fragments, r.from)
+                  : true;
                 const hasBalance = (userData?.balance ?? 0) >= r.evolutionCost;
                 const canFuse = hasMachines && hasFragments && hasBalance;
                 return (
@@ -166,12 +171,16 @@ const FusionTab: React.FC<FusionTabProps> = ({ farmData, userData }) => {
                         <Badge variant={hasMachines ? 'green' : 'neutral'}>
                           {t('fusion.machinesCount', { owned: r.owned })}
                         </Badge>
-                        <Badge variant={hasFragments ? 'green' : 'neutral'}>
-                          {t('fusion.fragmentsCount', {
-                            owned: r.fragOwned,
-                            required: FRAGMENTS_REQUIRED_FOR_EVOLUTION,
-                          })}
-                        </Badge>
+                        {usesFragments ? (
+                          <Badge variant={hasFragments ? 'green' : 'neutral'}>
+                            {t('fusion.fragmentsCount', {
+                              owned: r.fragOwned,
+                              required: FRAGMENTS_REQUIRED_FOR_EVOLUTION,
+                            })}
+                          </Badge>
+                        ) : (
+                          <Badge variant="green">{t('fusion.noFragmentsRequired')}</Badge>
+                        )}
                       </div>
                     </div>
                     <h4 className="font-display font-bold text-white text-lg mb-1">
@@ -179,10 +188,12 @@ const FusionTab: React.FC<FusionTabProps> = ({ farmData, userData }) => {
                     </h4>
                     <p className="text-cyan-400 font-mono text-sm mb-1">{r.prod}</p>
                     <p className="text-slate-400 text-xs mb-1">
-                      {t('fusion.requiresFragments', {
-                        count: FRAGMENTS_REQUIRED_FOR_EVOLUTION,
-                        fragment: r.fragLabel,
-                      })}
+                      {usesFragments
+                        ? t('fusion.requiresFragments', {
+                            count: FRAGMENTS_REQUIRED_FOR_EVOLUTION,
+                            fragment: r.fragLabel,
+                          })
+                        : t('fusion.noFragmentsRequired')}
                     </p>
                     <p className="text-amber-300/90 font-mono text-xs mb-4">
                       {t('fusion.evolutionCost', { cost: r.evolutionCost })}

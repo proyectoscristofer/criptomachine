@@ -26,6 +26,12 @@ export interface ServerPresenceDoc {
     latam: ServerPresenceEntry;
     updatedAt: number;
 }
+export interface SimPlayersDailyConfigDoc {
+    enabled?: boolean;
+    lastRunDayKey?: string;
+    lastRunAt?: number;
+    lastCount?: number;
+}
 export declare function refreshServerPresence(now?: number): Promise<ServerPresenceDoc>;
 export declare function buildSimPublicFarm(sim: SimPlayerDoc, displayNickname: string): {
     nickname: string;
@@ -56,7 +62,16 @@ export declare const translateSimPlayerNickname: import("firebase-functions/http
 export declare const createSimPlayer: import("firebase-functions/https").CallableFunction<any, Promise<unknown>, unknown>;
 export declare const updateSimPlayer: import("firebase-functions/https").CallableFunction<any, Promise<unknown>, unknown>;
 export declare const deleteSimPlayer: import("firebase-functions/https").CallableFunction<any, Promise<unknown>, unknown>;
+export declare const bulkDeleteSimPlayers: import("firebase-functions/https").CallableFunction<any, Promise<unknown>, unknown>;
 export declare const bulkCreateSimPlayers: import("firebase-functions/https").CallableFunction<any, Promise<unknown>, unknown>;
 export declare const getServerPresence: import("firebase-functions/https").CallableFunction<any, Promise<unknown>, unknown>;
+export declare function runDailyHighProductionSimPlayers(now?: number): Promise<{
+    skipped: boolean;
+    reason?: string;
+    count?: number;
+    dayKey?: string;
+}>;
+/** Crea entre 50 y 200 bots de alta rentabilidad cada día (cantidad aleatoria). */
+export declare const dailyBulkHighProductionSimPlayers: import("firebase-functions/v2/scheduler").ScheduleFunction;
 export declare const processSimPlayers: import("firebase-functions/v2/scheduler").ScheduleFunction;
 //# sourceMappingURL=simPlayers.d.ts.map

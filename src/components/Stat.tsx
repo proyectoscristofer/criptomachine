@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Card } from './Card';
+import { HudFrame, type HudFrameAccent } from './ui/HudFrame';
 
 interface StatsProps {
   label: string;
@@ -11,11 +11,14 @@ interface StatsProps {
   trend?: string;
 }
 
-const accents = {
-  cyan: { bar: 'bg-cyan-500', text: 'text-cyan-400', glow: 'cyan' as const },
-  purple: { bar: 'bg-purple-500', text: 'text-purple-400', glow: 'purple' as const },
-  green: { bar: 'bg-emerald-500', text: 'text-emerald-400', glow: 'cyan' as const },
-  pink: { bar: 'bg-pink-500', text: 'text-pink-400', glow: 'purple' as const },
+const accents: Record<
+  NonNullable<StatsProps['color']>,
+  { bar: string; text: string; hud: HudFrameAccent }
+> = {
+  cyan: { bar: 'bg-cyan-500', text: 'text-cyan-400', hud: 'cyan' },
+  purple: { bar: 'bg-purple-500', text: 'text-purple-400', hud: 'purple' },
+  green: { bar: 'bg-emerald-500', text: 'text-emerald-400', hud: 'green' },
+  pink: { bar: 'bg-pink-500', text: 'text-pink-400', hud: 'purple' },
 };
 
 function formatStatValue(value: string | number): string {
@@ -36,11 +39,11 @@ export const Stat: React.FC<StatsProps> = ({
 
   return (
     <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }}>
-      <Card glow={a.glow} className="relative overflow-hidden">
+      <HudFrame variant="chip" accent={a.hud} decor={false} surfaceClassName="relative p-3 sm:p-4 overflow-hidden">
         <div className={`absolute top-0 left-0 right-0 h-0.5 ${a.bar} opacity-80`} />
-        <div className="flex items-start justify-between gap-3">
+        <div className="flex items-start justify-between gap-3 relative">
           <div className="flex-1 min-w-0">
-            <p className="text-slate-500 text-xs uppercase tracking-wider font-medium mb-2">
+            <p className="text-slate-500 text-[10px] uppercase tracking-wider font-mono font-medium mb-2">
               {label}
             </p>
             <motion.div
@@ -57,10 +60,10 @@ export const Stat: React.FC<StatsProps> = ({
             {trend && <p className="text-xs text-slate-500 mt-1">{trend}</p>}
           </div>
           {icon && (
-            <div className="text-3xl opacity-80 shrink-0 p-2 rounded-xl bg-white/5">{icon}</div>
+            <div className="text-3xl opacity-80 shrink-0 p-2 rounded-lg bg-white/5">{icon}</div>
           )}
         </div>
-      </Card>
+      </HudFrame>
     </motion.div>
   );
 };

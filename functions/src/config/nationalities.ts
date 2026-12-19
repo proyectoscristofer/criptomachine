@@ -81,3 +81,39 @@ export function normalizeNationality(value: string): NationalityId | null {
   }
   return LEGACY_NATIONALITY_TO_ID[trimmed] ?? null;
 }
+
+/** Etiquetas en español para notificaciones Telegram (servidor). */
+export const NATIONALITY_LABELS_ES: Record<NationalityId, string> = {
+  argentina: 'Argentina',
+  bolivia: 'Bolivia',
+  brasil: 'Brasil',
+  chile: 'Chile',
+  colombia: 'Colombia',
+  costaRica: 'Costa Rica',
+  cuba: 'Cuba',
+  ecuador: 'Ecuador',
+  elSalvador: 'El Salvador',
+  espana: 'España',
+  estadosUnidos: 'Estados Unidos',
+  guatemala: 'Guatemala',
+  honduras: 'Honduras',
+  mexico: 'México',
+  nicaragua: 'Nicaragua',
+  panama: 'Panamá',
+  paraguay: 'Paraguay',
+  peru: 'Perú',
+  puertoRico: 'Puerto Rico',
+  republicaDominicana: 'República Dominicana',
+  uruguay: 'Uruguay',
+  venezuela: 'Venezuela',
+  alemania: 'Alemania',
+  canada: 'Canadá',
+  china: 'China',
+  francia: 'Francia',
+  india: 'India',
+  italia: 'Italia',
+  japon: 'Japón',
+  portugal: 'Portugal',
+  reinoUnido: 'Reino Unido',
+  otro: 'Otro',
+};

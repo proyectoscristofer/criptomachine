@@ -31,7 +31,7 @@
 
 | Parametr | Wartość |
 |----------|---------|
-| Minimum | 20 MCM |
+| Minimum | 15 MCM |
 | Maximum | 50 000 MCM |
 | Prowizja | **10%** |
 | Czas przetwarzania | ~2 h (prod) / 15 s (dev) |

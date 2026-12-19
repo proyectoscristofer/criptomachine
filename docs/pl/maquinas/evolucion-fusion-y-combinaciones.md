@@ -75,7 +75,7 @@ Ta sama logika: `getEvolutionTarget(tier)` w konfiguracji serii.
 1. **Kup 2× tier wejściowy** → fuzja wcześnie dla skoku produkcji  
 2. **Farm fragmenty** pudełkami przed fuzjami wysokich tierów  
 3. **Porównaj koszt fuzji** z kupnem kolejnej jednostki na marketplace  
-4. Po fuzji **cooldown sprzedaży systemowej:** 24 h przed odsprzedażą do systemu  
+4. Po fuzji **cooldown sprzedaży:** 5 min przed odsprzedażą  
 
 ## Legacy → nowoczesne
 

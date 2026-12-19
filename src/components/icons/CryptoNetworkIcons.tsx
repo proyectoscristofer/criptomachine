@@ -1,16 +1,14 @@
-import React from 'react';
-import type { CryptoDepositAsset } from '../../types';
+import type { CryptoDepositAsset, CryptoDepositAssetStored } from '../../types';
 import binanceIcon from '../../assets/crypto/binance.png';
-import tronIcon from '../../assets/crypto/tron.png';
 import bitcoinIcon from '../../assets/crypto/bitcoin.png';
 
-type NetworkIconId = CryptoDepositAsset | 'USDT';
+type NetworkIconId = CryptoDepositAsset | CryptoDepositAssetStored | 'USDT';
 
 const ICONS: Record<string, string> = {
-  TRX: tronIcon,
   USDT_BSC: binanceIcon,
-  USDT_TRC20: tronIcon,
-  USDT: tronIcon,
+  USDT: binanceIcon,
+  USDT_TRC20: binanceIcon,
+  TRX: binanceIcon,
   BTC: bitcoinIcon,
 };
 
@@ -31,10 +29,10 @@ export function CryptoNetworkIcon({
   if (!src) return null;
 
   const labels: Record<string, string> = {
-    TRX: 'Tron',
     USDT_BSC: 'Binance Smart Chain',
-    USDT_TRC20: 'Tron',
-    USDT: 'Tron',
+    USDT: 'Binance Smart Chain',
+    USDT_TRC20: 'Binance Smart Chain',
+    TRX: 'Binance Smart Chain',
     BTC: 'Bitcoin',
   };
 

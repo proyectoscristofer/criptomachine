@@ -8,28 +8,86 @@ function getDb() {
 export type AdminAction =
   | 'checkAdminAccess'
   | 'getAdminDashboard'
+  | 'getAdminCustodySnapshot'
   | 'getAdminUserDetail'
   | 'setUserAccessBlocked'
+  | 'setUserWithdrawalAccess'
+  | 'setUserMcmTransferAccess'
   | 'adminRechargeMcm'
+  | 'adminSetUserBalance'
+  | 'adminAdjustUserCoupons'
+  | 'adminSimulateTelegramDeposit'
+  | 'adminSimulateTelegramWithdrawal'
   | 'getSimPlayersAdmin'
   | 'createSimPlayer'
   | 'updateSimPlayer'
   | 'deleteSimPlayer'
+  | 'bulkDeleteSimPlayers'
   | 'bulkCreateSimPlayers'
-  | 'translateSimPlayerNickname';
+  | 'translateSimPlayerNickname'
+  | 'getCreatorApplicationsAdmin'
+  | 'updateCreatorApplicationStatus'
+  | 'getReferralFirstPurchasePromoAdmin'
+  | 'addReferralFirstPurchasePromoUser'
+  | 'removeReferralFirstPurchasePromoUser'
+  | 'getBugReportsAdmin'
+  | 'updateBugReportStatus'
+  | 'getLiquidityDeferredWithdrawalsAdmin'
+  | 'cancelLiquidityDeferredWithdrawalAdmin'
+  | 'setLiquidityWithdrawalSystemPauseAdmin'
+  | 'getNaturalDisasterAdmin'
+  | 'adminTriggerNaturalDisaster'
+  | 'adminClearNaturalDisaster'
+  | 'adminSetUserWithdrawPin'
+  | 'adminResetUserWithdrawPin'
+  | 'adminSetUserWithdrawalPayout'
+  | 'getDuplicateWithdrawalWalletsAdmin'
+  | 'getMachineTransferRequestsAdmin'
+  | 'reviewMachineTransferAdmin'
+  | 'getWithdrawalsHistoryAdmin'
+  | 'updateWithdrawalAdmin';
 
 const ADMIN_RATE_LIMITS: Record<AdminAction, { windowMs: number; max: number }> = {
   checkAdminAccess: { windowMs: 60_000, max: 30 },
   getAdminDashboard: { windowMs: 60_000, max: 20 },
+  getAdminCustodySnapshot: { windowMs: 60_000, max: 15 },
   getAdminUserDetail: { windowMs: 60_000, max: 40 },
   setUserAccessBlocked: { windowMs: 60_000, max: 30 },
+  setUserWithdrawalAccess: { windowMs: 60_000, max: 30 },
+  setUserMcmTransferAccess: { windowMs: 60_000, max: 30 },
   adminRechargeMcm: { windowMs: 60_000, max: 20 },
+  adminSetUserBalance: { windowMs: 60_000, max: 20 },
+  adminAdjustUserCoupons: { windowMs: 60_000, max: 20 },
+  adminSimulateTelegramDeposit: { windowMs: 60_000, max: 10 },
+  adminSimulateTelegramWithdrawal: { windowMs: 60_000, max: 10 },
   getSimPlayersAdmin: { windowMs: 60_000, max: 20 },
   createSimPlayer: { windowMs: 60_000, max: 30 },
   updateSimPlayer: { windowMs: 60_000, max: 40 },
   deleteSimPlayer: { windowMs: 60_000, max: 30 },
+  bulkDeleteSimPlayers: { windowMs: 60_000, max: 10 },
   bulkCreateSimPlayers: { windowMs: 60_000, max: 10 },
   translateSimPlayerNickname: { windowMs: 60_000, max: 40 },
+  getCreatorApplicationsAdmin: { windowMs: 60_000, max: 30 },
+  updateCreatorApplicationStatus: { windowMs: 60_000, max: 40 },
+  getReferralFirstPurchasePromoAdmin: { windowMs: 60_000, max: 30 },
+  addReferralFirstPurchasePromoUser: { windowMs: 60_000, max: 40 },
+  removeReferralFirstPurchasePromoUser: { windowMs: 60_000, max: 40 },
+  getBugReportsAdmin: { windowMs: 60_000, max: 30 },
+  updateBugReportStatus: { windowMs: 60_000, max: 40 },
+  getLiquidityDeferredWithdrawalsAdmin: { windowMs: 60_000, max: 30 },
+  cancelLiquidityDeferredWithdrawalAdmin: { windowMs: 60_000, max: 20 },
+  setLiquidityWithdrawalSystemPauseAdmin: { windowMs: 60_000, max: 40 },
+  getNaturalDisasterAdmin: { windowMs: 60_000, max: 30 },
+  adminTriggerNaturalDisaster: { windowMs: 60_000, max: 10 },
+  adminClearNaturalDisaster: { windowMs: 60_000, max: 10 },
+  adminSetUserWithdrawPin: { windowMs: 60_000, max: 20 },
+  adminResetUserWithdrawPin: { windowMs: 60_000, max: 20 },
+  adminSetUserWithdrawalPayout: { windowMs: 60_000, max: 30 },
+  getDuplicateWithdrawalWalletsAdmin: { windowMs: 60_000, max: 15 },
+  getMachineTransferRequestsAdmin: { windowMs: 60_000, max: 30 },
+  reviewMachineTransferAdmin: { windowMs: 60_000, max: 40 },
+  getWithdrawalsHistoryAdmin: { windowMs: 60_000, max: 30 },
+  updateWithdrawalAdmin: { windowMs: 60_000, max: 40 },
 };
 
 export type PublicAction = 'getPublicFarmByNickname';
@@ -38,10 +96,12 @@ const PUBLIC_RATE_LIMITS: Record<PublicAction, { windowMs: number; max: number }
   getPublicFarmByNickname: { windowMs: 60_000, max: 30 },
 };
 
-export type OpenAction = 'getServerPresence';
+export type OpenAction = 'getServerPresence' | 'submitCreatorApplication' | 'submitBugReport';
 
 const OPEN_RATE_LIMITS: Record<OpenAction, { windowMs: number; max: number }> = {
   getServerPresence: { windowMs: 60_000, max: 60 },
+  submitCreatorApplication: { windowMs: 3_600_000, max: 5 },
+  submitBugReport: { windowMs: 3_600_000, max: 8 },
 };
 
 export type EconomyAction =
@@ -57,6 +117,7 @@ export type EconomyAction =
   | 'cancelMarketplaceListing'
   | 'buyMarketplaceListing'
   | 'createCryptoDeposit'
+  | 'regenerateCryptoDeposit'
   | 'syncCryptoDeposit'
   | 'requestWithdrawal'
   | 'syncWithdrawals'
@@ -66,7 +127,24 @@ export type EconomyAction =
   | 'setMetaBotEnabled'
   | 'purchaseFarmSlot'
   | 'buySurpriseBox'
-  | 'claimReferralReward';
+  | 'buyShopExtra'
+  | 'useStormShield'
+  | 'useTornadoShield'
+  | 'useBlizzardShield'
+  | 'useSandstormShield'
+  | 'openSurpriseBox'
+  | 'deployMachineFromInventory'
+  | 'storeMachineInInventory'
+  | 'buyLootRouletteSpin'
+  | 'claimReferralReward'
+  | 'claimReferralProductionEarnings'
+  | 'sendMcm'
+  | 'setWorkerAvailability'
+  | 'requestFarmJob'
+  | 'respondFarmJobRequest'
+  | 'cancelFarmJob'
+  | 'runFarmJobTurn'
+  | 'runFarmJobAction';
 
 const RATE_LIMITS: Record<EconomyAction, { windowMs: number; max: number }> = {
   buyAsic: { windowMs: 60_000, max: 20 },
@@ -81,6 +159,7 @@ const RATE_LIMITS: Record<EconomyAction, { windowMs: number; max: number }> = {
   cancelMarketplaceListing: { windowMs: 60_000, max: 15 },
   buyMarketplaceListing: { windowMs: 60_000, max: 15 },
   createCryptoDeposit: { windowMs: 60_000, max: 10 },
+  regenerateCryptoDeposit: { windowMs: 60_000, max: 10 },
   syncCryptoDeposit: { windowMs: 60_000, max: 30 },
   requestWithdrawal: { windowMs: 60_000, max: 8 },
   syncWithdrawals: { windowMs: 60_000, max: 20 },
@@ -90,7 +169,24 @@ const RATE_LIMITS: Record<EconomyAction, { windowMs: number; max: number }> = {
   setMetaBotEnabled: { windowMs: 60_000, max: 30 },
   purchaseFarmSlot: { windowMs: 60_000, max: 20 },
   buySurpriseBox: { windowMs: 60_000, max: 30 },
+  buyShopExtra: { windowMs: 60_000, max: 30 },
+  useStormShield: { windowMs: 60_000, max: 20 },
+  useTornadoShield: { windowMs: 60_000, max: 20 },
+  useBlizzardShield: { windowMs: 60_000, max: 20 },
+  useSandstormShield: { windowMs: 60_000, max: 20 },
+  openSurpriseBox: { windowMs: 60_000, max: 30 },
+  deployMachineFromInventory: { windowMs: 60_000, max: 30 },
+  storeMachineInInventory: { windowMs: 60_000, max: 30 },
+  buyLootRouletteSpin: { windowMs: 60_000, max: 30 },
   claimReferralReward: { windowMs: 60_000, max: 10 },
+  claimReferralProductionEarnings: { windowMs: 60_000, max: 10 },
+  sendMcm: { windowMs: 60_000, max: 15 },
+  setWorkerAvailability: { windowMs: 60_000, max: 30 },
+  requestFarmJob: { windowMs: 60_000, max: 20 },
+  respondFarmJobRequest: { windowMs: 60_000, max: 30 },
+  cancelFarmJob: { windowMs: 60_000, max: 20 },
+  runFarmJobTurn: { windowMs: 60_000, max: 12 },
+  runFarmJobAction: { windowMs: 60_000, max: 30 },
 };
 
 interface ASICLike {

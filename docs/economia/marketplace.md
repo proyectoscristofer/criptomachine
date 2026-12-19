@@ -32,7 +32,7 @@ Vende directamente al protocolo sin esperar comprador:
 |-----------|-------|
 | Descuento base | 30 % sobre valor calculado |
 | Tope catálogo | 85 % del precio de catálogo |
-| Cooldown | 24 h tras compra/fusión antes de revender |
+| Cooldown | 5 min tras compra/fusión antes de revender |
 
 ## Cancelar publicación
 

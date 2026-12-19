@@ -1,17 +1,19 @@
 import * as admin from 'firebase-admin';
 import { logger } from 'firebase-functions/v2';
-import { economyOnCall, HttpsError } from './callable';
-import { assertFarmHasSlotForMachine } from './farmSlots';
+import { economyOnCall, HttpsError, userOnCall } from './callable';
 import { assertFarmIntegrity, round2 } from './security';
 import { MACHINE_CONFIGS } from './machines';
 import { syncFarmEconomyFromConfig } from './asicEconomy';
-import { REPAIR_CYCLE_MS } from './machineBalance';
+import { addMachineToFarmOrInventory, createAsicFromConfig } from './inventory';
 import {
   REFERRAL_FIRST_MACHINE_COUPONS,
   REFERRAL_POINTS_FOR_REWARD,
   REFERRAL_POINTS_PER_REFERRAL,
   REFERRAL_REWARD_MACHINE,
 } from './config/referrals';
+import { ensureReferralRelationDoc } from './referralProductionShare';
+import { createUserNotification, queueUserNotification } from './userNotifications';
+import { isReferrerFirstPurchasePromoEnabled } from './referralFirstPurchasePromo';
 
 const NICKNAME_RE = /^[a-zA-Z0-9_]{3,16}$/;
 
@@ -22,8 +24,10 @@ export function normalizeReferralNickname(code: string): string | null {
 
 interface BuyerForReferral {
   nickname?: string;
-  hasRecharged?: boolean;
+  referrerId?: string;
+  referralLinkedAt?: number;
   referralFirstMachineCouponRewardGranted?: boolean;
+  referralFirstMachinePointsGranted?: boolean;
 }
 
 interface ReferrerUser {
@@ -52,27 +56,58 @@ export async function applyFirstMachineReferralRewards(
     userUpdates: Record<string, unknown>;
     /** Preloaded in buyAsic so all transaction reads happen before writes. */
     referrerSnap?: admin.firestore.QuerySnapshot;
+    /** Preloaded when buyer.referrerId is already linked at registration. */
+    referrerDocSnap?: admin.firestore.DocumentSnapshot;
   }
 ): Promise<FirstMachineReferralResult> {
   const result: FirstMachineReferralResult = {};
-  if (!opts.isFirstMachine || !opts.referralCode) {
+  const needsReferralCatchUp =
+    !opts.buyer.referralFirstMachinePointsGranted &&
+    (!!opts.buyer.referrerId || !!opts.referralCode);
+
+  if (!opts.isFirstMachine && !needsReferralCatchUp) {
     return result;
   }
 
-  const referrerNickname = normalizeReferralNickname(opts.referralCode);
-  if (!referrerNickname || referrerNickname === opts.buyer.nickname) {
+  let referrerDoc: admin.firestore.QueryDocumentSnapshot | undefined;
+  let referrerUid: string | undefined;
+
+  if (opts.referrerDocSnap?.exists && opts.buyer.referrerId) {
+    referrerUid = opts.buyer.referrerId;
+    if (referrerUid === opts.buyerUid) {
+      return result;
+    }
+    referrerDoc = opts.referrerDocSnap as admin.firestore.QueryDocumentSnapshot;
+  } else if (opts.referralCode) {
+    const referrerNickname = normalizeReferralNickname(opts.referralCode);
+    if (!referrerNickname || referrerNickname === opts.buyer.nickname) {
+      return result;
+    }
+
+    const nicknameSnap =
+      opts.referrerSnap ?? (await transaction.get(buildReferrerNicknameQuery(referrerNickname)));
+    if (nicknameSnap.size !== 1) {
+      return result;
+    }
+
+    referrerDoc = nicknameSnap.docs[0];
+    referrerUid = referrerDoc.id;
+    if (referrerUid === opts.buyerUid) {
+      return result;
+    }
+
+    if (!opts.buyer.referrerId) {
+      opts.userUpdates.referrerId = referrerUid;
+      opts.userUpdates.referralLinkedAt = Date.now();
+      result.linkedReferrerId = referrerUid;
+    } else if (!opts.buyer.referralLinkedAt) {
+      opts.userUpdates.referralLinkedAt = Date.now();
+    }
+  } else {
     return result;
   }
 
-  const nicknameSnap =
-    opts.referrerSnap ?? (await transaction.get(buildReferrerNicknameQuery(referrerNickname)));
-  if (nicknameSnap.size !== 1) {
-    return result;
-  }
-
-  const referrerDoc = nicknameSnap.docs[0];
-  const referrerUid = referrerDoc.id;
-  if (referrerUid === opts.buyerUid) {
+  if (!referrerDoc || !referrerUid) {
     return result;
   }
 
@@ -82,14 +117,22 @@ export async function applyFirstMachineReferralRewards(
   };
   let shouldUpdateReferrer = false;
 
-  if (!opts.buyer.hasRecharged) {
+  if (!opts.buyer.referralFirstMachinePointsGranted) {
     referrerUpdates.referralPoints =
       (referrerData.referralPoints ?? 0) + REFERRAL_POINTS_PER_REFERRAL;
-    opts.userUpdates.hasRecharged = true;
-    opts.userUpdates.referrerId = referrerUid;
-    result.linkedReferrerId = referrerUid;
+    opts.userUpdates.referralFirstMachinePointsGranted = true;
     result.pointsGranted = REFERRAL_POINTS_PER_REFERRAL;
     shouldUpdateReferrer = true;
+
+    queueUserNotification(transaction, {
+      uid: referrerUid,
+      type: 'referral_points',
+      params: {
+        points: REFERRAL_POINTS_PER_REFERRAL,
+        totalPoints: (referrerData.referralPoints ?? 0) + REFERRAL_POINTS_PER_REFERRAL,
+        referralNickname: opts.buyer.nickname ?? '',
+      },
+    });
   }
 
   if (!opts.buyer.referralFirstMachineCouponRewardGranted) {
@@ -98,6 +141,15 @@ export async function applyFirstMachineReferralRewards(
     opts.userUpdates.referralFirstMachineCouponRewardGranted = true;
     result.couponsGranted = REFERRAL_FIRST_MACHINE_COUPONS;
     shouldUpdateReferrer = true;
+
+    queueUserNotification(transaction, {
+      uid: referrerUid,
+      type: 'referral_coupons',
+      params: {
+        coupons: REFERRAL_FIRST_MACHINE_COUPONS,
+        referralNickname: opts.buyer.nickname ?? '',
+      },
+    });
 
     const ledgerRef = getDb().collection('economy_ledger').doc();
     transaction.set(ledgerRef, {
@@ -118,6 +170,82 @@ export async function applyFirstMachineReferralRewards(
 
   return result;
 }
+
+/** Vincula al referidor por nickname al registrarse (persiste referrerId en el servidor). */
+export const linkReferralNickname = userOnCall(async (data: { referralNickname?: string }, auth) => {
+  const uid = auth.uid;
+  const nickname = normalizeReferralNickname(data?.referralNickname ?? '');
+  if (!nickname) {
+    throw new HttpsError('invalid-argument', 'Código de referido inválido.');
+  }
+
+  let linkedReferrerUid: string | undefined;
+  let referredLabel: string | undefined;
+
+  await getDb().runTransaction(async (transaction) => {
+    const userRef = getDb().collection('users').doc(uid);
+    const userSnap = await transaction.get(userRef);
+    if (!userSnap.exists) {
+      throw new HttpsError('not-found', 'Usuario no encontrado');
+    }
+
+    const user = userSnap.data() as BuyerForReferral & { email?: string };
+    if (user.referrerId) {
+      return;
+    }
+    if (user.nickname && user.nickname === nickname) {
+      return;
+    }
+
+    const referrerSnap = await transaction.get(buildReferrerNicknameQuery(nickname));
+    if (referrerSnap.size !== 1) {
+      return;
+    }
+
+    const referrerUid = referrerSnap.docs[0].id;
+    if (referrerUid === uid) {
+      return;
+    }
+
+    linkedReferrerUid = referrerUid;
+    referredLabel = user.nickname?.trim() || user.email?.trim() || '—';
+
+    const promoEnabled = await isReferrerFirstPurchasePromoEnabled(referrerUid, transaction);
+    const userUpdates: Record<string, unknown> = {
+      referrerId: referrerUid,
+      referralLinkedAt: Date.now(),
+      updatedAt: Date.now(),
+    };
+    if (promoEnabled) {
+      userUpdates.referralFirstPurchaseDiscountEligible = true;
+    }
+
+    transaction.update(userRef, userUpdates);
+  });
+
+  if (linkedReferrerUid) {
+    await ensureReferralRelationDoc({
+      referrerId: linkedReferrerUid,
+      referredUid: uid,
+      referredNickname: referredLabel,
+    });
+
+    await createUserNotification({
+      uid: linkedReferrerUid,
+      type: 'referral_signup',
+      params: {
+        referralNickname: referredLabel ?? '—',
+      },
+    });
+  }
+
+  logger.info('linkReferralNickname', { uid, nickname, linkedReferrerUid });
+
+  return {
+    success: true,
+    message: 'Referido vinculado.',
+  };
+});
 
 function getDb() {
   return admin.firestore();
@@ -184,8 +312,6 @@ export const claimReferralReward = economyOnCall('claimReferralReward', async (_
     }
 
     const farmData = farmSnap.exists ? (farmSnap.data() as FarmDoc) : null;
-    const machineCount = farmData?.asics.length ?? 0;
-    assertFarmHasSlotForMachine(machineCount, user);
 
     if (farmData) {
       const syncedFarm = syncFarmEconomyFromConfig(farmData);
@@ -194,22 +320,7 @@ export const claimReferralReward = economyOnCall('claimReferralReward', async (_
 
     const now = Date.now();
     const asicId = `${machineType}-${now}`;
-    const newAsic = {
-      id: asicId,
-      type: machineType,
-      level: machineConfig.level,
-      status: 'active' as const,
-      durability: 100,
-      maxDurability: 100,
-      energyCost: machineConfig.energyCost,
-      production: machineConfig.production,
-      lastClaim: now,
-      lastEnergyPaid: now,
-      profitMultiplier: 1,
-      createdAt: now,
-      boughtAt: now,
-      nextRepairDue: now + REPAIR_CYCLE_MS,
-    };
+    const newAsic = createAsicFromConfig(machineType, machineConfig, asicId);
 
     const newPoints = points - REFERRAL_POINTS_FOR_REWARD;
     transaction.update(userRef, {
@@ -217,28 +328,28 @@ export const claimReferralReward = economyOnCall('claimReferralReward', async (_
       updatedAt: now,
     });
 
-    if (farmSnap.exists && farmData) {
-      transaction.update(farmRef, {
-        asics: [...farmData.asics, newAsic],
-        totalProduction: round2(farmData.totalProduction + machineConfig.production),
-        totalEnergyCost: round2(farmData.totalEnergyCost + machineConfig.energyCost),
-        updatedAt: now,
-      });
-    } else {
-      transaction.set(farmRef, {
-        uid,
-        asics: [newAsic],
-        totalProduction: machineConfig.production,
-        totalEnergyCost: machineConfig.energyCost,
-        createdAt: now,
-        updatedAt: now,
-      });
-    }
+    queueUserNotification(transaction, {
+      uid,
+      type: 'referral_reward',
+      params: {
+        machineType,
+        pointsSpent: REFERRAL_POINTS_FOR_REWARD,
+        pointsRemaining: newPoints,
+      },
+    });
+
+    const { destination } = await addMachineToFarmOrInventory(
+      transaction,
+      uid,
+      newAsic,
+      user
+    );
 
     return {
       asicId,
       referralPoints: newPoints,
       machineType,
+      destination,
     };
   });
 

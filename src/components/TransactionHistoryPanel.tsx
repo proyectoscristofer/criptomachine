@@ -15,6 +15,8 @@ const FILTER_OPTIONS: TransactionHistoryFilter[] = [
   'deposit',
   'marketplace_purchase',
   'marketplace_sale',
+  'mcm_transfer_sent',
+  'mcm_transfer_received',
 ];
 
 const TYPE_ICONS: Record<TransactionHistoryType, string> = {
@@ -22,6 +24,8 @@ const TYPE_ICONS: Record<TransactionHistoryType, string> = {
   deposit: '↙',
   marketplace_purchase: '🛒',
   marketplace_sale: '💰',
+  mcm_transfer_sent: '➡',
+  mcm_transfer_received: '⬅',
 };
 
 const TYPE_COLORS: Record<TransactionHistoryType, string> = {
@@ -29,6 +33,8 @@ const TYPE_COLORS: Record<TransactionHistoryType, string> = {
   deposit: 'text-emerald-400',
   marketplace_purchase: 'text-cyan-400',
   marketplace_sale: 'text-purple-400',
+  mcm_transfer_sent: 'text-orange-400',
+  mcm_transfer_received: 'text-lime-400',
 };
 
 interface TransactionHistoryPanelProps {
@@ -75,6 +81,12 @@ export const TransactionHistoryPanel: React.FC<TransactionHistoryPanelProps> = (
       item.metadata?.machineType
     ) {
       return t('transactions.marketplaceDetail', { machine: item.metadata.machineType });
+    }
+    if (
+      (item.type === 'mcm_transfer_sent' || item.type === 'mcm_transfer_received') &&
+      item.metadata?.counterparty
+    ) {
+      return t('transactions.mcmTransferDetail', { user: item.metadata.counterparty });
     }
     return item.description;
   };

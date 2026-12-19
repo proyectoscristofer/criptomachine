@@ -13,25 +13,36 @@ import {
   MIN_WITHDRAW_MCM,
   WITHDRAW_FEE_RATE,
   WITHDRAW_PROCESSING_MS,
+  WITHDRAW_NEW_ACCOUNT_LOCK_MS,
+  WITHDRAW_NEW_ACCOUNT_LOCK_DAYS,
+  WITHDRAW_MAX_PER_WINDOW,
+  WITHDRAW_WINDOW_DAYS,
+  WITHDRAW_WINDOW_MS,
+  MAX_DAILY_WITHDRAW_MCM,
+  WITHDRAW_DAILY_WINDOW_MS,
+  WITHDRAW_DAILY_LIMIT_MESSAGE,
   calcWithdrawFee,
   calcWithdrawNet,
+  countsTowardWithdrawLimit,
+  getWithdrawLockStatus,
+  getWithdrawRateLimitStatus,
+  resolveWithdrawEligibility,
 } from './config/withdrawConfig';
 import {
+  PAYKASSA_WITHDRAWAL_SECRETS,
   isPayoutAutomationConfigured,
   pollProcessingWithdrawal,
   refundFailedWithdrawal,
-  submitWithdrawalToNowPayments,
+  executeWithdrawalPayout,
+  processDeferredWithdrawalsBatch,
 } from './withdrawalPayouts';
-
-/** Incluye payout tras: firebase functions:secrets:set NOWPAYMENTS_EMAIL|PASSWORD|PAYOUT_2FA_SECRET */
-const NOWPAYMENTS_WITHDRAWAL_SECRETS = [
-  'NOWPAYMENTS_API_KEY',
-  'NOWPAYMENTS_IPN_SECRET',
-  'NOWPAYMENTS_SANDBOX',
-  'NOWPAYMENTS_EMAIL',
-  'NOWPAYMENTS_PASSWORD',
-  'NOWPAYMENTS_PAYOUT_2FA_SECRET',
-] as const;
+import { getVpcEgressOptions } from './config/vpcEgress';
+import { TELEGRAM_PAYOUT_NOTIFY_SECRETS } from './telegramNotifications';
+import {
+  hashWithdrawPin,
+  normalizeWithdrawPin,
+  verifyWithdrawPin,
+} from './withdrawPin';
 
 function getDb() {
   return admin.firestore();
@@ -58,17 +69,83 @@ export interface WithdrawalDoc {
   payoutStatus?: string;
   payoutTxHash?: string;
   failureReason?: string;
+  /** Retiro diferido por liquidez insuficiente en PayKassa */
+  liquidityDeferred?: boolean;
+  payoutRetryAt?: number;
+  payoutRetryCount?: number;
+  payoutDeferredReason?: string;
+  liquidityNotifySent?: boolean;
+  /** Pausado por operador: el jugador sigue viendo "en proceso" pero no se reintenta el pago */
+  payoutSystemPaused?: boolean;
+  payoutSystemPausedAt?: number;
+  payoutSystemPausedBy?: string;
+  payoutSystemPauseReason?: string;
+  /** Pausado a nivel de cuenta: el jugador sigue viendo "en proceso" pero no se paga */
+  payoutUserPaused?: boolean;
+  payoutUserPausedAt?: number;
   createdAt: number;
   updatedAt: number;
 }
 
 interface RequestWithdrawalData {
   amountMcm?: number;
+  pin?: string;
+}
+
+interface SetupWithdrawPinData {
+  pin?: string;
 }
 
 interface SetWithdrawalPayoutData {
   network?: string;
   address?: string;
+}
+
+/** Sincroniza la pausa de retiros a nivel de usuario en todos los retiros abiertos sin envío a PayKassa. */
+export async function syncUserWithdrawalsPayoutPause(uid: string, paused: boolean): Promise<number> {
+  const snap = await getDb()
+    .collection('withdrawals')
+    .where('uid', '==', uid)
+    .where('status', 'in', ['pending', 'processing'])
+    .get();
+
+  const now = Date.now();
+  let updated = 0;
+
+  for (const doc of snap.docs) {
+    const data = doc.data() as WithdrawalDoc;
+    if (data.payoutItemId) continue;
+
+    if (paused) {
+      if (data.payoutUserPaused === true) continue;
+      await doc.ref.update({
+        payoutUserPaused: true,
+        payoutUserPausedAt: now,
+        updatedAt: now,
+      });
+      updated++;
+      continue;
+    }
+
+    if (data.payoutUserPaused !== true) continue;
+
+    const patch: Record<string, unknown> = {
+      payoutUserPaused: admin.firestore.FieldValue.delete(),
+      payoutUserPausedAt: admin.firestore.FieldValue.delete(),
+      updatedAt: now,
+    };
+    if (
+      data.liquidityDeferred === true &&
+      data.payoutSystemPaused !== true &&
+      !data.payoutItemId
+    ) {
+      patch.payoutRetryAt = now;
+    }
+    await doc.ref.update(patch);
+    updated++;
+  }
+
+  return updated;
 }
 
 async function initiateAutomatedPayout(
@@ -78,26 +155,18 @@ async function initiateAutomatedPayout(
   const ref = getDb().collection('withdrawals').doc(withdrawalId);
 
   try {
-    const payout = await submitWithdrawalToNowPayments(
-      withdrawalId,
-      withdrawal,
-      withdrawal.processAt
-    );
-
-    await ref.update({
-      status: 'processing',
-      payoutBatchId: payout.batchId,
-      payoutItemId: payout.payoutItemId,
-      payoutStatus: payout.payoutStatus,
-      updatedAt: Date.now(),
-    });
+    const result = await executeWithdrawalPayout(withdrawalId, withdrawal);
+    if (result === 'deferred') return;
   } catch (err) {
     const message = err instanceof Error ? err.message : 'Payout submission failed';
     logger.error('Automated payout failed', { withdrawalId, message });
     await refundFailedWithdrawal(ref, message);
+    const requestIpHint = /request ip/i.test(message)
+      ? ' Configura la IP estática de salida en PayKassa (Request IP) — ver docs/PAYKASSA_SETUP.md.'
+      : '';
     throw new HttpsError(
       'unavailable',
-      'No se pudo enviar el retiro automático. Tu saldo ha sido reembolsado. Inténtalo más tarde.'
+      `No se pudo enviar el retiro automático. Tu saldo ha sido reembolsado.${requestIpHint}`
     );
   }
 }
@@ -106,12 +175,27 @@ export async function processDueWithdrawalsForUser(uid: string): Promise<number>
   const snap = await getDb()
     .collection('withdrawals')
     .where('uid', '==', uid)
-    .where('status', '==', 'processing')
+    .where('status', 'in', ['pending', 'processing'])
     .limit(20)
     .get();
 
   let updated = 0;
+  const now = Date.now();
   for (const doc of snap.docs) {
+    const data = doc.data() as WithdrawalDoc;
+    if (data.payoutSystemPaused === true || data.payoutUserPaused === true) continue;
+    if (data.liquidityDeferred && !data.payoutItemId && (data.payoutRetryAt ?? 0) <= now) {
+      try {
+        await executeWithdrawalPayout(doc.id, data);
+        updated++;
+      } catch (err) {
+        const message = err instanceof Error ? err.message : 'Payout submission failed';
+        logger.error('executeWithdrawalPayout failed (user sync)', { id: doc.id, message });
+        await refundFailedWithdrawal(doc.ref, message);
+      }
+      continue;
+    }
+    if (!data.payoutItemId) continue;
     try {
       await pollProcessingWithdrawal(doc.id);
       updated++;
@@ -125,12 +209,15 @@ export async function processDueWithdrawalsForUser(uid: string): Promise<number>
 async function processProcessingWithdrawalsBatch(): Promise<number> {
   const snap = await getDb()
     .collection('withdrawals')
-    .where('status', '==', 'processing')
+    .where('status', 'in', ['pending', 'processing'])
     .limit(50)
     .get();
 
   let updated = 0;
   for (const doc of snap.docs) {
+    const data = doc.data() as WithdrawalDoc;
+    if (data.payoutUserPaused === true) continue;
+    if (!data.payoutItemId) continue;
     try {
       await pollProcessingWithdrawal(doc.id);
       updated++;
@@ -153,6 +240,14 @@ export const requestWithdrawal = economyOnCall(
 
     const uid = auth.uid;
     const amountMcm = round2(Number(data?.amountMcm));
+    const pin = normalizeWithdrawPin(data?.pin);
+
+    if (!pin) {
+      throw new HttpsError(
+        'invalid-argument',
+        'Introduce tu PIN de retiro de 6 dígitos.'
+      );
+    }
 
     if (!Number.isFinite(amountMcm) || amountMcm < MIN_WITHDRAW_MCM) {
       throw new HttpsError(
@@ -185,11 +280,76 @@ export const requestWithdrawal = economyOnCall(
 
       const user = userSnap.data() as {
         balance: number;
+        createdAt?: number;
+        withdrawalsBlocked?: boolean;
+        withdrawalsPayoutPaused?: boolean;
+        withdrawBypassNewAccountLock?: boolean;
         withdrawalAddress?: string;
         withdrawalNetwork?: string;
+        withdrawPinHash?: string;
       };
+
+      const pinUpdates: { withdrawPinHash?: string; withdrawPinSetAt?: number } = {};
+      if (!user.withdrawPinHash) {
+        pinUpdates.withdrawPinHash = hashWithdrawPin(pin);
+        pinUpdates.withdrawPinSetAt = now;
+      } else if (!verifyWithdrawPin(pin, user.withdrawPinHash)) {
+        throw new HttpsError('failed-precondition', 'PIN de retiro incorrecto.');
+      }
+
+      const withdrawEligibility = resolveWithdrawEligibility(user, now);
+      if (!withdrawEligibility.allowed) {
+        if (withdrawEligibility.reason === 'withdrawals_blocked') {
+          throw new HttpsError(
+            'failed-precondition',
+            'Los retiros están bloqueados para esta cuenta.'
+          );
+        }
+        throw new HttpsError(
+          'failed-precondition',
+          `Las cuentas nuevas pueden retirar tras ${WITHDRAW_NEW_ACCOUNT_LOCK_DAYS} días. Te faltan ${withdrawEligibility.lock.daysRemaining} día(s).`
+        );
+      }
+
       if (user.balance < amountMcm) {
         throw new HttpsError('failed-precondition', 'Saldo insuficiente para este retiro.');
+      }
+
+      const windowStart = now - WITHDRAW_WINDOW_MS;
+      const recentWithdrawalsSnap = await tx.get(
+        getDb()
+          .collection('withdrawals')
+          .where('uid', '==', uid)
+          .where('requestedAt', '>=', windowStart)
+      );
+      const recentWithdrawals = recentWithdrawalsSnap.docs.map((doc) => {
+        const row = doc.data() as Pick<WithdrawalDoc, 'requestedAt' | 'status' | 'amountMcm'>;
+        return {
+          requestedAt: row.requestedAt,
+          status: row.status,
+          amountMcm: row.amountMcm,
+        };
+      });
+      const rateLimit = getWithdrawRateLimitStatus(recentWithdrawals, now);
+      if (!rateLimit.allowed) {
+        const nextDate = rateLimit.nextAvailableAt
+          ? new Date(rateLimit.nextAvailableAt).toISOString().slice(0, 10)
+          : '';
+        throw new HttpsError(
+          'failed-precondition',
+          `Límite de retiros alcanzado (${WITHDRAW_MAX_PER_WINDOW} cada ${WITHDRAW_WINDOW_DAYS} días). Próximo disponible: ${nextDate}.`
+        );
+      }
+
+      const dayStart = now - WITHDRAW_DAILY_WINDOW_MS;
+      const dailyTotal = recentWithdrawals.reduce((sum, entry) => {
+        if (entry.requestedAt < dayStart || !countsTowardWithdrawLimit(entry.status)) {
+          return sum;
+        }
+        return round2(sum + entry.amountMcm);
+      }, 0);
+      if (round2(dailyTotal + amountMcm) > MAX_DAILY_WITHDRAW_MCM) {
+        throw new HttpsError('failed-precondition', WITHDRAW_DAILY_LIMIT_MESSAGE);
       }
 
       const payoutNetwork = user.withdrawalNetwork;
@@ -220,11 +380,14 @@ export const requestWithdrawal = economyOnCall(
         processAt,
         payoutNetwork,
         payoutAddress,
+        ...(user.withdrawalsPayoutPaused === true
+          ? { payoutUserPaused: true, payoutUserPausedAt: now }
+          : {}),
         createdAt: now,
         updatedAt: now,
       };
 
-      tx.update(userRef, { balance: newBalance, updatedAt: now });
+      tx.update(userRef, { balance: newBalance, updatedAt: now, ...pinUpdates });
       tx.set(withdrawalRef, withdrawal);
 
       const ledgerRef = getDb().collection('economy_ledger').doc();
@@ -251,10 +414,13 @@ export const requestWithdrawal = economyOnCall(
 
     await initiateAutomatedPayout(result.withdrawalId, result.withdrawal);
 
-    const hours = WITHDRAW_PROCESSING_MS / (60 * 60 * 1000);
+    const delayNote =
+      WITHDRAW_PROCESSING_MS > 0
+        ? ` Envío automático en ~${WITHDRAW_PROCESSING_MS / (60 * 60 * 1000)} h.`
+        : ' Envío automático inmediato.';
     return {
       success: true,
-      message: `Retiro enviado: recibirás ~${netMcm.toFixed(2)} USD en crypto (comisión ${feeMcm.toFixed(2)} MCM). Envío automático en ~${hours} h.`,
+      message: `Retiro enviado: recibirás ~${netMcm.toFixed(2)} USD en crypto (comisión ${feeMcm.toFixed(2)} MCM).${delayNote}`,
       data: {
         withdrawalId: result.withdrawalId,
         amountMcm,
@@ -266,7 +432,7 @@ export const requestWithdrawal = economyOnCall(
       },
     };
   },
-  { secrets: [...NOWPAYMENTS_WITHDRAWAL_SECRETS] }
+  { secrets: [...TELEGRAM_PAYOUT_NOTIFY_SECRETS], vpcEgress: true }
 );
 
 export const syncWithdrawals = economyOnCall(
@@ -282,8 +448,40 @@ export const syncWithdrawals = economyOnCall(
       data: { completed: updated },
     };
   },
-  { secrets: [...NOWPAYMENTS_WITHDRAWAL_SECRETS] }
+  { secrets: [...TELEGRAM_PAYOUT_NOTIFY_SECRETS], vpcEgress: true }
 );
+
+export const setupWithdrawPin = userOnCall(async (data: SetupWithdrawPinData, auth) => {
+  const pin = normalizeWithdrawPin(data?.pin);
+  if (!pin) {
+    throw new HttpsError('invalid-argument', 'El PIN debe tener 6 dígitos numéricos.');
+  }
+
+  const uid = auth.uid;
+  const userRef = getDb().collection('users').doc(uid);
+  const userSnap = await userRef.get();
+  if (!userSnap.exists) {
+    throw new HttpsError('not-found', 'Usuario no encontrado');
+  }
+
+  const user = userSnap.data() as { withdrawPinHash?: string };
+  if (user.withdrawPinHash) {
+    throw new HttpsError('failed-precondition', 'Ya tienes un PIN de retiro configurado.');
+  }
+
+  const now = Date.now();
+  await userRef.update({
+    withdrawPinHash: hashWithdrawPin(pin),
+    withdrawPinSetAt: now,
+    updatedAt: now,
+  });
+
+  return {
+    success: true,
+    message: 'PIN de retiro creado.',
+    data: { hasWithdrawPin: true },
+  };
+});
 
 export const setWithdrawalPayout = userOnCall(async (data: SetWithdrawalPayoutData, auth) => {
   const uid = auth.uid;
@@ -311,29 +509,78 @@ export const setWithdrawalPayout = userOnCall(async (data: SetWithdrawalPayoutDa
   };
 });
 
-export const getWithdrawalConfig = economyOnCall('getWithdrawalConfig', async () => ({
-  success: true,
-  message: 'OK',
-  data: {
-    minWithdrawMcm: MIN_WITHDRAW_MCM,
-    feeRate: WITHDRAW_FEE_RATE,
-    processingMs: WITHDRAW_PROCESSING_MS,
-    maxWithdrawMcm: MAX_WITHDRAW_MCM,
-    automated: isPayoutAutomationConfigured(),
-  },
-}));
+export const getWithdrawalConfig = economyOnCall(
+  'getWithdrawalConfig',
+  async (_data, auth) => {
+  const userSnap = await getDb().collection('users').doc(auth.uid).get();
+  const userData = userSnap.exists
+    ? (userSnap.data() as {
+        createdAt?: number;
+        withdrawalsBlocked?: boolean;
+        withdrawBypassNewAccountLock?: boolean;
+        withdrawPinHash?: string;
+      })
+    : undefined;
+  const withdrawEligibility = resolveWithdrawEligibility(
+    {
+      createdAt: userData?.createdAt,
+      withdrawalsBlocked: userData?.withdrawalsBlocked,
+      withdrawBypassNewAccountLock: userData?.withdrawBypassNewAccountLock,
+    }
+  );
 
-/** Sincroniza estado de retiros en proceso con NOWPayments */
+  const windowStart = Date.now() - WITHDRAW_WINDOW_MS;
+  const recentSnap = await getDb()
+    .collection('withdrawals')
+    .where('uid', '==', auth.uid)
+    .where('requestedAt', '>=', windowStart)
+    .get();
+  const rateLimit = getWithdrawRateLimitStatus(
+    recentSnap.docs.map((doc) => {
+      const row = doc.data() as Pick<WithdrawalDoc, 'requestedAt' | 'status'>;
+      return { requestedAt: row.requestedAt, status: row.status };
+    })
+  );
+
+  return {
+    success: true,
+    message: 'OK',
+    data: {
+      minWithdrawMcm: MIN_WITHDRAW_MCM,
+      feeRate: WITHDRAW_FEE_RATE,
+      processingMs: WITHDRAW_PROCESSING_MS,
+      maxWithdrawMcm: MAX_WITHDRAW_MCM,
+      automated: isPayoutAutomationConfigured(),
+      newAccountLockMs: WITHDRAW_NEW_ACCOUNT_LOCK_MS,
+      withdrawAllowed: withdrawEligibility.allowed && rateLimit.allowed,
+      withdrawUnlockAt: withdrawEligibility.lock.unlockAt,
+      withdrawDaysRemaining: withdrawEligibility.lock.daysRemaining,
+      withdrawalsBlocked: withdrawEligibility.withdrawalsBlocked,
+      bypassNewAccountLock: withdrawEligibility.bypassNewAccountLock,
+      withdrawLimit: rateLimit.limit,
+      withdrawWindowDays: rateLimit.windowDays,
+      withdrawCountInWindow: rateLimit.count,
+      withdrawNextAvailableAt: rateLimit.nextAvailableAt,
+      hasWithdrawPin: Boolean(userData?.withdrawPinHash),
+    },
+  };
+  },
+  { secrets: [...PAYKASSA_WITHDRAWAL_SECRETS] }
+);
+
+/** Sincroniza estado de retiros en proceso con PayKassa */
 export const processPendingWithdrawals = onSchedule(
   {
     schedule: 'every 5 minutes',
     region: 'us-central1',
-    secrets: [...NOWPAYMENTS_WITHDRAWAL_SECRETS],
+    secrets: [...TELEGRAM_PAYOUT_NOTIFY_SECRETS],
+    ...getVpcEgressOptions(),
   },
   async () => {
-    const n = await processProcessingWithdrawalsBatch();
-    if (n > 0) {
-      logger.info('processPendingWithdrawals polled', { count: n });
+    const polled = await processProcessingWithdrawalsBatch();
+    const retried = await processDeferredWithdrawalsBatch();
+    if (polled > 0 || retried > 0) {
+      logger.info('processPendingWithdrawals', { polled, retried });
     }
   }
 );

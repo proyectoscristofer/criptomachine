@@ -1201,7 +1201,7 @@
       "recentHistory": "Recent history",
       "verifyPayment": "Verify payment",
       "openInvoice": "Open payment page",
-      "openInvoiceHint": "Pay on Plisio's secure page (opens in a new tab).",
+      "openInvoiceHint": "Pay on PayKassa's secure page (opens in a new tab).",
       "confirmingTitle": "Confirming on blockchain",
       "confirmingBody": "Your payment was detected. We're waiting for network confirmations to credit your MCM.",
       "confirmingHint": "Don't close this screen",
@@ -2029,24 +2029,24 @@
       "totalNetDaily": "Platform net/day"
     },
     "custody": {
-      "title": "Error reading Plisio custody",
+      "title": "Error reading PayKassa custody",
       "okTitle": "Custody balance OK",
-      "okBody": "USDT funds in Plisio cover pending withdrawals with a safety margin.",
+      "okBody": "USDT funds in PayKassa cover pending withdrawals with a safety margin.",
       "lowTitle": "Low custody balance",
-      "lowBody": "Plisio custody may not cover pending withdrawals. Top up USDT in Plisio or pause withdrawals.",
+      "lowBody": "PayKassa custody may not cover pending withdrawals. Top up USDT in PayKassa or pause withdrawals.",
       "available": "Available",
       "pending": "Pending",
       "openWithdrawals": "Open withdrawals",
       "coverage": "Coverage vs MCM",
-      "provider": "Plisio",
+      "provider": "PayKassa",
       "refresh": "Refresh",
       "lastUpdated": "Updated {{time}}"
     },
     "payoutAutomation": {
       "title": "Automated withdrawals disabled",
-      "body": "Players see «Automated withdrawals not configured». Plisio API key is missing in Firebase Secrets:",
-      "secretKey": "PLISIO_SECRET_KEY not set",
-      "hint": "After fixing: firebase functions:secrets:set PLISIO_SECRET_KEY then firebase deploy --only functions"
+      "body": "Players see «Automated withdrawals not configured». PayKassa secrets are missing in Firebase Secrets:",
+      "secretKey": "PAYKASSA_SCI_ID / PAYKASSA_SCI_KEY / PAYKASSA_API_ID / PAYKASSA_API_PASSWORD not set",
+      "hint": "After fixing: firebase functions:secrets:set PAYKASSA_SCI_ID PAYKASSA_SCI_KEY PAYKASSA_API_ID PAYKASSA_API_PASSWORD then firebase deploy --only functions"
     },
     "table": {
       "email": "Email",
@@ -2225,7 +2225,7 @@
       "rechargeFailed": "Could not recharge MCM",
       "setBalanceFailed": "Could not update balance",
       "adjustCouponsFailed": "Could not update coupons",
-      "custodyFailed": "Could not read Plisio balance"
+      "custodyFailed": "Could not read PayKassa balance"
     },
     "simPlayers": {
       "title": "Simulated players",

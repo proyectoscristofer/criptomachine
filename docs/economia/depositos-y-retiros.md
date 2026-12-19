@@ -31,10 +31,11 @@
 
 | Parámetro | Valor |
 |-----------|-------|
-| Mínimo | 20 MCM |
+| Mínimo | 15 MCM |
 | Máximo | 50 000 MCM |
 | Comisión | **10 %** |
 | Tiempo procesamiento | ~2 h (prod) / 15 s (dev) |
+| Cuentas nuevas | Retiros bloqueados **3 días** desde el registro |
 
 ### Redes de payout
 TRC20, BEP20, BTC, TRX — configura dirección y red en panel retiros.

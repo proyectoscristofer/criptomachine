@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useSound } from '../context/SoundContext';
 import type { SoundId } from '../audio/techSounds';
+import './ui/HudButton.css';
 
 interface ButtonProps {
   children: React.ReactNode;
@@ -29,47 +30,83 @@ export const Button: React.FC<ButtonProps> = ({
   type = 'button',
 }) => {
   const { play } = useSound();
-
-  const base =
-    'mcm-btn font-semibold rounded-xl flex items-center justify-center gap-2 border';
-
-  const variants = {
-    primary:
-      'bg-gradient-to-r from-cyan-500 to-blue-600 border-cyan-400/40 text-white shadow-[var(--shadow-neon-cyan)] hover:from-cyan-400 hover:to-blue-500',
-    secondary:
-      'bg-gradient-to-r from-purple-600 to-violet-600 border-purple-400/40 text-white shadow-[var(--shadow-neon-purple)]',
-    success:
-      'bg-gradient-to-r from-emerald-500 to-teal-600 border-emerald-400/40 text-white shadow-[0_0_20px_rgba(52,211,153,0.35)]',
-    danger:
-      'bg-gradient-to-r from-red-600 to-rose-600 border-red-400/40 text-white shadow-[0_0_20px_rgba(248,113,113,0.3)]',
-    ghost:
-      'bg-white/5 border-white/10 text-slate-300 hover:bg-white/10 hover:border-cyan-500/30',
-  };
-
-  const sizes = {
-    sm: 'px-3 py-2 text-sm',
-    md: 'px-5 py-2.5 text-sm',
-    lg: 'px-6 py-3 text-base',
-  };
+  const isDisabled = disabled || loading;
 
   const handleClick = (e: React.MouseEvent<HTMLButtonElement>) => {
-    if (!disabled && !loading && sound) void play(sound);
+    if (!isDisabled && sound) void play(sound);
     onClick?.(e);
   };
+
+  const variantClass =
+    variant === 'primary' ? '' : `mcm-hud-btn--${variant}`;
 
   return (
     <motion.button
       type={type}
       onClick={handleClick}
-      disabled={disabled || loading}
-      className={`${base} ${variants[variant]} ${sizes[size]} ${
-        disabled || loading ? 'opacity-45 cursor-not-allowed' : ''
-      } ${fullWidth ? 'w-full' : ''} ${className}`}
+      disabled={isDisabled}
+      className={`mcm-hud-btn mcm-hud-btn--${size} ${variantClass} ${
+        fullWidth ? 'mcm-hud-btn--full' : ''
+      } ${isDisabled ? 'mcm-hud-btn--disabled' : ''} ${className}`.trim()}
     >
-      {loading && (
-        <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
-      )}
-      {children}
+      <span className="mcm-hud-btn__corner mcm-hud-btn__corner--tl" aria-hidden />
+      <span className="mcm-hud-btn__corner mcm-hud-btn__corner--br" aria-hidden />
+      <span className="mcm-hud-btn__scan" aria-hidden />
+      <span className="mcm-hud-btn__surface">
+        {loading && <span className="mcm-hud-btn__spinner" aria-hidden />}
+        {children}
+      </span>
     </motion.button>
   );
 };
+
+export interface HudIconButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  accent?: 'cyan' | 'purple' | 'amber';
+  size?: 'sm' | 'md';
+  children: React.ReactNode;
+}
+
+export const HudIconButton: React.FC<HudIconButtonProps> = ({
+  accent = 'cyan',
+  size = 'sm',
+  className = '',
+  children,
+  ...rest
+}) => {
+  const accentClass = accent === 'cyan' ? '' : `mcm-hud-icon-btn--${accent}`;
+
+  return (
+    <button
+      type="button"
+      className={`mcm-hud-icon-btn mcm-hud-icon-btn--${size} ${accentClass} ${className}`.trim()}
+      {...rest}
+    >
+      <span className="mcm-hud-icon-btn__surface">{children}</span>
+    </button>
+  );
+};
+
+export interface HudSegmentButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
+  active?: boolean;
+  compact?: boolean;
+  children: React.ReactNode;
+}
+
+export const HudSegmentButton: React.FC<HudSegmentButtonProps> = ({
+  active = false,
+  compact = false,
+  className = '',
+  children,
+  ...rest
+}) => (
+  <button
+    type="button"
+    className={`mcm-hud-segment__btn ${active ? 'mcm-hud-segment__btn--active' : ''} ${
+      compact ? 'mcm-hud-segment__btn--compact' : ''
+    } ${className}`.trim()}
+    aria-pressed={active}
+    {...rest}
+  >
+    <span className="mcm-hud-segment__btn-surface">{children}</span>
+  </button>
+);

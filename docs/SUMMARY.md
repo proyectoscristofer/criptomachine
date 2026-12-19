@@ -38,6 +38,7 @@
 ## Ecosistema
 
 * [Patrocinadores y alianzas del protocolo MCM](ecosistema/patrocinadores-y-alianzas.md)
+* [Funcionamiento interno del sistema](ecosistema/funcionamiento-interno.md)
 
 ## Apéndices
 

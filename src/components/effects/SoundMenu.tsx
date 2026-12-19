@@ -1,12 +1,14 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useTranslation } from 'react-i18next';
 import { ModalPortal } from '../ui/ModalPortal';
 import { AudioSettingsPanel } from '../settings/AudioSettingsPanel';
+import { useSound } from '../../context/SoundContext';
 
 /** @deprecated Use SettingsMenu in the dashboard header */
 export const SoundMenu: React.FC = () => {
   const { t } = useTranslation();
+  const { muted } = useSound();
   const [open, setOpen] = useState(false);
 
   useEffect(() => {

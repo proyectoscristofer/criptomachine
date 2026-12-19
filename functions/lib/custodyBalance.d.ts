@@ -1,4 +1,5 @@
-import { type NowPaymentsErrorKey } from './nowpayments';
+import { type PaykassaErrorKey } from './paykassa';
+import type { WithdrawalNetworkId } from './config/withdrawalPayout';
 export interface CustodyBalanceLine {
     currency: string;
     amount: number;
@@ -13,11 +14,12 @@ export interface AdminCustodyAlert {
     coverageRatio: number;
     lowLiquidity: boolean;
     lines: CustodyBalanceLine[];
-    mode: 'sandbox' | 'live';
+    provider: 'paykassa';
     fetchedAt: number;
     error?: string;
-    errorKey?: NowPaymentsErrorKey;
-    rejectedIp?: string;
+    errorKey?: PaykassaErrorKey;
 }
+/** Comprueba si la wallet PayKassa de la red tiene fondos para este retiro neto (USD). */
+export declare function canPayoutWithdrawal(netMcm: number, network: WithdrawalNetworkId): Promise<boolean>;
 export declare function fetchAdminCustodyAlert(mcmInCirculation: number): Promise<AdminCustodyAlert>;
 //# sourceMappingURL=custodyBalance.d.ts.map

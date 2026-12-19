@@ -3,6 +3,8 @@ import { MACHINE_CONFIGS } from './machines';
 /** Comisión por enviar un equipo a otra cuenta */
 export const TRANSFER_FEE_RATE = 0.1;
 
+export const TRANSFER_NICKNAME_RE = /^[a-zA-Z0-9_]{3,16}$/;
+
 function round2(n: number): number {
   return Math.round(n * 100) / 100;
 }
@@ -19,4 +21,13 @@ export function getMachineTransferFee(type: string): number {
 
 export function normalizeTransferEmail(email: string): string {
   return email.trim().toLowerCase();
+}
+
+export function isValidTransferRecipient(value: string): boolean {
+  const trimmed = value.trim();
+  if (!trimmed) return false;
+  if (trimmed.includes('@')) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed);
+  }
+  return TRANSFER_NICKNAME_RE.test(trimmed);
 }

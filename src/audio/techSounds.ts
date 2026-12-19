@@ -16,6 +16,26 @@ let ctx: AudioContext | null = null;
 let masterGain: GainNode | null = null;
 let ambientAudio: HTMLAudioElement | null = null;
 let ambientVolume = 0.04;
+let introSuppressed = false;
+let ambientRefreshCallback: (() => void) | null = null;
+
+export function registerAmbientRefresh(callback: (() => void) | null): void {
+  ambientRefreshCallback = callback;
+}
+
+/** Silencia música/SFX del juego mientras corre el video de intro. */
+export function setIntroAudioSuppressed(suppressed: boolean): void {
+  introSuppressed = suppressed;
+  if (suppressed) {
+    if (ambientAudio) ambientAudio.pause();
+    return;
+  }
+  ambientRefreshCallback?.();
+}
+
+export function isIntroAudioSuppressed(): boolean {
+  return introSuppressed;
+}
 
 function getContext(): AudioContext | null {
   if (typeof window === 'undefined') return null;
@@ -31,6 +51,7 @@ function getContext(): AudioContext | null {
 }
 
 export async function unlockAudio(): Promise<void> {
+  if (introSuppressed) return;
   const ac = getContext();
   if (ac?.state === 'suspended') {
     await ac.resume();
@@ -144,6 +165,7 @@ const sounds: Record<SoundId, () => void> = {
 };
 
 export function playTechSound(id: SoundId) {
+  if (introSuppressed) return;
   try {
     const ac = getContext();
     if (!ac || ac.state !== 'running') return;
@@ -165,6 +187,11 @@ function ensureAmbientAudio(): HTMLAudioElement {
 
 export function setAmbientEnabled(enabled: boolean, volume = 0.04): void {
   ambientVolume = Math.max(0, Math.min(1, volume));
+
+  if (introSuppressed) {
+    if (ambientAudio) ambientAudio.pause();
+    return;
+  }
 
   if (!enabled) {
     if (ambientAudio) {

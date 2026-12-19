@@ -33,36 +33,37 @@ var __importStar = (this && this.__importStar) || (function () {
     };
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.syncCryptoDeposit = exports.nowPaymentsWebhook = exports.getCryptoPaymentConfig = exports.createCryptoDeposit = void 0;
+exports.syncCryptoDeposit = exports.paykassaPaymentWebhook = exports.getCryptoPaymentConfig = exports.regenerateCryptoDeposit = exports.createCryptoDeposit = void 0;
 const admin = __importStar(require("firebase-admin"));
 const https_1 = require("firebase-functions/v2/https");
 const v2_1 = require("firebase-functions/v2");
 const callable_1 = require("./callable");
 const depositConfig_1 = require("./config/depositConfig");
-const nowpayments_1 = require("./nowpayments");
-/** Secrets bound to all NOWPayments functions */
-const NOWPAYMENTS_SECRETS = [
-    'NOWPAYMENTS_API_KEY',
-    'NOWPAYMENTS_IPN_SECRET',
-    'NOWPAYMENTS_SANDBOX',
-];
+const paykassa_1 = require("./paykassa");
+const telegramNotifications_1 = require("./telegramNotifications");
+const userNotifications_1 = require("./userNotifications");
 function getDb() {
     return admin.firestore();
 }
+function mapDepositProviderError(err) {
+    if (err instanceof callable_1.HttpsError)
+        return err;
+    const msg = err instanceof Error ? err.message : 'No se pudo contactar al proveedor de pagos';
+    if (/too small|minimum amount/i.test(msg)) {
+        return new callable_1.HttpsError('invalid-argument', msg);
+    }
+    if (/no está activada en PayKassa|Unsupported currency|not configured/i.test(msg)) {
+        return new callable_1.HttpsError('failed-precondition', msg);
+    }
+    if (/Invalid IP address|IP no está autorizada/i.test(msg)) {
+        return new callable_1.HttpsError('unavailable', 'Depósitos temporalmente no disponibles: IP del servidor no autorizada en PayKassa. Contacta soporte.');
+    }
+    return new callable_1.HttpsError('unavailable', msg);
+}
 async function resolveMinDepositUsd(asset) {
-    const cfg = depositConfig_1.CRYPTO_PAY_CURRENCIES[asset];
-    try {
-        const providerMin = await (0, nowpayments_1.getNowPaymentsMinAmountUsd)(cfg.payCurrency, {
-            isFixedRate: cfg.isFixedRate,
-            isFeePaidByUser: cfg.isFeePaidByUser,
-        });
-        return (0, depositConfig_1.effectiveDepositMinUsd)(providerMin);
-    }
-    catch (err) {
-        const msg = err instanceof Error ? err.message : String(err);
-        v2_1.logger.warn('resolveMinDepositUsd fallback', { asset, payCurrency: cfg.payCurrency, msg });
-        return (0, depositConfig_1.effectiveDepositMinUsd)(depositConfig_1.PROVIDER_MIN_DEPOSIT_FALLBACK_USD);
-    }
+    // PayKassa no expone mínimos por moneda vía API; usamos el mínimo configurado.
+    void asset;
+    return (0, depositConfig_1.effectiveDepositMinUsd)(depositConfig_1.PROVIDER_MIN_DEPOSIT_FALLBACK_USD);
 }
 async function resolveAllMinDepositsUsd() {
     const assets = Object.keys(depositConfig_1.CRYPTO_PAY_CURRENCIES);
@@ -85,114 +86,196 @@ async function countActiveDeposits(uid) {
         return true;
     }).length;
 }
-exports.createCryptoDeposit = (0, callable_1.economyOnCall)('createCryptoDeposit', async (data, auth) => {
-    const uid = auth.uid;
-    const asset = data?.asset;
-    const amountUsd = Number(data?.amountUsd);
-    if (!asset || !(asset in depositConfig_1.CRYPTO_PAY_CURRENCIES)) {
-        throw new callable_1.HttpsError('invalid-argument', 'Activo inválido. Usa TRX, USDT TRC20, USDT BSC o BTC.');
-    }
+async function validateDepositAmount(asset, amountUsd) {
     if (!Number.isFinite(amountUsd) || amountUsd > depositConfig_1.MAX_DEPOSIT_USD) {
         throw new callable_1.HttpsError('invalid-argument', `El monto debe estar entre $${depositConfig_1.MIN_DEPOSIT_USD} y $${depositConfig_1.MAX_DEPOSIT_USD} USD.`);
     }
     const cfg = depositConfig_1.CRYPTO_PAY_CURRENCIES[asset];
+    if (!(0, paykassa_1.isPaykassaConfigured)()) {
+        throw new callable_1.HttpsError('failed-precondition', 'Depósitos no configurados en el servidor.');
+    }
     const minDepositUsd = await resolveMinDepositUsd(asset);
-    const cryptoCheck = await (0, nowpayments_1.validateUsdMeetsCryptoMinimum)(amountUsd, cfg.payCurrency, { isFixedRate: cfg.isFixedRate, isFeePaidByUser: cfg.isFeePaidByUser });
-    if (!cryptoCheck.ok) {
-        const label = cfg.label;
-        if (cryptoCheck.payCrypto > 0 && cryptoCheck.minCrypto > 0) {
-            throw new callable_1.HttpsError('invalid-argument', `El monto $${amountUsd} USD equivale a ${cryptoCheck.payCrypto.toFixed(2)} ${cfg.payCurrency.toUpperCase()}, por debajo del mínimo (${cryptoCheck.minCrypto.toFixed(2)}). Usa al menos $${cryptoCheck.minUsd} USD.`);
-        }
-        throw new callable_1.HttpsError('invalid-argument', `El monto mínimo para ${label} es $${cryptoCheck.minUsd} USD (límite del procesador de pagos).`);
+    if (amountUsd < minDepositUsd) {
+        throw new callable_1.HttpsError('invalid-argument', `El monto mínimo para ${cfg.label} es $${minDepositUsd} USD.`);
     }
-    const active = await countActiveDeposits(uid);
-    if (active >= depositConfig_1.MAX_ACTIVE_CRYPTO_DEPOSITS) {
-        throw new callable_1.HttpsError('resource-exhausted', 'Ya tienes un depósito pendiente. Complétalo o espera a que expire antes de crear otro.');
-    }
+}
+async function createDepositRecord(uid, asset, amountUsd, options) {
+    const cfg = depositConfig_1.CRYPTO_PAY_CURRENCIES[asset];
     const orderId = `mcm-${uid.slice(0, 8)}-${Date.now()}`;
     const amountMcm = Math.round(amountUsd * depositConfig_1.MCM_PER_USD * 100) / 100;
     const now = Date.now();
     let payment;
     try {
-        payment = await (0, nowpayments_1.createNowPayment)({
-            price_amount: amountUsd,
-            price_currency: 'usd',
-            pay_currency: cfg.payCurrency,
-            ipn_callback_url: (0, nowpayments_1.getWebhookUrl)(),
-            order_id: orderId,
-            order_description: `Meta Crypto Machine deposit ${amountMcm} MCM`,
-            is_fixed_rate: cfg.isFixedRate,
-            is_fee_paid_by_user: cfg.isFeePaidByUser,
+        payment = await (0, paykassa_1.createPaykassaDeposit)({
+            systemId: cfg.systemId,
+            currency: cfg.currency,
+            orderId,
+            amountUsd,
         });
     }
     catch (err) {
         const msg = err instanceof Error ? err.message : 'Error del proveedor de pagos';
-        v2_1.logger.error('createNowPayment failed', {
-            uid,
-            msg,
-            amountUsd,
-            asset,
-            mode: (0, nowpayments_1.getNowPaymentsModeLabel)(),
-            sandboxEnv: process.env.NOWPAYMENTS_SANDBOX?.slice(0, 20),
-        });
-        if (/amountto is too small|crypto amount [\d.]+ is less than minimal/i.test(msg)) {
+        v2_1.logger.error('createPaykassaDeposit failed', { uid, msg, amountUsd, asset });
+        if (/too small|minimum amount/i.test(msg)) {
             const freshMin = await resolveMinDepositUsd(asset);
             throw new callable_1.HttpsError('invalid-argument', `El monto es demasiado bajo para ${cfg.label}. Mínimo actual: $${freshMin} USD.`);
         }
-        throw new callable_1.HttpsError('unavailable', msg);
+        throw mapDepositProviderError(err);
+    }
+    if (!payment.wallet?.trim()) {
+        v2_1.logger.error('createPaykassaDeposit missing wallet', { uid, orderId, asset });
+        throw new callable_1.HttpsError('unavailable', 'El proveedor no devolvió dirección de pago. Inténtalo de nuevo.');
     }
     const depositRef = getDb().collection('crypto_deposits').doc();
     const deposit = {
         uid,
         orderId,
         asset,
-        payCurrency: cfg.payCurrency,
+        payCurrency: cfg.currency,
         network: cfg.network,
         amountUsd,
         amountMcm,
-        payAmount: Number(payment.pay_amount),
-        payAddress: payment.pay_address,
-        paymentId: String(payment.payment_id),
-        paymentStatus: (payment.payment_status || 'waiting'),
+        payAmount: Number(payment.amount ?? 0),
+        payAddress: payment.wallet.trim(),
+        paymentId: payment.invoice,
+        paymentStatus: 'new',
         credited: false,
-        sandbox: (0, nowpayments_1.isNowPaymentsSandbox)(),
+        provider: 'paykassa',
         expiresAt: now + depositConfig_1.DEPOSIT_EXPIRY_MS,
         createdAt: now,
         updatedAt: now,
-        ...(payment.invoice_url ? { invoiceUrl: payment.invoice_url } : {}),
+        ...(payment.url ? { invoiceUrl: payment.url } : {}),
+        ...(options?.replacesDepositId ? { replacesDepositId: options.replacesDepositId } : {}),
     };
     try {
         await depositRef.set(deposit);
     }
     catch (err) {
         const msg = err instanceof Error ? err.message : 'No se pudo guardar el depósito';
-        v2_1.logger.error('deposit write failed', { uid, msg });
+        v2_1.logger.error('deposit write failed', { uid, msg, orderId });
         throw new callable_1.HttpsError('internal', msg);
     }
+    return { depositId: depositRef.id, deposit };
+}
+async function assertDepositReplaceable(depositRef, deposit) {
+    if (deposit.credited) {
+        throw new callable_1.HttpsError('failed-precondition', 'El depósito ya fue acreditado.');
+    }
+    // PayKassa: si el invoice ya tiene txids, el pago fue recibido (no cancelable).
+    let hasTx = false;
+    try {
+        const txMap = await (0, paykassa_1.getPaykassaTxIds)([deposit.paymentId]);
+        const txids = txMap?.[deposit.paymentId];
+        hasTx = Array.isArray(txids) && txids.length > 0;
+    }
+    catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        v2_1.logger.warn('assertDepositReplaceable: getPaykassaTxIds failed', {
+            paymentId: deposit.paymentId,
+            msg,
+        });
+    }
+    if (hasTx) {
+        throw new callable_1.HttpsError('failed-precondition', 'No se puede regenerar: el pago anterior está en proceso o ya fue recibido.');
+    }
+    if (depositConfig_1.FAILED_PAYMENT_STATUSES.has(deposit.paymentStatus) && deposit.paymentStatus !== 'new') {
+        throw new callable_1.HttpsError('failed-precondition', 'Este depósito ya no está activo.');
+    }
+}
+exports.createCryptoDeposit = (0, callable_1.economyOnCall)('createCryptoDeposit', async (data, auth) => {
+    const uid = auth.uid;
+    const asset = data?.asset;
+    const amountUsd = Number(data?.amountUsd);
+    if (!asset || !(asset in depositConfig_1.CRYPTO_PAY_CURRENCIES)) {
+        throw new callable_1.HttpsError('invalid-argument', 'Activo inválido. Usa USDT BSC o BTC.');
+    }
+    try {
+        await validateDepositAmount(asset, amountUsd);
+    }
+    catch (err) {
+        throw mapDepositProviderError(err);
+    }
+    const active = await countActiveDeposits(uid);
+    if (active >= depositConfig_1.MAX_ACTIVE_CRYPTO_DEPOSITS) {
+        throw new callable_1.HttpsError('resource-exhausted', 'Ya tienes un depósito pendiente. Complétalo o regenera el pago desde el banco.');
+    }
+    const created = await createDepositRecord(uid, asset, amountUsd);
     return {
         success: true,
         message: 'Depósito creado',
         data: {
-            depositId: depositRef.id,
-            sandbox: (0, nowpayments_1.isNowPaymentsSandbox)(),
-            ...deposit,
+            depositId: created.depositId,
+            provider: 'paykassa',
+            ...created.deposit,
         },
     };
-}, { secrets: [...NOWPAYMENTS_SECRETS] });
-exports.getCryptoPaymentConfig = (0, callable_1.legacyOnCall)(async (_data, _auth) => {
-    const minPerAsset = await resolveAllMinDepositsUsd();
-    const minDepositUsd = Math.max(...Object.values(minPerAsset));
+}, { secrets: [...paykassa_1.PAYKASSA_SECRETS], vpcEgress: true });
+exports.regenerateCryptoDeposit = (0, callable_1.economyOnCall)('regenerateCryptoDeposit', async (data, auth) => {
+    const uid = auth.uid;
+    const depositId = String(data?.depositId ?? '').trim();
+    if (!depositId) {
+        throw new callable_1.HttpsError('invalid-argument', 'depositId requerido');
+    }
+    const oldRef = getDb().collection('crypto_deposits').doc(depositId);
+    const oldSnap = await oldRef.get();
+    if (!oldSnap.exists) {
+        throw new callable_1.HttpsError('not-found', 'Depósito no encontrado');
+    }
+    const oldDeposit = oldSnap.data();
+    if (oldDeposit.uid !== uid) {
+        throw new callable_1.HttpsError('permission-denied', 'No es tu depósito');
+    }
+    await assertDepositReplaceable(oldRef, oldDeposit);
+    const nextAsset = (data?.asset ?? oldDeposit.asset);
+    const nextAmountUsd = data?.amountUsd !== undefined ? Number(data.amountUsd) : oldDeposit.amountUsd;
+    if (!nextAsset || !(nextAsset in depositConfig_1.CRYPTO_PAY_CURRENCIES)) {
+        throw new callable_1.HttpsError('invalid-argument', 'Activo inválido. Usa USDT BSC o BTC.');
+    }
+    await validateDepositAmount(nextAsset, nextAmountUsd);
+    const created = await createDepositRecord(uid, nextAsset, nextAmountUsd, {
+        replacesDepositId: depositId,
+    });
+    const now = Date.now();
+    const batch = getDb().batch();
+    batch.update(oldRef, {
+        paymentStatus: 'cancelled',
+        cancelledAt: now,
+        replacedByDepositId: created.depositId,
+        updatedAt: now,
+    });
+    await batch.commit();
     return {
         success: true,
+        message: 'Pago regenerado',
         data: {
-            mode: (0, nowpayments_1.getNowPaymentsModeLabel)(),
-            sandbox: (0, nowpayments_1.isNowPaymentsSandbox)(),
-            minDepositUsd,
-            minPerAsset,
-            maxDepositUsd: depositConfig_1.MAX_DEPOSIT_USD,
+            depositId: created.depositId,
+            cancelledDepositId: depositId,
+            provider: 'paykassa',
+            ...created.deposit,
         },
     };
-}, { secrets: [...NOWPAYMENTS_SECRETS] });
+}, { secrets: [...paykassa_1.PAYKASSA_SECRETS], vpcEgress: true });
+exports.getCryptoPaymentConfig = (0, callable_1.legacyOnCall)(async (_data, _auth) => {
+    try {
+        const assets = Object.keys(depositConfig_1.CRYPTO_PAY_CURRENCIES);
+        const enabledAssets = assets.filter((a) => (0, paykassa_1.isPaykassaConfigured)());
+        const minPerAsset = await resolveAllMinDepositsUsd();
+        const minDepositUsd = Math.max(...Object.values(minPerAsset));
+        return {
+            success: true,
+            data: {
+                provider: 'paykassa',
+                enabledAssets,
+                minDepositUsd,
+                minPerAsset,
+                maxDepositUsd: depositConfig_1.MAX_DEPOSIT_USD,
+            },
+        };
+    }
+    catch (err) {
+        throw mapDepositProviderError(err);
+    }
+}, { secrets: [...paykassa_1.PAYKASSA_SECRETS], vpcEgress: true });
 async function creditDepositIfEligible(depositRef, deposit, paymentStatus) {
     if (deposit.credited)
         return false;
@@ -217,6 +300,7 @@ async function creditDepositIfEligible(depositRef, deposit, paymentStatus) {
         const newBalance = (user.balance ?? 0) + data.amountMcm;
         const userUpdates = {
             balance: newBalance,
+            totalDepositedMcm: Math.round(((user.totalDepositedMcm ?? 0) + data.amountMcm) * 100) / 100,
             updatedAt: Date.now(),
         };
         if (!user.hasRecharged) {
@@ -254,6 +338,15 @@ async function creditDepositIfEligible(depositRef, deposit, paymentStatus) {
             ts: Date.now(),
             createdAt: admin.firestore.FieldValue.serverTimestamp(),
         });
+        (0, userNotifications_1.queueUserNotification)(tx, {
+            uid: data.uid,
+            type: 'deposit_credited',
+            params: {
+                amount: data.amountMcm,
+                asset: data.asset ?? '',
+                balanceAfter: newBalance,
+            },
+        });
         return true;
     });
 }
@@ -287,38 +380,62 @@ async function applyPaymentUpdate(paymentId, paymentStatus, orderId) {
             uid: deposit.uid,
             mcm: deposit.amountMcm,
         });
+        (0, telegramNotifications_1.fireTelegramNotify)(() => (0, telegramNotifications_1.notifyDepositCredited)({
+            depositId: doc.id,
+            uid: deposit.uid,
+            amountMcm: deposit.amountMcm,
+            amountUsd: deposit.amountUsd,
+            asset: deposit.asset,
+        }), 'deposit');
     }
 }
-exports.nowPaymentsWebhook = (0, https_1.onRequest)({
+exports.paykassaPaymentWebhook = (0, https_1.onRequest)({
     cors: false,
     invoker: 'public',
     region: 'us-central1',
-    secrets: [...NOWPAYMENTS_SECRETS],
+    secrets: [...telegramNotifications_1.TELEGRAM_NOTIFY_SECRETS],
 }, async (req, res) => {
     if (req.method !== 'POST') {
         res.status(405).send('Method not allowed');
         return;
     }
     const body = req.body;
-    const sig = req.get('x-nowpayments-sig');
-    if (!(0, nowpayments_1.verifyNowPaymentsSignature)(body, sig)) {
-        v2_1.logger.warn('IPN signature invalid');
-        res.status(401).send('Invalid signature');
-        return;
-    }
-    const paymentId = body.payment_id;
-    const paymentStatus = String(body.payment_status ?? '');
-    const orderId = body.order_id ? String(body.order_id) : undefined;
-    if (!paymentId) {
-        res.status(400).send('Missing payment_id');
+    const privateHash = String(body.private_hash ?? '').trim();
+    const ipnType = String(body.type ?? '').trim();
+    if (!privateHash) {
+        v2_1.logger.warn('PayKassa payment webhook missing private_hash');
+        res.status(400).send('Missing private_hash');
         return;
     }
     try {
-        await applyPaymentUpdate(String(paymentId), paymentStatus, orderId);
-        res.status(200).send('OK');
+        let orderId = '';
+        let paymentId = '';
+        let paymentStatus = 'no';
+        if (ipnType === 'sci_confirm_order') {
+            // Confirmación de orden (factura creada/pagada)
+            const order = await (0, paykassa_1.confirmPaykassaOrder)(privateHash);
+            orderId = String(order.order_id ?? '');
+            paymentId = String(order.transaction ?? '');
+            paymentStatus = 'yes';
+        }
+        else {
+            // Confirmación de transacción (pago en blockchain)
+            const tx = await (0, paykassa_1.confirmPaykassaTransaction)(privateHash);
+            orderId = String(tx.order_id ?? '');
+            paymentId = String(tx.transaction ?? '');
+            paymentStatus = String(tx.status ?? 'no');
+        }
+        if (paymentId || orderId) {
+            await applyPaymentUpdate(paymentId, paymentStatus, orderId || undefined);
+        }
+        else {
+            v2_1.logger.warn('PayKassa IPN: no identifiers', { ipnType, status: paymentStatus });
+        }
+        // PayKassa espera "<order_id>|success" para no reintentar el IPN.
+        res.status(200).send(`${orderId}|success`);
     }
     catch (err) {
-        v2_1.logger.error('IPN handler error', err);
+        v2_1.logger.error('PayKassa payment webhook error', err);
         res.status(500).send('Error');
     }
 });
@@ -344,8 +461,23 @@ exports.syncCryptoDeposit = (0, callable_1.economyOnCall)('syncCryptoDeposit', a
             data: { credited: true, paymentStatus: deposit.paymentStatus },
         };
     }
-    const remote = await (0, nowpayments_1.getNowPaymentStatus)(deposit.paymentId);
-    await applyPaymentUpdate(deposit.paymentId, remote.payment_status, deposit.orderId);
+    // PayKassa: si el invoice ya tiene txids, el pago fue recibido.
+    let paymentStatus = deposit.paymentStatus;
+    try {
+        const txMap = await (0, paykassa_1.getPaykassaTxIds)([deposit.paymentId]);
+        const txids = txMap?.[deposit.paymentId];
+        if (Array.isArray(txids) && txids.length > 0) {
+            paymentStatus = 'yes';
+        }
+    }
+    catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        v2_1.logger.warn('syncCryptoDeposit: getPaykassaTxIds failed', {
+            paymentId: deposit.paymentId,
+            msg,
+        });
+    }
+    await applyPaymentUpdate(deposit.paymentId, paymentStatus, deposit.orderId);
     const updated = (await ref.get()).data();
     return {
         success: true,
@@ -355,5 +487,5 @@ exports.syncCryptoDeposit = (0, callable_1.economyOnCall)('syncCryptoDeposit', a
             paymentStatus: updated.paymentStatus,
         },
     };
-}, { secrets: [...NOWPAYMENTS_SECRETS] });
+}, { secrets: [...telegramNotifications_1.TELEGRAM_NOTIFY_SECRETS], vpcEgress: true });
 //# sourceMappingURL=cryptoDeposits.js.map

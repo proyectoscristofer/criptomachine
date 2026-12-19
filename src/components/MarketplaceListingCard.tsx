@@ -13,6 +13,7 @@ import {
   getSeriesMetaForType,
 } from '../config/machineLines';
 import { getCardTheme } from '../config/machineCardThemes';
+import { MachineHeroBackground } from './MachineHeroBackground';
 import { effectiveNetDailyProfit, getMaxDurabilityWear } from '../utils/asicEconomy';
 import type { MarketplaceListing } from '../types';
 
@@ -41,10 +42,13 @@ export const MarketplaceListingCard: React.FC<MarketplaceListingCardProps> = ({
   const net = effectiveNetDailyProfit(asic);
   const { maxDurability, maxWear } = getMaxDurabilityWear(asic);
   const canAfford = balance >= listing.askingPrice;
-  const priceVsSuggested =
-    listing.suggestedPrice > 0
-      ? ((listing.askingPrice / listing.suggestedPrice - 1) * 100).toFixed(0)
-      : '0';
+
+  const description = [
+    subtitle,
+    maxWear > 0 ? `${t('modals.sell.maxWear')} ${maxWear.toFixed(1)}%` : null,
+  ]
+    .filter(Boolean)
+    .join(' · ');
 
   const tags = [
     {
@@ -65,15 +69,6 @@ export const MarketplaceListingCard: React.FC<MarketplaceListingCardProps> = ({
     },
   ];
 
-  const description = [
-    subtitle,
-    showSeller ? listing.sellerEmail : null,
-    maxWear > 0 ? `${t('modals.sell.maxWear')} ${maxWear.toFixed(1)}%` : null,
-    `${t('modals.sell.suggestedPrice')} ${Number(priceVsSuggested) >= 0 ? '+' : ''}${priceVsSuggested}%`,
-  ]
-    .filter(Boolean)
-    .join(' · ');
-
   return (
     <motion.article
       initial={{ opacity: 0, y: 20 }}
@@ -82,11 +77,12 @@ export const MarketplaceListingCard: React.FC<MarketplaceListingCardProps> = ({
       className="h-full"
     >
       <div
-        className={`relative flex flex-col h-full rounded-2xl border overflow-hidden backdrop-blur-md transition-shadow duration-300 hover:shadow-[0_0_40px_rgba(var(--card-glow),0.28)] ${theme.shell} ${theme.ring ?? ''}`}
+        className={`relative flex flex-col h-full mcm-hud-card-shell mcm-hud-card-shell--interactive overflow-hidden transition-shadow duration-300 ${theme.shell} ${theme.ring ?? ''}`}
         style={{ '--card-glow': theme.glowRgb } as React.CSSProperties}
         data-tier={tier}
       >
-        <div className={`relative h-[360px] sm:h-[380px] flex flex-col shrink-0 ${theme.hero}`}>
+        <div className={`relative h-[360px] sm:h-[380px] flex flex-col shrink-0 overflow-hidden ${theme.hero}`}>
+          <MachineHeroBackground line={line} theme={theme} />
           <CardParticleField
             colors={theme.particles}
             seed={`market-${listing.id}`}

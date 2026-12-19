@@ -1,0 +1,35 @@
+{
+  "id": "meta-crypto-machine",
+  "name": "Cripto Machines",
+  "short_name": "Cripto Machines",
+  "description": "Simulador de minería ASIC",
+  "start_url": "/game?source=pwa",
+  "scope": "/game/",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone", "minimal-ui"],
+  "orientation": "landscape",
+  "theme_color": "#030712",
+  "background_color": "#030712",
+  "lang": "es",
+  "categories": ["games"],
+  "icons": [
+    {
+      "src": "/icons/pwa-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/pwa-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/pwa-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

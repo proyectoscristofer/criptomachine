@@ -38,6 +38,7 @@
 ## Ekosystem
 
 * [Sponsorzy i partnerzy protokołu MCM](ecosistema/patrocinadores-y-alianzas.md)
+* [Wewnętrzne działanie systemu](ecosistema/funcionamiento-interno.md)
 
 ## Dodatki
 

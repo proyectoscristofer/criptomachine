@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Official Media Kit — Cripto Machine</title>
+<meta name="description" content="Official Cripto Machine Media Kit — the MCM Protocol play &amp; earn ASIC mining farm." />
+<link rel="icon" href="/icons/favicon-32.png" />
+<link rel="stylesheet" href="../assets/mk-disaster-field.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #050810;
+    --panel: #0a1220;
+    --cyan: #22d3ee;
+    --cyan-soft: rgba(34, 211, 238, 0.14);
+    --emerald: #34d399;
+    --amber: #fbbf24;
+    --violet: #a78bfa;
+    --rose: #fb7185;
+    --orange: #fb923c;
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --line: rgba(148, 163, 184, 0.18);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { background: #020409; }
+  body {
+    font-family: 'Rajdhani', 'Segoe UI', sans-serif;
+    color: var(--text);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    position: relative;
+    width: min(1140px, calc(100% - 24px));
+    min-height: 620px;
+    margin: 24px auto;
+    border-radius: 18px;
+    border: 1px solid rgba(148,163,184,0.12);
+    display: flex;
+    background:
+      radial-gradient(1200px 500px at 85% -10%, rgba(34,211,238,0.10), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(52,211,153,0.08), transparent 60%),
+      var(--bg);
+    overflow: hidden;
+    box-shadow: 0 12px 48px rgba(0,0,0,0.6);
+  }
+  .page::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(34,211,238,0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(34,211,238,0.035) 1px, transparent 1px);
+    background-size: 44px 44px;
+    pointer-events: none;
+  }
+  .page-inner { position: relative; z-index: 1; flex: 1; min-width: 0; padding: 40px 48px; display: flex; flex-direction: column; }
+
+  @media screen {
+    .page { overflow: visible; height: auto; }
+  }
+
+  /* Cabecera y pie de pagina */
+  .kicker {
+    display: flex; align-items: center; justify-content: space-between;
+    font-family: 'Orbitron', sans-serif; font-size: 9px; letter-spacing: 0.32em;
+    text-transform: uppercase; color: var(--muted); margin-bottom: 8mm;
+  }
+  .kicker b { color: var(--cyan); font-weight: 700; }
+  .footer {
+    margin-top: auto; display: flex; align-items: center; justify-content: space-between;
+    font-family: 'Orbitron', sans-serif; font-size: 8px; letter-spacing: 0.28em;
+    text-transform: uppercase; color: rgba(148,163,184,0.55); padding-top: 6mm;
+  }
+  .footer .dot { color: var(--cyan); }
+
+  h1, h2, h3 { font-family: 'Orbitron', sans-serif; text-transform: uppercase; }
+  .title-xl { font-size: 46px; font-weight: 900; letter-spacing: 0.06em; line-height: 1.05; }
+  .title-lg { font-size: 30px; font-weight: 900; letter-spacing: 0.08em; line-height: 1.1; margin-bottom: 8mm; }
+  .title-lg .accent, .title-xl .accent { color: var(--cyan); }
+  .lead { font-size: 16.5px; line-height: 1.55; color: var(--text); max-width: 150mm; }
+  .body-copy { font-size: 14.5px; line-height: 1.6; color: var(--muted); }
+  .body-copy strong, .lead strong { color: #fff; }
+
+  .chip {
+    display: inline-block; padding: 4px 14px; border-radius: 999px;
+    border: 1px solid rgba(34,211,238,0.45); background: var(--cyan-soft);
+    font-family: 'Orbitron', sans-serif; font-size: 10px; font-weight: 700;
+    letter-spacing: 0.3em; text-transform: uppercase; color: var(--cyan);
+  }
+
+  /* Portada */
+  .cover .page-inner { justify-content: center; align-items: center; text-align: center; gap: 9mm; }
+  .cover-logo { width: 64mm; height: 64mm; filter: drop-shadow(0 0 34px rgba(34,211,238,0.45)); }
+  .cover-logo.cover-logo-sprite {
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; object-fit: unset;
+  }
+  .cover-logo-sheet { display: block; flex-shrink: 0; }
+  .cover-sub {
+    font-family: 'Orbitron', sans-serif; font-size: 14px; font-weight: 700;
+    letter-spacing: 0.5em; text-transform: uppercase; color: var(--emerald);
+  }
+  .cover-tags { display: flex; gap: 10px; justify-content: center; }
+  .cover-web {
+    font-family: 'Orbitron', sans-serif; font-size: 12px; letter-spacing: 0.3em;
+    color: var(--muted); text-transform: lowercase;
+  }
+  .cover-powered { font-size: 12px; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(148,163,184,0.6); }
+
+  /* Layout de columnas */
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; align-items: center; flex: 1; min-height: 0; }
+  .cols-static { flex: none; align-items: start; }
+  .cols-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8mm; flex: 1; align-content: center; }
+
+  .card {
+    border: 1px solid var(--line); border-radius: 14px;
+    background: linear-gradient(160deg, rgba(15,23,42,0.9), rgba(5,8,16,0.9));
+    padding: 8mm; height: 100%;
+  }
+  .card h3 { font-size: 14px; letter-spacing: 0.18em; color: var(--cyan); margin-bottom: 4mm; }
+  .card p { font-size: 13.5px; line-height: 1.6; color: var(--muted); }
+  .card p strong { color: #fff; }
+
+  ul.bullets { list-style: none; display: flex; flex-direction: column; gap: 4.5mm; }
+  ul.bullets li { position: relative; padding-left: 7mm; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+  ul.bullets li::before {
+    content: '▸'; position: absolute; left: 0; top: 0.05em;
+    color: var(--emerald); font-size: 16px; line-height: 1.35;
+  }
+  ul.bullets li strong { color: #fff; }
+
+  /* Series de maquinas */
+  .series-page .page-inner { gap: 0; }
+  .series-hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: 12mm; align-items: center; flex: 1; min-height: 0; }
+  .series-img-wrap { position: relative; display: flex; align-items: center; justify-content: center; height: 100%; }
+  .series-img-bg {
+    position: absolute; inset: 6mm; border-radius: 18px; opacity: 0.5;
+    background-size: cover; background-position: center; filter: saturate(1.1);
+    border: 1px solid var(--line);
+  }
+  .series-img { position: relative; max-height: 118mm; max-width: 100%; object-fit: contain; filter: drop-shadow(0 18px 34px rgba(0,0,0,0.65)); }
+  .rarity {
+    display: inline-block; padding: 4px 16px; border-radius: 999px; margin-bottom: 5mm;
+    font-family: 'Orbitron', sans-serif; font-size: 11px; font-weight: 700; letter-spacing: 0.34em; text-transform: uppercase;
+  }
+  .r-entry   { color: var(--emerald); border: 1px solid rgba(52,211,153,0.5);  background: rgba(52,211,153,0.12); }
+  .r-classic { color: var(--cyan);    border: 1px solid rgba(34,211,238,0.5);  background: rgba(34,211,238,0.12); }
+  .r-adv     { color: var(--violet);  border: 1px solid rgba(167,139,250,0.5); background: rgba(167,139,250,0.12); }
+  .r-ind     { color: var(--amber);   border: 1px solid rgba(251,191,36,0.5);  background: rgba(251,191,36,0.12); }
+  .r-ext     { color: var(--rose);    border: 1px solid rgba(251,113,133,0.5); background: rgba(251,113,133,0.12); }
+  .r-elite   { color: var(--orange);  border: 1px solid rgba(251,146,60,0.55); background: rgba(251,146,60,0.14); }
+  .series-name { font-size: 38px; font-weight: 900; letter-spacing: 0.06em; margin-bottom: 3mm; }
+  .series-meta {
+    display: flex; flex-wrap: wrap; gap: 4mm 6mm; margin: 5mm 0 6mm; font-family: 'Orbitron', sans-serif;
+    font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted);
+  }
+  .series-meta b { color: var(--cyan); display: block; font-size: 15px; margin-top: 1.5mm; }
+  .series-desc { font-size: 14.5px; line-height: 1.65; color: var(--muted); }
+  .series-desc strong { color: #fff; }
+
+  /* Dos series por pagina */
+  .series-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 10mm; flex: 1; min-height: 0; }
+  .series-duo .half { display: flex; flex-direction: column; border: 1px solid var(--line); border-radius: 16px; padding: 8mm; background: rgba(10,18,32,0.72); }
+  .series-duo .half .img-row { display: flex; align-items: center; justify-content: center; flex: 1; min-height: 0; margin: 4mm 0; }
+  .series-duo .half img { max-height: 68mm; max-width: 100%; object-fit: contain; filter: drop-shadow(0 12px 24px rgba(0,0,0,0.6)); }
+  .series-duo .series-name { font-size: 26px; }
+  .series-duo .series-desc { font-size: 12.5px; }
+  .series-duo .series-meta { margin: 3mm 0 3mm; }
+  .series-duo .series-meta b { font-size: 13px; }
+
+  /* Granja / ecosistema */
+  .eco-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7mm; flex: 1; align-content: center; }
+  .eco-card {
+    border: 1px solid var(--line); border-radius: 14px; padding: 7mm;
+    background: linear-gradient(165deg, rgba(15,23,42,0.92), rgba(5,8,16,0.92));
+    display: flex; flex-direction: column; gap: 3mm;
+  }
+  .eco-card .ico { font-size: 26px; }
+  .eco-card h3 { font-size: 12.5px; letter-spacing: 0.14em; color: #fff; }
+  .eco-card p { font-size: 12px; line-height: 1.55; color: var(--muted); }
+
+  /* Canales */
+  .channels { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; flex: 1; align-content: center; }
+  .channel {
+    display: flex; align-items: center; gap: 6mm; border: 1px solid var(--line);
+    border-radius: 14px; padding: 6mm 8mm; background: rgba(10,18,32,0.72);
+  }
+  .channel .ico {
+    width: 14mm; height: 14mm; flex-shrink: 0; border-radius: 12px; font-size: 22px;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(34,211,238,0.4); background: var(--cyan-soft);
+  }
+  .channel h3 { font-size: 12px; letter-spacing: 0.2em; color: #fff; margin-bottom: 1.5mm; }
+  .channel a, .channel span.url { font-size: 13px; color: var(--cyan); text-decoration: none; word-break: break-all; }
+
+  .series-icons-row { display: flex; gap: 5mm; justify-content: center; margin-top: 6mm; }
+  .series-icons-row img { width: 16mm; height: 16mm; object-fit: contain; border-radius: 10px; border: 1px solid var(--line); background: rgba(10,18,32,0.8); padding: 2mm; }
+
+  /* Influencers y creadores */
+  .stat-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; margin: 5mm 0 7mm; }
+  .stat {
+    border: 1px solid rgba(34,211,238,0.3); border-radius: 14px; padding: 6mm 5mm;
+    background: linear-gradient(165deg, rgba(34,211,238,0.08), rgba(5,8,16,0.9));
+    text-align: center;
+  }
+  .stat b {
+    display: block; font-family: 'Orbitron', sans-serif; font-size: 21px; font-weight: 900;
+    color: var(--cyan); margin-bottom: 2mm; letter-spacing: 0.04em;
+  }
+  .stat span {
+    font-family: 'Orbitron', sans-serif; font-size: 8.5px; letter-spacing: 0.24em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .script-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; flex: 1; align-content: center; }
+  .script-step {
+    position: relative; border: 1px solid var(--line); border-radius: 14px;
+    padding: 5.5mm 6mm 5.5mm 15mm; background: rgba(10,18,32,0.72);
+  }
+  .script-step .num {
+    position: absolute; left: 5mm; top: 5.5mm;
+    font-family: 'Orbitron', sans-serif; font-size: 15px; font-weight: 900; color: var(--emerald);
+  }
+  .script-step h3 { font-size: 11px; letter-spacing: 0.2em; color: var(--cyan); margin-bottom: 2mm; }
+  .script-step p { font-size: 12px; line-height: 1.55; color: var(--muted); font-style: italic; }
+  .script-step p strong { color: #fff; }
+
+  /* ============ EFECTOS 3D Y VISUALES ============ */
+  @keyframes mkFloat {
+    0%, 100% { transform: translateY(0) rotateZ(0deg); }
+    50% { transform: translateY(-10px) rotateZ(0.6deg); }
+  }
+  @keyframes mkGlow {
+    0%, 100% { filter: drop-shadow(0 18px 34px rgba(0,0,0,0.65)) drop-shadow(0 0 18px rgba(34,211,238,0.25)); }
+    50% { filter: drop-shadow(0 24px 40px rgba(0,0,0,0.7)) drop-shadow(0 0 34px rgba(34,211,238,0.55)); }
+  }
+  @keyframes mkLogoGlow {
+    0%, 100% { filter: drop-shadow(0 0 24px rgba(34,211,238,0.35)); transform: translateY(0) scale(1); }
+    50% { filter: drop-shadow(0 0 52px rgba(34,211,238,0.7)); transform: translateY(-6px) scale(1.02); }
+  }
+  @keyframes mkGridDrift {
+    from { background-position: 0 0, 0 0; }
+    to { background-position: 44px 44px, 44px 44px; }
+  }
+  @keyframes mkShine {
+    0% { transform: translateX(-130%) skewX(-18deg); }
+    60%, 100% { transform: translateX(230%) skewX(-18deg); }
+  }
+  @keyframes mkChipPulse {
+    0%, 100% { box-shadow: 0 0 0 rgba(34,211,238,0); }
+    50% { box-shadow: 0 0 18px rgba(34,211,238,0.45); }
+  }
+  @keyframes mkScan {
+    0% { top: -12%; opacity: 0; }
+    12% { opacity: 0.5; }
+    88% { opacity: 0.5; }
+    100% { top: 112%; opacity: 0; }
+  }
+  @keyframes mkRingSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+  @keyframes mkTitleNeon {
+    0%, 100% { text-shadow: 0 0 14px rgba(34,211,238,0.35); }
+    50% { text-shadow: 0 0 30px rgba(34,211,238,0.75), 0 0 60px rgba(34,211,238,0.3); }
+  }
+
+  /* Rejilla de fondo animada */
+  .page::before { animation: mkGridDrift 14s linear infinite; }
+
+  /* Línea de escaneo holográfica por página */
+  .page::after {
+    content: '';
+    position: absolute; left: 0; right: 0; top: -12%; height: 10%;
+    background: linear-gradient(180deg, transparent, rgba(34,211,238,0.06), transparent);
+    animation: mkScan 9s ease-in-out infinite;
+    pointer-events: none; z-index: 0;
+  }
+
+  /* Máquinas flotando con brillo pulsante */
+  .series-img,
+  .series-duo .half img {
+    animation: mkFloat 5.5s ease-in-out infinite, mkGlow 5.5s ease-in-out infinite;
+    transform-style: preserve-3d;
+    will-change: transform, filter;
+  }
+  .series-duo .half:nth-child(2) img { animation-delay: -2.7s, -2.7s; }
+
+  /* Logo de portada con pulso holográfico + anillo giratorio */
+  .cover-logo { animation: mkLogoGlow 4.5s ease-in-out infinite; }
+  .cover-ring {
+    position: absolute; width: 92mm; height: 92mm; border-radius: 50%;
+    border: 1px dashed rgba(34,211,238,0.35);
+    border-top-color: rgba(52,211,153,0.65);
+    border-bottom-color: rgba(34,211,238,0.65);
+    animation: mkRingSpin 16s linear infinite;
+    pointer-events: none;
+  }
+  .cover-ring.inner {
+    width: 76mm; height: 76mm;
+    animation-direction: reverse; animation-duration: 11s;
+    border-style: dotted; opacity: 0.7;
+  }
+  .cover-logo-wrap { position: relative; display: flex; align-items: center; justify-content: center; width: 96mm; height: 96mm; }
+
+  /* Títulos con neón */
+  .title-xl .accent, .title-lg .accent { animation: mkTitleNeon 4s ease-in-out infinite; }
+
+  /* Chips con pulso */
+  .chip { animation: mkChipPulse 3.6s ease-in-out infinite; }
+  .chip:nth-child(2) { animation-delay: -1.2s; }
+  .chip:nth-child(3) { animation-delay: -2.4s; }
+
+  /* Tarjetas 3D (tilt con JS) + destello de luz */
+  .tilt {
+    transform-style: preserve-3d;
+    transition: transform 0.18s ease-out, box-shadow 0.3s ease;
+    position: relative; overflow: hidden;
+  }
+  .tilt:hover { box-shadow: 0 18px 44px rgba(0,0,0,0.55), 0 0 30px rgba(34,211,238,0.18); }
+  .tilt::before {
+    content: '';
+    position: absolute; top: 0; bottom: 0; width: 45%;
+    background: linear-gradient(105deg, transparent, rgba(255,255,255,0.07), transparent);
+    transform: translateX(-130%) skewX(-18deg);
+    animation: mkShine 7s ease-in-out infinite;
+    pointer-events: none;
+  }
+  .card.tilt::before { animation-delay: -1.5s; }
+  .eco-card.tilt::before { animation-delay: -3s; }
+
+  /* Fondos de serie con profundidad */
+  .series-img-bg { transform: translateZ(-40px) scale(1.02); box-shadow: inset 0 0 60px rgba(0,0,0,0.55); }
+  .series-hero { perspective: 1200px; }
+  .series-duo { perspective: 1200px; }
+  .cols, .cols-3, .eco-grid, .channels { perspective: 1400px; }
+
+  /* Natural disasters and countermeasure cards */
+  .disaster-grid, .counter-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5mm;
+    flex: 1; align-content: center; perspective: 1400px;
+  }
+  .disaster-card, .counter-card {
+    border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+    background: linear-gradient(165deg, rgba(15,23,42,0.92), rgba(5,8,16,0.94));
+    display: flex; flex-direction: column; min-height: 0;
+    transform-style: preserve-3d;
+  }
+  .disaster-card.theme-storm { border-color: rgba(167,139,250,0.35); }
+  .disaster-card.theme-tornado { border-color: rgba(34,211,238,0.35); }
+  .disaster-card.theme-blizzard { border-color: rgba(125,211,252,0.35); }
+  .disaster-card.theme-sandstorm { border-color: rgba(245,158,11,0.35); }
+  .counter-card.theme-storm { border-color: rgba(167,139,250,0.35); }
+  .counter-card.theme-tornado { border-color: rgba(34,211,238,0.35); }
+  .counter-card.theme-blizzard { border-color: rgba(125,211,252,0.35); }
+  .counter-card.theme-sandstorm { border-color: rgba(245,158,11,0.35); }
+  .disaster-card-art {
+    position: relative; aspect-ratio: 5/3; overflow: hidden;
+    background: #030712; flex-shrink: 0;
+  }
+  .disaster-card-art [data-disaster-canvas] {
+    position: absolute; inset: 0; z-index: 1;
+  }
+  .counter-card {
+    flex-direction: row; align-items: stretch;
+  }
+  .counter-card-inv {
+    width: 30mm; min-width: 30mm; display: flex; align-items: center; justify-content: center;
+    padding: 4mm; border-right: 1px solid var(--line); background: rgba(2,6,14,0.55);
+  }
+  .mk-inventory-extra-art {
+    width: 22mm; height: 22mm; object-fit: contain; border-radius: 6px;
+    filter: drop-shadow(0 8px 16px rgba(0,0,0,0.45));
+    -webkit-user-drag: none; user-select: none;
+  }
+  .disaster-card-body, .counter-card-body {
+    padding: 4mm 5mm 5mm; flex: 1; display: flex; flex-direction: column; gap: 2mm; min-width: 0;
+  }
+  .disaster-card-body h3, .counter-card-body h3 {
+    font-size: 11px; letter-spacing: 0.16em; color: #fff;
+    display: flex; align-items: center; gap: 2.5mm;
+  }
+  .disaster-card-body .impact {
+    font-size: 10.5px; line-height: 1.45; font-weight: 600; letter-spacing: 0.04em;
+  }
+  .theme-storm .impact { color: #c4b5fd; }
+  .theme-tornado .impact { color: #67e8f9; }
+  .theme-blizzard .impact { color: #bae6fd; }
+  .theme-sandstorm .impact { color: #fcd34d; }
+  .disaster-card-body ul, .counter-card-body ul {
+    list-style: none; display: flex; flex-direction: column; gap: 1.5mm;
+    font-size: 10px; line-height: 1.4; color: var(--muted); margin-top: 1mm;
+  }
+  .disaster-card-body ul li, .counter-card-body ul li { position: relative; padding-left: 5mm; }
+  .disaster-card-body ul li::before, .counter-card-body ul li::before {
+    content: '▸'; position: absolute; left: 0; top: 0; color: var(--emerald); font-size: 11px;
+  }
+  .counter-card-body .price-badge {
+    display: inline-block; align-self: flex-start; margin-bottom: 1mm;
+    padding: 2px 10px; border-radius: 999px; font-family: 'Orbitron', sans-serif;
+    font-size: 8px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase;
+  }
+  .theme-storm .price-badge { color: #c4b5fd; border: 1px solid rgba(167,139,250,0.45); background: rgba(167,139,250,0.12); }
+  .theme-tornado .price-badge { color: #67e8f9; border: 1px solid rgba(34,211,238,0.45); background: rgba(34,211,238,0.12); }
+  .theme-blizzard .price-badge { color: #bae6fd; border: 1px solid rgba(125,211,252,0.45); background: rgba(125,211,252,0.12); }
+  .theme-sandstorm .price-badge { color: #fcd34d; border: 1px solid rgba(245,158,11,0.45); background: rgba(245,158,11,0.12); }
+  .counter-card-body .desc { font-size: 10.5px; line-height: 1.45; color: var(--muted); }
+  .disaster-note {
+    font-size: 11px; line-height: 1.5; color: var(--muted); max-width: 200mm; margin-bottom: 5mm;
+  }
+  .disaster-note strong { color: #fff; }
+
+  /* Assets — PNG downloads */
+  .download-note {
+    font-size: 11px; line-height: 1.5; color: var(--muted); max-width: 210mm; margin-bottom: 5mm;
+  }
+  .download-note strong { color: #fff; }
+  .download-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm;
+    flex: 1; align-content: start; perspective: 1400px;
+  }
+  .download-grid.cols-2 { grid-template-columns: repeat(2, 1fr); }
+  .download-grid.cols-2 .download-card.featured { grid-column: span 2; }
+  .download-card {
+    border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+    background: linear-gradient(165deg, rgba(15,23,42,0.92), rgba(5,8,16,0.94));
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    padding: 4mm 3mm 3.5mm; gap: 2.5mm; min-height: 0;
+  }
+  .download-card.featured { grid-column: span 3; flex-direction: row; text-align: left; padding: 5mm 6mm; gap: 6mm; align-items: center; }
+  .download-thumb {
+    width: 100%; height: 38mm; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(circle at 50% 40%, rgba(34,211,238,0.08), transparent 70%);
+  }
+  .download-card.featured .download-thumb { width: 52mm; height: 52mm; flex-shrink: 0; }
+  .download-thumb img {
+    max-width: 92%; max-height: 36mm; object-fit: contain;
+    filter: drop-shadow(0 10px 18px rgba(0,0,0,0.55));
+  }
+  .download-card.featured .download-thumb img { max-height: 48mm; }
+  .download-card h3 {
+    font-size: 9px; letter-spacing: 0.14em; color: #fff; line-height: 1.35;
+    text-transform: uppercase; padding: 0 2mm;
+  }
+  .download-card .download-meta { font-size: 9px; color: var(--muted); letter-spacing: 0.06em; }
+  .download-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    margin-top: 1mm; padding: 2.5mm 4mm; border-radius: 999px;
+    border: 1px solid rgba(34,211,238,0.45); background: rgba(34,211,238,0.12);
+    color: var(--cyan); font-family: 'Orbitron', sans-serif;
+    font-size: 7.5px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase;
+    text-decoration: none; transition: background 0.2s, color 0.2s;
+  }
+  .download-btn:hover { background: rgba(34,211,238,0.22); color: #fff; }
+  .download-card-body { display: flex; flex-direction: column; gap: 2mm; flex: 1; min-width: 0; }
+  .download-card.featured .download-card-body { align-items: flex-start; }
+
+  @media print {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .tilt { transform: none !important; }
+  }
+
+  /* ── Pantallas medianas y móviles: página normal en una columna ── */
+  @media screen and (max-width: 960px) {
+    .page { min-height: 0; width: calc(100% - 16px); margin: 12px auto; }
+    .page-inner { padding: 28px 20px; }
+    .cols, .cols-3, .series-hero, .series-duo, .eco-grid, .channels, .script-grid, .disaster-grid, .counter-grid, .download-grid { grid-template-columns: 1fr; gap: 18px; }
+    .download-card.featured { grid-column: span 1; flex-direction: column; text-align: center; }
+    .download-card.featured .download-card-body { align-items: center; }
+    .stat-row { grid-template-columns: 1fr; gap: 12px; }
+    .stat b { font-size: 18px; }
+    .script-step { padding: 16px 16px 16px 52px; }
+    .script-step .num { left: 16px; top: 16px; }
+    .title-xl { font-size: 32px; }
+    .title-lg { font-size: 21px; margin-bottom: 18px; }
+    .lead { font-size: 15px; max-width: none; }
+    .body-copy { font-size: 13.5px; max-width: none !important; }
+    .series-name { font-size: 28px; }
+    .series-duo .series-name { font-size: 22px; }
+    .series-meta { flex-wrap: wrap; gap: 14px; }
+    .series-img-wrap { min-height: 300px; height: auto; padding: 12px 0; }
+    .series-img { max-height: 280px; }
+    .series-img-bg { inset: 6px; }
+    .series-duo .half img { max-height: 210px; }
+    .series-hero > div:first-child { order: 0; }
+    .series-hero .series-img-wrap { order: 1; }
+    .cover-logo-wrap { width: 270px; height: 270px; }
+    .cover-ring { width: 250px; height: 250px; }
+    .cover-ring.inner { width: 206px; height: 206px; }
+    .cover-logo { width: 165px; height: 165px; }
+    .cover-tags { flex-wrap: wrap; }
+    .kicker { margin-bottom: 18px; }
+    .footer { padding-top: 18px; }
+    .card, .series-duo .half { padding: 20px; }
+    .eco-card, .channel { padding: 16px 18px; }
+    .series-icons-row { flex-wrap: wrap; gap: 10px; }
+    .series-icons-row img { width: 46px; height: 46px; padding: 6px; }
+    .print-hint { width: calc(100% - 32px); }
+  }
+
+  /* ── Impresión: formato A4 horizontal exacto ── */
+  @media print {
+    body { background: none; }
+    .page {
+      width: 297mm; height: 210mm; min-height: 0; margin: 0;
+      border-radius: 0; border: none; box-shadow: none; page-break-after: always;
+    }
+    .page-inner { padding: 14mm 16mm; }
+    @page { size: A4 landscape; margin: 0; }
+    .no-print { display: none !important; }
+  }
+  .print-hint {
+    max-width: min(1140px, calc(100% - 24px)); margin: 16px auto 40px; text-align: center;
+    color: var(--muted); font-size: 14px;
+  }
+  .print-hint button {
+    font-family: 'Orbitron', sans-serif; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase;
+    color: #020409; background: var(--cyan); border: none; border-radius: 10px;
+    padding: 12px 28px; cursor: pointer; margin-bottom: 8px;
+  }
+
+  /* ============ PUERTA DE ACCESO ============ */
+  body:not(.mk-auth) .page,
+  body:not(.mk-auth) .print-hint { display: none; }
+  body.mk-auth #mk-gate { display: none; }
+  #mk-gate {
+    position: fixed; inset: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: center;
+    background:
+      radial-gradient(1000px 500px at 80% -10%, rgba(34,211,238,0.12), transparent 60%),
+      radial-gradient(800px 500px at 0% 110%, rgba(52,211,153,0.09), transparent 60%),
+      #020409;
+  }
+  .mk-gate-card {
+    width: min(420px, 90vw); padding: 42px 36px; border-radius: 18px;
+    border: 1px solid rgba(34,211,238,0.3);
+    background: linear-gradient(165deg, rgba(15,23,42,0.95), rgba(5,8,16,0.97));
+    box-shadow: 0 24px 80px rgba(0,0,0,0.7), 0 0 40px rgba(34,211,238,0.12);
+    text-align: center;
+  }
+  .mk-gate-card img { width: 84px; height: 84px; object-fit: contain; margin-bottom: 18px; animation: mkLogoGlow 4.5s ease-in-out infinite; }
+  .mk-gate-card h1 { font-size: 18px; letter-spacing: 0.24em; margin-bottom: 6px; }
+  .mk-gate-card h1 span { color: var(--cyan); }
+  .mk-gate-card .sub { font-size: 13px; color: var(--muted); margin-bottom: 26px; letter-spacing: 0.08em; }
+  .mk-gate-card label {
+    display: block; text-align: left; font-family: 'Orbitron', sans-serif; font-size: 9px;
+    letter-spacing: 0.28em; text-transform: uppercase; color: var(--muted); margin: 14px 0 6px;
+  }
+  .mk-gate-card input {
+    width: 100%; padding: 12px 14px; border-radius: 10px; font-size: 15px;
+    font-family: 'Rajdhani', sans-serif; color: #fff; letter-spacing: 0.06em;
+    border: 1px solid rgba(148,163,184,0.3); background: rgba(2,6,14,0.8); outline: none;
+  }
+  .mk-gate-card input:focus { border-color: rgba(34,211,238,0.6); box-shadow: 0 0 16px rgba(34,211,238,0.18); }
+  .mk-gate-card button {
+    width: 100%; margin-top: 24px; padding: 13px; border: none; border-radius: 10px;
+    font-family: 'Orbitron', sans-serif; font-size: 12px; font-weight: 700;
+    letter-spacing: 0.24em; text-transform: uppercase; cursor: pointer;
+    color: #020409; background: linear-gradient(90deg, var(--cyan), var(--emerald));
+  }
+  .mk-gate-card button:hover { filter: brightness(1.1); }
+  #mk-gate-error {
+    display: none; margin-top: 14px; font-size: 13px; color: var(--rose); letter-spacing: 0.06em;
+  }
+  @media print { #mk-gate { display: none !important; } }
+
+  /* ============ SELECTOR DE IDIOMA ============ */
+  .mk-lang { display: flex; gap: 10px; justify-content: center; margin-bottom: 22px; }
+  .mk-lang a, .mk-lang .current {
+    font-family: 'Orbitron', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.2em;
+    text-transform: uppercase; text-decoration: none; padding: 8px 16px; border-radius: 999px;
+    border: 1px solid rgba(148,163,184,0.3); color: var(--muted);
+  }
+  .mk-lang .current { border-color: rgba(34,211,238,0.6); color: var(--cyan); background: var(--cyan-soft); }
+  .mk-lang a:hover { border-color: rgba(34,211,238,0.5); color: #fff; }
+  #mk-lang-fab {
+    position: fixed; top: 14px; right: 14px; z-index: 90;
+    font-family: 'Orbitron', sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.18em;
+    text-transform: uppercase; text-decoration: none; padding: 10px 18px; border-radius: 999px;
+    color: var(--cyan); border: 1px solid rgba(34,211,238,0.45); background: rgba(2,6,14,0.85);
+    backdrop-filter: blur(6px);
+  }
+  #mk-lang-fab:hover { background: var(--cyan-soft); color: #fff; }
+  body:not(.mk-auth) #mk-lang-fab { display: none; }
+  @media print { #mk-lang-fab { display: none !important; } }
+</style>
+</head>
+<body>
+
+<!-- PUERTA DE ACCESO -->
+<div id="mk-gate">
+  <form class="mk-gate-card" id="mk-gate-form" autocomplete="off">
+    <img src="../assets/logo.png" alt="Cripto Machine" />
+    <h1>PRIVATE <span>MEDIA KIT</span></h1>
+    <p class="sub">Enter your credentials to access</p>
+    <div class="mk-lang">
+      <a href="../">ES · Español</a>
+      <span class="current">EN · English</span>
+    </div>
+    <label for="mk-user">Username</label>
+    <input id="mk-user" type="text" required />
+    <label for="mk-pass">Password</label>
+    <input id="mk-pass" type="password" required />
+    <button type="submit">Enter</button>
+    <p id="mk-gate-error">Wrong username or password</p>
+  </form>
+</div>
+<script>
+  (function () {
+    var KEY = 'mk-gate-ok';
+    function grant() { document.body.classList.add('mk-auth'); }
+    try { if (sessionStorage.getItem(KEY) === '1') grant(); } catch (e) { /* sin storage */ }
+    document.getElementById('mk-gate-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var u = document.getElementById('mk-user').value.trim();
+      var p = document.getElementById('mk-pass').value;
+      if (u === 'mediakit' && p === 'media321') {
+        try { sessionStorage.setItem(KEY, '1'); } catch (err) { /* sin storage */ }
+        grant();
+      } else {
+        document.getElementById('mk-gate-error').style.display = 'block';
+      }
+    });
+  })();
+</script>
+
+<a id="mk-lang-fab" class="no-print" href="../">🌐 Español</a>
+
+<!-- 1 · PORTADA -->
+<section class="page cover">
+  <div class="page-inner">
+    <div class="cover-logo-wrap">
+      <span class="cover-ring"></span>
+      <span class="cover-ring inner"></span>
+      <div
+        class="cover-logo cover-logo-sprite"
+        role="img"
+        aria-label="Cripto Machine"
+        data-logo-sheet="../assets/logo/spritesheet.webp"
+        data-logo-meta="../assets/logo/spritesheet.json"
+      ><span class="cover-logo-sheet" aria-hidden="true"></span></div>
+    </div>
+    <div>
+      <h1 class="title-xl">OFFICIAL<br /><span class="accent">MEDIA KIT</span></h1>
+    </div>
+    <p class="cover-sub">Cripto Machine</p>
+    <div class="cover-tags">
+      <span class="chip">ASIC Farm</span>
+      <span class="chip">Play &amp; Earn</span>
+      <span class="chip">MCM Protocol</span>
+    </div>
+    <p class="lead" style="max-width:170mm;">The new crypto-mining game: build your farm of ASIC miners, manage their energy and production, and turn your strategy into MCM with 1:1 USD parity.</p>
+    <div>
+      <p class="cover-powered">Powered by Meta Crypto Machine</p>
+      <p class="cover-web">www.criptomachine.com</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · ¿QUÉ ES CRIPTO MACHINE? -->
+<section class="page">
+  <div class="page-inner">
+    <div class="kicker"><span>What is Cripto Machine?</span><b>MEDIA KIT</b></div>
+    <h2 class="title-lg">What is <span class="accent">Cripto Machine</span>?</h2>
+    <div class="cols">
+      <div>
+        <p class="lead" style="margin-bottom:6mm;">
+          <strong>Cripto Machine</strong> is a persistent <strong>play &amp; earn</strong> ASIC mining farm where every decision matters: which machine to buy, when to pay the energy, whether to evolve or sell on the marketplace, and how to scale your <strong>MCM</strong> production.
+        </p>
+        <p class="body-copy">
+          The game takes you into the world of crypto mining with a real economy: MCM keeps a <strong>1:1 parity with USD</strong> on deposits and withdrawals. Available as a PWA on Android, iOS and desktop, in 5 languages.
+        </p>
+        <div class="series-icons-row" style="justify-content:flex-start;">
+          <img src="../assets/icons/spark.png" alt="Spark" />
+          <img src="../assets/icons/andromeda.png" alt="Andromeda" />
+          <img src="../assets/icons/nebula.png" alt="Nebula" />
+          <img src="../assets/icons/titangrid.png" alt="Titan-Grid" />
+          <img src="../assets/icons/voidrunner.png" alt="Void-Runner" />
+          <img src="../assets/icons/genesisprime.png" alt="Genesis-Prime" />
+        </div>
+      </div>
+      <div class="card tilt">
+        <h3>In Cripto Machine you can:</h3>
+        <ul class="bullets">
+          <li><strong>Run your own farm of ASIC miners</strong>, choosing among 6 series with different mining power (Gen 0 – Gen 5).</li>
+          <li><strong>Pay energy and claim MCM</strong> every 24-hour cycle, and repair your machines every 7 days: consistency defines your yield.</li>
+          <li><strong>Evolve your machines</strong> by fusing 2 identical units + fragments: +5 % production per tier.</li>
+          <li><strong>Buy and sell on the marketplace</strong>, open surprise boxes and spin the loot roulette.</li>
+          <li><strong>Deposit and withdraw in crypto</strong> with 1 MCM = 1 USD parity from the in-game Bank.</li>
+          <li><strong>Automate your farm</strong> with the Meta Bot or by hiring workers from the community.</li>
+          <li><strong>Try local mode</strong> with no deposit: simulate costs, ROI and energy/repair cycles with the ⏩ +24 h button.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer"><span>Cripto Machine <span class="dot">·</span> Media Kit</span><span>02</span></div>
+  </div>
+</section>
+
+<!-- 3 · VISIÓN Y OBJETIVOS -->
+<section class="page">
+  <div class="page-inner">
+    <div class="kicker"><span>Vision and goals</span><b>MEDIA KIT</b></div>
+    <h2 class="title-lg">Vision and <span class="accent">goals</span></h2>
+    <div class="cols-3">
+      <div class="card tilt">
+        <h3>🧭 Our compass</h3>
+        <p>
+          <strong>Play &amp; earn</strong> games are reshaping the structure of the gaming world: players are the force driving every project and deserve to be rewarded for their time and effort.
+          <br /><br />
+          Cripto Machine offers a clear, honest experience where you pick up the crypto jargon <strong>by playing</strong>, with a transparent, publicly documented economy.
+        </p>
+      </div>
+      <div class="card tilt">
+        <h3>🎯 Our goal</h3>
+        <p>
+          To establish <strong>Cripto Machine</strong> as the benchmark for simulated crypto mining with a real economy.
+          <br /><br />
+          We are building a solid community and listening to its feedback from day one. We are in no rush: our vision for the <strong>MCM Protocol</strong> is long-term, with constant updates, regional servers and an ecosystem that grows with its players.
+        </p>
+      </div>
+      <div class="card tilt">
+        <h3>🚀 Who we aim for</h3>
+        <p>
+          Anyone looking for <strong>seriousness and safety</strong> in a play &amp; earn project: mining and crypto enthusiasts, idle-strategy players, content creators and visionary investors.
+          <br /><br />
+          We want to deliver an experience that makes history in crypto-mining games, both short and long term.
+        </p>
+      </div>
+    </div>
+    <div class="footer"><span>Cripto Machine <span class="dot">·</span> Media Kit</span><span>03</span></div>
+  </div>
+</section>
+
+<!-- 4 · CONOCE TUS MÁQUINAS + SPARK -->
+<section class="page series-page">
+  <div class="page-inner">
+    <div class="kicker"><span>Meet your machines</span><b>MEDIA KIT</b></div>
+    <h2 class="title-lg">Meet your <span class="accent">machines</span><br />on this adventure</h2>
+    <div class="series-hero">
+      <div>
+        <p class="body-copy" style="margin-bottom:6mm;">
+          Throughout your adventure you will have <strong>6 series of ASIC miners</strong> at your disposal (Generations 0 to 5), each with its own production, energy consumption and personality. Within each series you evolve tier by tier (V1 → V5) by fusing two identical units.
+        </p>
+        <span class="rarity r-entry">Gen 0 · Entry</span>
+        <h3 class="series-name">SPARK</h3>
+        <div class="series-meta">
+          <span>Tiers<b>V1 – V5</b></span>
+          <span>Entry<b>18 MCM</b></span>
+          <span>Produces (V1)<b>0.89 MCM/day</b></span>
+          <span>Produces (V5)<b>17.33 MCM/day</b></span>
+          <span>Codenames<b>FLARE → NOVA</b></span>
+        </div>
+        <p class="series-desc">
+          The <strong>gateway to the MCM Protocol</strong>. SPARK is the most affordable and widely available series — the ideal choice to take your first steps and learn the energy, claim and repair cycle before scaling up your operations.
+        </p>
+      </div>
+      <div class="series-img-wrap">
+        <div class="series-img-bg" style="background-image:url('../assets/fondos/spark.png');"></div>
+        <img class="series-img" src="../assets/machines/spark.png" alt="Spark V5 NOVA" />
+      </div>
+    </div>
+    <div class="footer"><span>Cripto Machine <span class="dot">·</span> Media Kit</span><span>04</span></div>
+  </div>
+</section>
+
+<!-- 5 · ANDROMEDA + NEBULA -->
+<section class="page series-page">
+  <div class="page-inner">
+    <div class="kicker"><span>Meet your machines</span><b>MEDIA KIT</b></div>
+    <div class="series-duo">
+      <div class="half tilt">
+        <span class="rarity r-classic">Gen 1 · Classic</span>
+        <h3 class="series-name">ANDROMEDA</h3>
+        <div class="series-meta">
+          <span>Tiers<b>V0 – V5</b></span>
+          <span>Entry<b>50 MCM</b></span>
+          <span>Produces (V0)<b>2.46 MCM/day</b></span>
+          <span>Produces (V5)<b>100.59 MCM/day</b></span>
+        </div>
+        <div class="img-row"><img src="../assets/machines/andromeda.png" alt="Andromeda V5" /></div>
+        <p class="series-desc">
+          The <strong>founding series of the MCM network</strong> and the only one with a V0 tier. A proven balance between price and performance: the natural next step for every supervisor moving up from SPARK.
+        </p>
+      </div>
+      <div class="half tilt">
+        <span class="rarity r-adv">Gen 2 · Advanced</span>
+        <h3 class="series-name">NEBULA</h3>
+        <div class="series-meta">
+          <span>Tiers<b>V1 – V5</b></span>
+          <span>Entry<b>95 MCM</b></span>
+          <span>Produces (V1)<b>3.34 MCM/day</b></span>
+          <span>Produces (V5)<b>64.91 MCM/day</b></span>
+          <span>Codenames<b>AURORA → SUPERNOVA</b></span>
+        </div>
+        <div class="img-row"><img src="../assets/machines/nebula.png" alt="Nebula V5 SUPERNOVA" /></div>
+        <p class="series-desc">
+          The <strong>cosmic awakening</strong> of your farm. From AURORA to SUPERNOVA, NEBULA delivers higher production with stellar aesthetics for those looking to grow beyond the entry level.
+        </p>
+      </div>
+    </div>
+    <div class="footer"><span>Cripto Machine <span class="dot">·</span> Media Kit</span><span>05</span></div>
+  </div>
+</section>
+
+<!-- 6 · TITAN-GRID + VOID-RUNNER -->
+<section class="page series-page">
+  <div class="page-inner">
+    <div class="kicker"><span>Meet your machines</span><b>MEDIA KIT</b></div>
+    <div class="series-duo">
+      <div class="half tilt">
+        <span class="rarity r-ind">Gen 3 · Industrial</span>
+        <h3 class="series-name">TITAN-GRID</h3>
+        <div class="series-meta">
+          <span>Tiers<b>V1 – V5</b></span>
+          <span>Entry<b>150 MCM</b></span>
+          <span>Produces (V1)<b>7.40 MCM/day</b></span>
+          <span>Produces (V5)<b>143.89 MCM/day</b></span>
+          <span>Codenames<b>NODE → OVERLORD</b></span>
+        </div>
+        <div class="img-row"><img src="../assets/machines/titan-grid.png" alt="Titan-Grid V5 OVERLORD" /></div>
+        <p class="series-desc">
+          <strong>Pure industrial infrastructure</strong>: raw power over aesthetics. TITAN-GRID trades space for performance and is the backbone of high-volume mining operations.
+        </p>
+      </div>
+      <div class="half tilt">
+        <span class="rarity r-ext">Gen 4 · Extreme</span>
+        <h3 class="series-name">VOID-RUNNER</h3>
+        <div class="series-meta">
+          <span>Tiers<b>V1 – V5</b></span>
+          <span>Entry<b>220 MCM</b></span>
+          <span>Produces (V1)<b>8.76 MCM/day</b></span>
+          <span>Produces (V5)<b>170.39 MCM/day</b></span>
+          <span>Codenames<b>SHADE → ABYSS</b></span>
+        </div>
+        <div class="img-row"><img src="../assets/machines/void-runner.png" alt="Void-Runner V5 ABYSS" /></div>
+        <p class="series-desc">
+          Built for <strong>extreme conditions</strong>. From SHADE to ABYSS, VOID-RUNNER pushes your earnings to limits never seen before: only the most determined supervisors master it.
+        </p>
+      </div>
+    </div>
+    <div class="footer"><span>Cripto Machine <span class="dot">·</span> Media Kit</span><span>06</span></div>
+  </div>
+</section>
+
+<!-- 7 · GENESIS-PRIME -->
+<section class="page series-page">
+  <div class="page-inner">
+    <div class="kicker"><span>Meet your machines</span><b>MEDIA KIT</b></div>
+    <div class="series-hero">
+      <div class="series-img-wrap">
+        <div class="series-img-bg" style="background-image:url('../assets/fondos/genesisprime.png');"></div>
+        <img class="series-img" src="../assets/machines/genesis-prime.png" alt="Genesis-Prime V5 OMEGA" />
+      </div>
+      <div>
+        <span class="rarity r-elite">Gen 5 · Elite</span>
+        <h3 class="series-name">GENESIS-PRIME</h3>
+        <div class="series-meta">
+          <span>Tiers<b>V1 – V5</b></span>
+          <span>Entry<b>300 MCM</b></span>
+          <span>Produces (V1)<b>13.30 MCM/day</b></span>
+          <span>Produces (V5)<b>258.66 MCM/day</b></span>
+          <span>Codenames<b>SPARK → OMEGA</b></span>
+        </div>
+        <p class="series-desc" style="margin-bottom:5mm;">
+          The <strong>elite of the MCM Protocol</strong>. GENESIS-PRIME holds legendary status: it promises unmatched power and returns for any supervisor lucky enough to run this ultimate miner in their farm.
+        </p>
+        <p class="series-desc">
+          From the primal spark (SPARK) to the top tier (<strong>OMEGA</strong>), it is the summit every mining operation aspires to. If you want to win big, you want a GENESIS-PRIME.
+        </p>
+      </div>
+    </div>
+    <div class="footer"><span>Cripto Machine <span class="dot">·</span> Media Kit</span><span>07</span></div>
+  </div>
+</section>
+
+<!-- 8 · TU GRANJA Y EL ECOSISTEMA -->
+<section class="page">
+  <div class="page-inner">
+    <div class="kicker"><span>Your farm and the ecosystem</span><b>MEDIA KIT</b></div>
+    <h2 class="title-lg">Your farm, <span class="accent">your base of operations</span></h2>
+    <p class="body-copy" style="max-width:200mm; margin-bottom:6mm;">
+      Your farm has everything you need to host and protect your mining operations: expandable slots for your machines, energy and repair management, and a complete ecosystem built around MCM production.
+    </p>
+    <div class="eco-grid">
+      <div class="eco-card tilt"><span class="ico">🏭</span><h3>Farm slots</h3><p>Expand your farm by buying additional slots to host more miners and scale your daily production.</p></div>
+      <div class="eco-card tilt"><span class="ico">⚡</span><h3>Energy &amp; repairs</h3><p>Pay the energy every 24 h and repair your machines every 7 days: without maintenance your machines go offline.</p></div>
+      <div class="eco-card tilt"><span class="ico">🧪</span><h3>Fusion lab</h3><p>Fuse 2 identical units + fragments to evolve a tier with +5 % production.</p></div>
+      <div class="eco-card tilt"><span class="ico">🏦</span><h3>MCM Bank</h3><p>Deposit and withdraw in crypto with 1 MCM = 1 USD parity and a full transaction history.</p></div>
+      <div class="eco-card tilt"><span class="ico">🛒</span><h3>Marketplace</h3><p>Buy and sell machines between players, open surprise boxes and spin the loot roulette.</p></div>
+      <div class="eco-card tilt"><span class="ico">🤖</span><h3>Meta Bot &amp; jobs</h3><p>Automate your farm with the Meta Bot (5 % fee) or hire real workers from the community.</p></div>
+    </div>
+    <div class="footer"><span>Cripto Machine <span class="dot">·</span> Media Kit</span><span>08</span></div>
+  </div>
+</section>
+
+<!-- 9 · ENERGY & REPAIRS -->
+<section class="page">
+  <div class="page-inner">
+    <div class="kicker"><span>Daily operations</span><b>MEDIA KIT</b></div>
+    <h2 class="title-lg">Energy &amp; <span class="accent">repairs</span></h2>
+    <p class="body-copy" style="max-width:200mm; margin-bottom:5mm;">
+      Keeping your farm active requires two recurring tasks: <strong>paying energy</strong> every 24 h and <strong>repairing</strong> your machines every ~7 days. Without them, your miners stop producing MCM.
+    </p>
+    <div class="cols cols-static">
+      <div>
+        <div class="card tilt" style="margin-bottom:5mm;">
+          <h3>⚡ Energy (24 h prepay)</h3>
+          <ul class="bullets">
+            <li>Each machine has a <strong>daily energy cost</strong> based on its series and evolution tier.</li>
+            <li>Each payment covers <strong>24 hours</strong> of operation; you can stack multiple prepaid days.</li>
+            <li><strong>Coupons</strong> are applied first: <strong>1 coupon = 1 MCM</strong> off; the rest comes from your balance.</li>
+            <li>If energy expires, the machine goes <strong>offline</strong> until you pay again.</li>
+            <li><strong>Blizzard:</strong> energy cost is multiplied × <strong>2</strong> (the thermal blanket card cancels this).</li>
+          </ul>
+        </div>
+        <div class="stat-row" style="grid-template-columns:1fr 1fr; margin:0;">
+          <div class="stat tilt"><b>24 h</b><span>Coverage per payment</span></div>
+          <div class="stat tilt"><b>×2</b><span>Energy during blizzard</span></div>
+        </div>
+      </div>
+      <div>
+        <div class="card tilt" style="margin-bottom:5mm;">
+          <h3>🔧 Repairs &amp; durability</h3>
+          <ul class="bullets">
+            <li>Reference cycle: <strong>~7 days</strong> between repairs (wear from daily claims).</li>
+            <li>After each repair: <strong>−2 % net profit</strong> and <strong>−2 % max durability</strong> stack per repair.</li>
+            <li>Visual wear: <strong>dirty</strong> sprite when <strong>≤2 days</strong> remain until the next repair.</li>
+          </ul>
+        </div>
+        <div class="stat-row" style="grid-template-columns:repeat(3,1fr); margin:0;">
+          <div class="stat tilt"><b>100</b><span>Max durability</span></div>
+          <div class="stat tilt"><b>7 d</b><span>Repair cycle</span></div>
+          <div class="stat tilt"><b>≤2 d</b><span>Dirty sprite</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="body-copy" style="margin-top:5mm; font-size:13px;">
+      <strong>Operational flow:</strong> pay energy → mine and claim daily reward → repair before maintenance. The <strong>Meta Bot</strong> automates energy and claims (5 % fee on daily production). To simulate costs and ROI with no deposit, use <strong>local mode</strong> (page 10).
+    </p>
+    <div class="footer"><span>Cripto Machine <span class="dot">·</span> Media Kit</span><span>09</span></div>
+  </div>
+</section>
+
+<!-- 10 · LOCAL MODE -->
+<section class="page">
+  <div class="page-inner">
+    <div class="kicker"><span>Simulator</span><b>MEDIA KIT</b></div>
+    <h2 class="title-lg">Local mode · <span class="accent">costs &amp; profitability</span></h2>
+    <p class="body-copy" style="max-width:210mm; margin-bottom:6mm;">
+      On the login screen at <strong>criptomachine.com/game</strong>, the <strong>Local mode</strong> button opens a demo session <strong>with no account or real deposit</strong>. Ideal to test the economy before investing or to record tutorials with live shop data.
+    </p>
+    <div class="cols cols-static" style="gap:8mm;">
+      <div class="card tilt">
+        <h3>🎮 What's included</h3>
+        <ul class="bullets">
+          <li><strong>500 MCM</strong> starting balance to buy machines, pay energy, repair and explore the shop and marketplace.</li>
+          <li>Cards show <strong>daily production, energy cost and ROI</strong> (~payback days) just like in production.</li>
+          <li><strong>⏩ +24 h</strong> button in the header: fast-forward a full cycle (claims, repairs, disasters, Meta Bot) in seconds.</li>
+          <li>Calculate <strong>true operating cost</strong>: fleet energy + ~7-day repairs vs. net claimed production.</li>
+        </ul>
+      </div>
+      <div class="card tilt" style="border-color:rgba(245,158,11,0.35); background:linear-gradient(135deg,rgba(245,158,11,0.08),rgba(5,8,16,0.92));">
+        <h3>📊 Scenarios &amp; disclaimers</h3>
+        <ul class="bullets">
+          <li>Test a <strong>SPARK</strong> vs. scaling up, fusion (+5 %/tier) or the impact of a natural disaster.</li>
+          <li>Progress saved <strong>in the browser only</strong>; «Restart game» wipes the simulation (not synced to the cloud).</li>
+          <li>Great for <strong>creators</strong>: show the energy → claim → repair loop without risking real funds.</li>
+          <li><strong>Disclaimer:</strong> P2E demo simulator only; not financial advice and not a guarantee of identical production results.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="stat-row" style="margin-top:6mm;">
+      <div class="stat tilt"><b>500</b><span>Starting MCM</span></div>
+      <div class="stat tilt"><b>⏩ +24 h</b><span>Cycle advance</span></div>
+      <div class="stat tilt"><b>ROI</b><span>Visible in shop</span></div>
+    </div>
+    <div class="footer"><span>Cripto Machine <span class="dot">·</span> Media Kit</span><span>10</span></div>
+  </div>
+</section>
+
+<!-- 11 · NATURAL DISASTERS -->
+<section class="page">
+  <div class="page-inner">
+    <div class="kicker"><span>Natural disasters</span><b>MEDIA KIT</b></div>
+    <h2 class="title-lg">Operational risk · <span class="accent">4 disasters</span></h2>
+    <p class="disaster-note">
+      Global <strong>24-hour</strong> events that hit your entire farm. Only one can be active at a time (~22 % chance when advancing the cycle). Each disaster requires a response: free protocols or shop countermeasure cards.
+    </p>
+    <div class="disaster-grid">
+      <article class="disaster-card theme-storm tilt">
+        <div class="disaster-card-art mcm-shop-extra-hero mk-shop-disaster-field">
+          <img src="../assets/disasters/storm-shield-card.png" alt="" class="mcm-shop-extra-card-art" aria-hidden="true" />
+          <div data-disaster-canvas data-disaster="storm" aria-hidden="true"></div>
+        </div>
+        <div class="disaster-card-body">
+          <h3><span aria-hidden="true">⛈️</span> Electrical storm</h3>
+          <p class="impact">Production −50 % if you keep operating</p>
+          <ul>
+            <li>Mining penalty for the full event duration</li>
+            <li>Free protocol: shelter mode (farm shut down)</li>
+            <li>Countermeasure: storm shield (100 % production)</li>
+          </ul>
+        </div>
+      </article>
+      <article class="disaster-card theme-tornado tilt">
+        <div class="disaster-card-art mcm-shop-extra-hero mk-shop-disaster-field">
+          <img src="../assets/disasters/tornado-shield-card.png" alt="" class="mcm-shop-extra-card-art" aria-hidden="true" />
+          <div data-disaster-canvas data-disaster="tornado" aria-hidden="true"></div>
+        </div>
+        <div class="disaster-card-body">
+          <h3><span aria-hidden="true">🌪️</span> Tornado</h3>
+          <p class="impact">−30 % durability · gusts every 6 h</p>
+          <ul>
+            <li>Initial damage to the whole fleet when it starts</li>
+            <li>Periodic gusts (−10 % extra durability)</li>
+            <li>Free protocol: evacuation · card: structural reinforcement</li>
+          </ul>
+        </div>
+      </article>
+      <article class="disaster-card theme-blizzard tilt">
+        <div class="disaster-card-art mcm-shop-extra-hero mk-shop-disaster-field">
+          <img src="../assets/disasters/blizzard-shield-card.png" alt="" class="mcm-shop-extra-card-art" aria-hidden="true" />
+          <div data-disaster-canvas data-disaster="blizzard" aria-hidden="true"></div>
+        </div>
+        <div class="disaster-card-body">
+          <h3><span aria-hidden="true">❄️</span> Blizzard</h3>
+          <p class="impact">Mining paused · energy ×2 · manual resume</p>
+          <ul>
+            <li>Machines freeze again every 8 h</li>
+            <li>Protocol: heating (×1.5 energy) or free hibernation</li>
+            <li>Countermeasure: thermal blanket (no ×2 or freezes)</li>
+          </ul>
+        </div>
+      </article>
+      <article class="disaster-card theme-sandstorm tilt">
+        <div class="disaster-card-art mcm-shop-extra-hero mk-shop-disaster-field">
+          <img src="../assets/disasters/sandstorm-shield-card.png" alt="" class="mcm-shop-extra-card-art" aria-hidden="true" />
+          <div data-disaster-canvas data-disaster="sandstorm" aria-hidden="true"></div>
+        </div>
+        <div class="disaster-card-body">
+          <h3><span aria-hidden="true">🏜️</span> Sandstorm</h3>
+          <p class="impact">Durability to 20 % · repair every 3 h</p>
+          <ul>
+            <li>Fleet drops to 20 % durability when the event starts</li>
+            <li>Recurring forced repairs if you keep operating</li>
+            <li>Free protocol: shut down equipment · card: sand filters</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+    <div class="footer"><span>Cripto Machine <span class="dot">·</span> Media Kit</span><span>11</span></div>
+  </div>
+</section>
+
+<!-- 12 · COUNTERMEASURE CARDS -->
+<section class="page">
+  <div class="page-inner">
+    <div class="kicker"><span>Shop countermeasures</span><b>MEDIA KIT</b></div>
+    <h2 class="title-lg">Countermeasure <span class="accent">cards</span></h2>
+    <p class="disaster-note">
+      Four <strong>50 MCM</strong> single-use consumables. Buy them in the shop, store them in inventory and activate only while the matching disaster is active. Premium alternative to the free alert-banner protocols.
+    </p>
+    <div class="counter-grid">
+      <article class="counter-card theme-storm tilt">
+        <div class="counter-card-inv">
+          <img src="../assets/disasters/storm-shield-card.png" alt="Storm shield" class="mk-inventory-extra-art" />
+        </div>
+        <div class="counter-card-body">
+          <span class="price-badge">50 MCM · 1 use</span>
+          <h3>Storm shield</h3>
+          <p class="desc">Nullifies the −50 % penalty during an active electrical storm.</p>
+          <ul>
+            <li>100 % production protected until the event ends</li>
+            <li>Activate from Inventory or operational protocols</li>
+          </ul>
+        </div>
+      </article>
+      <article class="counter-card theme-tornado tilt">
+        <div class="counter-card-inv">
+          <img src="../assets/disasters/tornado-shield-card.png" alt="Structural reinforcement" class="mk-inventory-extra-art" />
+        </div>
+        <div class="counter-card-body">
+          <span class="price-badge">50 MCM · 1 use</span>
+          <h3>Structural reinforcement</h3>
+          <p class="desc">Anchors equipment and restores 20 % durability during a tornado.</p>
+          <ul>
+            <li>Blocks periodic tornado damage on your farm</li>
+            <li>Activate only while a tornado is active</li>
+          </ul>
+        </div>
+      </article>
+      <article class="counter-card theme-blizzard tilt">
+        <div class="counter-card-inv">
+          <img src="../assets/disasters/blizzard-shield-card.png" alt="Thermal blanket" class="mk-inventory-extra-art" />
+        </div>
+        <div class="counter-card-body">
+          <span class="price-badge">50 MCM · 1 use</span>
+          <h3>Thermal blanket</h3>
+          <p class="desc">Prevents freezes and removes the ×2 energy cost during a blizzard.</p>
+          <ul>
+            <li>Thaws machines and blocks new freezes</li>
+            <li>Activate only while a blizzard is active</li>
+          </ul>
+        </div>
+      </article>
+      <article class="counter-card theme-sandstorm tilt">
+        <div class="counter-card-inv">
+          <img src="../assets/disasters/sandstorm-shield-card.png" alt="Sand filters" class="mk-inventory-extra-art" />
+        </div>
+        <div class="counter-card-body">
+          <span class="price-badge">50 MCM · 1 use</span>
+          <h3>Sand filters</h3>
+          <p class="desc">Blocks forced repairs every 3 h during an active sandstorm.</p>
+          <ul>
+            <li>Protects fleet durability until the event ends</li>
+            <li>Use from Inventory or the «Use sand card» protocol</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+    <div class="footer"><span>Cripto Machine <span class="dot">·</span> Media Kit</span><span>12</span></div>
+  </div>
+</section>
+
+<!-- 13 · FOR INFLUENCERS AND CREATORS -->
+<section class="page">
+  <div class="page-inner">
+    <div class="kicker"><span>Influencers &amp; creators</span><b>PROMOTIONAL BRIEF</b></div>
+    <h2 class="title-lg">For <span class="accent">influencers</span> and youtubers</h2>
+    <div class="cols" style="align-items:start;">
+      <div>
+        <p class="lead" style="margin-bottom:5mm;">
+          Cripto Machine represents the evolution of mining-simulation <strong>play &amp; earn</strong> games: a high-tech interface, an intuitive economy and strategic fusion mechanics. A project that is easy to explain and easy to show on camera.
+        </p>
+        <div class="stat-row">
+          <div class="stat tilt"><b>20 USD</b><span>Minimum investment</span></div>
+          <div class="stat tilt"><b>30–40 days</b><span>Return (ROI)</span></div>
+          <div class="stat tilt"><b>100 % net</b><span>Profit afterwards</span></div>
+        </div>
+        <p class="body-copy">
+          Your audience can start from their phone or computer with just <strong>20 USD</strong>: the machines produce MCM every day, the investment is recovered in <strong>30 to 40 days</strong>, and from then on everything generated is <strong>clean profit</strong>.
+        </p>
+      </div>
+      <div class="card tilt">
+        <h3>🎁 Incentives for your community</h3>
+        <ul class="bullets">
+          <li><strong>10 % instant discount</strong> on the first machine for anyone who signs up using your username (limited-time campaign).</li>
+          <li><strong>10 % of the daily mining</strong> of every invited friend for <strong>90 days</strong>, thanks to the referral program.</li>
+          <li><strong>A full machine as a gift</strong> for inviting 4 active players.</li>
+          <li><strong>A catalog for every budget</strong>: from SPARK (18 MCM) to the industrial ranges and GENESIS-PRIME (300 MCM).</li>
+          <li><strong>Free local mode</strong> to rehearse your script: simulate costs and profitability before recording (see page 10).</li>
+          <li><strong>Your own campaign link</strong>: https://criptomachine.com?ref=YOURNICKNAME</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer"><span>Cripto Machine <span class="dot">·</span> Media Kit</span><span>13</span></div>
+  </div>
+</section>
+
+<!-- 14 · SUGGESTED PROMOTIONAL SCRIPT -->
+<section class="page">
+  <div class="page-inner">
+    <div class="kicker"><span>Influencers &amp; creators</span><b>PROMOTIONAL BRIEF</b></div>
+    <h2 class="title-lg">Suggested <span class="accent">promo script</span></h2>
+    <div class="script-grid">
+      <div class="script-step tilt">
+        <span class="num">01</span>
+        <h3>The hook</h3>
+        <p>"Can you imagine building your own virtual mining farm from your phone or computer with just <strong>20 dollars</strong>? Stick around, because today I'm going to show you how Cripto Machine works."</p>
+      </div>
+      <div class="script-step tilt">
+        <span class="num">02</span>
+        <h3>Project economy</h3>
+        <p>"You buy your virtual machines and they start producing for you every single day. The best part is the timing: you recover your investment in <strong>30 to 40 days</strong>, and from then on everything you generate is clean profit."</p>
+      </div>
+      <div class="script-step tilt">
+        <span class="num">03</span>
+        <h3>Machine flexibility</h3>
+        <p>"The game adapts to you: there are basic and industrial miners, so you decide where to start based on your goals."</p>
+      </div>
+      <div class="script-step tilt">
+        <span class="num">04</span>
+        <h3>The special touch</h3>
+        <p>"And check this out, it's the most fun part: if you have <strong>two identical machines you can fuse them</strong>. When merged, they become a much more powerful unit that earns faster."</p>
+      </div>
+      <div class="script-step tilt">
+        <span class="num">05</span>
+        <h3>Exclusive incentives</h3>
+        <p>"Now pay attention, because I brought gifts: sign up with my username and you get a <strong>10 % discount</strong> on your first machine, you earn <strong>10 % of the daily mining</strong> of your invitees for <strong>90 days</strong> — and if you invite 4, you get a full machine for free!"</p>
+      </div>
+      <div class="script-step tilt">
+        <span class="num">06</span>
+        <h3>Call to action</h3>
+        <p>"Don't miss this discount week. <strong>Sign up now with the link below</strong>, follow them on social media, and see you inside to build the community together."</p>
+      </div>
+    </div>
+    <div class="footer"><span>Cripto Machine <span class="dot">·</span> Media Kit</span><span>14</span></div>
+  </div>
+</section>
+
+<!-- 15 · ASSETS · MINERS -->
+<section class="page">
+  <div class="page-inner">
+    <div class="kicker"><span>Creator resources</span><b>MEDIA KIT</b></div>
+    <h2 class="title-lg">Assets · <span class="accent">ASIC miners</span></h2>
+    <p class="download-note">
+      <strong>Full-resolution</strong> PNG files (max tier V5). Click «Download PNG» or right-click → save image. Allowed for Cripto Machine promotional content.
+    </p>
+    <div class="download-grid">
+      <article class="download-card tilt">
+        <div class="download-thumb"><img src="../assets/downloads/miners/spark-v5-nova.png" alt="Spark V5 NOVA" /></div>
+        <h3>SPARK · V5 NOVA</h3>
+        <span class="download-meta">Gen 0 · entry</span>
+        <a class="download-btn" href="../assets/downloads/miners/spark-v5-nova.png" download="CriptoMachine-Spark-V5-NOVA.png">Download PNG</a>
+      </article>
+      <article class="download-card tilt">
+        <div class="download-thumb"><img src="../assets/downloads/miners/andromeda-v5.png" alt="Andromeda V5" /></div>
+        <h3>ANDROMEDA · V5</h3>
+        <span class="download-meta">Gen 1 · classic</span>
+        <a class="download-btn" href="../assets/downloads/miners/andromeda-v5.png" download="CriptoMachine-Andromeda-V5.png">Download PNG</a>
+      </article>
+      <article class="download-card tilt">
+        <div class="download-thumb"><img src="../assets/downloads/miners/nebula-v5-supernova.png" alt="Nebula V5 SUPERNOVA" /></div>
+        <h3>NEBULA · V5 SUPERNOVA</h3>
+        <span class="download-meta">Gen 2 · cosmic</span>
+        <a class="download-btn" href="../assets/downloads/miners/nebula-v5-supernova.png" download="CriptoMachine-Nebula-V5-SUPERNOVA.png">Download PNG</a>
+      </article>
+      <article class="download-card tilt">
+        <div class="download-thumb"><img src="../assets/downloads/miners/titangrid-v5-overlord.png" alt="Titan-Grid V5 OVERLORD" /></div>
+        <h3>TITAN-GRID · V5 OVERLORD</h3>
+        <span class="download-meta">Gen 3 · industrial</span>
+        <a class="download-btn" href="../assets/downloads/miners/titangrid-v5-overlord.png" download="CriptoMachine-TitanGrid-V5-OVERLORD.png">Download PNG</a>
+      </article>
+      <article class="download-card tilt">
+        <div class="download-thumb"><img src="../assets/downloads/miners/voidrunner-v5-abyss.png" alt="Void-Runner V5 ABYSS" /></div>
+        <h3>VOID-RUNNER · V5 ABYSS</h3>
+        <span class="download-meta">Gen 4 · extreme</span>
+        <a class="download-btn" href="../assets/downloads/miners/voidrunner-v5-abyss.png" download="CriptoMachine-VoidRunner-V5-ABYSS.png">Download PNG</a>
+      </article>
+      <article class="download-card tilt">
+        <div class="download-thumb"><img src="../assets/downloads/miners/genesisprime-v5-omega.png" alt="Genesis-Prime V5 OMEGA" /></div>
+        <h3>GENESIS-PRIME · V5 OMEGA</h3>
+        <span class="download-meta">Gen 5 · elite</span>
+        <a class="download-btn" href="../assets/downloads/miners/genesisprime-v5-omega.png" download="CriptoMachine-GenesisPrime-V5-OMEGA.png">Download PNG</a>
+      </article>
+    </div>
+    <div class="footer"><span>Cripto Machine <span class="dot">·</span> Media Kit</span><span>15</span></div>
+  </div>
+</section>
+
+<!-- 16 · ASSETS · BOXES & META BOT -->
+<section class="page">
+  <div class="page-inner">
+    <div class="kicker"><span>Creator resources</span><b>MEDIA KIT</b></div>
+    <h2 class="title-lg">Assets · <span class="accent">boxes &amp; Meta Bot</span></h2>
+    <p class="download-note">
+      <strong>Mystery box</strong> icons (original shop PNG) and <strong>Meta Bot</strong> assets. Includes full spritesheet for animation.
+    </p>
+    <div class="download-grid" style="margin-bottom:5mm;">
+      <article class="download-card tilt">
+        <div class="download-thumb"><img src="../assets/downloads/boxes/box-spark.png" alt="SPARK box" /></div>
+        <h3>SPARK box</h3>
+        <a class="download-btn" href="../assets/downloads/boxes/box-spark.png" download="CriptoMachine-Box-Spark.png">Download PNG</a>
+      </article>
+      <article class="download-card tilt">
+        <div class="download-thumb"><img src="../assets/downloads/boxes/box-andromeda.png" alt="ANDROMEDA box" /></div>
+        <h3>ANDROMEDA box</h3>
+        <a class="download-btn" href="../assets/downloads/boxes/box-andromeda.png" download="CriptoMachine-Box-Andromeda.png">Download PNG</a>
+      </article>
+      <article class="download-card tilt">
+        <div class="download-thumb"><img src="../assets/downloads/boxes/box-nebula.png" alt="NEBULA box" /></div>
+        <h3>NEBULA box</h3>
+        <a class="download-btn" href="../assets/downloads/boxes/box-nebula.png" download="CriptoMachine-Box-Nebula.png">Download PNG</a>
+      </article>
+      <article class="download-card tilt">
+        <div class="download-thumb"><img src="../assets/downloads/boxes/box-titangrid.png" alt="TITAN-GRID box" /></div>
+        <h3>TITAN-GRID box</h3>
+        <a class="download-btn" href="../assets/downloads/boxes/box-titangrid.png" download="CriptoMachine-Box-TitanGrid.png">Download PNG</a>
+      </article>
+      <article class="download-card tilt">
+        <div class="download-thumb"><img src="../assets/downloads/boxes/box-voidrunner.png" alt="VOID-RUNNER box" /></div>
+        <h3>VOID-RUNNER box</h3>
+        <a class="download-btn" href="../assets/downloads/boxes/box-voidrunner.png" download="CriptoMachine-Box-VoidRunner.png">Download PNG</a>
+      </article>
+      <article class="download-card tilt">
+        <div class="download-thumb"><img src="../assets/downloads/boxes/box-genesisprime.png" alt="GENESIS-PRIME box" /></div>
+        <h3>GENESIS-PRIME box</h3>
+        <a class="download-btn" href="../assets/downloads/boxes/box-genesisprime.png" download="CriptoMachine-Box-GenesisPrime.png">Download PNG</a>
+      </article>
+    </div>
+    <div class="download-grid cols-2">
+      <article class="download-card tilt featured">
+        <div class="download-thumb"><img src="../assets/downloads/meta-bot/meta-bot.png" alt="Meta Bot" /></div>
+        <div class="download-card-body">
+          <h3>Meta Bot · character</h3>
+          <p class="download-meta">High-resolution promotional PNG for overlays and thumbnails.</p>
+          <a class="download-btn" href="../assets/downloads/meta-bot/meta-bot.png" download="CriptoMachine-MetaBot.png">Download PNG</a>
+        </div>
+      </article>
+      <article class="download-card tilt featured">
+        <div class="download-thumb"><img src="../assets/downloads/meta-bot/meta-bot.png" alt="Meta Bot spritesheet" style="opacity:0.85;" /></div>
+        <div class="download-card-body">
+          <h3>Meta Bot · animation spritesheet</h3>
+          <p class="download-meta">Original PNG spritesheet (~12 MB) · 36 frames for motion graphics.</p>
+          <a class="download-btn" href="../assets/downloads/meta-bot/meta-bot-spritesheet-full.png" download="CriptoMachine-MetaBot-Spritesheet-Full.png">Download full PNG</a>
+        </div>
+      </article>
+    </div>
+    <div class="footer"><span>Cripto Machine <span class="dot">·</span> Media Kit</span><span>16</span></div>
+  </div>
+</section>
+
+<!-- 17 · OFFICIAL CHANNELS -->
+<section class="page">
+  <div class="page-inner">
+    <div class="kicker"><span>Official channels</span><b>MEDIA KIT</b></div>
+    <h2 class="title-lg">Official <span class="accent">channels</span><br />and campaign links</h2>
+    <p class="body-copy" style="max-width:200mm; margin-bottom:5mm;">
+      <strong>Mandatory links in the description</strong> of all sponsored content. Open strategy: Telegram channel launching post-campaign.
+    </p>
+    <div class="channels">
+      <div class="channel tilt">
+        <div class="ico">🌐</div>
+        <div><h3>Website · Play</h3><a href="https://criptomachine.com">https://criptomachine.com</a></div>
+      </div>
+      <div class="channel tilt">
+        <div class="ico">📚</div>
+        <div><h3>Docs · Whitepaper</h3><a href="https://criptomachine.gitbook.io/criptomachine-docs/">https://criptomachine.gitbook.io/criptomachine-docs/</a></div>
+      </div>
+      <div class="channel tilt">
+        <div class="ico">📸</div>
+        <div><h3>Instagram</h3><a href="https://www.instagram.com/cripto_machine_lat">@cripto_machine_lat</a></div>
+      </div>
+      <div class="channel tilt">
+        <div class="ico">🎵</div>
+        <div><h3>TikTok</h3><a href="https://www.tiktok.com/@cripto.machine.latam">@cripto.machine.latam</a></div>
+      </div>
+      <div class="channel tilt">
+        <div class="ico">🤝</div>
+        <div><h3>Referral program</h3><span class="url">https://criptomachine.com?ref=YOURNICKNAME</span></div>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:4mm;">
+      <img src="../assets/logo.png" alt="Cripto Machine" style="width:30mm; opacity:0.9; filter:drop-shadow(0 0 20px rgba(34,211,238,0.4));" />
+      <p class="cover-powered" style="margin-top:3mm;">Powered by Meta Crypto Machine · www.criptomachine.com</p>
+    </div>
+    <div class="footer"><span>Cripto Machine <span class="dot">·</span> Media Kit</span><span>17</span></div>
+  </div>
+</section>
+
+<div class="print-hint no-print">
+  <button onclick="window.print()">Download as PDF</button>
+  <p>Use "Save as PDF" in the print dialog (A4 landscape, margins: none, background graphics: on).</p>
+</div>
+
+<script>
+  // Tilt 3D: las tarjetas siguen el cursor con perspectiva
+  document.querySelectorAll('.tilt').forEach(function (el) {
+    var MAX = 7;
+    el.addEventListener('mousemove', function (e) {
+      var r = el.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width - 0.5;
+      var py = (e.clientY - r.top) / r.height - 0.5;
+      el.style.transform =
+        'rotateY(' + (px * MAX).toFixed(2) + 'deg) rotateX(' + (-py * MAX).toFixed(2) + 'deg) translateZ(6px)';
+    });
+    el.addEventListener('mouseleave', function () {
+      el.style.transform = '';
+    });
+  });
+
+  // Parallax suave de las máquinas al mover el cursor sobre la página
+  document.querySelectorAll('.page').forEach(function (page) {
+    var imgs = page.querySelectorAll('.series-img');
+    if (!imgs.length) return;
+    page.addEventListener('mousemove', function (e) {
+      var r = page.getBoundingClientRect();
+      var px = (e.clientX - r.left) / r.width - 0.5;
+      var py = (e.clientY - r.top) / r.height - 0.5;
+      imgs.forEach(function (img) {
+        img.style.translate = (px * 14).toFixed(1) + 'px ' + (py * 10).toFixed(1) + 'px';
+      });
+    });
+    page.addEventListener('mouseleave', function () {
+      imgs.forEach(function (img) { img.style.translate = ''; });
+    });
+  });
+</script>
+<script src="../assets/mk-logo-sprite.js"></script>
+<script src="../assets/mk-disaster-field.js"></script>
+<script>
+  (function () {
+    function boot() {
+      if (window.MkDisasterField && document.body.classList.contains('mk-auth')) {
+        window.MkDisasterField.mount();
+      }
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', boot);
+    } else {
+      boot();
+    }
+    document.getElementById('mk-gate-form').addEventListener('submit', function () {
+      setTimeout(boot, 0);
+    }, true);
+  })();
+</script>
+
+</body>
+</html>

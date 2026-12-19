@@ -18,13 +18,13 @@ export const ServerLoadBar: React.FC<ServerLoadBarProps> = ({ loadPercent }) => 
   const clamped = Math.min(100, Math.max(0, loadPercent));
 
   return (
-    <div className="space-y-1.5">
+    <div className="mcm-server-load space-y-1.5">
       <div className="flex items-center justify-between text-[11px] sm:text-xs">
         <span className="text-slate-400">{t('gates.serverSelection.loadLabel')}</span>
         <span className="font-mono text-slate-200 tabular-nums">{clamped}%</span>
       </div>
       <div
-        className="h-2.5 rounded-full bg-slate-900/80 border border-white/10 overflow-hidden"
+        className="mcm-server-load-track h-2.5 rounded-full bg-slate-900/80 border border-white/10 overflow-hidden"
         role="progressbar"
         aria-valuenow={clamped}
         aria-valuemin={0}

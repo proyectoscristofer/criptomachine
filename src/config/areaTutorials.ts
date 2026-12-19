@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { farmTutorialIcon } from '../components/icons/FanCoolerIcon';
 
-export type TutorialAreaId = 'farm' | 'shop' | 'fusion' | 'bank' | 'marketplace';
+export type TutorialAreaId = 'farm' | 'shop' | 'fusion' | 'inventory' | 'bank' | 'marketplace' | 'jobs';
 
 export interface AreaTutorialContent {
   icon: string | ReactNode;
@@ -25,9 +25,17 @@ export const AREA_TUTORIALS: Record<TutorialAreaId, AreaTutorialContent> = {
     icon: '⚡',
     target: 'tab-fusion',
   },
+  inventory: {
+    icon: '🎒',
+    target: 'tab-inventory',
+  },
   marketplace: {
     icon: '🏪',
     target: 'tab-marketplace',
+  },
+  jobs: {
+    icon: '👷',
+    target: 'tab-jobs',
   },
 };
 
@@ -36,5 +44,7 @@ export const ALL_TUTORIAL_AREAS: TutorialAreaId[] = [
   'shop',
   'farm',
   'fusion',
+  'inventory',
   'marketplace',
+  'jobs',
 ];

@@ -1201,7 +1201,7 @@
       "recentHistory": "Historial reciente",
       "verifyPayment": "Verificar pago",
       "openInvoice": "Abrir página de pago",
-      "openInvoiceHint": "Paga en la página segura de Plisio (se abre en una pestaña nueva).",
+      "openInvoiceHint": "Paga en la página segura de PayKassa (se abre en una pestaña nueva).",
       "confirmingTitle": "Confirmando en la blockchain",
       "confirmingBody": "Tu pago fue detectado. Estamos esperando las confirmaciones de red para acreditar tus MCM.",
       "confirmingHint": "No cierres esta pantalla",
@@ -2029,24 +2029,24 @@
       "totalNetDaily": "Neto plataforma/día"
     },
     "custody": {
-      "title": "Error leyendo custodia Plisio",
+      "title": "Error leyendo custodia PayKassa",
       "okTitle": "Saldo de custodia OK",
-      "okBody": "Los fondos USDT en Plisio cubren los retiros pendientes con margen de seguridad.",
+      "okBody": "Los fondos USDT en PayKassa cubren los retiros pendientes con margen de seguridad.",
       "lowTitle": "Saldo de custodia bajo",
-      "lowBody": "La custodia Plisio puede no cubrir los retiros pendientes. Recarga USDT en Plisio o pausa retiros.",
+      "lowBody": "La custodia PayKassa puede no cubrir los retiros pendientes. Recarga USDT en PayKassa o pausa retiros.",
       "available": "Disponible",
       "pending": "Pendiente",
       "openWithdrawals": "Retiros abiertos",
       "coverage": "Cobertura vs MCM",
-      "provider": "Plisio",
+      "provider": "PayKassa",
       "refresh": "Actualizar",
       "lastUpdated": "Actualizado {{time}}"
     },
     "payoutAutomation": {
       "title": "Retiros automáticos desactivados",
-      "body": "Los jugadores ven «Retiros automáticos no configurados». Falta la clave API de Plisio en Firebase Secrets:",
-      "secretKey": "PLISIO_SECRET_KEY no configurada",
-      "hint": "Tras corregir: firebase functions:secrets:set PLISIO_SECRET_KEY y firebase deploy --only functions"
+      "body": "Los jugadores ven «Retiros automáticos no configurados». Faltan los secrets de PayKassa en Firebase Secrets:",
+      "secretKey": "PAYKASSA_SCI_ID / PAYKASSA_SCI_KEY / PAYKASSA_API_ID / PAYKASSA_API_PASSWORD no configurados",
+      "hint": "Tras corregir: firebase functions:secrets:set PAYKASSA_SCI_ID PAYKASSA_SCI_KEY PAYKASSA_API_ID PAYKASSA_API_PASSWORD y firebase deploy --only functions"
     },
     "table": {
       "email": "Correo",
@@ -2225,7 +2225,7 @@
       "rechargeFailed": "No se pudo recargar MCM",
       "setBalanceFailed": "No se pudo actualizar el saldo",
       "adjustCouponsFailed": "No se pudieron actualizar los cupones",
-      "custodyFailed": "No se pudo leer el saldo de Plisio"
+      "custodyFailed": "No se pudo leer el saldo de PayKassa"
     },
     "simPlayers": {
       "title": "Jugadores simulados",

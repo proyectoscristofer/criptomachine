@@ -1,0 +1,1 @@
+{"version":3,"file":"resolveTransferRecipient.d.ts","sourceRoot":"","sources":["../src/resolveTransferRecipient.ts"],"names":[],"mappings":"AAMA,MAAM,WAAW,yBAAyB;IACxC,GAAG,EAAE,MAAM,CAAC;IACZ,KAAK,EAAE,MAAM,CAAC;IACd,KAAK,EAAE,MAAM,CAAC;CACf;AAED,wBAAsB,wBAAwB,CAC5C,KAAK,EAAE,MAAM,GACZ,OAAO,CAAC,yBAAyB,CAAC,CAuDpC"}

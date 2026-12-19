@@ -13,7 +13,8 @@ import type { ASIC } from '../types';
 export const SYSTEM_BUYBACK_DISCOUNT = 0.3;
 /** Tope: nunca más del 85 % del precio de catálogo */
 export const SYSTEM_BUYBACK_CATALOG_CAP = 0.85;
-export const SYSTEM_SELL_COOLDOWN_MS = 24 * 60 * 60 * 1000;
+export const SYSTEM_SELL_COOLDOWN_MINUTES = 5;
+export const SYSTEM_SELL_COOLDOWN_MS = SYSTEM_SELL_COOLDOWN_MINUTES * 60 * 1000;
 
 export interface SystemBuybackFragmentStep {
   step: FragmentStep;
@@ -101,7 +102,16 @@ export function canSellToSystemNow(asic: Pick<ASIC, 'boughtAt'>, now = Date.now(
   return getSystemSellCooldownRemaining(asic, now) === 0;
 }
 
+export function formatCooldownRemaining(ms: number): string {
+  if (ms >= 60 * 60 * 1000) {
+    const hours = Math.ceil(ms / (60 * 60 * 1000));
+    return hours <= 1 ? '1 h' : `${hours} h`;
+  }
+  const minutes = Math.ceil(ms / (60 * 1000));
+  return minutes <= 1 ? '1 min' : `${minutes} min`;
+}
+
+/** @deprecated Use formatCooldownRemaining */
 export function formatCooldownHours(ms: number): string {
-  const hours = Math.ceil(ms / (60 * 60 * 1000));
-  return hours <= 1 ? '1 h' : `${hours} h`;
+  return formatCooldownRemaining(ms);
 }

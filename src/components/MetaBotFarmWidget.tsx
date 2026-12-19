@@ -1,8 +1,7 @@
 import React from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion } from 'framer-motion';
-import metaBotImg from '../assets/meta-bot.png';
 import { Button } from './Button';
+import { MetaBotSprite } from './MetaBotSprite';
 import { Badge } from './ui/Badge';
 import {
   calcMetaBotDailyFee,
@@ -76,16 +75,13 @@ export const MetaBotFarmWidget: React.FC<MetaBotFarmWidgetProps> = ({
           }}
           aria-hidden
         />
-        <motion.img
-          src={metaBotImg}
-          alt=""
-          aria-hidden
-          className={`relative z-[1] object-contain object-bottom drop-shadow-[0_4px_12px_rgba(34,211,238,0.35)] ${
-            compact ? 'w-8 h-8' : 'w-10 h-10'
+        <div
+          className={`relative z-[1] drop-shadow-[0_4px_12px_rgba(34,211,238,0.35)] ${
+            compact ? 'h-8 w-8' : 'h-10 w-10'
           }`}
-          animate={running ? { y: [0, -3, 0] } : undefined}
-          transition={{ duration: 3, repeat: Infinity, ease: 'easeInOut' }}
-        />
+        >
+          <MetaBotSprite playing={running} className="h-full w-full" maxHeight="100%" fillContainer />
+        </div>
       </div>
 
       <div className="flex flex-col min-w-0 flex-1 gap-0.5">

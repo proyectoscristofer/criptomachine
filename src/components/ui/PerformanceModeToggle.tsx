@@ -2,6 +2,7 @@ import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { usePerformanceMode } from '../../hooks/usePerformanceMode';
 import type { PerformanceMode } from '../../config/performanceMode';
+import { HudSegmentButton } from '../Button';
 
 const OPTIONS: { id: PerformanceMode; labelKey: string; hintKey: string }[] = [
   { id: 'normal', labelKey: 'gates.performance.normal.label', hintKey: 'gates.performance.normal.hint' },
@@ -19,35 +20,28 @@ export const PerformanceModeToggle: React.FC<{ compact?: boolean }> = ({ compact
       }`}
     >
       {!compact && (
-        <p className="text-[10px] uppercase tracking-wider text-slate-500 mb-1.5 text-center">
+        <p className="text-[10px] uppercase tracking-wider text-slate-500 mb-1.5 text-center font-mono">
           {t('gates.performance.label')}
         </p>
       )}
-      <div className="flex rounded-md bg-black/40 border border-white/10 p-0.5 gap-0.5">
+      <div className="mcm-hud-segment">
         {OPTIONS.map((opt) => (
-          <button
+          <HudSegmentButton
             key={opt.id}
-            type="button"
+            compact={compact}
+            active={mode === opt.id}
             onClick={() => setMode(opt.id)}
-            className={`flex-1 rounded-md text-center transition-colors ${
-              compact ? 'py-1 px-1' : 'py-2 px-2'
-            } ${
-              mode === opt.id
-                ? 'bg-cyan-500/20 text-cyan-300'
-                : 'text-slate-500 hover:text-slate-300'
-            }`}
-            aria-pressed={mode === opt.id}
             title={t(opt.hintKey)}
           >
             <span className={`block font-semibold ${compact ? 'text-[10px]' : 'text-xs'}`}>
               {t(opt.labelKey)}
             </span>
             {!compact && (
-              <span className="block text-[9px] text-slate-500 mt-0.5 leading-tight">
+              <span className="block text-[9px] text-slate-500 mt-0.5 leading-tight normal-case">
                 {t(opt.hintKey)}
               </span>
             )}
-          </button>
+          </HudSegmentButton>
         ))}
       </div>
     </div>

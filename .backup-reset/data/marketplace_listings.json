@@ -1,0 +1,221 @@
+[
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/marketplace_listings/listing-uBavzwDQ9fNKf0YFB8Ezc7zliQl2-1786334813553",
+    "fields": {
+      "askingPrice": {
+        "integerValue": "300"
+      },
+      "sellerEmail": {
+        "stringValue": "admin@gmail.com"
+      },
+      "sellerId": {
+        "stringValue": "uBavzwDQ9fNKf0YFB8Ezc7zliQl2"
+      },
+      "id": {
+        "stringValue": "listing-uBavzwDQ9fNKf0YFB8Ezc7zliQl2-1786334813553"
+      },
+      "suggestedPrice": {
+        "doubleValue": 288.51
+      },
+      "asic": {
+        "mapValue": {
+          "fields": {
+            "lastClaim": {
+              "integerValue": "1786293216137"
+            },
+            "production": {
+              "doubleValue": 14.14
+            },
+            "maxDurability": {
+              "doubleValue": 87.63
+            },
+            "level": {
+              "integerValue": "1"
+            },
+            "durability": {
+              "doubleValue": 73.3442857142857
+            },
+            "status": {
+              "stringValue": "active"
+            },
+            "lastEnergyPaid": {
+              "integerValue": "1786293216137"
+            },
+            "energyCost": {
+              "doubleValue": 4.543
+            },
+            "createdAt": {
+              "integerValue": "1781801147420"
+            },
+            "boughtAt": {
+              "integerValue": "1781801147420"
+            },
+            "id": {
+              "stringValue": "IronFoundry-V1-1781801147420"
+            },
+            "profitMultiplier": {
+              "doubleValue": 0.87
+            },
+            "nextRepairDue": {
+              "integerValue": "1786898016176"
+            },
+            "type": {
+              "stringValue": "IronFoundry-V1"
+            }
+          }
+        }
+      },
+      "listedAt": {
+        "integerValue": "1786334813553"
+      }
+    },
+    "createTime": "2026-08-10T04:06:53.612346Z",
+    "updateTime": "2026-08-10T04:06:53.612346Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/marketplace_listings/listing-uBavzwDQ9fNKf0YFB8Ezc7zliQl2-1786334853732",
+    "fields": {
+      "sellerId": {
+        "stringValue": "uBavzwDQ9fNKf0YFB8Ezc7zliQl2"
+      },
+      "asic": {
+        "mapValue": {
+          "fields": {
+            "energyCost": {
+              "doubleValue": 4.748
+            },
+            "id": {
+              "stringValue": "FluxReactor-V1-1781801273632"
+            },
+            "profitMultiplier": {
+              "doubleValue": 0.87
+            },
+            "nextRepairDue": {
+              "integerValue": "1786898016176"
+            },
+            "lastEnergyPaid": {
+              "integerValue": "1786293216137"
+            },
+            "lastClaim": {
+              "integerValue": "1786293216137"
+            },
+            "status": {
+              "stringValue": "active"
+            },
+            "maxDurability": {
+              "doubleValue": 87.63
+            },
+            "production": {
+              "doubleValue": 17.13
+            },
+            "boughtAt": {
+              "integerValue": "1781801273632"
+            },
+            "type": {
+              "stringValue": "FluxReactor-V1"
+            },
+            "level": {
+              "integerValue": "1"
+            },
+            "durability": {
+              "doubleValue": 73.3442857142857
+            },
+            "createdAt": {
+              "integerValue": "1781801273632"
+            }
+          }
+        }
+      },
+      "sellerEmail": {
+        "stringValue": "admin@gmail.com"
+      },
+      "id": {
+        "stringValue": "listing-uBavzwDQ9fNKf0YFB8Ezc7zliQl2-1786334853732"
+      },
+      "listedAt": {
+        "integerValue": "1786334853732"
+      },
+      "suggestedPrice": {
+        "doubleValue": 349.25
+      },
+      "askingPrice": {
+        "doubleValue": 403.04
+      }
+    },
+    "createTime": "2026-08-10T04:07:33.783970Z",
+    "updateTime": "2026-08-10T04:07:33.783970Z"
+  },
+  {
+    "name": "projects/studio-504420323-4ac72/databases/(default)/documents/marketplace_listings/listing-xbbQcnj9aMccRlxAP6OoHeLvDO93-1785341589041",
+    "fields": {
+      "asic": {
+        "mapValue": {
+          "fields": {
+            "maxDurability": {
+              "integerValue": "98"
+            },
+            "boughtAt": {
+              "integerValue": "1783138070254"
+            },
+            "production": {
+              "doubleValue": 17.98
+            },
+            "level": {
+              "integerValue": "1"
+            },
+            "status": {
+              "stringValue": "active"
+            },
+            "createdAt": {
+              "integerValue": "1783138070254"
+            },
+            "id": {
+              "stringValue": "FluxReactor-V1-1783138070254"
+            },
+            "durability": {
+              "integerValue": "98"
+            },
+            "nextRepairDue": {
+              "integerValue": "1785945821628"
+            },
+            "energyCost": {
+              "doubleValue": 4.748
+            },
+            "lastClaim": {
+              "integerValue": "1785341013087"
+            },
+            "type": {
+              "stringValue": "FluxReactor-V1"
+            },
+            "profitMultiplier": {
+              "doubleValue": 0.98
+            },
+            "lastEnergyPaid": {
+              "integerValue": "1785341010512"
+            }
+          }
+        }
+      },
+      "id": {
+        "stringValue": "listing-xbbQcnj9aMccRlxAP6OoHeLvDO93-1785341589041"
+      },
+      "sellerId": {
+        "stringValue": "xbbQcnj9aMccRlxAP6OoHeLvDO93"
+      },
+      "suggestedPrice": {
+        "integerValue": "368"
+      },
+      "askingPrice": {
+        "integerValue": "380"
+      },
+      "listedAt": {
+        "integerValue": "1785341589041"
+      },
+      "sellerEmail": {
+        "stringValue": "jose23@gmail.com"
+      }
+    },
+    "createTime": "2026-07-29T16:13:09.097132Z",
+    "updateTime": "2026-07-29T16:13:09.097132Z"
+  }
+]

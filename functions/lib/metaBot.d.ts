@@ -3,10 +3,12 @@ export interface MetaBotRunSummary {
     skipReason?: string;
     serviceFee?: number;
     rewardsClaimed?: number;
-    resumed?: number;
     repaired?: number;
+    repairCostTotal?: number;
     energyPaid?: number;
     energyCost?: number;
+    couponsUsed?: number;
+    cooldownAdvanced?: boolean;
 }
 export declare function runMetaBotForUser(uid: string): Promise<MetaBotRunSummary>;
 export declare const purchaseMetaBot: import("firebase-functions/https").CallableFunction<any, Promise<{

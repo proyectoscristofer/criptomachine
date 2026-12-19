@@ -32,7 +32,7 @@ Sell directly to the protocol without waiting for a buyer:
 |-----------|-------|
 | Base discount | 30% off calculated value |
 | Catalog cap | 85% of catalog price |
-| Cooldown | 24 h after purchase/fusion before reselling |
+| Cooldown | 5 min after purchase/fusion before reselling |
 
 ## Cancel listing
 

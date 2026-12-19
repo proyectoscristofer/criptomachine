@@ -2,8 +2,10 @@ import * as admin from 'firebase-admin';
 export declare function normalizeReferralNickname(code: string): string | null;
 interface BuyerForReferral {
     nickname?: string;
-    hasRecharged?: boolean;
+    referrerId?: string;
+    referralLinkedAt?: number;
     referralFirstMachineCouponRewardGranted?: boolean;
+    referralFirstMachinePointsGranted?: boolean;
 }
 export interface FirstMachineReferralResult {
     linkedReferrerId?: string;
@@ -20,7 +22,11 @@ export declare function applyFirstMachineReferralRewards(transaction: admin.fire
     userUpdates: Record<string, unknown>;
     /** Preloaded in buyAsic so all transaction reads happen before writes. */
     referrerSnap?: admin.firestore.QuerySnapshot;
+    /** Preloaded when buyer.referrerId is already linked at registration. */
+    referrerDocSnap?: admin.firestore.DocumentSnapshot;
 }): Promise<FirstMachineReferralResult>;
+/** Vincula al referidor por nickname al registrarse (persiste referrerId en el servidor). */
+export declare const linkReferralNickname: import("firebase-functions/https").CallableFunction<any, Promise<unknown>, unknown>;
 export declare const claimReferralReward: import("firebase-functions/https").CallableFunction<any, Promise<{
     success?: boolean;
     data?: Record<string, unknown>;

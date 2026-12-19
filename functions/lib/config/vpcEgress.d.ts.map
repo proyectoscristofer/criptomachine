@@ -1,0 +1,1 @@
+{"version":3,"file":"vpcEgress.d.ts","sourceRoot":"","sources":["../../src/config/vpcEgress.ts"],"names":[],"mappings":"AAAA,gGAAgG;AAChG,eAAO,MAAM,oBAAoB,yBAAyB,CAAC;AAE3D,MAAM,MAAM,iBAAiB,GAAG;IAC9B,YAAY,EAAE,MAAM,CAAC;IACrB,0BAA0B,EAAE,aAAa,CAAC;CAC3C,CAAC;AAEF,oGAAoG;AACpG,wBAAgB,mBAAmB,IAAI,iBAAiB,GAAG,MAAM,CAAC,MAAM,EAAE,KAAK,CAAC,CAO/E;AAED,wBAAgB,kBAAkB,IAAI,OAAO,CAE5C"}

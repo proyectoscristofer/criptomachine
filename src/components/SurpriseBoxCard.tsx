@@ -11,6 +11,7 @@ import {
   BOX_BULK_QUANTITIES,
   FRAGMENTS_PER_BOX,
   FRAGMENTS_REQUIRED_FOR_EVOLUTION,
+  seriesUsesFragments,
   type BoxBulkQuantity,
   type SurpriseBoxConfig,
 } from '../config/fragments';
@@ -31,6 +32,7 @@ export const SurpriseBoxCard: React.FC<SurpriseBoxCardProps> = ({
   const { t } = useTranslation();
   const [quantity, setQuantity] = useState<BoxBulkQuantity>(1);
   const meta = getSeriesMeta(box.line);
+  const usesFragments = seriesUsesFragments(box.line);
   const theme = getCardTheme(0, 'active', box.line);
   const bgImage = getBoxCardBackground(box.line);
   const boxIcon = getBoxCardIcon(box.line);
@@ -54,7 +56,7 @@ export const SurpriseBoxCard: React.FC<SurpriseBoxCardProps> = ({
       className="mcm-shop-tile h-full"
     >
       <div
-        className={`relative flex flex-col h-full overflow-hidden rounded-2xl border ${theme.shell} ${theme.ring ?? ''}`}
+        className={`relative flex flex-col h-full mcm-hud-card-shell overflow-hidden ${theme.shell} ${theme.ring ?? ''}`}
         style={{ '--card-glow': theme.glowRgb } as React.CSSProperties}
       >
         <div className="mcm-shop-tile-hero mcm-box-card-hero relative h-[230px] sm:h-[260px] shrink-0 overflow-hidden">
@@ -120,7 +122,11 @@ export const SurpriseBoxCard: React.FC<SurpriseBoxCardProps> = ({
             <li>{t('shop.surpriseBox.fragmentsPerBoxLine', { count: FRAGMENTS_PER_BOX })}</li>
             <li>{t('shop.surpriseBox.anyEvolution', { series: meta.label })}</li>
             <li>{dropRates(box.weights)}</li>
-            <li>{t('shop.surpriseBox.evolveRequirement', { count: FRAGMENTS_REQUIRED_FOR_EVOLUTION })}</li>
+            {usesFragments ? (
+              <li>{t('shop.surpriseBox.evolveRequirement', { count: FRAGMENTS_REQUIRED_FOR_EVOLUTION })}</li>
+            ) : (
+              <li>{t('shop.surpriseBox.industrialFusionHint')}</li>
+            )}
           </ul>
 
           <div className="mt-auto pt-3 border-t border-white/5 space-y-3">

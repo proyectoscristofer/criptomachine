@@ -9,10 +9,10 @@ export const FarmEmptySlotCard: React.FC = () => {
     <motion.div
       initial={{ opacity: 0, scale: 0.98 }}
       animate={{ opacity: 1, scale: 1 }}
-      className="mcm-farm-slot-empty relative flex flex-col items-center justify-center min-h-[280px] rounded-2xl border border-dashed border-slate-600/50 bg-slate-900/20"
+      className="mcm-farm-slot-empty mcm-hud-card-shell mcm-hud-card-shell--dashed relative flex flex-col items-center justify-center min-h-[280px]"
     >
       <div
-        className="absolute inset-0 rounded-2xl opacity-30"
+        className="absolute inset-0 opacity-30"
         style={{
           background:
             'repeating-linear-gradient(135deg, transparent, transparent 8px, rgba(100,116,139,0.08) 8px, rgba(100,116,139,0.08) 16px)',

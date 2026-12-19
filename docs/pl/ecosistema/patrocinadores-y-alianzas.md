@@ -65,4 +65,4 @@ Cztery filary marketingowe MCM mapują na realne systemy gry:
 
 ---
 
-Dalej: [Często zadawane pytania](../faq/preguntas-frecuentes.md)
+Dalej: [Wewnętrzne działanie systemu](funcionamiento-interno.md)

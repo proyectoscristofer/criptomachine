@@ -1,23 +1,16 @@
 import { logger } from 'firebase-functions/logger';
 import { onSchedule } from 'firebase-functions/v2/scheduler';
 import { HttpsError, economyOnCall } from './callable';
-import { assertBalance, assertFarmIntegrity, round2 } from './security';
+import { assertFarmIntegrity } from './security';
 import { MACHINE_CONFIGS } from './machines';
-import { applyRepairPenalties, applyClaimWear, syncFarmEconomyFromConfig } from './asicEconomy';
-import { REPAIR_CYCLE_MS } from './machineBalance';
+import { syncFarmEconomyFromConfig } from './asicEconomy';
 import {
-  applyEnergyPayment,
-  applyEnergyShutdown,
-  selectEnergyPaymentTargets,
-  hasEnergyForClaim,
-  resumeOfflinePause,
-} from './energyCycle';
-import {
-  calcMetaBotDailyFee,
   META_BOT_PERMANENT_EXPIRY,
   ONE_DAY_MS,
 } from './config/metaBot';
 import { db } from './firebaseAdmin';
+import { hasActiveFarmWorker } from './farmJobs';
+import { runFarmAutomationActions } from './farmAutomation';
 
 interface ASIC {
   id: string;
@@ -61,61 +54,17 @@ interface Farm {
   updatedAt: number;
 }
 
-function recalcFarmTotalsFromAsics(asics: ASIC[]) {
-  const active = asics.filter((a) => a.status === 'active');
-  return {
-    totalProduction: round2(active.reduce((s, a) => s + a.production, 0)),
-    totalEnergyCost: round2(active.reduce((s, a) => s + a.energyCost, 0)),
-  };
-}
-
-/** Máquinas que reclamará el bot tras reanudar + pagar energía */
-function estimateClaimableRewards(asics: ASIC[], now: number): number {
-  return round2(
-    asics.reduce((sum, asic) => {
-      const timeSinceLastClaim = now - asic.lastClaim;
-      const canClaimAfterPrep =
-        (asic.status === 'active' || asic.status === 'offline') &&
-        !asic.disasterPaused &&
-        timeSinceLastClaim >= ONE_DAY_MS;
-      if (canClaimAfterPrep) {
-        return sum + asic.production;
-      }
-      return sum;
-    }, 0)
-  );
-}
-
-function claimBotRewards(asics: ASIC[], now: number): { asics: ASIC[]; rewardsClaimed: number } {
-  let rewardsClaimed = 0;
-  const updated = asics.map((asic) => {
-    const timeSinceLastClaim = now - asic.lastClaim;
-    const energyPaidForClaim = hasEnergyForClaim(asic, now);
-    if (
-      asic.status === 'active' &&
-      !asic.disasterPaused &&
-      timeSinceLastClaim >= ONE_DAY_MS &&
-      energyPaidForClaim
-    ) {
-      rewardsClaimed = round2(rewardsClaimed + asic.production);
-      const next = { ...asic, lastClaim: now };
-      applyClaimWear(next);
-      return next;
-    }
-    return asic;
-  });
-  return { asics: updated, rewardsClaimed };
-}
-
 export interface MetaBotRunSummary {
   skipped: boolean;
   skipReason?: string;
   serviceFee?: number;
   rewardsClaimed?: number;
-  resumed?: number;
   repaired?: number;
+  repairCostTotal?: number;
   energyPaid?: number;
   energyCost?: number;
+  couponsUsed?: number;
+  cooldownAdvanced?: boolean;
 }
 
 function runBotActions(
@@ -123,126 +72,31 @@ function runBotActions(
   farmData: Farm,
   now: number
 ): { user: User; farm: Farm; summary: MetaBotRunSummary } {
-  const farm = syncFarmEconomyFromConfig(farmData);
-  applyEnergyShutdown(farm.asics, now);
-
-  const totals = recalcFarmTotalsFromAsics(farm.asics);
-  farm.totalProduction = totals.totalProduction;
-  farm.totalEnergyCost = totals.totalEnergyCost;
-
-  const serviceFee = calcMetaBotDailyFee(farm.totalProduction);
-  const claimablePreview = estimateClaimableRewards(farm.asics, now);
-  if (serviceFee > 0 && round2(userData.balance + claimablePreview) < serviceFee) {
-    return {
-      user: userData,
-      farm,
-      summary: {
-        skipped: true,
-        skipReason: 'insufficient_balance_for_fee',
-        serviceFee,
-      },
-    };
-  }
-
-  let balance = round2(userData.balance);
-  let coupons = userData.coupons;
-
-  const summary: MetaBotRunSummary = {
-    skipped: false,
-    serviceFee,
-    rewardsClaimed: 0,
-    resumed: 0,
-    repaired: 0,
-    energyPaid: 0,
-    energyCost: 0,
-  };
-
-  // 1. Resume disaster-paused machines
-  farm.asics = farm.asics.map((asic) => {
-    if (!asic.disasterPaused || asic.durability < 5) return asic;
-    const resumed = { ...asic, disasterPaused: false, status: 'active' as const };
-    resumeOfflinePause(resumed, now);
-    summary.resumed = (summary.resumed ?? 0) + 1;
-    return resumed;
-  });
-
-  // 2. Repair maintenance machines (while balance allows)
-  const maintenance = farm.asics.filter((a) => a.status === 'maintenance');
-  for (const asic of maintenance) {
-    const machineConfig = MACHINE_CONFIGS[asic.type];
-    if (!machineConfig) continue;
-    const repairCost = machineConfig.repairCost;
-    if (balance < repairCost) break;
-    balance = round2(balance - repairCost);
-    const idx = farm.asics.findIndex((a) => a.id === asic.id);
-    if (idx < 0) continue;
-    const repaired = applyRepairPenalties({
-      ...farm.asics[idx],
-      status: 'active' as const,
-      nextRepairDue: now + REPAIR_CYCLE_MS,
-    });
-    farm.asics[idx] = repaired;
-    summary.repaired = (summary.repaired ?? 0) + 1;
-  }
-
-  // 3. Pay energy (coupons first, then balance) — before claim so offline machines reactivate
-  const energyTargets = selectEnergyPaymentTargets(farm.asics, undefined, {
-    includeOffline: true,
-  });
-  let totalEnergyCost = energyTargets.reduce((s, a) => s + a.energyCost, 0);
-  totalEnergyCost = round2(totalEnergyCost);
-  if (totalEnergyCost > 0) {
-    let couponsUsed = 0;
-    let balanceDeduction = totalEnergyCost;
-    if (coupons > 0) {
-      couponsUsed = Math.min(coupons, totalEnergyCost);
-      balanceDeduction = round2(totalEnergyCost - couponsUsed);
-    }
-    if (balance >= balanceDeduction) {
-      balance = round2(balance - balanceDeduction);
-      coupons = round2(coupons - couponsUsed);
-      for (const target of energyTargets) {
-        const idx = farm.asics.findIndex((a) => a.id === target.id);
-        if (idx < 0) continue;
-        const next = { ...farm.asics[idx] };
-        applyEnergyPayment(next, now);
-        farm.asics[idx] = next;
-      }
-      summary.energyPaid = energyTargets.length;
-      summary.energyCost = totalEnergyCost;
-    }
-  }
-
-  // 4. Claim rewards (after energy — machines must be active with coverage)
-  const claimResult = claimBotRewards(farm.asics, now);
-  farm.asics = claimResult.asics;
-  summary.rewardsClaimed = claimResult.rewardsClaimed;
-  balance = round2(balance + summary.rewardsClaimed);
-
-  balance = round2(balance - serviceFee);
-
-  const finalTotals = recalcFarmTotalsFromAsics(farm.asics);
-  farm.totalProduction = finalTotals.totalProduction;
-  farm.totalEnergyCost = finalTotals.totalEnergyCost;
-  farm.updatedAt = now;
-
-  assertBalance(balance);
+  const result = runFarmAutomationActions(
+    {
+      balance: userData.balance,
+      coupons: userData.coupons,
+      updatedAt: userData.updatedAt,
+      metaBotLastRunAt: userData.metaBotLastRunAt,
+    },
+    farmData,
+    now,
+    { chargeServiceFee: true }
+  );
 
   return {
-    user: {
-      ...userData,
-      balance,
-      coupons,
-      metaBotLastRunAt: now,
-      updatedAt: now,
-    },
-    farm,
-    summary,
+    user: { ...userData, ...result.user },
+    farm: result.farm as Farm,
+    summary: result.summary,
   };
 }
 
 export async function runMetaBotForUser(uid: string): Promise<MetaBotRunSummary> {
   const now = Date.now();
+
+  if (await hasActiveFarmWorker(uid)) {
+    return { skipped: true, skipReason: 'farm_worker_active' };
+  }
 
   return db.runTransaction(async (transaction) => {
     const userRef = db.collection('users').doc(uid);
@@ -277,13 +131,23 @@ export async function runMetaBotForUser(uid: string): Promise<MetaBotRunSummary>
 
     const { user, farm, summary } = runBotActions(userData, farmData, now);
 
-    if (!summary.skipped) {
-      transaction.update(userRef, {
+    const shouldPersist =
+      !summary.skipped ||
+      (summary.energyPaid ?? 0) > 0 ||
+      (summary.repaired ?? 0) > 0 ||
+      user.balance !== userData.balance ||
+      user.coupons !== userData.coupons;
+
+    if (shouldPersist) {
+      const userPatch: Record<string, unknown> = {
         balance: user.balance,
         coupons: user.coupons,
-        metaBotLastRunAt: user.metaBotLastRunAt,
         updatedAt: user.updatedAt,
-      });
+      };
+      if (summary.cooldownAdvanced && user.metaBotLastRunAt != null) {
+        userPatch.metaBotLastRunAt = user.metaBotLastRunAt;
+      }
+      transaction.update(userRef, userPatch);
       transaction.update(farmRef, {
         asics: farm.asics,
         totalProduction: farm.totalProduction,
@@ -385,9 +249,29 @@ export const syncMetaBot = economyOnCall('syncMetaBot', async (_data, auth) => {
       throw new HttpsError('failed-precondition', 'Meta Bot is disabled');
     }
 
+    if (summary.skipped && summary.skipReason === 'nothing_to_claim') {
+      return {
+        success: true,
+        message: 'Meta Bot: no hay acciones pendientes en la granja',
+        data: { summary },
+      };
+    }
+
+    const parts: string[] = [];
+    if ((summary.repaired ?? 0) > 0) {
+      parts.push(`repair ${summary.repaired} (${summary.repairCostTotal} MCM)`);
+    }
+    if ((summary.energyPaid ?? 0) > 0) {
+      parts.push(`energy ${summary.energyCost} MCM (${summary.energyPaid} machines)`);
+    }
+    if ((summary.rewardsClaimed ?? 0) > 0) {
+      parts.push(`claim ${summary.rewardsClaimed} MCM`);
+    }
+    const detail = parts.length ? parts.join(' · ') : 'completed';
+
     return {
       success: true,
-      message: summary.skipped ? 'Meta Bot already ran today' : 'Meta Bot completed daily run',
+      message: summary.skipped ? 'Meta Bot already ran today' : `Meta Bot: ${detail}`,
       data: { summary },
     };
   } catch (error: unknown) {
@@ -469,10 +353,8 @@ export const processMetaBot = onSchedule(
       processed++;
       try {
         const summary = await runMetaBotForUser(doc.id);
-        if (!summary.skipped || summary.skipReason !== 'already_ran_today') {
-          if (!summary.skipped) ran++;
-        }
-        if (!summary.skipped) {
+        if (!summary.skipped) ran++;
+        if (!summary.skipped || (summary.energyPaid ?? 0) > 0 || (summary.repaired ?? 0) > 0) {
           logger.info('processMetaBot ran for user', { uid: doc.id, summary });
         }
       } catch (err) {

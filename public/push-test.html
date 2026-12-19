@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MCM · Test Push FCM</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --bg: #070b14;
+        --panel: #101826;
+        --line: rgba(255, 255, 255, 0.12);
+        --text: #e8eefc;
+        --muted: #93a0b8;
+        --accent: #22d3ee;
+        --ok: #34d399;
+        --err: #f87171;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: ui-sans-serif, system-ui, Segoe UI, sans-serif;
+        background:
+          radial-gradient(circle at top, rgba(34, 211, 238, 0.12), transparent 40%),
+          var(--bg);
+        color: var(--text);
+        padding: 24px;
+      }
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        padding: 24px;
+      }
+      h1 { margin: 0 0 8px; font-size: 1.4rem; }
+      p { color: var(--muted); line-height: 1.5; }
+      .row { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+      button {
+        border: 0;
+        border-radius: 999px;
+        padding: 12px 18px;
+        font-weight: 600;
+        cursor: pointer;
+        background: var(--accent);
+        color: #041018;
+      }
+      button.secondary {
+        background: transparent;
+        color: var(--text);
+        border: 1px solid var(--line);
+      }
+      button:disabled { opacity: 0.5; cursor: not-allowed; }
+      pre {
+        white-space: pre-wrap;
+        word-break: break-all;
+        background: #0a101b;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 14px;
+        min-height: 140px;
+        font-size: 12px;
+        line-height: 1.45;
+      }
+      .ok { color: var(--ok); }
+      .err { color: var(--err); }
+      code { color: var(--accent); }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Test de notificaciones push (FCM)</h1>
+      <p>
+        Página de prueba para el proyecto <code>studio-504420323-4ac72</code>.
+        Pulsa el botón, acepta el permiso del navegador y copia el token FCM.
+      </p>
+      <div class="row">
+        <button id="enableBtn" type="button">Activar push y obtener token</button>
+        <button id="copyBtn" class="secondary" type="button" disabled>Copiar token</button>
+      </div>
+      <pre id="log">Listo.</pre>
+    </main>
+
+    <script type="module">
+      import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js';
+      import {
+        getMessaging,
+        getToken,
+        isSupported,
+        onMessage,
+      } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-messaging.js';
+
+      const firebaseConfig = {
+        apiKey: 'AIzaSyA_XKJg4PHRpd6fU9T-66zDGVLIXEdjSQQ',
+        authDomain: 'studio-504420323-4ac72.firebaseapp.com',
+        projectId: 'studio-504420323-4ac72',
+        storageBucket: 'studio-504420323-4ac72.firebasestorage.app',
+        messagingSenderId: '909987117667',
+        appId: '1:909987117667:web:8d6000ba3e3e8f6071d656',
+      };
+
+      // Web Push certificate (VAPID public key) from Firebase Console
+      const VAPID_KEY =
+        'BJLY04iCXyyiwX7xi1ki3HYVv77yxhhJKvEJ2UqfoCL9HtMhQC6f6GkdfV67A651WO6HHknBBPfpcRB8P3AqCgA';
+
+      const logEl = document.getElementById('log');
+      const enableBtn = document.getElementById('enableBtn');
+      const copyBtn = document.getElementById('copyBtn');
+      let lastToken = '';
+
+      function log(msg, cls = '') {
+        const stamp = new Date().toLocaleTimeString();
+        logEl.innerHTML = `<span class="${cls}">[${stamp}] ${msg}</span>\n` + logEl.textContent;
+      }
+
+      enableBtn.addEventListener('click', async () => {
+        enableBtn.disabled = true;
+        try {
+          if (!(await isSupported())) {
+            log('FCM no es compatible en este navegador.', 'err');
+            return;
+          }
+
+          const app = initializeApp(firebaseConfig);
+          const messaging = getMessaging(app);
+
+          const permission =
+            Notification.permission === 'granted'
+              ? 'granted'
+              : await Notification.requestPermission();
+
+          if (permission !== 'granted') {
+            log(`Permiso denegado: ${permission}`, 'err');
+            return;
+          }
+          log('Permiso concedido.', 'ok');
+
+          let registration = await navigator.serviceWorker.getRegistration('/');
+          if (!registration) {
+            registration = await navigator.serviceWorker.register('/sw.js', { scope: '/' });
+            log('Service worker registrado: /sw.js', 'ok');
+          } else {
+            log('Service worker ya activo.', 'ok');
+          }
+
+          const token = await getToken(messaging, {
+            vapidKey: VAPID_KEY,
+            serviceWorkerRegistration: registration,
+          });
+
+          if (!token) {
+            log('No se obtuvo token FCM.', 'err');
+            return;
+          }
+
+          lastToken = token;
+          copyBtn.disabled = false;
+          log(`Token FCM:\n${token}`, 'ok');
+          log('Usa este token en Firebase Console → Messaging → “Send test message”.', 'ok');
+
+          onMessage(messaging, (payload) => {
+            log(`Mensaje en foreground: ${JSON.stringify(payload)}`, 'ok');
+          });
+        } catch (err) {
+          log(`Error: ${err?.message || err}`, 'err');
+        } finally {
+          enableBtn.disabled = false;
+        }
+      });
+
+      copyBtn.addEventListener('click', async () => {
+        if (!lastToken) return;
+        await navigator.clipboard.writeText(lastToken);
+        log('Token copiado al portapapeles.', 'ok');
+      });
+    </script>
+  </body>
+</html>

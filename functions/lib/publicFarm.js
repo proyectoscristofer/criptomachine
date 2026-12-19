@@ -34,6 +34,7 @@ var __importStar = (this && this.__importStar) || (function () {
 })();
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.getPublicFarmByNickname = void 0;
+exports.findUserByNickname = findUserByNickname;
 const admin = __importStar(require("firebase-admin"));
 const callable_1 = require("./callable");
 const farmSlots_1 = require("./config/farmSlots");

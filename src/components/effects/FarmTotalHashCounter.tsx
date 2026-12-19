@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { ASIC } from '../../types';
+import { HudFrame } from '../ui/HudFrame';
 import {
   HASH_DECIMALS,
   HASH_MAX,
@@ -78,10 +79,14 @@ export const FarmTotalHashCounter: React.FC<FarmTotalHashCounterProps> = ({
   const ticks = Array.from({ length: HASH_MAX + 1 }, (_, i) => i);
 
   return (
-    <div
-      className={`mcm-farm-total-hash flex flex-col min-w-0 flex-1 rounded-xl border border-white/10 bg-black/30 px-2 py-1 sm:px-3 sm:py-1.5 ${className}`}
-      aria-label={t('farm.totalHashAria')}
+    <HudFrame
+      variant="inline"
+      accent="cyan"
+      decor={false}
+      className={`min-w-0 flex-1 ${className}`}
+      surfaceClassName="px-2 py-1 sm:px-3 sm:py-1.5"
     >
+      <div className="flex flex-col min-w-0" aria-label={t('farm.totalHashAria')}>
       <div className="flex items-center justify-between gap-1 mb-0.5 sm:mb-1 min-w-0">
         <span className="text-[7px] sm:text-[8px] font-mono uppercase tracking-wider text-slate-500 truncate">
           <span className="sm:hidden">{t('farm.totalHashRewardShort')}</span>
@@ -143,6 +148,7 @@ export const FarmTotalHashCounter: React.FC<FarmTotalHashCounterProps> = ({
           </p>
         </div>
       </div>
-    </div>
+      </div>
+    </HudFrame>
   );
 };

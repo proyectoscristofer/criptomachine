@@ -65,4 +65,4 @@ Los cuatro pilares del marketing MCM mapean a sistemas reales:
 
 ---
 
-Siguiente: [Preguntas frecuentes](../faq/preguntas-frecuentes.md)
+Siguiente: [Funcionamiento interno del sistema](funcionamiento-interno.md)

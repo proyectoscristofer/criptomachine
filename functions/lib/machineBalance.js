@@ -1,12 +1,16 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.MACHINE_SERIES_BALANCE = exports.EVOLUTION_POWER_MULTIPLIER = exports.ENTRY_ENERGY_REFERENCE_PRICE = exports.ENTRY_TIER_PAYBACK_DAYS = exports.ENERGY_COST_SCALE = exports.REPAIR_COST_SCALE = exports.REPAIR_CYCLE_MS = exports.REPAIR_CYCLE_DAYS = exports.EVOLUTION_FUSE_COST_RATE = exports.EVOLUTION_COST_MULTIPLIER = exports.FUSION_NET_BONUS = exports.EVOLUTION_PRODUCTION_MULTIPLIER = exports.FUSION_PRODUCTION_BONUS = void 0;
+exports.MACHINE_SERIES_BALANCE = exports.EVOLUTION_POWER_MULTIPLIER = exports.INDUSTRIAL_SERIES_BASE_ENERGY = exports.INDUSTRIAL_ENERGY_REFERENCE_PRICE = exports.INDUSTRIAL_SURPRISE_BOX_MACHINE_RATIO = exports.ENTRY_ENERGY_REFERENCE_PRICE = exports.ENERGY_TO_WEEKLY_REPAIR_TRANSFER = exports.ENERGY_COST_PLAYER_FACTOR = exports.ENTRY_TIER_PAYBACK_DAYS = exports.ENERGY_COST_SCALE = exports.REPAIR_COST_SCALE = exports.REPAIR_CYCLE_MS = exports.REPAIR_CYCLE_DAYS = exports.EVOLUTION_FUSE_COST_RATE = exports.EVOLUTION_COST_MULTIPLIER = exports.FUSION_NET_BONUS = exports.EVOLUTION_PRODUCTION_MULTIPLIER = exports.FUSION_PRODUCTION_BONUS = void 0;
 exports.calcEvolutionFuseCost = calcEvolutionFuseCost;
+exports.surpriseBoxPriceForIndustrialV1 = surpriseBoxPriceForIndustrialV1;
+exports.industrialSeriesEnergyCost = industrialSeriesEnergyCost;
 exports.netDailyProfitFromEconomy = netDailyProfitFromEconomy;
 exports.entryNetProfitFromPrice = entryNetProfitFromPrice;
 exports.entryEnergyFromPrice = entryEnergyFromPrice;
 exports.productionFromNetAndEnergy = productionFromNetAndEnergy;
 exports.repairCostFromProduction = repairCostFromProduction;
+exports.applyEnergyToRepairRebalance = applyEnergyToRepairRebalance;
+exports.applyEnergyProductionShareTrap = applyEnergyProductionShareTrap;
 exports.buildBaseTierEconomy = buildBaseTierEconomy;
 exports.buildTierFromNetAndRepair = buildTierFromNetAndRepair;
 exports.buildEvolvedTierEconomy = buildEvolvedTierEconomy;
@@ -34,9 +38,30 @@ exports.REPAIR_COST_SCALE = 1;
 /** Escala global del coste energético diario (2 × 0.8² = 1.28, −36 % vs escala base) */
 exports.ENERGY_COST_SCALE = 1.28;
 /** Días de amortización del tier de entrada: neto diario = precio / días */
-exports.ENTRY_TIER_PAYBACK_DAYS = 35;
+exports.ENTRY_TIER_PAYBACK_DAYS = 60;
+/** Factor del coste energético diario (−30 % vs balance base) */
+exports.ENERGY_COST_PLAYER_FACTOR = 0.7;
+/** Fracción del coste energético diario (pre-descuento) sumada a la reparación semanal */
+exports.ENERGY_TO_WEEKLY_REPAIR_TRANSFER = 0.3;
 /** Precio Andromeda V1 — referencia para escalar energía de series de entrada */
 exports.ENTRY_ENERGY_REFERENCE_PRICE = 50;
+/** Precio caja sorpresa industrial ≈ % del minero V1 */
+exports.INDUSTRIAL_SURPRISE_BOX_MACHINE_RATIO = 0.075;
+function surpriseBoxPriceForIndustrialV1(machineV1Price) {
+    return Math.round(machineV1Price * exports.INDUSTRIAL_SURPRISE_BOX_MACHINE_RATIO);
+}
+exports.INDUSTRIAL_ENERGY_REFERENCE_PRICE = 300;
+exports.INDUSTRIAL_SERIES_BASE_ENERGY = {
+    IronFoundry: 4.0,
+    CoreDrill: 4.3,
+    FluxReactor: 4.8,
+    SteelForge: 4.6,
+    GridMaster: 4.75,
+    MegaHash: 4.85,
+};
+function industrialSeriesEnergyCost(machineV1Price, baseEnergy) {
+    return round2(baseEnergy * (machineV1Price / exports.INDUSTRIAL_ENERGY_REFERENCE_PRICE));
+}
 exports.EVOLUTION_POWER_MULTIPLIER = exports.EVOLUTION_COST_MULTIPLIER;
 function round2(n) {
     return Math.round(n * 100) / 100;
@@ -57,39 +82,65 @@ function entryEnergyFromPrice(basePrice, seriesEnergy) {
     const ratio = basePrice / exports.ENTRY_ENERGY_REFERENCE_PRICE;
     return scaleSeriesEnergy(seriesEnergy * ratio);
 }
-function productionFromNetAndEnergy(netProfit, energyCost) {
-    return round2(((netProfit + energyCost) * exports.REPAIR_CYCLE_DAYS) / (exports.REPAIR_CYCLE_DAYS - 1));
+function productionFromNetAndEnergy(netProfit, energyCost, repairCostMultiplier = 1) {
+    const repairWeight = Math.min(repairCostMultiplier, exports.REPAIR_CYCLE_DAYS - 0.01);
+    return round2(((netProfit + energyCost) * exports.REPAIR_CYCLE_DAYS) / (exports.REPAIR_CYCLE_DAYS - repairWeight));
 }
-function repairCostFromProduction(production) {
-    return round2(production);
+function repairCostFromProduction(production, repairCostMultiplier = 1) {
+    return round2(production * repairCostMultiplier);
 }
-function buildBaseTierEconomy(base) {
-    const production = round2(base.production);
+/** −30 % energía diaria; ese coste pasa a reparación semanal (neto/ROI sin cambio) */
+function applyEnergyToRepairRebalance(economy) {
+    const energyFull = economy.energyCost;
+    const repairBonus = round2(energyFull * exports.ENERGY_TO_WEEKLY_REPAIR_TRANSFER * exports.REPAIR_CYCLE_DAYS);
     return {
+        ...economy,
+        energyCost: roundEnergy(energyFull * exports.ENERGY_COST_PLAYER_FACTOR),
+        repairCost: round2(economy.repairCost + repairBonus),
+    };
+}
+/**
+ * Trampa de serie: energía = producción × share; reparación semanal compensa (mismo neto/ROI).
+ * Quien solo mira electricidad vs producción no ve el coste real en mantenimiento.
+ */
+function applyEnergyProductionShareTrap(economy, productionShare) {
+    const net = netDailyProfitFromEconomy(economy);
+    const energyCost = roundEnergy(economy.production * productionShare);
+    const repairCost = round2(Math.max(0.01, (economy.production - energyCost - net) * exports.REPAIR_CYCLE_DAYS));
+    return { ...economy, energyCost, repairCost };
+}
+function buildBaseTierEconomy(base, repairCostMultiplier = 1) {
+    const production = round2(base.production);
+    return applyEnergyToRepairRebalance({
         production,
         energyCost: roundEnergy(base.energyCost),
-        repairCost: repairCostFromProduction(production),
+        repairCost: repairCostFromProduction(production, repairCostMultiplier),
         price: Math.round(base.price),
-    };
+    });
 }
-function buildTierFromNetAndRepair(netProfit, energyCost, price) {
-    const production = productionFromNetAndEnergy(netProfit, energyCost);
-    return {
+function buildTierFromNetAndRepair(netProfit, energyCost, price, repairCostMultiplier = 1) {
+    const production = productionFromNetAndEnergy(netProfit, energyCost, repairCostMultiplier);
+    return applyEnergyToRepairRebalance({
         production,
         energyCost: roundEnergy(energyCost),
-        repairCost: repairCostFromProduction(production),
+        repairCost: repairCostFromProduction(production, repairCostMultiplier),
         price: Math.round(price),
-    };
+    });
 }
 function tierPrice(basePrice, tierIndex) {
     return Math.round(basePrice * Math.pow(exports.EVOLUTION_COST_MULTIPLIER, tierIndex));
 }
-function buildEvolvedTierEconomy(previous) {
+function buildEvolvedTierEconomy(previous, repairCostMultiplier = 1) {
     const production = round2(exports.EVOLUTION_PRODUCTION_MULTIPLIER * previous.production);
-    const energyCost = roundEnergy(previous.energyCost * exports.EVOLUTION_PRODUCTION_MULTIPLIER);
-    const repairCost = repairCostFromProduction(production);
+    const energyFull = roundEnergy((previous.energyCost / exports.ENERGY_COST_PLAYER_FACTOR) * exports.EVOLUTION_PRODUCTION_MULTIPLIER);
+    const repairCost = repairCostFromProduction(production, repairCostMultiplier);
     const price = Math.round(previous.price * exports.EVOLUTION_COST_MULTIPLIER);
-    return { production, energyCost, repairCost, price };
+    return applyEnergyToRepairRebalance({
+        production,
+        energyCost: energyFull,
+        repairCost,
+        price,
+    });
 }
 function evolutionScale(tierIndex) {
     return Math.pow(exports.EVOLUTION_COST_MULTIPLIER, tierIndex);
@@ -150,6 +201,7 @@ exports.MACHINE_SERIES_BALANCE = [
         energyCost: 3,
         basePrice: 220,
         startLevel: 1,
+        energyProductionShare: 0.25,
     },
     {
         types: [
@@ -163,34 +215,77 @@ exports.MACHINE_SERIES_BALANCE = [
         basePrice: 300,
         startLevel: 1,
     },
+    {
+        types: ['IronFoundry-V1', 'IronFoundry-V2', 'IronFoundry-V3', 'IronFoundry-V4', 'IronFoundry-V5'],
+        energyCost: industrialSeriesEnergyCost(380, exports.INDUSTRIAL_SERIES_BASE_ENERGY.IronFoundry),
+        basePrice: 380,
+        startLevel: 1,
+    },
+    {
+        types: ['CoreDrill-V1', 'CoreDrill-V2', 'CoreDrill-V3', 'CoreDrill-V4', 'CoreDrill-V5'],
+        energyCost: industrialSeriesEnergyCost(420, exports.INDUSTRIAL_SERIES_BASE_ENERGY.CoreDrill),
+        basePrice: 420,
+        startLevel: 1,
+    },
+    {
+        types: ['FluxReactor-V1', 'FluxReactor-V2', 'FluxReactor-V3', 'FluxReactor-V4', 'FluxReactor-V5'],
+        energyCost: industrialSeriesEnergyCost(460, exports.INDUSTRIAL_SERIES_BASE_ENERGY.FluxReactor),
+        basePrice: 460,
+        startLevel: 1,
+        energyFactor: 0.72,
+        repairCostMultiplier: 1.42,
+    },
+    {
+        types: ['SteelForge-V1', 'SteelForge-V2', 'SteelForge-V3', 'SteelForge-V4', 'SteelForge-V5'],
+        energyCost: industrialSeriesEnergyCost(500, exports.INDUSTRIAL_SERIES_BASE_ENERGY.SteelForge),
+        basePrice: 500,
+        startLevel: 1,
+    },
+    {
+        types: ['GridMaster-V1', 'GridMaster-V2', 'GridMaster-V3', 'GridMaster-V4', 'GridMaster-V5'],
+        energyCost: industrialSeriesEnergyCost(540, exports.INDUSTRIAL_SERIES_BASE_ENERGY.GridMaster),
+        basePrice: 540,
+        startLevel: 1,
+    },
+    {
+        types: ['MegaHash-V1', 'MegaHash-V2', 'MegaHash-V3', 'MegaHash-V4', 'MegaHash-V5'],
+        energyCost: industrialSeriesEnergyCost(580, exports.INDUSTRIAL_SERIES_BASE_ENERGY.MegaHash),
+        basePrice: 580,
+        startLevel: 1,
+    },
 ];
 function buildMachineConfigsFromSeries() {
     const configs = {};
     for (const series of exports.MACHINE_SERIES_BALANCE) {
         let economy = null;
+        const repairMult = series.repairCostMultiplier ?? 1;
+        const scaledSeriesEnergy = scaleSeriesEnergy(series.energyCost * (series.energyFactor ?? 1));
         const entryEnergy = series.basePrice < exports.ENTRY_ENERGY_REFERENCE_PRICE
-            ? entryEnergyFromPrice(series.basePrice, series.energyCost)
-            : scaleSeriesEnergy(series.energyCost);
+            ? entryEnergyFromPrice(series.basePrice, series.energyCost * (series.energyFactor ?? 1))
+            : scaledSeriesEnergy;
         series.types.forEach((type, tierIndex) => {
             const price = tierPrice(series.basePrice, tierIndex);
             const energyCost = tierIndex === 0 ? entryEnergy : economy.energyCost;
             if (tierIndex === 0 && (series.explicitTiers?.[0] || series.basePrice > 0)) {
                 const netProfit = series.explicitTiers?.[0]?.netProfit ?? entryNetProfitFromPrice(series.basePrice);
-                economy = buildTierFromNetAndRepair(netProfit, entryEnergy, price);
+                economy = buildTierFromNetAndRepair(netProfit, entryEnergy, price, repairMult);
             }
             else if (tierIndex === 0 && series.base) {
                 economy = buildBaseTierEconomy({
                     ...series.base,
                     energyCost,
                     price,
-                });
+                }, repairMult);
             }
             else if (economy) {
-                economy = buildEvolvedTierEconomy(economy);
+                economy = buildEvolvedTierEconomy(economy, repairMult);
                 economy = { ...economy, price };
             }
             else {
                 throw new Error(`Series ${type}: sin economía para tier ${tierIndex}`);
+            }
+            if (series.energyProductionShare != null) {
+                economy = applyEnergyProductionShareTrap(economy, series.energyProductionShare);
             }
             configs[type] = {
                 type,

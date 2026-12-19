@@ -1,11 +1,11 @@
 /** 1 USD = 1 MCM */
 export const MCM_PER_USD = 1;
 
-export const MIN_DEPOSIT_USD = 3;
+export const MIN_DEPOSIT_USD = 4;
 export const MAX_DEPOSIT_USD = 5000;
 
-/** Fallback if NOWPayments min-amount API is unavailable */
-export const PROVIDER_MIN_DEPOSIT_FALLBACK_USD = 10;
+/** Fallback if PayKassa min unavailable */
+export const PROVIDER_MIN_DEPOSIT_FALLBACK_USD = 4;
 
 export function effectiveDepositMinUsd(providerMinUsd: number): number {
   const rounded = Math.ceil(providerMinUsd * 100) / 100;
@@ -17,54 +17,47 @@ export const DEPOSIT_EXPIRY_MS = 60 * 60 * 1000;
 /** Un solo depósito pendiente por usuario */
 export const MAX_ACTIVE_CRYPTO_DEPOSITS = 1;
 
-export type CryptoDepositAsset = 'TRX' | 'BTC' | 'USDT_TRC20' | 'USDT_BSC';
+export type CryptoDepositAsset = 'BTC' | 'USDT_BSC';
 
 export interface CryptoPayCurrencyConfig {
-  payCurrency: string;
-  network: string;
+  /** PayKassa system ID */
+  systemId: number;
+  /** PayKassa currency code */
+  currency: string;
   label: string;
-  /** Tasa de mercado = mínimo más bajo en NOWPayments */
-  isFixedRate: boolean;
-  isFeePaidByUser: boolean;
+  network: string;
 }
 
 export const CRYPTO_PAY_CURRENCIES: Record<CryptoDepositAsset, CryptoPayCurrencyConfig> = {
-  TRX: {
-    payCurrency: 'trx',
-    network: 'TRC20',
-    label: 'TRX (Tron)',
-    isFixedRate: false,
-    isFeePaidByUser: false,
-  },
-  USDT_TRC20: {
-    payCurrency: 'usdttrc20',
-    network: 'TRC20',
-    label: 'USDT (TRC20)',
-    isFixedRate: false,
-    isFeePaidByUser: false,
-  },
   USDT_BSC: {
-    payCurrency: 'usdtbsc',
-    network: 'BSC (BEP20)',
+    systemId: 31,
+    currency: 'USDT',
+    network: 'BSC',
     label: 'USDT (BSC)',
-    isFixedRate: true,
-    isFeePaidByUser: true,
   },
   BTC: {
-    payCurrency: 'btc',
+    systemId: 11,
+    currency: 'BTC',
     network: 'BTC',
     label: 'Bitcoin (BTC)',
-    isFixedRate: true,
-    isFeePaidByUser: true,
   },
 };
 
-/** Estados NOWPayments que acreditan MCM */
-export const CREDIT_PAYMENT_STATUSES = new Set(['finished']);
+/** Estados PayKassa que acreditan MCM (status 'yes' = credited) */
+export const CREDIT_PAYMENT_STATUSES = new Set(['yes']);
 
 /** Estados terminales sin crédito */
 export const FAILED_PAYMENT_STATUSES = new Set([
-  'failed',
-  'refunded',
+  'error',
+  'cancelled',
   'expired',
+  'cancelled duplicate',
+]);
+
+/** Estados en los que no se puede regenerar (pago en curso o completado) */
+export const NON_CANCELLABLE_PAYMENT_STATUSES = new Set([
+  'pending',
+  'pending internal',
+  'completed',
+  'mismatch',
 ]);

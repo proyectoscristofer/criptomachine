@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { motion } from 'framer-motion';
 import { useSound } from '../../context/SoundContext';
 import { useDeviceMode } from '../../hooks/useDeviceMode';
+import '../../components/ui/HudButton.css';
 
 export interface TabItem<T extends string> {
   id: T;
@@ -65,26 +66,25 @@ export function TabNav<T extends string>({
             data-mcm-tutorial-target={`tab-${tab.id}`}
             onClick={() => handleTab(tab.id)}
             className={`
-              mcm-tab-btn relative font-semibold transition-colors duration-200
+              mcm-tab-btn mcm-hud-tab-btn relative font-semibold transition-colors duration-200
               ${isBottom ? 'mcm-tab-btn--bottom flex-1 min-w-0 px-1 py-1.5' : ''}
-              ${!isBottom && isVertical ? 'mcm-tab-btn--vertical w-full min-w-0 px-1 py-2 rounded-xl' : ''}
-              ${!isBottom && !isVertical ? 'mcm-tab-btn--horizontal min-w-0 flex-1 px-1 py-2 sm:px-2 sm:py-2.5 rounded-xl' : ''}
-              ${isBottom ? 'rounded-xl' : ''}
-              ${isActive ? 'text-white' : 'text-slate-400 hover:text-slate-200 hover:bg-white/5'}
+              ${!isBottom && isVertical ? 'mcm-tab-btn--vertical w-full min-w-0 px-1 py-2' : ''}
+              ${!isBottom && !isVertical ? 'mcm-tab-btn--horizontal min-w-0 flex-1 px-1 py-2 sm:px-2 sm:py-2.5' : ''}
+              ${isActive ? 'text-white' : 'text-slate-400'}
             `}
           >
             {isActive &&
               (isSmartphone || isBottom ? (
                 <div
                   className={`absolute inset-0 mcm-tab-active border ${
-                    isBottom ? 'mcm-tab-active--bottom rounded-xl' : 'rounded-xl'
+                    isBottom ? 'mcm-tab-active--bottom' : ''
                   }`}
                 />
               ) : (
                 <motion.div
                   layoutId={isVertical ? 'activeTabV' : isBottom ? 'activeTabB' : 'activeTabH'}
                   className={`absolute inset-0 mcm-tab-active border ${
-                    isBottom ? 'mcm-tab-active--bottom rounded-xl' : 'rounded-xl'
+                    isBottom ? 'mcm-tab-active--bottom' : ''
                   }`}
                   transition={{ type: 'spring', stiffness: 400, damping: 30 }}
                 />

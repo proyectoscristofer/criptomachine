@@ -19,6 +19,7 @@ function mapWithdrawalStatus(status: Withdrawal['status']): TransactionHistorySt
 
 function mapDepositStatus(deposit: CryptoDeposit): TransactionHistoryStatus {
   if (deposit.credited) return 'completed';
+  if (deposit.paymentStatus === 'cancelled') return 'cancelled';
   if (['failed', 'refunded', 'expired'].includes(deposit.paymentStatus)) return 'failed';
   if (['waiting', 'confirming', 'confirmed', 'sending', 'partially_paid'].includes(deposit.paymentStatus)) {
     return 'processing';
@@ -37,6 +38,7 @@ export function withdrawalToHistoryItem(entry: Withdrawal): TransactionHistoryIt
       feeMcm: entry.feeMcm,
       netMcm: entry.netMcm,
       balanceAfter: entry.balanceAfter,
+      failureReason: entry.failureReason,
     },
   };
 }
@@ -72,17 +74,24 @@ export function depositToHistoryItem(deposit: CryptoDeposit): TransactionHistory
 }
 
 export function userTransactionToHistoryItem(tx: UserTransaction): TransactionHistoryItem {
-  const signedAmount =
-    tx.type === 'marketplace_purchase' ? -Math.abs(tx.amountMcm) : Math.abs(tx.amountMcm);
+  let signedAmount = Math.abs(tx.amountMcm);
+  if (tx.type === 'marketplace_purchase' || tx.type === 'mcm_transfer_sent') {
+    signedAmount = -Math.abs(tx.amountMcm);
+  }
+  const type =
+    tx.type === 'marketplace_purchase' || tx.type === 'marketplace_sale'
+      ? tx.type
+      : tx.type;
   return {
-    id: `marketplace-${tx.id}`,
-    type: tx.type,
+    id: `${tx.type}-${tx.id}`,
+    type,
     amountMcm: signedAmount,
     status: tx.status,
     createdAt: tx.createdAt,
-    description: tx.machineType ?? tx.description,
+    description: tx.description ?? tx.machineType,
     metadata: {
       machineType: tx.machineType,
+      counterparty: tx.description,
     },
   };
 }

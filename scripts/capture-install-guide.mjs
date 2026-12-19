@@ -1,20 +1,67 @@
 /**
- * Generate PWA install guide screenshots for player manual.
- * Usage: node scripts/capture-install-guide.mjs
+ * Generate PWA install guide screenshots using live game captures + HTML mockups.
+ * Usage: npm run docs:capture-install
+ * Env: DOCS_CAPTURE_URL (default https://criptomachine.com)
  */
-import { chromium } from 'playwright';
+import { chromium, devices } from 'playwright';
 import { mkdir, writeFile } from 'fs/promises';
 import { join } from 'path';
-import { INSTALL_MOCKS } from './install-guide-templates.mjs';
+import { buildInstallMocks } from './install-guide-templates.mjs';
 
 const ROOT = join(import.meta.dirname, '..');
 const OUT = join(ROOT, 'public/docs/gitbook/install');
+const prodUrl = process.env.DOCS_CAPTURE_URL ?? 'https://criptomachine.com';
 
-async function main() {
-  await mkdir(OUT, { recursive: true });
-  const browser = await chromium.launch({ headless: true });
+async function captureGameScreens(browser) {
+  const assets = {
+    gameScreenIos: null,
+    gameScreenAndroid: null,
+    pwaIcon: null,
+  };
 
-  for (const [name, html] of Object.entries(INSTALL_MOCKS)) {
+  for (const [key, deviceName, filename] of [
+    ['gameScreenIos', 'iPhone 15', '_game-screen-ios.png'],
+    ['gameScreenAndroid', 'Pixel 7', '_game-screen-android.png'],
+  ]) {
+    try {
+      const context = await browser.newContext({
+        ...devices[deviceName],
+        locale: 'es-ES',
+      });
+      const page = await context.newPage();
+      await page.goto(prodUrl, { waitUntil: 'networkidle', timeout: 90_000 });
+      await page.waitForTimeout(4000);
+      const pngPath = join(OUT, filename);
+      await page.screenshot({ path: pngPath, fullPage: false });
+      assets[key] = filename;
+      console.log(`→ captured ${filename} (${deviceName})`);
+      await context.close();
+    } catch (err) {
+      console.warn(`Skip ${filename}:`, err.message);
+    }
+  }
+
+  try {
+    const page = await browser.newPage();
+    const iconUrl = `${prodUrl.replace(/\/$/, '')}/icons/pwa-192.png`;
+    const res = await page.goto(iconUrl, { waitUntil: 'load', timeout: 30_000 });
+    if (res?.ok()) {
+      const buf = await page.screenshot({ type: 'png' });
+      const iconPath = join(OUT, '_pwa-icon.png');
+      await writeFile(iconPath, buf);
+      assets.pwaIcon = '_pwa-icon.png';
+      console.log('→ captured _pwa-icon.png');
+    }
+    await page.close();
+  } catch (err) {
+    console.warn('Skip PWA icon:', err.message);
+  }
+
+  return assets;
+}
+
+async function renderMocks(browser, mocks) {
+  for (const [name, html] of Object.entries(mocks)) {
     const htmlPath = join(OUT, `${name}.html`);
     const pngPath = join(OUT, `${name}.png`);
     await writeFile(htmlPath, html, 'utf8');
@@ -28,29 +75,18 @@ async function main() {
     await page.close();
     console.log(`→ ${pngPath}`);
   }
+}
 
-  // Optional: capture live mobile login from production
-  const prodUrl = process.env.DOCS_CAPTURE_URL ?? 'https://criptomachine.com';
-  for (const [deviceName, device] of [
-    ['mobile-login-android', 'Pixel 7'],
-    ['mobile-login-ios', 'iPhone 14'],
-  ]) {
-    try {
-      const context = await browser.newContext({
-        ...chromium.devices[device],
-        locale: 'es-ES',
-      });
-      const page = await context.newPage();
-      await page.goto(prodUrl, { waitUntil: 'networkidle', timeout: 60_000 });
-      await page.waitForTimeout(3000);
-      const pngPath = join(OUT, `${deviceName}.png`);
-      await page.screenshot({ path: pngPath, fullPage: false });
-      console.log(`→ ${pngPath} (${device})`);
-      await context.close();
-    } catch (err) {
-      console.warn(`Skip ${deviceName}:`, err.message);
-    }
-  }
+async function main() {
+  await mkdir(OUT, { recursive: true });
+  const browser = await chromium.launch({ headless: true });
+
+  console.log(`Capturing game screens from ${prodUrl}…`);
+  const assets = await captureGameScreens(browser);
+  const mocks = buildInstallMocks(assets);
+
+  console.log('Rendering install guide mockups…');
+  await renderMocks(browser, mocks);
 
   await browser.close();
   console.log('Install guide screenshots ready in public/docs/gitbook/install/');

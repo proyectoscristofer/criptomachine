@@ -61,16 +61,17 @@ Cripto Machine **nie ma w App Store ani Google Play**. Na telefonie instalujesz 
 
 ### iPhone / iPad (Safari)
 
-#### Krok 1 — Otwórz w Safari
+#### Krok 1 — Menu przeglądarki
 
 1. Otwórz **Safari** (nie Chrome).
 2. Wejdź na **https://criptomachine.com**.
+3. Stuknij menu **⋯** w prawym dolnym rogu.
 
-![iOS krok 1](https://criptomachine.com/docs/gitbook/install/ios-01-open.png)
+![iOS krok 1](https://criptomachine.com/docs/gitbook/install/ios-01-menu.png)
 
 #### Krok 2 — Udostępnij
 
-1. Stuknij **Udostępnij** (kwadrat ze strzałką w górę) na **dolnym pasku** Safari.
+1. W menu stuknij **Udostępnij**.
 
 ![iOS krok 2](https://criptomachine.com/docs/gitbook/install/ios-02-share.png)
 
@@ -88,15 +89,8 @@ Cripto Machine **nie ma w App Store ani Google Play**. Na telefonie instalujesz 
 
 ![iOS krok 4](https://criptomachine.com/docs/gitbook/install/ios-04-confirm.png)
 
-#### Krok 5 — Uruchom z ikony
-
-1. Wróć na **ekran główny**.
-2. Stuknij ikonę **Cripto Machine**.
-
-![iOS krok 5](https://criptomachine.com/docs/gitbook/install/ios-05-home.png)
-
 {% hint style="success" %}
-**Gotowe:** zawsze uruchamiaj grę z ikony na ekranie głównym.
+**Gotowe:** uruchamiaj grę z ikony na ekranie głównym (nie Safari) i ustaw orientację poziomą.
 {% endhint %}
 
 ### Typowe problemy

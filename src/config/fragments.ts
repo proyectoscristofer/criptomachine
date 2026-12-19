@@ -8,9 +8,13 @@ import {
   normalizeFusableType,
   type MachineLine,
 } from './machineLines';
+import type { ShopCategoryId } from './shopCatalog';
+import { surpriseBoxPriceForIndustrialV1 } from './machineBalance';
 
 export const FRAGMENTS_REQUIRED_FOR_EVOLUTION = 10;
 export const FRAGMENTS_PER_BOX = 3;
+/** Fragmentos al ganar una caja en la ruleta de premios */
+export const FRAGMENTS_PER_LOOT_ROULETTE_BOX = 30;
 
 /** Cantidades permitidas al comprar cajas sorpresa */
 export const BOX_BULK_QUANTITIES = [1, 3, 5, 10] as const;
@@ -23,6 +27,7 @@ export type FragmentId = `${MachineLine}-evo-${FragmentStep}`;
 
 export interface SurpriseBoxConfig {
   line: MachineLine;
+  category: ShopCategoryId;
   name: string;
   tagline: string;
   price: number;
@@ -30,10 +35,27 @@ export interface SurpriseBoxConfig {
   weights: [number, number, number, number, number];
 }
 
+/** Series que requieren fragmentos para fusionar (basic + industrial). */
+const LINES_USING_FRAGMENT_EVOLUTION: ReadonlySet<MachineLine> = new Set([
+  'spark',
+  'andromeda',
+  'nebula',
+  'titangrid',
+  'voidrunner',
+  'genesisprime',
+  'ironfoundry',
+  'coredrill',
+  'fluxreactor',
+  'steelforge',
+  'gridmaster',
+  'megahash',
+]);
+
 /** Probabilidades: evo-1 más común, evo-5 más raro */
 export const SURPRISE_BOXES: SurpriseBoxConfig[] = [
   {
     line: 'spark',
+    category: 'basic',
     name: 'Caja SPARK',
     tagline: 'Fragmentos entrada · 3 por caja',
     price: 1,
@@ -41,6 +63,7 @@ export const SURPRISE_BOXES: SurpriseBoxConfig[] = [
   },
   {
     line: 'andromeda',
+    category: 'basic',
     name: 'Caja ANDROMEDA',
     tagline: 'Fragmentos Gen 1 · 3 por caja',
     price: 1.5,
@@ -48,6 +71,7 @@ export const SURPRISE_BOXES: SurpriseBoxConfig[] = [
   },
   {
     line: 'nebula',
+    category: 'basic',
     name: 'Caja NEBULA',
     tagline: 'Fragmentos Gen 2 · 3 por caja',
     price: 2.5,
@@ -55,6 +79,7 @@ export const SURPRISE_BOXES: SurpriseBoxConfig[] = [
   },
   {
     line: 'titangrid',
+    category: 'basic',
     name: 'Caja TITAN-GRID',
     tagline: 'Fragmentos Gen 3 · 3 por caja',
     price: 4,
@@ -62,6 +87,7 @@ export const SURPRISE_BOXES: SurpriseBoxConfig[] = [
   },
   {
     line: 'voidrunner',
+    category: 'basic',
     name: 'Caja VOID-RUNNER',
     tagline: 'Fragmentos Gen 4 · 3 por caja',
     price: 6,
@@ -69,24 +95,93 @@ export const SURPRISE_BOXES: SurpriseBoxConfig[] = [
   },
   {
     line: 'genesisprime',
+    category: 'basic',
     name: 'Caja GENESIS-PRIME',
     tagline: 'Fragmentos Gen 5 · 3 por caja',
     price: 9,
     weights: [30, 24, 23, 15, 8],
   },
+  {
+    line: 'ironfoundry',
+    category: 'industrial',
+    name: 'Caja IRON-FOUNDRY',
+    tagline: 'Fragmentos Gen 6 · 3 por caja',
+    price: surpriseBoxPriceForIndustrialV1(380),
+    weights: [28, 24, 22, 16, 10],
+  },
+  {
+    line: 'coredrill',
+    category: 'industrial',
+    name: 'Caja CORE-DRILL',
+    tagline: 'Fragmentos Gen 7 · 3 por caja',
+    price: surpriseBoxPriceForIndustrialV1(420),
+    weights: [27, 24, 22, 17, 10],
+  },
+  {
+    line: 'fluxreactor',
+    category: 'industrial',
+    name: 'Caja FLUX-REACTOR',
+    tagline: 'Fragmentos Gen 8 · 3 por caja',
+    price: surpriseBoxPriceForIndustrialV1(460),
+    weights: [26, 23, 22, 18, 11],
+  },
+  {
+    line: 'steelforge',
+    category: 'industrial',
+    name: 'Caja STEEL-FORGE',
+    tagline: 'Fragmentos Gen 9 · 3 por caja',
+    price: surpriseBoxPriceForIndustrialV1(500),
+    weights: [25, 23, 21, 19, 12],
+  },
+  {
+    line: 'gridmaster',
+    category: 'industrial',
+    name: 'Caja GRID-MASTER',
+    tagline: 'Fragmentos Gen 10 · 3 por caja',
+    price: surpriseBoxPriceForIndustrialV1(540),
+    weights: [24, 22, 21, 20, 13],
+  },
+  {
+    line: 'megahash',
+    category: 'industrial',
+    name: 'Caja MEGA-HASH',
+    tagline: 'Fragmentos Gen 11 · 3 por caja',
+    price: surpriseBoxPriceForIndustrialV1(580),
+    weights: [23, 22, 20, 21, 14],
+  },
 ];
+
+export function getSurpriseBoxesByCategory(category: ShopCategoryId): SurpriseBoxConfig[] {
+  return SURPRISE_BOXES.filter((b) => b.category === category);
+}
+
+export function getSurpriseBoxCategoryPriceRange(
+  category: ShopCategoryId
+): { min: number; max: number } | null {
+  const prices = getSurpriseBoxesByCategory(category)
+    .map((b) => b.price)
+    .filter((p) => p > 0);
+  if (!prices.length) return null;
+  return { min: Math.min(...prices), max: Math.max(...prices) };
+}
 
 export function makeFragmentId(line: MachineLine, step: FragmentStep): FragmentId {
   return `${line}-evo-${step}`;
 }
 
 export function parseFragmentId(id: string): { line: MachineLine; step: FragmentStep } | null {
-  const match = id.match(/^(spark|andromeda|nebula|titangrid|voidrunner|genesisprime)-evo-([1-5])$/);
+  const match = id.match(
+    /^(spark|andromeda|nebula|titangrid|voidrunner|genesisprime|ironfoundry|coredrill|fluxreactor|steelforge|gridmaster|megahash)-evo-([1-5])$/
+  );
   if (!match) return null;
   return {
     line: match[1] as MachineLine,
     step: Number(match[2]) as FragmentStep,
   };
+}
+
+export function seriesUsesFragments(line: MachineLine): boolean {
+  return LINES_USING_FRAGMENT_EVOLUTION.has(line);
 }
 
 /** Fragmentos de evolución definidos por serie (5 pasos) */
@@ -141,7 +236,7 @@ export function isFragmentUsedInSeries(line: MachineLine, step: FragmentStep): b
   return meta.tiers.some((tier, idx) => idx + 1 === step && tier in evolve);
 }
 
-function pickWeightedFragmentStep(weights: SurpriseBoxConfig['weights']): FragmentStep {
+export function pickWeightedFragmentStep(weights: SurpriseBoxConfig['weights']): FragmentStep {
   const total = weights.reduce((a, b) => a + b, 0);
   let roll = Math.random() * total;
   for (let i = 0; i < 5; i++) {
@@ -174,6 +269,23 @@ export function rollSurpriseBox(line: MachineLine): BoxRollResult[] {
   return results;
 }
 
+export function rollLootRouletteBox(line: MachineLine): BoxRollResult[] {
+  const box = SURPRISE_BOXES.find((b) => b.line === line);
+  if (!box) return [];
+
+  const results: BoxRollResult[] = [];
+  for (let i = 0; i < FRAGMENTS_PER_LOOT_ROULETTE_BOX; i++) {
+    const step = pickWeightedFragmentStep(box.weights);
+    const fragmentId = makeFragmentId(line, step);
+    results.push({
+      fragmentId,
+      label: getFragmentLabel(fragmentId),
+      step,
+    });
+  }
+  return results;
+}
+
 export function formatBoxRollSummary(rolls: BoxRollResult[]): string {
   const counts = new Map<string, number>();
   for (const r of rolls) {
@@ -193,6 +305,10 @@ export function canAffordEvolution(
   inventory: Record<string, number> | undefined,
   fromType: string
 ): boolean {
+  const normalized = normalizeFusableType(fromType) ?? fromType;
+  const line = getMachineLine(normalized);
+  if (line && !seriesUsesFragments(line)) return true;
+
   const fragId = getRequiredFragmentId(fromType);
   if (!fragId) return false;
   return countFragments(inventory, fragId) >= FRAGMENTS_REQUIRED_FOR_EVOLUTION;

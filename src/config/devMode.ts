@@ -5,6 +5,12 @@ export const SKIP_AUTH =
 export const DEV_PLAYER_UID = 'local-dev-player';
 export const DEV_PLAYER_EMAIL = 'jugador@local.dev';
 
+/** Saldo MCM al crear o reiniciar una cuenta en modo local */
+export const DEV_INITIAL_BALANCE_MCM = 500;
+
+/** Cupones de energía al crear o reiniciar una cuenta en modo local */
+export const DEV_INITIAL_COUPONS = 3;
+
 const LOCAL_SESSION_KEY = 'mcm-local-session';
 
 /** Partida en localStorage (elegida en login o VITE_SKIP_AUTH) */

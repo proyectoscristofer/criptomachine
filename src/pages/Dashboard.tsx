@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useMemo } from 'react';
+import React, { useState, useCallback, useMemo, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
@@ -7,11 +7,13 @@ import { useMetaBotSync } from '../hooks/useMetaBotSync';
 import { GameShell } from '../components/layout/GameShell';
 import { TabNav } from '../components/layout/TabNav';
 import { HudChip } from '../components/ui/HudChip';
+import { DashHudOverlay, HudFrame } from '../components/ui/HudFrame';
 import { McmLogo } from '../components/branding/McmLogo';
-import { Button } from '../components/Button';
+import { Button, HudIconButton } from '../components/Button';
 import { Stat } from '../components/Stat';
-import { LoadingScreen } from '../components/LoadingScreen';
+import { GtaLoadingScreen } from '../components/loading/GtaLoadingScreen';
 import { SettingsMenu } from '../components/settings/SettingsMenu';
+import { whitepaperUrl } from '../config/whitepaperRoute';
 import { FarmTotalHashCounter } from '../components/effects/FarmTotalHashCounter';
 import { DashHeaderStats } from '../components/ui/DashHeaderStats';
 import { useDeviceMode } from '../hooks/useDeviceMode';
@@ -21,12 +23,15 @@ import { DisasterAlertBanner } from '../components/effects/NaturalDisasterOverla
 import { useActiveDisaster } from '../hooks/useActiveDisaster';
 import { useUiScale } from '../hooks/useUiScale';
 import { UiScaleControls } from '../components/ui/UiScaleControls';
-import { getDisasterEffect } from '../config/naturalDisasters';
+import { getDisasterBannerEffect } from '../config/naturalDisasters';
 import FarmTab from './tabs/FarmTab';
 import ShopTab from './tabs/ShopTab';
 import FusionTab from './tabs/FusionTab';
 import BankTab from './tabs/BankTab';
 import MarketplaceTab from './tabs/MarketplaceTab';
+import JobsTab from './tabs/JobsTab';
+import InventoryTab from './tabs/InventoryTab';
+import AdministrationTab from './tabs/AdministrationTab';
 import { ProfileSetupModal } from '../components/onboarding/ProfileSetupModal';
 import { formatNationalityLabel } from '../utils/formatNationality';
 import { AreaTutorialOverlay } from '../components/onboarding/AreaTutorialOverlay';
@@ -35,8 +40,36 @@ import type { TutorialAreaId } from '../config/areaTutorials';
 import { farmTabIcon } from '../components/icons/FanCoolerIcon';
 import { FarmActionBarHostContext } from '../context/FarmActionBarHostContext';
 import { ReferralProgramPanel } from '../components/ReferralProgramPanel';
+import { ProfileMenuModal } from '../components/ProfileMenuModal';
+import { NotificationsMenu } from '../components/notifications/NotificationsMenu';
+import { useGameServer } from '../context/GameServerContext';
+import { ServerLeaderboardModal } from '../components/leaderboard/ServerLeaderboardModal';
 
-type TabType = TutorialAreaId;
+type TabType = TutorialAreaId | 'administration';
+
+function isTutorialArea(tab: TabType): tab is TutorialAreaId {
+  return tab !== 'administration';
+}
+
+const FARM_LOAD_ACK_PREFIX = 'mcm-farm-load-ack:';
+
+function readFarmLoadAck(uid: string | undefined, server: string | null): boolean {
+  if (!uid || !server) return false;
+  try {
+    return sessionStorage.getItem(`${FARM_LOAD_ACK_PREFIX}${uid}:${server}`) === '1';
+  } catch {
+    return false;
+  }
+}
+
+function writeFarmLoadAck(uid: string | undefined, server: string | null): void {
+  if (!uid || !server) return;
+  try {
+    sessionStorage.setItem(`${FARM_LOAD_ACK_PREFIX}${uid}:${server}`, '1');
+  } catch {
+    /* ignore quota / private mode */
+  }
+}
 
 export const Dashboard: React.FC = () => {
   const { t } = useTranslation();
@@ -48,6 +81,7 @@ export const Dashboard: React.FC = () => {
     marketplaceListings,
     marketplaceLoading,
     marketplaceError,
+    inventoryData,
     loading,
     error,
   } =
@@ -56,6 +90,10 @@ export const Dashboard: React.FC = () => {
   const [activeTab, setActiveTab] = useState<TabType>('bank');
   const [farmActionBarHost, setFarmActionBarHost] = useState<HTMLElement | null>(null);
   const [showProfile, setShowProfile] = useState(false);
+  const [showLeaderboard, setShowLeaderboard] = useState(false);
+  const [leaderboardOpenId, setLeaderboardOpenId] = useState(0);
+  const [farmVisitNickname, setFarmVisitNickname] = useState<string | null>(null);
+  const { selectedServer } = useGameServer();
   const [optimisticSeenAreas, setOptimisticSeenAreas] = useState<Record<string, boolean>>({});
   const activeDisaster = useActiveDisaster();
   const uiScale = useUiScale();
@@ -67,13 +105,21 @@ export const Dashboard: React.FC = () => {
       { id: 'farm' as const, label: t('nav.tabs.farm'), icon: farmTabIcon },
       { id: 'shop' as const, label: t('nav.tabs.shop'), icon: '🛒' },
       { id: 'fusion' as const, label: t('nav.tabs.fusion'), icon: '⚡' },
+      { id: 'inventory' as const, label: t('nav.tabs.inventory'), icon: '🎒' },
       {
         id: 'marketplace' as const,
         label: t('nav.tabs.marketplace'),
         shortLabel: t('nav.tabs.market'),
         icon: '🏪',
       },
+      { id: 'jobs' as const, label: t('nav.tabs.jobs'), icon: '👷' },
       { id: 'bank' as const, label: t('nav.tabs.bank'), icon: '💰' },
+      {
+        id: 'administration' as const,
+        label: t('nav.tabs.administration'),
+        shortLabel: t('nav.tabs.admin'),
+        icon: '📊',
+      },
     ],
     [t]
   );
@@ -82,8 +128,27 @@ export const Dashboard: React.FC = () => {
     setOptimisticSeenAreas((prev) => ({ ...prev, [activeTab]: true }));
   }, [activeTab]);
 
-  if (loading) {
-    return <LoadingScreen message={t('app.loading.farm')} />;
+  const [farmLoadAck, setFarmLoadAck] = useState(() =>
+    readFarmLoadAck(currentUser?.uid, selectedServer)
+  );
+  const [farmLoadSeed] = useState(() => Math.floor(Math.random() * 1000));
+
+  useEffect(() => {
+    setFarmLoadAck(readFarmLoadAck(currentUser?.uid, selectedServer));
+  }, [currentUser?.uid, selectedServer]);
+
+  if (!farmLoadAck) {
+    return (
+      <GtaLoadingScreen
+        statusMessage={t('app.loading.farm')}
+        ready={!loading}
+        onContinue={() => {
+          writeFarmLoadAck(currentUser?.uid, selectedServer);
+          setFarmLoadAck(true);
+        }}
+        seed={farmLoadSeed}
+      />
+    );
   }
 
   if (error && !userData && !isLocalMode) {
@@ -112,8 +177,10 @@ export const Dashboard: React.FC = () => {
   const showProfileSetup = !isLocalMode && needsProfileSetup(userData);
 
   const areaTutorialSeen =
-    optimisticSeenAreas[activeTab] || isAreaTutorialSeen(userData, activeTab);
-  const showAreaTutorial = !showProfileSetup && !areaTutorialSeen;
+    !isTutorialArea(activeTab) ||
+    optimisticSeenAreas[activeTab] ||
+    isAreaTutorialSeen(userData, activeTab);
+  const showAreaTutorial = !showProfileSetup && isTutorialArea(activeTab) && !areaTutorialSeen;
 
   const avatarLetter = (
     userData?.nickname?.[0] ||
@@ -124,8 +191,19 @@ export const Dashboard: React.FC = () => {
   return (
     <GameShell fillViewport>
       <ProfileSetupModal open={showProfileSetup} />
+      {showLeaderboard && selectedServer && (
+        <ServerLeaderboardModal
+          key={leaderboardOpenId}
+          serverId={selectedServer}
+          onClose={() => setShowLeaderboard(false)}
+          onVisitFarm={(nickname) => {
+            setFarmVisitNickname(nickname);
+            setActiveTab('farm');
+          }}
+        />
+      )}
       <AreaTutorialOverlay
-        areaId={activeTab}
+        areaId={isTutorialArea(activeTab) ? activeTab : null}
         open={showAreaTutorial}
         nickname={userData?.nickname}
         uid={currentUser?.uid}
@@ -133,14 +211,19 @@ export const Dashboard: React.FC = () => {
       />
 
       <div
-        className={`mcm-dash flex flex-col h-full min-h-0 overflow-hidden${showProfile ? ' mcm-dash-profile-open' : ''}${showProfileSetup ? ' mcm-dash-onboarding-active' : ''}${showAreaTutorial ? ' mcm-dash-tutorial-active' : ''}`}
+        className={`mcm-dash relative flex flex-col h-full min-h-0 overflow-hidden${showProfile && !isSmartphone ? ' mcm-dash-profile-open' : ''}${showProfileSetup ? ' mcm-dash-onboarding-active' : ''}${showAreaTutorial ? ' mcm-dash-tutorial-active' : ''}`}
       >
-      <header
+      <DashHudOverlay />
+      <HudFrame
+        as="header"
+        variant="bar"
+        accent="cyan"
         data-mcm-tutorial-target="dash-header"
-        className="mcm-dash-header shrink-0 border-b border-cyan-500/10 bg-[#030712]/55 backdrop-blur-xl shadow-[0_4px_24px_rgba(0,0,0,0.25)]"
+        className="mcm-dash-header shrink-0"
+        surfaceClassName="px-0 py-0"
       >
-        <div className="max-w-6xl mx-auto px-2 sm:px-4 py-2 sm:py-4">
-          <div className="mcm-dash-header-row flex items-center gap-1 sm:gap-2 w-full min-w-0">
+        <div className="max-w-6xl mx-auto px-2 sm:px-4 py-1 sm:py-2 min-w-0">
+          <div className="mcm-dash-header-row flex items-center gap-1 sm:gap-2 w-full min-w-0 shrink-0">
             {isSmartphone && (
               <DashHeaderStats
                 production={farmData?.totalProduction ?? 0}
@@ -148,7 +231,9 @@ export const Dashboard: React.FC = () => {
                 activeMachines={machineCount}
                 asics={farmData?.asics ?? []}
                 productionHint={
-                  activeDisaster ? getDisasterEffect(activeDisaster.type) : undefined
+                  activeDisaster
+                    ? getDisasterBannerEffect(activeDisaster, userData)
+                    : undefined
                 }
               />
             )}
@@ -170,6 +255,22 @@ export const Dashboard: React.FC = () => {
               compact
               iconOnly={isSmartphone}
             />
+            <HudIconButton
+              accent="amber"
+              onClick={() => {
+                setLeaderboardOpenId((id) => id + 1);
+                setShowLeaderboard(true);
+              }}
+              disabled={!selectedServer}
+              title={t('leaderboard.open')}
+              aria-label={t('leaderboard.open')}
+              className="shrink-0"
+            >
+              <span className="text-base leading-none" aria-hidden>
+                🏆
+              </span>
+            </HudIconButton>
+            <NotificationsMenu onOpenJobs={() => setActiveTab('jobs')} />
             {!isSmartphone && (
               <UiScaleControls
                 scale={uiScale.scale}
@@ -180,25 +281,29 @@ export const Dashboard: React.FC = () => {
               />
             )}
             <SettingsMenu />
-            <button
-              type="button"
-              onClick={() => setShowProfile((v) => !v)}
-              className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-cyan-500 to-purple-600 flex items-center justify-center text-white font-bold font-display text-sm sm:text-base border border-white/20 shadow-[var(--shadow-neon-cyan)] hover:scale-105 transition-transform shrink-0"
+            <HudIconButton
+              accent="purple"
+              size="md"
+              onClick={() => (isSmartphone ? setShowProfile(true) : setShowProfile((v) => !v))}
               aria-label={t('nav.profileMenu')}
+              aria-expanded={showProfile}
+              className="shrink-0"
             >
-              {avatarLetter}
-            </button>
+              <span className="text-white font-bold font-display text-sm sm:text-base">{avatarLetter}</span>
+            </HudIconButton>
           </div>
 
+          {!isSmartphone && (
           <AnimatePresence>
             {showProfile && (
               <motion.div
                 initial={{ opacity: 0, height: 0 }}
                 animate={{ opacity: 1, height: 'auto' }}
                 exit={{ opacity: 0, height: 0 }}
-                className="overflow-hidden"
+                transition={{ duration: 0.2 }}
+                className="overflow-hidden min-w-0"
               >
-                <div className="mt-4 mcm-glass rounded-xl p-4">
+                <div className="mt-4 mcm-glass rounded-xl p-4 min-w-0">
                   <div className="flex flex-wrap items-center justify-between gap-4">
                     <div className="min-w-0">
                       {userData?.nickname && (
@@ -228,23 +333,32 @@ export const Dashboard: React.FC = () => {
                   </div>
                   <ReferralProgramPanel
                     compact
+                    showMyReferrals={false}
                     userData={userData}
                     farmMachineCount={farmData?.asics.length ?? 0}
+                    onVisitReferralFarm={(nickname) => {
+                      setFarmVisitNickname(nickname);
+                      setActiveTab('farm');
+                      setShowProfile(false);
+                    }}
                   />
                 </div>
               </motion.div>
             )}
           </AnimatePresence>
+          )}
         </div>
-        <DisasterAlertBanner />
-      </header>
+        <DisasterAlertBanner userData={userData} />
+      </HudFrame>
 
       {activeTab === 'farm' && (
-        <div
-          ref={setFarmActionBarHost}
-          className="mcm-farm-action-bar shrink-0 border-b border-cyan-500/10 bg-[#030712]/55 backdrop-blur-xl shadow-[0_4px_20px_rgba(0,0,0,0.2)]"
-          data-mcm-tutorial-target="farm-action-bar"
-        />
+        <HudFrame variant="bar" accent="cyan" decor={false} className="mcm-farm-action-bar shrink-0">
+          <div
+            ref={setFarmActionBarHost}
+            className="w-full"
+            data-mcm-tutorial-target="farm-action-bar"
+          />
+        </HudFrame>
       )}
 
       <FarmActionBarHostContext.Provider
@@ -260,6 +374,7 @@ export const Dashboard: React.FC = () => {
         </aside>
 
       <main className="mcm-dash-main flex-1 min-w-0 min-h-0 overflow-y-auto overflow-x-hidden">
+        <HudFrame variant="panel" accent="cyan" className="min-h-full" surfaceClassName="p-2 sm:p-4">
         <div className="mcm-dash-stats grid grid-cols-3 gap-2 sm:gap-4 mb-3 sm:mb-6">
           <Stat
             label={t('dashboard.totalProduction')}
@@ -269,7 +384,7 @@ export const Dashboard: React.FC = () => {
             color="cyan"
             trend={
               activeDisaster
-                ? getDisasterEffect(activeDisaster.type)
+                ? getDisasterBannerEffect(activeDisaster, userData)
                 : undefined
             }
           />
@@ -295,15 +410,31 @@ export const Dashboard: React.FC = () => {
 
         {isSmartphone ? (
           <div className="mcm-dash-tab-panel mt-2 sm:mt-4 pb-4">
-            {activeTab === 'farm' && <FarmTab farmData={farmData} userData={userData} />}
+            {activeTab === 'farm' && (
+              <FarmTab
+                farmData={farmData}
+                userData={userData}
+                externalVisitNickname={farmVisitNickname}
+                onExternalVisitConsumed={() => setFarmVisitNickname(null)}
+              />
+            )}
             {activeTab === 'shop' && (
               <ShopTab
                 userData={userData}
+                inventoryData={inventoryData}
                 farmProduction={farmData?.totalProduction ?? 0}
                 farmMachineCount={farmData?.asics?.length ?? 0}
+                onOpenInventory={() => setActiveTab('inventory')}
               />
             )}
             {activeTab === 'fusion' && <FusionTab farmData={farmData} userData={userData} />}
+            {activeTab === 'inventory' && (
+              <InventoryTab
+                inventoryData={inventoryData}
+                userData={userData}
+                farmData={farmData}
+              />
+            )}
             {activeTab === 'marketplace' && (
               <MarketplaceTab
                 userData={userData}
@@ -312,11 +443,24 @@ export const Dashboard: React.FC = () => {
                 loadError={marketplaceError}
               />
             )}
+            {activeTab === 'jobs' && (
+              <JobsTab farmProduction={farmData?.totalProduction ?? 0} />
+            )}
             {activeTab === 'bank' && (
               <BankTab
                 userData={userData}
                 withdrawalHistory={withdrawalHistory}
                 farmMachineCount={farmData?.asics.length ?? 0}
+              />
+            )}
+            {activeTab === 'administration' && (
+              <AdministrationTab
+                userData={userData}
+                farmData={farmData}
+                onVisitReferralFarm={(nickname) => {
+                  setFarmVisitNickname(nickname);
+                  setActiveTab('farm');
+                }}
               />
             )}
           </div>
@@ -328,15 +472,31 @@ export const Dashboard: React.FC = () => {
             transition={{ duration: 0.35, ease: [0.25, 0.8, 0.25, 1] }}
             className="mcm-dash-tab-panel mt-2 sm:mt-4 pb-4"
           >
-            {activeTab === 'farm' && <FarmTab farmData={farmData} userData={userData} />}
+            {activeTab === 'farm' && (
+              <FarmTab
+                farmData={farmData}
+                userData={userData}
+                externalVisitNickname={farmVisitNickname}
+                onExternalVisitConsumed={() => setFarmVisitNickname(null)}
+              />
+            )}
             {activeTab === 'shop' && (
               <ShopTab
                 userData={userData}
+                inventoryData={inventoryData}
                 farmProduction={farmData?.totalProduction ?? 0}
                 farmMachineCount={farmData?.asics?.length ?? 0}
+                onOpenInventory={() => setActiveTab('inventory')}
               />
             )}
             {activeTab === 'fusion' && <FusionTab farmData={farmData} userData={userData} />}
+            {activeTab === 'inventory' && (
+              <InventoryTab
+                inventoryData={inventoryData}
+                userData={userData}
+                farmData={farmData}
+              />
+            )}
             {activeTab === 'marketplace' && (
               <MarketplaceTab
                 userData={userData}
@@ -345,6 +505,9 @@ export const Dashboard: React.FC = () => {
                 loadError={marketplaceError}
               />
             )}
+            {activeTab === 'jobs' && (
+              <JobsTab farmProduction={farmData?.totalProduction ?? 0} />
+            )}
             {activeTab === 'bank' && (
               <BankTab
                 userData={userData}
@@ -352,16 +515,31 @@ export const Dashboard: React.FC = () => {
                 farmMachineCount={farmData?.asics.length ?? 0}
               />
             )}
+            {activeTab === 'administration' && (
+              <AdministrationTab
+                userData={userData}
+                farmData={farmData}
+                onVisitReferralFarm={(nickname) => {
+                  setFarmVisitNickname(nickname);
+                  setActiveTab('farm');
+                }}
+              />
+            )}
           </motion.div>
         )}
+        </HudFrame>
       </main>
         </div>
       </div>
       </FarmActionBarHostContext.Provider>
 
       {isSmartphone && (
-        <nav
-          className="mcm-dash-bottom-nav shrink-0 border-t border-cyan-500/15 bg-[#030712]/98 backdrop-blur-xl"
+        <HudFrame
+          as="nav"
+          variant="nav"
+          accent="cyan"
+          decor={false}
+          className="mcm-dash-bottom-nav shrink-0"
           aria-label={t('nav.mainAria')}
         >
           <div className="max-w-6xl mx-auto">
@@ -372,12 +550,36 @@ export const Dashboard: React.FC = () => {
               variant="bottom"
             />
           </div>
-        </nav>
+        </HudFrame>
       )}
 
       <footer className="mcm-dash-footer shrink-0 max-w-6xl mx-auto px-4 py-2 sm:py-6 text-center text-[10px] sm:text-xs text-slate-600">
-        {t('app.footer')}
+        <p>{t('app.footer')}</p>
+        <p className="mt-1">
+          <a
+            href={whitepaperUrl()}
+            className="text-slate-500 hover:text-cyan-400/90 underline-offset-2 hover:underline transition-colors"
+          >
+            {t('whitepaper.footerLink')}
+          </a>
+        </p>
       </footer>
+
+      {isSmartphone && (
+        <ProfileMenuModal
+          open={showProfile}
+          onClose={() => setShowProfile(false)}
+          userData={userData}
+          email={currentUser?.email}
+          isLocalMode={isLocalMode}
+          farmMachineCount={farmData?.asics.length ?? 0}
+          onVisitReferralFarm={(nickname) => {
+            setFarmVisitNickname(nickname);
+            setActiveTab('farm');
+          }}
+          onLogout={logout}
+        />
+      )}
       </div>
     </GameShell>
   );

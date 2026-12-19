@@ -1,0 +1,1 @@
+{"version":3,"file":"shopExtras.d.ts","sourceRoot":"","sources":["../src/shopExtras.ts"],"names":[],"mappings":"AAyBA,MAAM,MAAM,WAAW,GACnB,cAAc,GACd,gBAAgB,GAChB,iBAAiB,GACjB,kBAAkB,CAAC;AA4BvB,eAAO,MAAM,YAAY;;;YA8DvB,CAAC;AAEH,eAAO,MAAM,cAAc;;;YAkEzB,CAAC;AAEH,eAAO,MAAM,gBAAgB;;;YAiF3B,CAAC;AAEH,eAAO,MAAM,iBAAiB;;;YAwF5B,CAAC;AAEH,eAAO,MAAM,kBAAkB;;;YAkE7B,CAAC"}

@@ -7,6 +7,7 @@ import { CardParticleField } from './effects/CardParticleField';
 import { MachineIcon } from './icons/MachineIcon';
 import { getMachineImage, getMachineTierIndex, getMachineDisplayName, getMachineLine } from '../config/machineLines';
 import { getCardTheme } from '../config/machineCardThemes';
+import { MachineHeroBackground } from './MachineHeroBackground';
 import type { MachineType } from '../types';
 
 export interface ShopMachineConfig {
@@ -67,7 +68,7 @@ export const ShopMachineCard: React.FC<ShopMachineCardProps> = ({
   const imgSrc = getMachineImage(machine.type);
   const displayName = getMachineDisplayName(machine.type);
 
-  const shellClass = `relative flex flex-col h-full rounded-2xl border overflow-hidden backdrop-blur-md transition-shadow duration-300 hover:shadow-[0_0_40px_rgba(var(--card-glow),0.28)] ${theme.shell} ${theme.ring ?? ''}`;
+  const shellClass = `relative flex flex-col h-full mcm-hud-card-shell mcm-hud-card-shell--interactive overflow-hidden transition-shadow duration-300 ${theme.shell} ${theme.ring ?? ''}`;
   const shellStyle = { '--card-glow': theme.glowRgb } as React.CSSProperties;
 
   const openInteractiveProps = onOpen
@@ -98,6 +99,7 @@ export const ShopMachineCard: React.FC<ShopMachineCardProps> = ({
         data-tier={tier}
       >
         <div className={`mcm-shop-tile-hero relative h-56 sm:h-60 overflow-hidden shrink-0 ${theme.hero}`}>
+          <MachineHeroBackground line={line} theme={theme} />
           <CardParticleField
             colors={theme.particles}
             seed={`shop-${machine.type}`}
@@ -178,7 +180,7 @@ export const ShopMachineCard: React.FC<ShopMachineCardProps> = ({
               disabled={!canAfford}
               variant={canAfford ? 'primary' : 'ghost'}
               onClick={(e) => {
-                e.stopPropagation();
+                e?.stopPropagation();
                 onBuy();
               }}
             >

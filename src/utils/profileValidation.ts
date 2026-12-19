@@ -48,10 +48,32 @@ export function validateNationality(value: string): string | null {
   return null;
 }
 
-export function needsProfileSetup(
-  user: { profileComplete?: boolean } | null | undefined
+function hasRequiredProfileFields(
+  user: {
+    nickname?: string;
+    birthdate?: string;
+    nationality?: string;
+  } | null | undefined
 ): boolean {
-  return Boolean(user && user.profileComplete === false);
+  return Boolean(
+    user?.nickname?.trim() && user?.birthdate?.trim() && user?.nationality?.trim()
+  );
+}
+
+/** Perfil de onboarding incompleto (nickname, fecha de nacimiento, nacionalidad). */
+export function needsProfileSetup(
+  user: {
+    profileComplete?: boolean;
+    nickname?: string;
+    birthdate?: string;
+    nationality?: string;
+  } | null | undefined
+): boolean {
+  if (!user) return false;
+  if (user.profileComplete === true) {
+    return !hasRequiredProfileFields(user);
+  }
+  return !hasRequiredProfileFields(user);
 }
 
 export function isAreaTutorialSeen(

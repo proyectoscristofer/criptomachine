@@ -75,7 +75,7 @@ Same logic: `getEvolutionTarget(tier)` in series configuration.
 1. **Buy 2× entry tier** → fuse early to jump production  
 2. **Farm fragments** with boxes before high-tier fusions  
 3. **Calculate fusion cost** vs buying another unit on the marketplace  
-4. After fusing, **system sale cooldown:** 24 h before reselling to the system  
+4. After fusing, **sell cooldown:** 5 min before reselling  
 
 ## Legacy → modern
 

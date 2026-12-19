@@ -1,5 +1,13 @@
 {
   "projects": {
     "default": "studio-504420323-4ac72"
+  },
+  "targets": {
+    "studio-504420323-4ac72": {
+      "hosting": {
+        "game": ["studio-504420323-4ac72"],
+        "media": ["polkan-news"]
+      }
+    }
   }
 }

@@ -1,14 +1,27 @@
 import { MACHINE_CONFIGS } from './machines';
-import { MACHINE_SERIES_BALANCE } from './machineBalance';
+import { MACHINE_SERIES_BALANCE, surpriseBoxPriceForIndustrialV1 } from './machineBalance';
 
 /** Descuento al vender al sistema (30 % menos del coste base) */
 export const SYSTEM_BUYBACK_DISCOUNT = 0.3;
 export const SYSTEM_BUYBACK_CATALOG_CAP = 0.85;
 export const FRAGMENTS_REQUIRED_FOR_EVOLUTION = 10;
 export const FRAGMENTS_PER_BOX = 3;
-export const SYSTEM_SELL_COOLDOWN_MS = 24 * 60 * 60 * 1000;
+export const SYSTEM_SELL_COOLDOWN_MINUTES = 5;
+export const SYSTEM_SELL_COOLDOWN_MS = SYSTEM_SELL_COOLDOWN_MINUTES * 60 * 1000;
 
-type MachineLine = 'spark' | 'andromeda' | 'nebula' | 'titangrid' | 'voidrunner' | 'genesisprime';
+type MachineLine =
+  | 'spark'
+  | 'andromeda'
+  | 'nebula'
+  | 'titangrid'
+  | 'voidrunner'
+  | 'genesisprime'
+  | 'ironfoundry'
+  | 'coredrill'
+  | 'fluxreactor'
+  | 'steelforge'
+  | 'gridmaster'
+  | 'megahash';
 type FragmentStep = 1 | 2 | 3 | 4 | 5;
 
 const SERIES_LINES: MachineLine[] = [
@@ -18,6 +31,12 @@ const SERIES_LINES: MachineLine[] = [
   'titangrid',
   'voidrunner',
   'genesisprime',
+  'ironfoundry',
+  'coredrill',
+  'fluxreactor',
+  'steelforge',
+  'gridmaster',
+  'megahash',
 ];
 
 const SURPRISE_BOXES: {
@@ -31,6 +50,12 @@ const SURPRISE_BOXES: {
   { line: 'titangrid', price: 4, weights: [34, 26, 21, 13, 6] },
   { line: 'voidrunner', price: 6, weights: [32, 25, 22, 14, 7] },
   { line: 'genesisprime', price: 9, weights: [30, 24, 23, 15, 8] },
+  { line: 'ironfoundry', price: surpriseBoxPriceForIndustrialV1(380), weights: [28, 24, 22, 16, 10] },
+  { line: 'coredrill', price: surpriseBoxPriceForIndustrialV1(420), weights: [27, 24, 22, 17, 10] },
+  { line: 'fluxreactor', price: surpriseBoxPriceForIndustrialV1(460), weights: [26, 23, 22, 18, 11] },
+  { line: 'steelforge', price: surpriseBoxPriceForIndustrialV1(500), weights: [25, 23, 21, 19, 12] },
+  { line: 'gridmaster', price: surpriseBoxPriceForIndustrialV1(540), weights: [24, 22, 21, 20, 13] },
+  { line: 'megahash', price: surpriseBoxPriceForIndustrialV1(580), weights: [23, 22, 20, 21, 14] },
 ];
 
 const TYPE_META: Record<string, { line: MachineLine; tierIndex: number }> = {};

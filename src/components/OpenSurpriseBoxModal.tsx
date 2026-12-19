@@ -96,10 +96,7 @@ export const OpenSurpriseBoxModal: React.FC<OpenSurpriseBoxModalProps> = ({
     setStage('closed');
 
     const t1 = window.setTimeout(() => setStage('opening'), 400);
-    const t2 = window.setTimeout(() => {
-      setStage('fragments');
-      void play('purchase');
-    }, 1200);
+    const t2 = window.setTimeout(() => setStage('fragments'), 1100);
 
     return () => {
       window.clearTimeout(t1);
@@ -125,9 +122,12 @@ export const OpenSurpriseBoxModal: React.FC<OpenSurpriseBoxModalProps> = ({
   }
 
   const panelClassName =
-    'mcm-modal-panel mcm-box-reveal-panel relative w-full sm:max-w-2xl rounded-none sm:rounded-2xl border border-white/10 bg-[#030712]/95 overflow-hidden shadow-[0_0_80px_rgba(var(--card-glow),0.25)]';
+    'mcm-modal-panel mcm-box-reveal-panel relative w-full sm:max-w-3xl rounded-none sm:rounded-2xl border border-white/10 bg-[#030712]/95 overflow-hidden shadow-[0_0_80px_rgba(var(--card-glow),0.25)]';
   const panelStyle = { '--card-glow': theme.glowRgb } as React.CSSProperties;
   const stopBubble = (e: React.MouseEvent) => e.stopPropagation();
+
+  const stageSubtitle =
+    stage !== 'fragments' ? t('modals.surpriseBox.opening') : null;
 
   const panelBody = (
     <>
@@ -151,18 +151,18 @@ export const OpenSurpriseBoxModal: React.FC<OpenSurpriseBoxModalProps> = ({
             ? `${reveal.quantity}× ${reveal.boxName}`
             : reveal.boxName}
         </h2>
-        {stage !== 'fragments' && (
-          <p className="text-slate-400 text-sm mt-1">{t('modals.surpriseBox.opening')}</p>
+        {stageSubtitle && (
+          <p className="text-slate-400 text-sm mt-1">{stageSubtitle}</p>
         )}
       </div>
 
       <AnimatePresence mode="wait">
-        {stage !== 'fragments' && (
+        {(stage === 'closed' || stage === 'opening') && (
           <motion.div
             key="box-stage"
             className="shrink-0 flex justify-center items-center min-h-[220px] px-6 pb-4"
             exit={{ opacity: 0, scale: isMobileModal ? 1 : 1.15 }}
-            transition={{ duration: 0.4 }}
+            transition={{ duration: 0.35 }}
           >
             <div className="relative">
               {stage === 'opening' && (

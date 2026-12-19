@@ -9,10 +9,10 @@ exports.applyRepairPenalties = applyRepairPenalties;
 const machineBalance_1 = require("./machineBalance");
 const machines_1 = require("./machines");
 const energyCycle_1 = require("./energyCycle");
-/** Cada reparación reduce la rentabilidad neta un 5 % (acumulativo) */
-exports.REPAIR_PROFIT_PENALTY = 0.95;
-/** Cada reparación reduce la durabilidad máxima un 5 % (acumulativo) */
-exports.REPAIR_MAX_DURABILITY_PENALTY = 0.95;
+/** Cada reparación reduce la rentabilidad neta un 2 % (acumulativo) */
+exports.REPAIR_PROFIT_PENALTY = 0.98;
+/** Cada reparación reduce la durabilidad máxima un 2 % (acumulativo) */
+exports.REPAIR_MAX_DURABILITY_PENALTY = 0.98;
 exports.DEFAULT_MAX_DURABILITY = 100;
 exports.WEAR_PER_CLAIM = exports.DEFAULT_MAX_DURABILITY / machineBalance_1.REPAIR_CYCLE_DAYS;
 function applyClaimWear(asic) {

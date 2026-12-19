@@ -1,19 +1,18 @@
-import React, { useMemo, useState } from 'react';
+import React, { useMemo, useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import {
-  canAddMachineToFarm,
   getFarmSlotCapacity,
 } from '../../config/farmSlots';
 import { FarmEmptySlotCard } from '../../components/FarmEmptySlotCard';
 import { FarmSlotPurchaseCard } from '../../components/FarmSlotPurchaseCard';
 import { useTranslation } from 'react-i18next';
-import { Button } from '../../components/Button';
 import { MachineCard } from '../../components/MachineCard';
 import { MachineDetailModal } from '../../components/MachineDetailModal';
 import { SellMachineModal } from '../../components/SellMachineModal';
 import { TransferMachineModal } from '../../components/TransferMachineModal';
 import { suggestMarketplacePrice } from '../../utils/marketplacePricing';
 import { FarmActionBar } from '../../components/farm/FarmActionBar';
+import { PayEnergyModal } from '../../components/PayEnergyModal';
 import { SectionHeader } from '../../components/ui/SectionHeader';
 import { useFarmActionBarHost } from '../../context/FarmActionBarHostContext';
 import { useDeviceMode } from '../../hooks/useDeviceMode';
@@ -34,13 +33,25 @@ import {
   getQuickAccessPrimaryAction,
   type FarmQuickAccessAction,
 } from '../../utils/farmQuickAccess';
+import { estimateEnergyPayment } from '../../utils/energyPaymentEstimate';
+import { getEffectiveDisasterEnergyMultiplier } from '../../utils/disasterEffects';
+import { useActiveDisaster } from '../../hooks/useActiveDisaster';
 
 interface FarmTabProps {
   farmData: Farm | null;
   userData: User | null;
+  externalVisitNickname?: string | null;
+  onExternalVisitConsumed?: () => void;
+  farmMode?: 'play' | 'editor';
+  onRegisterPublishHandler?: (handler: (() => void) | null) => void;
 }
 
-const FarmTab: React.FC<FarmTabProps> = ({ farmData, userData }) => {
+const FarmTab: React.FC<FarmTabProps> = ({
+  farmData,
+  userData,
+  externalVisitNickname,
+  onExternalVisitConsumed,
+}) => {
   const [loading, setLoading] = useState(false);
   const [metaBotLoading, setMetaBotLoading] = useState(false);
   const [metaBotToggleLoading, setMetaBotToggleLoading] = useState(false);
@@ -53,6 +64,8 @@ const FarmTab: React.FC<FarmTabProps> = ({ farmData, userData }) => {
   const [transferring, setTransferring] = useState(false);
   const [visitLoading, setVisitLoading] = useState(false);
   const [visitedFarm, setVisitedFarm] = useState<PublicFarmData | null>(null);
+  const [payEnergyRequest, setPayEnergyRequest] = useState<{ asicIds?: string[] } | null>(null);
+  const activeDisaster = useActiveDisaster();
   const { t } = useTranslation();
   const { showToast } = useToast();
   const { play } = useSound();
@@ -114,6 +127,50 @@ const FarmTab: React.FC<FarmTabProps> = ({ farmData, userData }) => {
     }
   };
 
+  const energyMultiplier = useMemo(
+    () =>
+      getEffectiveDisasterEnergyMultiplier(
+        activeDisaster,
+        userData?.blizzardShieldUntil,
+        Date.now()
+      ),
+    [activeDisaster, userData?.blizzardShieldUntil]
+  );
+
+  const payEnergyEstimate = useMemo(() => {
+    if (!payEnergyRequest || !farmData) return null;
+    return estimateEnergyPayment(farmData.asics, payEnergyRequest.asicIds, {
+      coupons: userData?.coupons ?? 0,
+      energyMultiplier,
+    });
+  }, [payEnergyRequest, farmData, userData?.coupons, energyMultiplier]);
+
+  const requestPayEnergy = (asicIds?: string[]) => {
+    const coupons = userData?.coupons ?? 0;
+    const isFarmWide = !asicIds?.length;
+
+    if (isFarmWide && coupons > 0) {
+      const estimate = estimateEnergyPayment(farmData?.asics ?? [], asicIds, {
+        coupons,
+        energyMultiplier,
+      });
+      if (!estimate) {
+        void runAction(() => cloudFunctionsService.payEnergy(asicIds, false), 'click');
+        return;
+      }
+      setPayEnergyRequest({ asicIds });
+      return;
+    }
+
+    void runAction(() => cloudFunctionsService.payEnergy(asicIds, false), 'click');
+  };
+
+  const confirmPayEnergy = (useCoupons: boolean) => {
+    const asicIds = payEnergyRequest?.asicIds;
+    setPayEnergyRequest(null);
+    void runAction(() => cloudFunctionsService.payEnergy(asicIds, useCoupons), 'click');
+  };
+
   const selectedFromFarm =
     selectedMachine && farmData?.asics.find((a) => a.id === selectedMachine.id);
 
@@ -135,6 +192,22 @@ const FarmTab: React.FC<FarmTabProps> = ({ farmData, userData }) => {
       }
     } finally {
       setTransferring(false);
+    }
+  };
+
+  const handleStoreToInventory = async (machine: ASIC) => {
+    try {
+      const result = await cloudFunctionsService.storeMachineInInventory(machine.id);
+      if (result.success) {
+        void play('click');
+        setSelectedMachine(null);
+      }
+      showToast(
+        translateServerMessage(result.success ? result.message : result.error || result.message),
+        result.success ? 'success' : 'error'
+      );
+    } finally {
+      /* no-op */
     }
   };
 
@@ -216,7 +289,6 @@ const FarmTab: React.FC<FarmTabProps> = ({ farmData, userData }) => {
   const slotCapacity = getFarmSlotCapacity(extraSlots);
   const machineCount = asics.length;
   const emptySlotCount = Math.max(0, slotCapacity - machineCount);
-  const farmIsFull = !canAddMachineToFarm(machineCount, extraSlots);
 
   const handlePurchaseFarmSlot = async () => {
     setSlotLoading(true);
@@ -281,6 +353,14 @@ const FarmTab: React.FC<FarmTabProps> = ({ farmData, userData }) => {
     setVisitedFarm(null);
   };
 
+  useEffect(() => {
+    if (!externalVisitNickname?.trim()) return;
+    void handleVisitFarm(externalVisitNickname.trim()).finally(() => {
+      onExternalVisitConsumed?.();
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- one-shot external visit trigger
+  }, [externalVisitNickname]);
+
   const handleSellConfirm = async (askingPrice: number) => {
     if (!machineToSell) return;
     setSelling(true);
@@ -344,7 +424,7 @@ const FarmTab: React.FC<FarmTabProps> = ({ farmData, userData }) => {
       payEnergyLabel={t('farm.payEnergy')}
       loading={loading}
       onClaimAll={() => runAction(() => cloudFunctionsService.claimRewards(), 'claim')}
-      onPayEnergy={() => runAction(() => cloudFunctionsService.payEnergy(), 'click')}
+      onPayEnergy={() => requestPayEnergy()}
       quickAccess={
         quickAccessUi
           ? {
@@ -393,9 +473,7 @@ const FarmTab: React.FC<FarmTabProps> = ({ farmData, userData }) => {
               runAction(() => cloudFunctionsService.claimRewards([machine.id]), 'claim')
             }
             onRepair={() => runAction(() => cloudFunctionsService.repairAsic(machine.id), 'repair')}
-            onPayEnergy={() =>
-              runAction(() => cloudFunctionsService.payEnergy([machine.id]), 'click')
-            }
+            onPayEnergy={() => requestPayEnergy([machine.id])}
             onResumeMining={() =>
               runAction(() => cloudFunctionsService.resumeMining(machine.id), 'click')
             }
@@ -404,14 +482,12 @@ const FarmTab: React.FC<FarmTabProps> = ({ farmData, userData }) => {
         {Array.from({ length: emptySlotCount }, (_, i) => (
           <FarmEmptySlotCard key={`empty-slot-${i}`} />
         ))}
-        {farmIsFull && (
-          <FarmSlotPurchaseCard
-            extraSlotsPurchased={extraSlots}
-            balance={userData?.balance ?? 0}
-            loading={slotLoading}
-            onPurchase={handlePurchaseFarmSlot}
-          />
-        )}
+        <FarmSlotPurchaseCard
+          extraSlotsPurchased={extraSlots}
+          balance={userData?.balance ?? 0}
+          loading={slotLoading}
+          onPurchase={handlePurchaseFarmSlot}
+        />
       </div>
       {machineCount === 0 && (
         <p className="text-center text-slate-500 text-sm mt-4">{t('farm.emptyDescription')}</p>
@@ -426,6 +502,7 @@ const FarmTab: React.FC<FarmTabProps> = ({ farmData, userData }) => {
         onEvolved={() => setSelectedMachine(null)}
         onSell={setMachineToSell}
         onTransfer={setMachineToTransfer}
+        onStoreToInventory={(machine) => void handleStoreToInventory(machine)}
       />
 
       <SellMachineModal
@@ -446,6 +523,17 @@ const FarmTab: React.FC<FarmTabProps> = ({ farmData, userData }) => {
         loading={transferring}
         onClose={() => setMachineToTransfer(null)}
         onConfirm={handleTransferConfirm}
+      />
+
+      <PayEnergyModal
+        open={payEnergyRequest != null}
+        estimate={payEnergyEstimate}
+        couponsOwned={userData?.coupons ?? 0}
+        balance={userData?.balance ?? 0}
+        loading={loading}
+        onClose={() => setPayEnergyRequest(null)}
+        onPayWithCoupons={() => confirmPayEnergy(true)}
+        onPayWithMcm={() => confirmPayEnergy(false)}
       />
     </>
   );

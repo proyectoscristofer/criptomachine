@@ -31,7 +31,7 @@
 
 | Parameter | Value |
 |-----------|-------|
-| Minimum | 20 MCM |
+| Minimum | 15 MCM |
 | Maximum | 50,000 MCM |
 | Commission | **10%** |
 | Processing time | ~2 h (prod) / 15 s (dev) |

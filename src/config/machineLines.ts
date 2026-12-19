@@ -53,6 +53,11 @@ import {
   isSparkType,
   normalizeSparkFusableType,
 } from './spark';
+import {
+  INDUSTRIAL_SERIES_ENTRIES,
+  findIndustrialSeriesEntry,
+  type IndustrialMachineLine,
+} from './industrialMachines';
 import type { MachineCardTheme } from './machineCardThemes';
 import {
   MACHINE_CARD_THEMES,
@@ -61,7 +66,22 @@ import {
   VOID_RUNNER_CARD_THEMES,
   GENESIS_PRIME_CARD_THEMES,
   SPARK_CARD_THEMES,
+  IRON_FOUNDRY_CARD_THEMES,
+  CORE_DRILL_CARD_THEMES,
+  FLUX_REACTOR_CARD_THEMES,
+  STEEL_FORGE_CARD_THEMES,
+  GRID_MASTER_CARD_THEMES,
+  MEGA_HASH_CARD_THEMES,
 } from './machineCardThemes';
+
+const INDUSTRIAL_LINE_THEMES: Record<IndustrialMachineLine, MachineCardTheme[]> = {
+  ironfoundry: IRON_FOUNDRY_CARD_THEMES,
+  coredrill: CORE_DRILL_CARD_THEMES,
+  fluxreactor: FLUX_REACTOR_CARD_THEMES,
+  steelforge: STEEL_FORGE_CARD_THEMES,
+  gridmaster: GRID_MASTER_CARD_THEMES,
+  megahash: MEGA_HASH_CARD_THEMES,
+};
 
 export type MachineLine =
   | 'spark'
@@ -69,7 +89,8 @@ export type MachineLine =
   | 'nebula'
   | 'titangrid'
   | 'voidrunner'
-  | 'genesisprime';
+  | 'genesisprime'
+  | IndustrialMachineLine;
 
 export interface MachineSeriesMeta {
   line: MachineLine;
@@ -118,7 +139,7 @@ export const MACHINE_SERIES: MachineSeriesMeta[] = [
     label: 'TITAN-GRID',
     generation: 3,
     tiers: TITAN_GRID_TIERS,
-    legacy: LEGACY_TO_TITAN_GRID,
+    legacy: LEGACY_TO_TITAN_GRID as Record<string, string>,
     evolve: TITAN_GRID_EVOLVE,
     themes: TITAN_GRID_CARD_THEMES,
     fusionSubtitle: 'Gen 3 · V1 → V5 · +5 % producción vs 2× tier anterior',
@@ -128,7 +149,7 @@ export const MACHINE_SERIES: MachineSeriesMeta[] = [
     label: 'VOID-RUNNER',
     generation: 4,
     tiers: VOID_RUNNER_TIERS,
-    legacy: LEGACY_TO_VOID_RUNNER,
+    legacy: LEGACY_TO_VOID_RUNNER as Record<string, string>,
     evolve: VOID_RUNNER_EVOLVE,
     themes: VOID_RUNNER_CARD_THEMES,
     fusionSubtitle: 'Gen 4 · V1 → V5 · +5 % producción vs 2× tier anterior',
@@ -138,11 +159,21 @@ export const MACHINE_SERIES: MachineSeriesMeta[] = [
     label: 'GENESIS-PRIME',
     generation: 5,
     tiers: GENESIS_PRIME_TIERS,
-    legacy: LEGACY_TO_GENESIS_PRIME,
+    legacy: LEGACY_TO_GENESIS_PRIME as Record<string, string>,
     evolve: GENESIS_PRIME_EVOLVE,
     themes: GENESIS_PRIME_CARD_THEMES,
     fusionSubtitle: 'Gen 5 · V1 → V5 · +5 % producción vs 2× tier anterior',
   },
+  ...INDUSTRIAL_SERIES_ENTRIES.map((entry) => ({
+    line: entry.line,
+    label: entry.label,
+    generation: entry.series.generation,
+    tiers: entry.series.tiers as readonly MachineType[],
+    legacy: (entry.series.legacy ?? {}) as Record<string, string>,
+    evolve: entry.series.evolve as Partial<Record<string, MachineType>>,
+    themes: INDUSTRIAL_LINE_THEMES[entry.line],
+    fusionSubtitle: `Industrial · Gen ${entry.series.generation} · V1 → V5 · +5 % producción vs 2× tier anterior`,
+  })),
 ];
 
 const LEGACY_LINE: Record<string, MachineLine> = {
@@ -160,6 +191,8 @@ export function getMachineLine(type: string): MachineLine | null {
   if (titanGridSeries.isType(type)) return 'titangrid';
   if (voidRunnerSeries.isType(type)) return 'voidrunner';
   if (genesisPrimeSeries.isType(type)) return 'genesisprime';
+  const industrial = findIndustrialSeriesEntry(type);
+  if (industrial) return industrial.line;
   return null;
 }
 
@@ -184,6 +217,7 @@ export const LINES_WITH_DIRTY_SPRITES: ReadonlySet<MachineLine> = new Set([
   'titangrid',
   'voidrunner',
   'genesisprime',
+  ...INDUSTRIAL_SERIES_ENTRIES.map((e) => e.line),
 ]);
 
 export function getMachineImage(type: string, options?: { dirty?: boolean }): string | null {
@@ -196,7 +230,9 @@ export function getMachineImage(type: string, options?: { dirty?: boolean }): st
     getNebulaImage(type, dirty) ??
     titanGridSeries.getImage(type, dirty) ??
     voidRunnerSeries.getImage(type, dirty) ??
-    genesisPrimeSeries.getImage(type, dirty)
+    genesisPrimeSeries.getImage(type, dirty) ??
+    findIndustrialSeriesEntry(type)?.series.getImage(type, dirty) ??
+    null
   );
 }
 
@@ -237,6 +273,12 @@ export function getMachineMarketplaceSubtitle(type: string): string {
   if (genesisPrimeSeries.isType(type)) {
     return genesisPrimeSeries.getDisplayName(type).replace(/^GENESIS-PRIME\s+/, `${meta.label} · `);
   }
+  const industrial = findIndustrialSeriesEntry(type);
+  if (industrial) {
+    return industrial.series
+      .getDisplayName(type)
+      .replace(new RegExp(`^${industrial.series.displayPrefix}\\s+`), `${meta.label} · `);
+  }
   return `${meta.label} · Tier ${tierIdx + 1}`;
 }
 
@@ -248,6 +290,8 @@ export function getMachineDisplayName(type: string): string {
   if (titanGridSeries.isType(type)) return titanGridSeries.getDisplayName(type);
   if (voidRunnerSeries.isType(type)) return voidRunnerSeries.getDisplayName(type);
   if (genesisPrimeSeries.isType(type)) return genesisPrimeSeries.getDisplayName(type);
+  const industrial = findIndustrialSeriesEntry(type);
+  if (industrial) return industrial.series.getDisplayName(type);
   return getAndromedaDisplayName(type);
 }
 
@@ -258,6 +302,8 @@ export function getMachineTierIndex(type: string): number {
   if (line === 'titangrid') return titanGridSeries.getTierIndex(type);
   if (line === 'voidrunner') return voidRunnerSeries.getTierIndex(type);
   if (line === 'genesisprime') return genesisPrimeSeries.getTierIndex(type);
+  const industrial = findIndustrialSeriesEntry(type);
+  if (industrial) return industrial.series.getTierIndex(type);
   return getAndromedaTierIndex(type);
 }
 
@@ -268,6 +314,8 @@ export function canEvolveMachine(type: string): boolean {
   if (line === 'titangrid') return titanGridSeries.canEvolve(type);
   if (line === 'voidrunner') return voidRunnerSeries.canEvolve(type);
   if (line === 'genesisprime') return genesisPrimeSeries.canEvolve(type);
+  const industrial = findIndustrialSeriesEntry(type);
+  if (industrial) return industrial.series.canEvolve(type);
   if (line === 'andromeda') return canEvolveAndromeda(type);
   return false;
 }
@@ -279,6 +327,8 @@ export function getEvolutionTarget(type: string): MachineType | null {
   if (line === 'titangrid') return titanGridSeries.getEvolutionTarget(type);
   if (line === 'voidrunner') return voidRunnerSeries.getEvolutionTarget(type);
   if (line === 'genesisprime') return genesisPrimeSeries.getEvolutionTarget(type);
+  const industrial = findIndustrialSeriesEntry(type);
+  if (industrial) return industrial.series.getEvolutionTarget(type);
   if (line === 'andromeda') return getAndromedaEvolutionTarget(type);
   return null;
 }
@@ -290,7 +340,9 @@ export function normalizeFusableType(type: string): MachineType | null {
     normalizeNebulaFusableType(type) ??
     titanGridSeries.normalizeFusable(type) ??
     voidRunnerSeries.normalizeFusable(type) ??
-    genesisPrimeSeries.normalizeFusable(type)
+    genesisPrimeSeries.normalizeFusable(type) ??
+    findIndustrialSeriesEntry(type)?.series.normalizeFusable(type) as MachineType | null ??
+    null
   );
 }
 

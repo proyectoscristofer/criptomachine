@@ -16,6 +16,7 @@ import {
 import { MachineCrossfadeImage } from './MachineCrossfadeImage';
 import { shouldShowDirtyMachine } from '../utils/machineAppearance';
 import { getCardTheme } from '../config/machineCardThemes';
+import { MachineHeroBackground } from './MachineHeroBackground';
 import { HashDayCounter } from './effects/HashDayCounter';
 import type { ASIC } from '../types';
 import { getMaxDurability } from '../utils/asicEconomy';
@@ -74,7 +75,7 @@ export const MachineCard: React.FC<MachineCardProps> = ({
   const hoursLeft = canClaim ? 0 : hoursUntilClaim(machine);
   const timeReady = isRewardCycleReady(machine);
 
-  const isActive = machine.status === 'active';
+  const isActive = machine.status === 'active' && !machine.inventoryPaused;
 
   return (
     <motion.article
@@ -97,12 +98,13 @@ export const MachineCard: React.FC<MachineCardProps> = ({
                 }
               }
         }
-        className={`relative h-full flex flex-col rounded-2xl border overflow-hidden backdrop-blur-md transition-shadow duration-300 ${readOnly ? '' : 'hover:shadow-[0_0_40px_rgba(var(--card-glow),0.25)] cursor-pointer'} ${theme.shell} ${theme.ring ?? ''}`}
+        className={`relative h-full flex flex-col mcm-hud-card-shell mcm-hud-card-shell--interactive overflow-hidden transition-shadow duration-300 ${readOnly ? '' : 'cursor-pointer'} ${theme.shell} ${theme.ring ?? ''}`}
         style={{ '--card-glow': theme.glowRgb } as React.CSSProperties}
         data-tier={tier}
       >
         {/* ── HERO: minero protagonista ── */}
         <div className={`relative h-56 sm:h-60 overflow-hidden ${theme.hero}`}>
+          <MachineHeroBackground line={line} theme={theme} />
           <CardParticleField
             colors={theme.particles}
             seed={machine.id}
@@ -240,7 +242,13 @@ export const MachineCard: React.FC<MachineCardProps> = ({
             </p>
           )}
 
-          {machine.status === 'offline' && !machine.disasterPaused && (
+          {machine.inventoryPaused && (
+            <p className="text-[9px] text-violet-300/90 mt-1 text-center leading-tight">
+              {t('inventory.machines.storedPaused')}
+            </p>
+          )}
+
+          {machine.status === 'offline' && !machine.disasterPaused && !machine.inventoryPaused && (
             <p className="text-[9px] text-red-400/80 mt-1 text-center leading-tight">
               {t('machine.card.noEnergy')}
             </p>

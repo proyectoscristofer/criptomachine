@@ -8,6 +8,12 @@ export function getCallableErrorMessage(error: unknown, fallback: string): strin
       : '';
 
   if (code === 'functions/permission-denied' || code === 'permission-denied') {
+    if (error && typeof error === 'object' && 'message' in error) {
+      const msg = String((error as { message: string }).message);
+      if (msg && !/^INTERNAL$/i.test(msg.trim()) && !/insufficient permissions/i.test(msg)) {
+        return msg;
+      }
+    }
     return i18n.t('errors.callable.permissionDenied');
   }
   if (code === 'functions/unauthenticated' || code === 'unauthenticated') {
@@ -16,13 +22,23 @@ export function getCallableErrorMessage(error: unknown, fallback: string): strin
   if (code === 'functions/resource-exhausted' || code === 'resource-exhausted') {
     return i18n.t('errors.callable.resourceExhausted');
   }
+  if (code === 'functions/unavailable' || code === 'unavailable') {
+    if (error && typeof error === 'object' && 'message' in error) {
+      const msg = String((error as { message: string }).message);
+      if (msg && !/^INTERNAL$/i.test(msg.trim())) return msg;
+    }
+    return fallback;
+  }
+  if (code === 'functions/internal' || code === 'internal') {
+    return fallback;
+  }
 
   if (error && typeof error === 'object' && 'message' in error) {
     const msg = String((error as { message: string }).message);
     if (/insufficient permissions/i.test(msg)) {
       return i18n.t('errors.callable.insufficientPermissions');
     }
-    if (msg && !msg.includes('internal')) {
+    if (msg && !/^INTERNAL$/i.test(msg.trim())) {
       return msg;
     }
   }

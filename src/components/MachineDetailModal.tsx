@@ -19,6 +19,7 @@ import {
 } from '../config/machineLines';
 import { MachineCrossfadeImage } from './MachineCrossfadeImage';
 import { getCardTheme } from '../config/machineCardThemes';
+import { MachineHeroBackground } from './MachineHeroBackground';
 import { getMachineDetailStats, getMachineDisplayName, getTierLabel } from '../utils/machineStats';
 import { getMaxDurability, WEAR_PER_CLAIM } from '../utils/asicEconomy';
 import { REPAIR_CYCLE_DAYS } from '../config/machineBalance';
@@ -40,6 +41,7 @@ interface MachineDetailModalProps {
   onEvolved?: () => void;
   onSell?: (machine: ASIC) => void;
   onTransfer?: (machine: ASIC) => void;
+  onStoreToInventory?: (machine: ASIC) => void;
 }
 
 export const MachineDetailModal: React.FC<MachineDetailModalProps> = ({
@@ -51,6 +53,7 @@ export const MachineDetailModal: React.FC<MachineDetailModalProps> = ({
   onEvolved,
   onSell,
   onTransfer,
+  onStoreToInventory,
 }) => {
   const { t } = useTranslation();
   const { play } = useSound();
@@ -83,6 +86,12 @@ export const MachineDetailModal: React.FC<MachineDetailModalProps> = ({
   const handleStartTransfer = () => {
     if (!machine || machine.disasterPaused) return;
     onTransfer?.(machine);
+    onClose();
+  };
+
+  const handleStoreToInventory = () => {
+    if (!machine || machine.disasterPaused) return;
+    onStoreToInventory?.(machine);
     onClose();
   };
 
@@ -325,6 +334,18 @@ export const MachineDetailModal: React.FC<MachineDetailModalProps> = ({
           {t('machine.detail.sell')}
         </Button>
       )}
+      {onStoreToInventory && (
+        <Button
+          fullWidth
+          variant="secondary"
+          size="sm"
+          className="border-violet-500/30 text-violet-200/90 hover:border-violet-500/50"
+          onClick={handleStoreToInventory}
+          disabled={!!machine.disasterPaused}
+        >
+          {t('inventory.machines.store')}
+        </Button>
+      )}
       <Button
         fullWidth
         variant="secondary"
@@ -349,9 +370,10 @@ export const MachineDetailModal: React.FC<MachineDetailModalProps> = ({
   const panelBody = (
     <div className="mcm-farm-detail-split flex flex-row min-h-0 flex-1 h-full">
       <aside
-        className={`mcm-farm-detail-visual flex flex-col w-[38%] min-w-[9rem] max-w-[14rem] shrink-0 border-r border-white/5 ${theme.hero}`}
+        className={`mcm-farm-detail-visual relative flex flex-col w-[38%] min-w-[9rem] max-w-[14rem] shrink-0 border-r border-white/5 overflow-hidden ${theme.hero}`}
       >
         <div className="relative flex-1 min-h-[10rem]">
+          <MachineHeroBackground line={line} theme={theme} />
           {!isMobileModal && (
             <CardParticleField
               colors={theme.particles}

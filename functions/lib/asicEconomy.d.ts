@@ -1,7 +1,7 @@
-/** Cada reparación reduce la rentabilidad neta un 5 % (acumulativo) */
-export declare const REPAIR_PROFIT_PENALTY = 0.95;
-/** Cada reparación reduce la durabilidad máxima un 5 % (acumulativo) */
-export declare const REPAIR_MAX_DURABILITY_PENALTY = 0.95;
+/** Cada reparación reduce la rentabilidad neta un 2 % (acumulativo) */
+export declare const REPAIR_PROFIT_PENALTY = 0.98;
+/** Cada reparación reduce la durabilidad máxima un 2 % (acumulativo) */
+export declare const REPAIR_MAX_DURABILITY_PENALTY = 0.98;
 export declare const DEFAULT_MAX_DURABILITY = 100;
 export declare const WEAR_PER_CLAIM: number;
 export declare function applyClaimWear(asic: {

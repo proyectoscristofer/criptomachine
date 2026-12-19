@@ -15,9 +15,11 @@ import {
   registerWithEmailPassword,
   signInWithEmailPassword,
 } from '../auth/emailAuth';
+import { stashRegistrationPassword } from '../utils/registrationPasswordBridge';
 import { isFirebaseConfigured } from '../config/firebase';
 import { waitForAuthToken } from '../utils/firebaseAuthReady';
 import i18n from '../i18n';
+import { getAccountBlockedMessage } from '../utils/accountBlockMessage';
 import { getFirestoreErrorMessage } from '../utils/firestoreErrors';
 
 interface AuthContextType {
@@ -68,7 +70,7 @@ async function applyProfileOrBlock(
   if (profile?.blocked) {
     await signOutBlockedUser();
     setUserData(null);
-    setAuthError(i18n.t('auth.email.accountBlocked'));
+    setAuthError(getAccountBlockedMessage(profile.blockedReason));
     return true;
   }
   setUserData(profile);
@@ -81,6 +83,16 @@ async function bootstrapAuthenticatedUser(uid: string, email: string | null): Pr
   const init = await ensureUserDocuments(uid, email);
   if (!init.ok && init.error) {
     console.warn('ensureUserDocuments:', init.error);
+  }
+
+  const { getStoredReferralNickname } = await import('../utils/referralStorage');
+  const pendingReferral = getStoredReferralNickname();
+  if (pendingReferral) {
+    const { cloudFunctionsService } = await import('../services/cloudFunctionsService');
+    const linkResult = await cloudFunctionsService.linkReferralNickname(pendingReferral);
+    if (!linkResult.success) {
+      console.warn('linkReferralNickname:', linkResult.error ?? linkResult.message);
+    }
   }
 }
 
@@ -134,10 +146,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       if (!cancelled) setLoading(false);
     };
 
-    if (isLocalSession() && !SKIP_AUTH) {
+    if (isLocalSession()) {
       applyLocalSession(setCurrentUser, setUserData, setIsLocalMode);
       finishLoading();
-      if (!isFirebaseConfigured()) {
+      if (!isFirebaseConfigured() || SKIP_AUTH) {
         return;
       }
     }
@@ -255,6 +267,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     disableLocalSession();
     setAuthError(null);
     await registerWithEmailPassword(email, password);
+    stashRegistrationPassword(password);
     const { auth } = await import('../config/firebase');
     if (auth.currentUser) {
       prepareServerSelectionAfterLogin(auth.currentUser.uid);

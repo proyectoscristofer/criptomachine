@@ -3,10 +3,10 @@ import { MACHINE_CONFIGS } from '../config/machines';
 import type { ASIC } from '../types';
 import { isMachineMining } from './energyCycle';
 
-/** Cada reparación reduce la rentabilidad neta un 5 % (acumulativo) */
-export const REPAIR_PROFIT_PENALTY = 0.95;
-/** Cada reparación reduce la durabilidad máxima un 5 % (acumulativo) */
-export const REPAIR_MAX_DURABILITY_PENALTY = 0.95;
+/** Cada reparación reduce la rentabilidad neta un 2 % (acumulativo) */
+export const REPAIR_PROFIT_PENALTY = 0.98;
+/** Cada reparación reduce la durabilidad máxima un 2 % (acumulativo) */
+export const REPAIR_MAX_DURABILITY_PENALTY = 0.98;
 export const DEFAULT_MAX_DURABILITY = 100;
 /** Desgaste por reclamación diaria (7 días hasta mantenimiento) */
 export const WEAR_PER_CLAIM = DEFAULT_MAX_DURABILITY / REPAIR_CYCLE_DAYS;

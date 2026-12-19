@@ -442,6 +442,319 @@ export const GENESIS_PRIME_CARD_THEMES: MachineCardTheme[] = [
   },
 ];
 
+type IndustrialTierSpec = Omit<MachineCardTheme, 'tier' | 'subtitle' | 'particles' | 'glowRgb'>;
+
+function industrialLineThemes(
+  glowRgb: string,
+  particles: [string, string, string],
+  tiers: IndustrialTierSpec[]
+): MachineCardTheme[] {
+  return tiers.map((t, tier) => ({
+    tier,
+    subtitle: '',
+    particles,
+    glowRgb,
+    ...t,
+  }));
+}
+
+/** IRON-FOUNDRY · Gen 6 · horno púrpura-magma */
+export const IRON_FOUNDRY_CARD_THEMES = industrialLineThemes('192, 38, 211', ['192, 38, 211', '168, 85, 247', '244, 114, 182'], [
+  {
+    label: 'FURNACE',
+    shell: 'border-fuchsia-600/45 bg-gradient-to-b from-fuchsia-950/55 via-[#2a0a2e] to-[#050810]',
+    hero: 'bg-[radial-gradient(ellipse_at_center,rgba(192,38,211,0.24)_0%,transparent_70%)]',
+    title: 'text-fuchsia-100',
+    statProd: 'text-fuchsia-300',
+    statEnergy: 'text-pink-400',
+    ring: 'ring-1 ring-fuchsia-600/30',
+  },
+  {
+    label: 'INGOT',
+    shell: 'border-purple-600/45 bg-gradient-to-b from-purple-950/50 via-[#2e1065]/40 to-[#030712]',
+    hero: 'bg-[radial-gradient(circle_at_50%_80%,rgba(168,85,247,0.26),transparent_55%)]',
+    title: 'text-purple-100',
+    statProd: 'text-purple-300',
+    statEnergy: 'text-fuchsia-400',
+    ring: 'ring-1 ring-purple-600/30',
+  },
+  {
+    label: 'BLAST',
+    shell: 'border-pink-600/40 bg-gradient-to-br from-pink-950/45 via-[#3b0764]/50 to-[#030712]',
+    hero: 'bg-[radial-gradient(ellipse_at_center,rgba(244,114,182,0.22)_0%,transparent_75%)]',
+    title: 'text-pink-100',
+    statProd: 'text-pink-300',
+    statEnergy: 'text-fuchsia-400',
+    ring: 'ring-1 ring-pink-600/30',
+  },
+  {
+    label: 'CORE',
+    shell: 'border-fuchsia-500/45 bg-gradient-to-br from-fuchsia-950/40 via-[#4a044e] to-[#030712]',
+    hero: 'bg-[radial-gradient(ellipse_at_30%_20%,rgba(217,70,239,0.28)_0%,transparent_60%)]',
+    title: 'text-fuchsia-50',
+    statProd: 'text-fuchsia-200',
+    statEnergy: 'text-pink-300',
+    ring: 'ring-1 ring-fuchsia-500/35',
+  },
+  {
+    label: 'INFERNO',
+    shell: 'border-white/20 bg-gradient-to-br from-fuchsia-500/10 via-[#1a0520] to-black',
+    hero: 'bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.06)_0%,rgba(192,38,211,0.24)_40%,transparent_85%)]',
+    title: 'text-white',
+    statProd: 'text-fuchsia-200',
+    statEnergy: 'text-pink-200',
+    ring: 'ring-1 ring-fuchsia-500/35',
+  },
+]);
+
+/** CORE-DRILL · Gen 7 · tierra y magma */
+export const CORE_DRILL_CARD_THEMES = industrialLineThemes('234, 88, 12', ['234, 88, 12', '180, 83, 9', '251, 146, 60'], [
+  {
+    label: 'BORE',
+    shell: 'border-orange-700/45 bg-gradient-to-b from-orange-950/55 via-[#2a1505] to-[#050810]',
+    hero: 'bg-[radial-gradient(ellipse_at_center,rgba(234,88,12,0.24)_0%,transparent_70%)]',
+    title: 'text-orange-100',
+    statProd: 'text-orange-300',
+    statEnergy: 'text-amber-500',
+    ring: 'ring-1 ring-orange-700/30',
+  },
+  {
+    label: 'SHAFT',
+    shell: 'border-amber-700/45 bg-gradient-to-b from-amber-950/50 via-[#2c1a08] to-[#030712]',
+    hero: 'bg-[radial-gradient(circle_at_50%_80%,rgba(180,83,9,0.26),transparent_55%)]',
+    title: 'text-amber-100',
+    statProd: 'text-amber-300',
+    statEnergy: 'text-orange-400',
+    ring: 'ring-1 ring-amber-700/30',
+  },
+  {
+    label: 'AUGER',
+    shell: 'border-red-800/40 bg-gradient-to-br from-red-950/45 via-[#3d1a08]/50 to-[#030712]',
+    hero: 'bg-[radial-gradient(ellipse_at_center,rgba(194,65,12,0.22)_0%,transparent_75%)]',
+    title: 'text-red-100',
+    statProd: 'text-red-300',
+    statEnergy: 'text-orange-400',
+    ring: 'ring-1 ring-red-800/30',
+  },
+  {
+    label: 'DEPTH',
+    shell: 'border-orange-600/45 bg-gradient-to-br from-orange-950/40 via-[#422006] to-[#030712]',
+    hero: 'bg-[radial-gradient(ellipse_at_30%_20%,rgba(251,146,60,0.25)_0%,transparent_60%)]',
+    title: 'text-orange-50',
+    statProd: 'text-orange-200',
+    statEnergy: 'text-amber-300',
+    ring: 'ring-1 ring-orange-600/35',
+  },
+  {
+    label: 'MAGMA',
+    shell: 'border-white/20 bg-gradient-to-br from-orange-500/10 via-[#1c1208] to-black',
+    hero: 'bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.05)_0%,rgba(234,88,12,0.24)_40%,transparent_85%)]',
+    title: 'text-white',
+    statProd: 'text-orange-200',
+    statEnergy: 'text-amber-200',
+    ring: 'ring-1 ring-orange-500/35',
+  },
+]);
+
+/** FLUX-REACTOR · Gen 8 · plasma eléctrico */
+export const FLUX_REACTOR_CARD_THEMES = industrialLineThemes('6, 182, 212', ['6, 182, 212', '14, 165, 233', '56, 189, 248'], [
+  {
+    label: 'PULSE',
+    shell: 'border-cyan-600/45 bg-gradient-to-b from-cyan-950/55 via-[#042f2e] to-[#050810]',
+    hero: 'bg-[radial-gradient(ellipse_at_center,rgba(6,182,212,0.24)_0%,transparent_70%)]',
+    title: 'text-cyan-100',
+    statProd: 'text-cyan-300',
+    statEnergy: 'text-sky-400',
+    ring: 'ring-1 ring-cyan-600/30',
+  },
+  {
+    label: 'SURGE',
+    shell: 'border-sky-600/45 bg-gradient-to-b from-sky-950/50 via-[#0c4a6e]/40 to-[#030712]',
+    hero: 'bg-[radial-gradient(circle_at_50%_80%,rgba(14,165,233,0.26),transparent_55%)]',
+    title: 'text-sky-100',
+    statProd: 'text-sky-300',
+    statEnergy: 'text-cyan-400',
+    ring: 'ring-1 ring-sky-600/30',
+  },
+  {
+    label: 'FLUX',
+    shell: 'border-teal-600/40 bg-gradient-to-br from-teal-950/45 via-[#042f2e]/50 to-[#030712]',
+    hero: 'bg-[radial-gradient(ellipse_at_center,rgba(20,184,166,0.22)_0%,transparent_75%)]',
+    title: 'text-teal-100',
+    statProd: 'text-teal-300',
+    statEnergy: 'text-cyan-400',
+    ring: 'ring-1 ring-teal-600/30',
+  },
+  {
+    label: 'PLASMA',
+    shell: 'border-cyan-500/45 bg-gradient-to-br from-cyan-950/40 via-[#083344] to-[#030712]',
+    hero: 'bg-[radial-gradient(ellipse_at_30%_20%,rgba(56,189,248,0.28)_0%,transparent_60%)]',
+    title: 'text-cyan-50',
+    statProd: 'text-cyan-200',
+    statEnergy: 'text-sky-300',
+    ring: 'ring-1 ring-cyan-500/35',
+  },
+  {
+    label: 'OVERDRIVE',
+    shell: 'border-white/20 bg-gradient-to-br from-cyan-400/10 via-[#041018] to-black',
+    hero: 'bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.06)_0%,rgba(6,182,212,0.24)_40%,transparent_85%)]',
+    title: 'text-white',
+    statProd: 'text-cyan-200',
+    statEnergy: 'text-sky-200',
+    ring: 'ring-1 ring-cyan-400/35',
+  },
+]);
+
+/** STEEL-FORGE · Gen 9 · acero y brasa */
+export const STEEL_FORGE_CARD_THEMES = industrialLineThemes('148, 163, 184', ['148, 163, 184', '251, 146, 60', '234, 88, 12'], [
+  {
+    label: 'ANVIL',
+    shell: 'border-slate-500/45 bg-gradient-to-b from-slate-900/60 via-[#1e293b] to-[#050810]',
+    hero: 'bg-[radial-gradient(ellipse_at_center,rgba(148,163,184,0.22)_0%,transparent_70%)]',
+    title: 'text-slate-100',
+    statProd: 'text-slate-300',
+    statEnergy: 'text-orange-400',
+    ring: 'ring-1 ring-slate-500/30',
+  },
+  {
+    label: 'HAMMER',
+    shell: 'border-zinc-600/45 bg-gradient-to-b from-zinc-900/55 via-[#27272a] to-[#030712]',
+    hero: 'bg-[radial-gradient(circle_at_50%_80%,rgba(113,113,122,0.26),transparent_55%)]',
+    title: 'text-zinc-100',
+    statProd: 'text-zinc-300',
+    statEnergy: 'text-amber-400',
+    ring: 'ring-1 ring-zinc-600/30',
+  },
+  {
+    label: 'ALLOY',
+    shell: 'border-stone-500/40 bg-gradient-to-br from-stone-900/50 via-[#292524] to-[#030712]',
+    hero: 'bg-[radial-gradient(ellipse_at_center,rgba(251,146,60,0.18)_0%,transparent_75%)]',
+    title: 'text-stone-100',
+    statProd: 'text-orange-300',
+    statEnergy: 'text-amber-400',
+    ring: 'ring-1 ring-stone-500/30',
+  },
+  {
+    label: 'TEMPER',
+    shell: 'border-slate-400/45 bg-gradient-to-br from-slate-800/45 via-[#334155] to-[#030712]',
+    hero: 'bg-[radial-gradient(ellipse_at_30%_20%,rgba(251,146,60,0.22)_0%,transparent_60%)]',
+    title: 'text-slate-50',
+    statProd: 'text-orange-200',
+    statEnergy: 'text-amber-300',
+    ring: 'ring-1 ring-slate-400/35',
+  },
+  {
+    label: 'DOMINION',
+    shell: 'border-white/20 bg-gradient-to-br from-slate-400/10 via-[#0f172a] to-black',
+    hero: 'bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.06)_0%,rgba(251,146,60,0.2)_40%,transparent_85%)]',
+    title: 'text-white',
+    statProd: 'text-orange-200',
+    statEnergy: 'text-slate-200',
+    ring: 'ring-1 ring-slate-400/35',
+  },
+]);
+
+/** GRID-MASTER · Gen 10 · red violeta-cian */
+export const GRID_MASTER_CARD_THEMES = industrialLineThemes('139, 92, 246', ['139, 92, 246', '34, 211, 238', '168, 85, 247'], [
+  {
+    label: 'NODE',
+    shell: 'border-violet-600/45 bg-gradient-to-b from-violet-950/55 via-[#2e1065] to-[#050810]',
+    hero: 'bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.24)_0%,transparent_70%)]',
+    title: 'text-violet-100',
+    statProd: 'text-violet-300',
+    statEnergy: 'text-cyan-400',
+    ring: 'ring-1 ring-violet-600/30',
+  },
+  {
+    label: 'ARRAY',
+    shell: 'border-purple-600/45 bg-gradient-to-b from-purple-950/50 via-[#3b0764]/40 to-[#030712]',
+    hero: 'bg-[radial-gradient(circle_at_50%_80%,rgba(168,85,247,0.26),transparent_55%)]',
+    title: 'text-purple-100',
+    statProd: 'text-purple-300',
+    statEnergy: 'text-cyan-400',
+    ring: 'ring-1 ring-purple-600/30',
+  },
+  {
+    label: 'MATRIX',
+    shell: 'border-indigo-600/40 bg-gradient-to-br from-indigo-950/45 via-[#1e1b4b]/50 to-[#030712]',
+    hero: 'bg-[radial-gradient(ellipse_at_center,rgba(99,102,241,0.22)_0%,transparent_75%)]',
+    title: 'text-indigo-100',
+    statProd: 'text-indigo-300',
+    statEnergy: 'text-cyan-400',
+    ring: 'ring-1 ring-indigo-600/30',
+  },
+  {
+    label: 'VAULT',
+    shell: 'border-violet-500/45 bg-gradient-to-br from-violet-950/40 via-[#312e81] to-[#030712]',
+    hero: 'bg-[radial-gradient(ellipse_at_30%_20%,rgba(34,211,238,0.2)_0%,rgba(139,92,246,0.2)_50%,transparent_70%)]',
+    title: 'text-violet-50',
+    statProd: 'text-cyan-200',
+    statEnergy: 'text-violet-300',
+    ring: 'ring-1 ring-violet-500/35',
+  },
+  {
+    label: 'OVERLORD',
+    shell: 'border-white/20 bg-gradient-to-br from-violet-500/10 via-[#0f0520] to-black',
+    hero: 'bg-[radial-gradient(ellipse_at_center,rgba(34,211,238,0.12)_0%,rgba(139,92,246,0.22)_45%,transparent_85%)]',
+    title: 'text-white',
+    statProd: 'text-cyan-200',
+    statEnergy: 'text-violet-200',
+    ring: 'ring-1 ring-violet-500/35',
+  },
+]);
+
+/** MEGA-HASH · Gen 11 · oro supremo */
+export const MEGA_HASH_CARD_THEMES = industrialLineThemes('251, 191, 36', ['251, 191, 36', '255, 255, 255', '245, 158, 11'], [
+  {
+    label: 'UNIT',
+    shell: 'border-yellow-600/45 bg-gradient-to-b from-yellow-950/55 via-[#2a2005] to-[#050810]',
+    hero: 'bg-[radial-gradient(ellipse_at_center,rgba(251,191,36,0.24)_0%,transparent_70%)]',
+    title: 'text-yellow-100',
+    statProd: 'text-yellow-300',
+    statEnergy: 'text-amber-400',
+    ring: 'ring-1 ring-yellow-600/30',
+  },
+  {
+    label: 'CLUSTER',
+    shell: 'border-amber-500/45 bg-gradient-to-b from-amber-950/50 via-[#2c2208] to-[#030712]',
+    hero: 'bg-[radial-gradient(circle_at_50%_80%,rgba(245,158,11,0.26),transparent_55%)]',
+    title: 'text-amber-100',
+    statProd: 'text-amber-300',
+    statEnergy: 'text-yellow-400',
+    ring: 'ring-1 ring-amber-500/30',
+  },
+  {
+    label: 'RACK',
+    shell: 'border-yellow-500/40 bg-gradient-to-br from-yellow-900/45 via-[#422006]/50 to-[#030712]',
+    hero: 'bg-[radial-gradient(ellipse_at_center,rgba(234,179,8,0.22)_0%,transparent_75%)]',
+    title: 'text-yellow-50',
+    statProd: 'text-yellow-200',
+    statEnergy: 'text-amber-400',
+    ring: 'ring-1 ring-yellow-500/30',
+  },
+  {
+    label: 'TITAN',
+    shell: 'border-amber-400/45 bg-gradient-to-br from-amber-900/40 via-[#451a03] to-[#030712]',
+    hero: 'bg-[radial-gradient(ellipse_at_30%_20%,rgba(255,255,255,0.1)_0%,rgba(251,191,36,0.25)_40%,transparent_70%)]',
+    title: 'text-white',
+    statProd: 'text-amber-200',
+    statEnergy: 'text-yellow-300',
+    ring: 'ring-1 ring-amber-400/35',
+  },
+  {
+    label: 'SUPREMACY',
+    shell: 'border-white/25 bg-gradient-to-br from-yellow-400/12 via-[#1a1508] to-black',
+    hero: 'bg-[radial-gradient(ellipse_at_center,rgba(255,255,255,0.1)_0%,rgba(251,191,36,0.28)_40%,transparent_85%)]',
+    title: 'text-white',
+    statProd: 'text-yellow-100',
+    statEnergy: 'text-amber-100',
+    ring: 'ring-1 ring-yellow-400/40',
+  },
+]);
+
+/** @deprecated Usar temas por línea; se mantiene para compatibilidad */
+export const INDUSTRIAL_CARD_THEMES = IRON_FOUNDRY_CARD_THEMES;
+
 const THEME_POOLS: Record<MachineLine, MachineCardTheme[]> = {
   spark: SPARK_CARD_THEMES,
   andromeda: MACHINE_CARD_THEMES,
@@ -449,6 +762,12 @@ const THEME_POOLS: Record<MachineLine, MachineCardTheme[]> = {
   titangrid: TITAN_GRID_CARD_THEMES,
   voidrunner: VOID_RUNNER_CARD_THEMES,
   genesisprime: GENESIS_PRIME_CARD_THEMES,
+  ironfoundry: IRON_FOUNDRY_CARD_THEMES,
+  coredrill: CORE_DRILL_CARD_THEMES,
+  fluxreactor: FLUX_REACTOR_CARD_THEMES,
+  steelforge: STEEL_FORGE_CARD_THEMES,
+  gridmaster: GRID_MASTER_CARD_THEMES,
+  megahash: MEGA_HASH_CARD_THEMES,
 };
 
 export function getCardTheme(

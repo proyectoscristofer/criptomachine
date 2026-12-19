@@ -6,6 +6,7 @@ import { Badge } from './ui/Badge';
 import { CardParticleField } from './effects/CardParticleField';
 import { MachineIcon } from './icons/MachineIcon';
 import { getCardTheme } from '../config/machineCardThemes';
+import { MachineHeroBackground } from './MachineHeroBackground';
 import {
   getMachineImage,
   getMachineTierIndex,
@@ -183,7 +184,8 @@ function FusionPanelContent({
 
   return (
     <>
-      <div className={`mcm-fusion-hero relative h-52 sm:h-60 ${theme.hero}`}>
+      <div className={`mcm-fusion-hero relative h-52 sm:h-60 overflow-hidden ${theme.hero}`}>
+        <MachineHeroBackground line={fusion.line} theme={theme} />
         {!isMobileModal && (
           <CardParticleField
             colors={theme.particles}

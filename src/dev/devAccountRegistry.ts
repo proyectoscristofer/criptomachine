@@ -1,4 +1,4 @@
-import { DEV_PLAYER_EMAIL } from '../config/devMode';
+import { DEV_INITIAL_BALANCE_MCM, DEV_PLAYER_EMAIL } from '../config/devMode';
 import { canAddMachineToFarm } from '../config/farmSlots';
 import type { ASIC, Farm, User } from '../types';
 import { syncAsicEconomyFromConfig } from '../utils/asicEconomy';
@@ -28,7 +28,7 @@ function createPeerUser(uid: string, email: string): User {
   return {
     uid,
     email,
-    balance: 500,
+    balance: DEV_INITIAL_BALANCE_MCM,
     coupons: 5,
     hasRecharged: false,
     welcomeBonusClaimed: true,
@@ -110,6 +110,18 @@ export function findDevAccountByNickname(nickname: string): DevAccountEntry | nu
     if (entry.user.nickname?.toLowerCase() === lower) return entry;
   }
   return null;
+}
+
+export function findDevAccountByUid(uid: string): DevAccountEntry | null {
+  const registry = loadRegistry();
+  for (const entry of Object.values(registry)) {
+    if (entry.uid === uid) return entry;
+  }
+  return null;
+}
+
+export function listDevAccountEntries(): DevAccountEntry[] {
+  return Object.values(loadRegistry());
 }
 
 export function saveDevAccountEntry(entry: DevAccountEntry) {

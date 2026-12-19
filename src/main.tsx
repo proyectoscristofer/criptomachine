@@ -4,53 +4,49 @@ import { shutdownMobileSimulator } from './config/mobilePreview'
 import { initDeviceModeFromStorage } from './config/deviceMode'
 import { initPerformanceModeFromStorage } from './config/performanceMode'
 import { applyEmbedPreviewBootstrap } from './utils/embedPreviewBootstrap'
+import { isGameAppRoute } from './config/siteUrls'
+import { isInstalledPwa, tryImmersiveAppMode } from './utils/mobilePwa'
 import './index.css'
 import './i18n'
+import './utils/preloadLoadingArt'
+import { RootApp } from './RootApp'
+import { GameProviders } from './GameProviders'
+import { ErrorBoundary } from './components/ErrorBoundary'
+import { LanguageGate } from './components/LanguageGate'
+import { usePathname } from './hooks/usePathname'
 
 shutdownMobileSimulator()
 initDeviceModeFromStorage()
 initPerformanceModeFromStorage()
 applyEmbedPreviewBootstrap()
-import App from './App.tsx'
-import { ErrorBoundary } from './components/ErrorBoundary'
-import { DeviceModeProvider } from './context/DeviceModeProvider'
-import { PerformanceModeProvider } from './context/PerformanceModeProvider'
-import { AuthProvider } from './context/AuthContext'
-import { GameServerProvider } from './context/GameServerContext'
-import { ToastProvider } from './context/ToastContext'
-import { SoundProvider } from './context/SoundContext'
-import { DeviceModeGate } from './components/DeviceModeGate'
-import { MobileInstallGate } from './components/MobileInstallGate'
-import { MobileLandscapePreview } from './components/dev/MobileLandscapePreview'
-import { AppUpdateGate } from './components/AppUpdateGate'
-import { LanguageGate } from './components/LanguageGate'
+
+function AppShell() {
+  const pathname = usePathname()
+
+  if (isGameAppRoute(pathname)) {
+    if (isInstalledPwa()) {
+      tryImmersiveAppMode()
+    }
+    return (
+      <GameProviders>
+        <LanguageGate>
+          <RootApp />
+        </LanguageGate>
+      </GameProviders>
+    )
+  }
+
+  return (
+    <LanguageGate>
+      <RootApp />
+    </LanguageGate>
+  )
+}
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ErrorBoundary>
-      <SoundProvider>
-      <LanguageGate>
-      <DeviceModeProvider>
-      <PerformanceModeProvider>
-      <AuthProvider>
-          <GameServerProvider>
-          <ToastProvider>
-            <AppUpdateGate>
-              <MobileLandscapePreview>
-                <DeviceModeGate>
-                  <MobileInstallGate>
-                    <App />
-                  </MobileInstallGate>
-                </DeviceModeGate>
-              </MobileLandscapePreview>
-            </AppUpdateGate>
-          </ToastProvider>
-          </GameServerProvider>
-      </AuthProvider>
-      </PerformanceModeProvider>
-      </DeviceModeProvider>
-      </LanguageGate>
-      </SoundProvider>
+      <AppShell />
     </ErrorBoundary>
   </StrictMode>,
 )

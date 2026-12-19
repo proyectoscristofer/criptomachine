@@ -8,11 +8,10 @@ export const ANDROID_INSTALL_STEPS = [
 ] as const;
 
 export const IOS_INSTALL_STEPS = [
-  'ios-01-open',
+  'ios-01-menu',
   'ios-02-share',
   'ios-03-add-home',
   'ios-04-confirm',
-  'ios-05-home',
 ] as const;
 
 export function installScreenshotUrl(fileBase: string): string {

@@ -6,7 +6,7 @@ import type { ASIC } from '../types';
 import type { MarketplacePriceBreakdown } from '../utils/marketplacePricing';
 import {
   canSellToSystemNow,
-  formatCooldownHours,
+  formatCooldownRemaining,
   getSystemBuybackBreakdown,
   getSystemSellCooldownRemaining,
   SYSTEM_BUYBACK_DISCOUNT,
@@ -19,6 +19,7 @@ import {
 } from '../config/machineLines';
 import { MachineCrossfadeImage } from './MachineCrossfadeImage';
 import { getCardTheme } from '../config/machineCardThemes';
+import { MachineHeroBackground } from './MachineHeroBackground';
 import { getMaxDurabilityWear } from '../utils/asicEconomy';
 import { ModalPortal } from './ui/ModalPortal';
 
@@ -80,7 +81,8 @@ export const SellMachineModal: React.FC<SellMachineModalProps> = ({
   const systemBreakdown = getSystemBuybackBreakdown(machine.type);
   const systemBuybackPrice = systemBreakdown?.buybackPrice ?? 0;
   const cooldownRemaining = getSystemSellCooldownRemaining(machine);
-  const canSystemSell = canSellToSystemNow(machine) && systemBuybackPrice > 0;
+  const canSellNow = canSellToSystemNow(machine);
+  const canSystemSell = canSellNow && systemBuybackPrice > 0;
   const busy = loading || systemSelling;
 
   return (
@@ -124,6 +126,7 @@ export const SellMachineModal: React.FC<SellMachineModalProps> = ({
                     <div
                       className={`mcm-sell-modal-hero mcm-modal-hero relative w-full h-[9.5rem] sm:h-44 rounded-xl border border-white/10 overflow-hidden ${theme.hero}`}
                     >
+                      <MachineHeroBackground line={line} theme={theme} />
                       <div
                         className={`absolute inset-0 mcm-card-grid tier-${tier} opacity-[0.08]`}
                         aria-hidden
@@ -252,11 +255,6 @@ export const SellMachineModal: React.FC<SellMachineModalProps> = ({
                             {t('modals.sell.sellToSystem', { price: systemBuybackPrice.toFixed(2) })}
                           </Button>
                         )}
-                        {!canSellToSystemNow(machine) && cooldownRemaining > 0 && (
-                          <p className="text-[10px] text-amber-400/90">
-                            {t('modals.sell.cooldown', { hours: formatCooldownHours(cooldownRemaining) })}
-                          </p>
-                        )}
                       </div>
                     )}
 
@@ -287,6 +285,11 @@ export const SellMachineModal: React.FC<SellMachineModalProps> = ({
                 </div>
 
                 <div className="mcm-sell-modal-footer shrink-0 px-4 sm:px-6 pt-3 pb-4 sm:pb-6">
+                  {!canSellNow && cooldownRemaining > 0 && (
+                    <p className="text-[11px] text-amber-400/90 mb-2 text-center">
+                      {t('modals.sell.cooldown', { time: formatCooldownRemaining(cooldownRemaining) })}
+                    </p>
+                  )}
                   <div className="flex gap-2">
                     <Button variant="ghost" fullWidth onClick={onClose} disabled={busy}>
                       {t('ui.common.cancel')}
@@ -295,7 +298,7 @@ export const SellMachineModal: React.FC<SellMachineModalProps> = ({
                       fullWidth
                       variant="success"
                       loading={loading}
-                      disabled={!valid || busy}
+                      disabled={!valid || busy || !canSellNow}
                       onClick={() => valid && onConfirm(parsed)}
                     >
                       {t('modals.sell.publish')}

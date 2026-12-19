@@ -1,10 +1,71 @@
-import type { NaturalDisasterType } from '../types';
+import type { ActiveNaturalDisaster, NaturalDisasterType, User } from '../types';
 import i18n from '../i18n';
 import { REWARD_CYCLE_MS } from '../utils/rewardCycle';
 import {
   BLIZZARD_ENERGY_MULTIPLIER,
   STORM_PRODUCTION_MULTIPLIER,
 } from '../utils/disasterEffects';
+
+export type DisasterBannerUser = Pick<
+  User,
+  'stormShieldUntil' | 'tornadoShieldUntil' | 'blizzardShieldUntil' | 'sandstormShieldUntil'
+>;
+
+export function isDisasterProtocolActive(
+  disaster: ActiveNaturalDisaster,
+  user: DisasterBannerUser | null | undefined,
+  now = Date.now()
+): boolean {
+  if (disaster.countermeasure) return true;
+  return isShopShieldActiveForDisaster(disaster.type, user, now);
+}
+
+export function isShopShieldActiveForDisaster(
+  type: NaturalDisasterType,
+  user: DisasterBannerUser | null | undefined,
+  now = Date.now()
+): boolean {
+  if (!user) return false;
+  switch (type) {
+    case 'storm':
+      return (user.stormShieldUntil ?? 0) > now;
+    case 'tornado':
+      return (user.tornadoShieldUntil ?? 0) > now;
+    case 'blizzard':
+      return (user.blizzardShieldUntil ?? 0) > now;
+    case 'sandstorm':
+      return (user.sandstormShieldUntil ?? 0) > now;
+    default:
+      return false;
+  }
+}
+
+export function getDisasterBannerEffect(
+  disasterOrType: ActiveNaturalDisaster | NaturalDisasterType,
+  user: DisasterBannerUser | null | undefined,
+  now = Date.now()
+): string {
+  const type = typeof disasterOrType === 'string' ? disasterOrType : disasterOrType.type;
+  const countermeasure =
+    typeof disasterOrType === 'string' ? undefined : disasterOrType.countermeasure;
+
+  if (countermeasure) {
+    const activatedKey = `disasters.countermeasures.${countermeasure}.activated`;
+    if (i18n.exists(activatedKey)) {
+      return i18n.t(activatedKey);
+    }
+  }
+
+  if (isShopShieldActiveForDisaster(type, user, now)) {
+    const cardKey = `disasters.countermeasures.${type}_use_card.activated`;
+    if (i18n.exists(cardKey)) {
+      return i18n.t(cardKey);
+    }
+    return i18n.t(`disasters.${type}.shieldActive`);
+  }
+
+  return getDisasterEffect(type);
+}
 
 export const NATURAL_DISASTER_TYPES: NaturalDisasterType[] = [
   'blizzard',

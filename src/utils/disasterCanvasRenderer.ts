@@ -31,8 +31,19 @@ function rand(min: number, max: number): number {
   return min + Math.random() * (max - min);
 }
 
-function counts(type: NaturalDisasterType, reduced: boolean, lite: boolean): number {
-  if (reduced || lite) {
+function counts(
+  type: NaturalDisasterType,
+  reduced: boolean,
+  lite: boolean,
+  shopCard = false
+): number {
+  if (reduced) {
+    return { blizzard: 45, storm: 55, sandstorm: 50, tornado: 55 }[type] ?? 40;
+  }
+  if (shopCard) {
+    return { blizzard: 90, storm: 110, sandstorm: 105, tornado: 95 }[type] ?? 80;
+  }
+  if (lite) {
     return { blizzard: 45, storm: 55, sandstorm: 50, tornado: 55 }[type] ?? 40;
   }
   return { blizzard: 110, storm: 130, sandstorm: 120, tornado: 100 }[type] ?? 80;
@@ -43,9 +54,10 @@ export function createDisasterCanvasState(
   w: number,
   h: number,
   reduced: boolean,
-  lite: boolean
+  lite: boolean,
+  shopCard = false
 ): DisasterCanvasState {
-  const n = counts(type, reduced, lite);
+  const n = counts(type, reduced, lite, shopCard);
   const particles: Particle[] = [];
 
   for (let i = 0; i < n; i++) {
@@ -102,7 +114,7 @@ export function createDisasterCanvasState(
   }
 
   const dustClouds =
-    type === 'sandstorm' && !reduced && !lite
+    type === 'sandstorm' && !reduced && (!lite || shopCard)
       ? Array.from({ length: 8 }, () => ({
           x: Math.random() * w,
           y: rand(h * 0.2, h * 0.85),

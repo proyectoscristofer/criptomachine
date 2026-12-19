@@ -24,8 +24,19 @@ const EXACT_MAP: Record<string, string> = {
   'Listing cancelled · machine returned to your farm': 'errors.server.listingCancelled',
   'Compra realizada · máquina añadida a tu granja': 'errors.server.purchaseComplete',
   'Purchase complete · machine added to your farm': 'errors.server.purchaseComplete',
+  'Compra realizada · máquina enviada a tu inventario': 'inventory.toast.purchaseToInventory',
+  'Purchase complete · machine in inventory': 'inventory.toast.purchaseToInventory',
+  'Anuncio cancelado · máquina enviada a tu inventario': 'inventory.toast.listingCancelledToInventory',
+  'Listing cancelled · machine in inventory': 'inventory.toast.listingCancelledToInventory',
+  'Máquina instalada en la granja': 'inventory.toast.deployed',
+  'Machine deployed to farm': 'inventory.toast.deployed',
+  'Máquina guardada en inventario': 'inventory.toast.stored',
+  'Machine stored in inventory': 'inventory.toast.stored',
   'Depósito creado': 'errors.server.depositCreated',
   'Deposit created': 'errors.server.depositCreated',
+  'Depósitos temporalmente no disponibles: IP del servidor no autorizada en PayKassa. Contacta soporte.':
+    'errors.server.depositProviderIpBlocked',
+  'Depósitos no configurados en el servidor.': 'errors.server.depositNotConfigured',
   'Ya acreditado': 'errors.server.alreadyCredited',
   'Already credited': 'errors.server.alreadyCredited',
   'MCM acreditados': 'errors.server.mcmCredited',
@@ -103,8 +114,8 @@ const EXACT_MAP: Record<string, string> = {
   'Could not determine evolution fragment': 'errors.server.fragmentUndetermined',
   'Cancela el anuncio del marketplace antes de vender al sistema': 'errors.server.cancelListingFirst',
   'Cancel marketplace listing before selling to system': 'errors.server.cancelListingFirst',
-  'Debes esperar 24 h tras comprar o fusionar antes de vender al sistema': 'errors.server.waitBeforeSystemSell',
-  'Wait 24 h after buy or fusion before selling to system': 'errors.server.waitBeforeSystemSell',
+  'Debes esperar 5 min tras comprar o fusionar antes de vender': 'errors.server.waitBeforeSystemSell',
+  'Wait 5 min after buy or fusion before selling': 'errors.server.waitBeforeSystemSell',
   'Esta máquina no puede venderse al sistema': 'errors.server.cannotSellToSystem',
   'This machine cannot be sold to the system': 'errors.server.cannotSellToSystem',
   'Anuncio no encontrado': 'errors.server.listingNotFound',
@@ -113,6 +124,10 @@ const EXACT_MAP: Record<string, string> = {
   'You can only cancel your own listings': 'errors.server.cancelOwnOnly',
   'Indica un correo válido del destinatario': 'errors.server.invalidRecipientEmail',
   'Enter a valid recipient email': 'errors.server.invalidRecipientEmail',
+  'Indica un correo o nickname válido del destinatario': 'errors.server.invalidRecipientEmail',
+  'Enter a valid recipient email or nickname': 'errors.server.invalidRecipientEmail',
+  'No hay ninguna cuenta con ese correo': 'errors.server.recipientNotFound',
+  'No hay ninguna cuenta con ese correo o nickname': 'errors.server.recipientNotFound',
   'Cancela el anuncio del marketplace antes de enviar': 'errors.server.cancelBeforeSend',
   'Cancel marketplace listing before sending': 'errors.server.cancelBeforeSend',
   'No se pudo calcular la comisión de envío': 'errors.server.feeCalcFailed',
@@ -142,11 +157,56 @@ const EXACT_MAP: Record<string, string> = {
   'Set a valid withdrawal address in your account before withdrawing.': 'bank.payoutRequired',
   'Dirección de retiro no válida para la red seleccionada.': 'bank.payoutInvalid',
   'Invalid withdrawal address for the selected network.': 'bank.payoutInvalid',
+  'Retiros automáticos no configurados en el servidor. Contacta con soporte.':
+    'errors.server.withdrawAutomationNotConfigured',
+  'Automated withdrawals are not configured on the server. Contact support.':
+    'errors.server.withdrawAutomationNotConfigured',
+  'Meta Bot: no hay recompensas listas para reclamar': 'errors.server.metaBotNothingToClaim',
+  'Los retiros están bloqueados para esta cuenta.': 'errors.server.withdrawalsBlocked',
+  'Withdrawals are blocked for this account.': 'errors.server.withdrawalsBlocked',
   'Red de retiro no válida.': 'bank.payoutInvalid',
   'Invalid withdrawal network.': 'bank.payoutInvalid',
+  'No se pudo procesar el retiro en este momento. Inténtalo más tarde.':
+    'errors.server.withdrawDailyLimit',
+  'Could not process the withdrawal right now. Please try again later.':
+    'errors.server.withdrawDailyLimit',
+  'PIN de retiro incorrecto.': 'errors.server.withdrawPinIncorrect',
+  'Incorrect withdrawal PIN.': 'errors.server.withdrawPinIncorrect',
+  'Debes crear un PIN de retiro antes de continuar.': 'errors.server.withdrawPinRequired',
+  'You must create a withdrawal PIN before continuing.': 'errors.server.withdrawPinRequired',
+  'Introduce tu PIN de retiro de 6 dígitos.': 'withdraw.pinInvalid',
+  'Enter your 6-digit withdrawal PIN.': 'withdraw.pinInvalid',
+  'El PIN debe tener 6 dígitos numéricos.': 'withdraw.pinInvalid',
+  'PIN must be exactly 6 numeric digits.': 'withdraw.pinInvalid',
+  'Ya tienes un PIN de retiro configurado.': 'errors.server.withdrawPinAlreadySet',
+  'You already have a withdrawal PIN configured.': 'errors.server.withdrawPinAlreadySet',
+  'PIN de retiro creado.': 'withdraw.pinCreated',
+  'Withdrawal PIN created.': 'withdraw.pinCreated',
 };
 
 const PATTERN_RULES: PatternRule[] = [
+  {
+    regex: /^Secret must be at least 16 bytes \(128 bits\), got \d+ bytes$/,
+    key: 'errors.server.payout2faSecretTooShort',
+  },
+  {
+    regex: /^NOWPAYMENTS_PAYOUT_2FA_SECRET inválido: demasiado corto\./,
+    key: 'errors.server.payout2faSecretTooShort',
+  },
+  {
+    regex: /^NOWPAYMENTS_PAYOUT_2FA_SECRET inválido: debe ser Base32/,
+    key: 'errors.server.payout2faSecretInvalid',
+  },
+  {
+    regex: /^Las cuentas nuevas pueden retirar tras (\d+) días\. Te faltan (\d+) día\(s\)\.$/,
+    key: 'errors.server.withdrawNewAccountLock',
+    params: (m) => ({ days: Number(m[2]) }),
+  },
+  {
+    regex: /^Límite de retiros alcanzado \((\d+) cada (\d+) días\)\. Próximo disponible: (\d{4}-\d{2}-\d{2})\.$/,
+    key: 'errors.server.withdrawRateLimit',
+    params: (m) => ({ limit: Number(m[1]), days: Number(m[2]), date: m[3] }),
+  },
   {
     regex: /^El monto mínimo para (.+) es \$([\d.]+) USD/,
     key: 'errors.server.depositBelowProviderMin',
@@ -265,6 +325,31 @@ const PATTERN_RULES: PatternRule[] = [
     params: (m) => ({ email: m[1], fee: m[2] }),
   },
   {
+    regex: /^Envío en proceso a (.+) · comisión ([\d.]+) MCM$/,
+    key: 'errors.server.transferPending',
+    params: (m) => ({ email: m[1], fee: m[2] }),
+  },
+  {
+    regex: /^Transfer in progress to (.+) · fee ([\d.]+) MCM$/,
+    key: 'errors.server.transferPending',
+    params: (m) => ({ email: m[1], fee: m[2] }),
+  },
+  {
+    regex: /^Enviaste ([\d.]+) MCM a (.+)$/,
+    key: 'errors.server.sendMcmSuccess',
+    params: (m) => ({ amount: m[1], recipient: m[2] }),
+  },
+  {
+    regex: /^Sent ([\d.]+) MCM to (.+)$/,
+    key: 'errors.server.sendMcmSuccess',
+    params: (m) => ({ amount: m[1], recipient: m[2] }),
+  },
+  {
+    regex: /^Solo puedes enviar MCM tras (\d+) día\(s\) más de antigüedad en el juego$/,
+    key: 'errors.server.mcmTransferAgeLock',
+    params: (m) => ({ days: m[1] }),
+  },
+  {
     regex: /^Equipment sent to (.+) · fee ([\d.]+) MCM$/,
     key: 'errors.server.transferSuccess',
     params: (m) => ({ email: m[1], fee: m[2] }),
@@ -280,9 +365,19 @@ const PATTERN_RULES: PatternRule[] = [
     params: (m) => ({ price: m[1] }),
   },
   {
+    regex: /^Retiro enviado: recibirás ~([\d.]+) USD en crypto \(comisión ([\d.]+) MCM\)\. Envío automático inmediato\.$/,
+    key: 'errors.server.withdrawRequestedImmediate',
+    params: (m) => ({ net: m[1], fee: m[2] }),
+  },
+  {
     regex: /^Retiro solicitado: recibirás ([\d.]+) MCM \(comisión ([\d.]+) MCM\)\. Se procesará en ~(\d+) h\.$/,
     key: 'errors.server.withdrawRequested',
     params: (m) => ({ net: m[1], fee: m[2], hours: m[3] }),
+  },
+  {
+    regex: /^Withdrawal sent: you will receive ~([\d.]+) USD in crypto \(fee ([\d.]+) MCM\)\. Immediate automatic payout\.$/,
+    key: 'errors.server.withdrawRequestedImmediate',
+    params: (m) => ({ net: m[1], fee: m[2] }),
   },
   {
     regex: /^Withdrawal requested: you will receive ([\d.]+) MCM \(fee ([\d.]+) MCM\)\. Processed in ~(\d+) h\.$/,
@@ -351,6 +446,14 @@ const PATTERN_RULES: PatternRule[] = [
     regex: /^Opened (.+): (.+)$/,
     key: 'errors.server.openedBox',
     params: (m) => ({ name: m[1], summary: m[2] }),
+  },
+  {
+    regex: /^Debes esperar (\d+) min tras comprar o fusionar antes de vender$/,
+    key: 'errors.server.waitBeforeSystemSell',
+  },
+  {
+    regex: /^Wait (\d+) min after buy or fusion before selling$/,
+    key: 'errors.server.waitBeforeSystemSell',
   },
   {
     regex: /^\+24 h simuladas · (\d+) máquina\(s\) pueden reclamar(.*)$/,

@@ -33,28 +33,28 @@ export const ServerSelectionPage: React.FC = () => {
   };
 
   return (
-    <GameShell lockViewport>
-      <div className="h-dvh max-h-dvh flex flex-col items-center justify-center px-4 py-6 sm:px-6 overflow-y-auto">
+    <GameShell>
+      <div className="mcm-gate-screen mcm-server-selection-screen">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
-          className="w-full max-w-2xl"
+          className="mcm-gate-card mcm-server-selection-card w-full max-w-2xl"
         >
-          <div className="text-center mb-6 sm:mb-8">
-            <McmLogoRadiant size={64} className="mx-auto mb-4" />
-            <p className="text-xs uppercase tracking-[0.25em] text-cyan-400/90 mb-2">
+          <header className="mcm-server-selection-header text-center mb-4 sm:mb-6">
+            <McmLogoRadiant size={48} className="mcm-server-selection-logo mx-auto mb-2 sm:mb-4" />
+            <p className="text-[10px] sm:text-xs uppercase tracking-[0.2em] text-cyan-400/90 mb-1 sm:mb-2">
               {t('gates.serverSelection.step')}
             </p>
-            <h1 className="font-display text-2xl sm:text-3xl font-bold text-white mb-3">
+            <h1 className="font-display text-lg sm:text-2xl md:text-3xl font-bold text-white mb-1 sm:mb-2">
               {t('gates.serverSelection.title')}
             </h1>
-            <p className="text-sm sm:text-base text-slate-300 max-w-lg mx-auto leading-relaxed">
+            <p className="mcm-server-selection-hint text-xs sm:text-sm text-slate-300 max-w-lg mx-auto leading-relaxed">
               {t('gates.serverSelection.hint')}
             </p>
-          </div>
+          </header>
 
           <div
-            className="grid gap-3 sm:gap-4 sm:grid-cols-3 mb-6"
+            className="mcm-server-selection-grid grid gap-2 sm:gap-4 mb-3 sm:mb-6"
             role="radiogroup"
             aria-label={t('gates.serverSelection.title')}
           >
@@ -73,26 +73,26 @@ export const ServerSelectionPage: React.FC = () => {
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: index * 0.06 }}
                   onClick={() => setPicked(server.id)}
-                  className={`mcm-server-card text-left rounded-2xl border p-4 sm:p-5 transition-all duration-200 ${
+                  className={`mcm-server-card text-left rounded-xl sm:rounded-2xl border p-3 sm:p-5 transition-all duration-200 min-w-0 ${
                     selected
                       ? 'border-cyan-400/60 bg-cyan-500/10 shadow-[0_0_28px_rgba(34,211,238,0.18)] ring-1 ring-cyan-400/40'
                       : 'border-white/10 mcm-glass hover:border-cyan-500/30 hover:bg-white/[0.04]'
                   }`}
                 >
-                  <div className="flex items-start justify-between gap-2 mb-3">
-                    <span className="text-2xl" aria-hidden>
+                  <div className="flex items-start justify-between gap-1 sm:gap-2 mb-2 sm:mb-3">
+                    <span className="text-xl sm:text-2xl leading-none" aria-hidden>
                       {server.icon}
                     </span>
                     {isSuggested && (
-                      <span className="text-[10px] uppercase tracking-wide px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200">
+                      <span className="mcm-server-selection-badge text-[9px] sm:text-[10px] uppercase tracking-wide px-1.5 sm:px-2 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-200 shrink-0">
                         {t('gates.serverSelection.recommended')}
                       </span>
                     )}
                   </div>
-                  <h2 className="font-display font-bold text-white text-lg mb-0.5">
+                  <h2 className="font-display font-bold text-white text-sm sm:text-lg mb-0.5 leading-tight">
                     {t(`gates.serverSelection.servers.${server.id}.name`)}
                   </h2>
-                  <p className="text-xs text-slate-400 mb-4">
+                  <p className="mcm-server-selection-region text-[10px] sm:text-xs text-slate-400 mb-2 sm:mb-4 leading-snug">
                     {t(`gates.serverSelection.servers.${server.id}.region`)} · {server.timezoneLabel}
                   </p>
                   <ServerLoadBar loadPercent={load} />
@@ -101,24 +101,26 @@ export const ServerSelectionPage: React.FC = () => {
             })}
           </div>
 
-          <div className="mcm-glass rounded-xl border border-cyan-500/20 bg-cyan-500/5 px-4 py-3 mb-6">
-            <p className="text-xs sm:text-sm text-cyan-100/90 leading-relaxed">
+          <div className="mcm-server-selection-notice mcm-glass rounded-lg sm:rounded-xl border border-cyan-500/20 bg-cyan-500/5 px-3 py-2 sm:px-4 sm:py-3 mb-3 sm:mb-6">
+            <p className="text-[10px] sm:text-sm text-cyan-100/90 leading-relaxed">
               {t('gates.serverSelection.notice')}
             </p>
           </div>
 
-          <Button
-            type="button"
-            variant="primary"
-            size="lg"
-            fullWidth
-            loading={submitting}
-            onClick={handleContinue}
-          >
-            {t('gates.serverSelection.continue', {
-              server: t(`gates.serverSelection.servers.${picked}.name`),
-            })}
-          </Button>
+          <div className="mcm-server-selection-footer shrink-0">
+            <Button
+              type="button"
+              variant="primary"
+              size="lg"
+              fullWidth
+              loading={submitting}
+              onClick={handleContinue}
+            >
+              {t('gates.serverSelection.continue', {
+                server: t(`gates.serverSelection.servers.${picked}.name`),
+              })}
+            </Button>
+          </div>
         </motion.div>
       </div>
     </GameShell>

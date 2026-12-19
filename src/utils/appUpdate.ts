@@ -1,8 +1,9 @@
 import { isEmbedPreview } from '../config/mobilePreview';
 
 const SW_URL = '/sw.js';
-const MIN_CHECK_MS = 700;
-const UPDATE_DETECT_MS = 2800;
+const MIN_CHECK_MS = 400;
+const SW_CHECK_TIMEOUT_MS = 2_000;
+const SAFETY_TIMEOUT_MS = 3_500;
 
 export type AppUpdatePhase = 'checking' | 'downloading' | 'complete' | 'ready';
 
@@ -15,66 +16,51 @@ function delay(ms: number): Promise<void> {
   return new Promise((resolve) => window.setTimeout(resolve, ms));
 }
 
+function withTimeout<T>(promise: Promise<T>, ms: number, fallback: T): Promise<T> {
+  return Promise.race([promise, delay(ms).then(() => fallback)]);
+}
+
 function getLoadedMainScriptSrc(): string | null {
   const el = document.querySelector('script[src*="/assets/index-"]');
   return el?.getAttribute('src') ?? null;
 }
 
-async function htmlHasNewVersion(): Promise<boolean> {
-  const current = getLoadedMainScriptSrc();
-  if (!current) return false;
-
+function normalizeAssetPath(src: string | null): string | null {
+  if (!src) return null;
   try {
-    const res = await fetch(`${window.location.origin}/index.html`, {
-      cache: 'no-store',
-      headers: { 'Cache-Control': 'no-cache' },
-    });
-    if (!res.ok) return false;
-    const html = await res.text();
-    const match = html.match(/\/assets\/index-[^"']+\.js/);
-    return Boolean(match && match[0] !== current);
+    return new URL(src, window.location.origin).pathname;
   } catch {
-    return false;
+    return src.startsWith('/') ? src : `/${src}`;
   }
 }
 
-function waitForWorkerInstalled(worker: ServiceWorker): Promise<void> {
-  if (worker.state === 'installed') return Promise.resolve();
-
-  return new Promise((resolve) => {
-    const onState = () => {
-      if (worker.state === 'installed') {
-        worker.removeEventListener('statechange', onState);
-        resolve();
-      }
-    };
-    worker.addEventListener('statechange', onState);
-  });
+async function fetchIndexHtml(timeoutMs: number): Promise<string | null> {
+  try {
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), timeoutMs);
+    const res = await fetch(`${window.location.origin}/index.html`, {
+      cache: 'no-store',
+      headers: { 'Cache-Control': 'no-cache' },
+      signal: controller.signal,
+    });
+    window.clearTimeout(timer);
+    if (!res.ok) return null;
+    return await res.text();
+  } catch {
+    return null;
+  }
 }
 
-async function waitForServiceWorkerUpdate(
-  reg: ServiceWorkerRegistration
-): Promise<boolean> {
-  if (reg.waiting && navigator.serviceWorker.controller) return true;
+async function htmlHasNewVersion(): Promise<boolean> {
+  const current = normalizeAssetPath(getLoadedMainScriptSrc());
+  if (!current) return false;
 
-  return new Promise((resolve) => {
-    const timer = window.setTimeout(() => resolve(false), UPDATE_DETECT_MS);
+  const html = await fetchIndexHtml(SW_CHECK_TIMEOUT_MS);
+  if (!html) return false;
 
-    const handleInstalling = (worker: ServiceWorker | null) => {
-      if (!worker) return;
-      void waitForWorkerInstalled(worker).then(() => {
-        window.clearTimeout(timer);
-        resolve(true);
-      });
-    };
-
-    const onFound = () => {
-      handleInstalling(reg.installing);
-    };
-
-    reg.addEventListener('updatefound', onFound);
-    handleInstalling(reg.installing);
-  });
+  const match = html.match(/\/assets\/index-[^"']+\.js/);
+  if (!match) return false;
+  return match[0] !== current;
 }
 
 async function activateWaitingWorker(reg: ServiceWorkerRegistration): Promise<void> {
@@ -84,14 +70,31 @@ async function activateWaitingWorker(reg: ServiceWorkerRegistration): Promise<vo
   }
 
   if (reg.installing) {
-    await waitForWorkerInstalled(reg.installing);
-    reg.installing.postMessage({ type: 'SKIP_WAITING' });
+    await withTimeout(
+      new Promise<void>((resolve) => {
+        const worker = reg.installing!;
+        if (worker.state === 'installed') {
+          resolve();
+          return;
+        }
+        const onState = () => {
+          if (worker.state === 'installed') {
+            worker.removeEventListener('statechange', onState);
+            resolve();
+          }
+        };
+        worker.addEventListener('statechange', onState);
+      }),
+      SW_CHECK_TIMEOUT_MS,
+      undefined
+    );
+    reg.installing?.postMessage({ type: 'SKIP_WAITING' });
   }
 }
 
 async function simulateDownload(
   onProgress: (pct: number) => void,
-  minMs = 1800
+  minMs = 1_800
 ): Promise<void> {
   const started = performance.now();
   let pct = 0;
@@ -111,7 +114,7 @@ async function simulateDownload(
   onProgress(100);
 }
 
-async function attachBackgroundUpdateChecks(reg: ServiceWorkerRegistration): Promise<void> {
+function attachBackgroundUpdateChecks(reg: ServiceWorkerRegistration): void {
   const runUpdateCheck = () => {
     void reg.update().catch(() => {});
   };
@@ -131,14 +134,18 @@ async function attachBackgroundUpdateChecks(reg: ServiceWorkerRegistration): Pro
 export async function runAppUpdateFlow(
   onProgress: (state: AppUpdateProgress) => void
 ): Promise<void> {
-  const safetyTimer = window.setTimeout(() => {
-    onProgress({ phase: 'ready', progress: 100 });
-  }, 8000);
+  let finished = false;
 
   const finish = (state: AppUpdateProgress) => {
+    if (finished) return;
+    finished = true;
     window.clearTimeout(safetyTimer);
     onProgress(state);
   };
+
+  const safetyTimer = window.setTimeout(() => {
+    finish({ phase: 'ready', progress: 100 });
+  }, SAFETY_TIMEOUT_MS);
 
   if (import.meta.env.DEV || isEmbedPreview()) {
     finish({ phase: 'ready', progress: 100 });
@@ -148,27 +155,35 @@ export async function runAppUpdateFlow(
   onProgress({ phase: 'checking', progress: 0 });
   const checkStarted = performance.now();
 
-  const htmlUpdate = await htmlHasNewVersion();
+  const htmlUpdatePromise = htmlHasNewVersion();
   let reg: ServiceWorkerRegistration | null = null;
   let swUpdate = false;
 
   if ('serviceWorker' in navigator) {
     try {
-      reg = await navigator.serviceWorker.register(SW_URL, { scope: '/' });
-      await reg.update();
-      if (navigator.serviceWorker.controller) {
-        swUpdate = Boolean(reg.waiting) || (await waitForServiceWorkerUpdate(reg));
+      reg = await withTimeout(
+        navigator.serviceWorker.register(SW_URL, { scope: '/' }),
+        SW_CHECK_TIMEOUT_MS,
+        null
+      );
+      if (reg) {
+        void attachBackgroundUpdateChecks(reg);
+        await withTimeout(reg.update(), SW_CHECK_TIMEOUT_MS, undefined);
+        swUpdate = Boolean(reg.waiting && navigator.serviceWorker.controller);
       }
-      void attachBackgroundUpdateChecks(reg);
     } catch (err) {
       console.warn('Service worker:', err);
     }
   }
 
+  const htmlUpdate = await htmlUpdatePromise;
+
   const elapsed = performance.now() - checkStarted;
   if (elapsed < MIN_CHECK_MS) {
     await delay(MIN_CHECK_MS - elapsed);
   }
+
+  if (finished) return;
 
   const hasUpdate = htmlUpdate || swUpdate;
 
@@ -188,6 +203,7 @@ export async function runAppUpdateFlow(
   }
 
   await Promise.all(downloadTasks);
+  if (finished) return;
   finish({ phase: 'complete', progress: 100 });
 }
 

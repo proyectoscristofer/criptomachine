@@ -1,6 +1,6 @@
 import type { CryptoDepositAsset } from '../types';
 
-export type WithdrawalNetworkId = 'TRC20' | 'BEP20' | 'BTC' | 'TRX';
+export type WithdrawalNetworkId = 'BEP20' | 'BTC';
 
 export const WITHDRAWAL_NETWORKS: {
   id: WithdrawalNetworkId;
@@ -8,12 +8,6 @@ export const WITHDRAWAL_NETWORKS: {
   subtitleKey: string;
   assetId: CryptoDepositAsset;
 }[] = [
-  {
-    id: 'TRC20',
-    labelKey: 'bank.networks.usdtTrc20',
-    subtitleKey: 'bank.networks.trc20Subtitle',
-    assetId: 'USDT_TRC20',
-  },
   {
     id: 'BEP20',
     labelKey: 'bank.networks.usdtBep20',
@@ -26,12 +20,6 @@ export const WITHDRAWAL_NETWORKS: {
     subtitleKey: 'bank.networks.btcSubtitle',
     assetId: 'BTC',
   },
-  {
-    id: 'TRX',
-    labelKey: 'bank.networks.trx',
-    subtitleKey: 'bank.networks.trxSubtitle',
-    assetId: 'TRX',
-  },
 ];
 
 export const ALLOWED_WALLETS: {
@@ -39,21 +27,29 @@ export const ALLOWED_WALLETS: {
   labelKey: string;
   networks: WithdrawalNetworkId[];
 }[] = [
-  { id: 'trust', labelKey: 'bank.wallets.trust', networks: ['TRC20', 'BEP20', 'BTC', 'TRX'] },
+  { id: 'trust', labelKey: 'bank.wallets.trust', networks: ['BEP20', 'BTC'] },
   { id: 'metamask', labelKey: 'bank.wallets.metamask', networks: ['BEP20'] },
-  { id: 'tronlink', labelKey: 'bank.wallets.tronlink', networks: ['TRC20', 'TRX'] },
-  { id: 'binance', labelKey: 'bank.wallets.binance', networks: ['BEP20', 'TRC20'] },
+  { id: 'binance', labelKey: 'bank.wallets.binance', networks: ['BEP20'] },
 ];
 
 const ADDRESS_RULES: Record<WithdrawalNetworkId, RegExp> = {
-  TRC20: /^T[1-9A-HJ-NP-Za-km-z]{33}$/,
-  TRX: /^T[1-9A-HJ-NP-Za-km-z]{33}$/,
   BEP20: /^0x[a-fA-F0-9]{40}$/,
   BTC: /^(bc1|[13])[a-zA-HJ-NP-Z0-9]{25,62}$/,
 };
 
+const LEGACY_WITHDRAWAL_NETWORKS = new Set(['TRC20', 'TRX']);
+
 export function isWithdrawalNetworkId(value: string): value is WithdrawalNetworkId {
   return WITHDRAWAL_NETWORKS.some((n) => n.id === value);
+}
+
+export function normalizeWithdrawalNetwork(value: string | undefined | null): WithdrawalNetworkId {
+  if (value && isWithdrawalNetworkId(value)) return value;
+  return 'BEP20';
+}
+
+export function isLegacyWithdrawalNetwork(value: string | undefined | null): boolean {
+  return Boolean(value && LEGACY_WITHDRAWAL_NETWORKS.has(value));
 }
 
 export function validateWithdrawalAddress(

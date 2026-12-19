@@ -65,4 +65,4 @@
 
 ---
 
-Далее: [Часто задаваемые вопросы](../faq/preguntas-frecuentes.md)
+Далее: [Внутреннее устройство системы](funcionamiento-interno.md)

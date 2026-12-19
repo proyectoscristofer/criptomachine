@@ -1,6 +1,6 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.NATIONALITY_IDS = void 0;
+exports.NATIONALITY_LABELS_ES = exports.NATIONALITY_IDS = void 0;
 exports.normalizeNationality = normalizeNationality;
 /** Nationality IDs (labels are client-side via i18n). */
 exports.NATIONALITY_IDS = [
@@ -80,4 +80,39 @@ function normalizeNationality(value) {
     }
     return LEGACY_NATIONALITY_TO_ID[trimmed] ?? null;
 }
+/** Etiquetas en español para notificaciones Telegram (servidor). */
+exports.NATIONALITY_LABELS_ES = {
+    argentina: 'Argentina',
+    bolivia: 'Bolivia',
+    brasil: 'Brasil',
+    chile: 'Chile',
+    colombia: 'Colombia',
+    costaRica: 'Costa Rica',
+    cuba: 'Cuba',
+    ecuador: 'Ecuador',
+    elSalvador: 'El Salvador',
+    espana: 'España',
+    estadosUnidos: 'Estados Unidos',
+    guatemala: 'Guatemala',
+    honduras: 'Honduras',
+    mexico: 'México',
+    nicaragua: 'Nicaragua',
+    panama: 'Panamá',
+    paraguay: 'Paraguay',
+    peru: 'Perú',
+    puertoRico: 'Puerto Rico',
+    republicaDominicana: 'República Dominicana',
+    uruguay: 'Uruguay',
+    venezuela: 'Venezuela',
+    alemania: 'Alemania',
+    canada: 'Canadá',
+    china: 'China',
+    francia: 'Francia',
+    india: 'India',
+    italia: 'Italia',
+    japon: 'Japón',
+    portugal: 'Portugal',
+    reinoUnido: 'Reino Unido',
+    otro: 'Otro',
+};
 //# sourceMappingURL=nationalities.js.map

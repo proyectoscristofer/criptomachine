@@ -1,0 +1,432 @@
+.mcm-hud-frame {
+  --hud-rgb: 34, 211, 238;
+  position: relative;
+  isolation: isolate;
+}
+
+.mcm-hud-frame--purple {
+  --hud-rgb: 168, 85, 247;
+}
+
+.mcm-hud-frame--amber {
+  --hud-rgb: 245, 158, 11;
+}
+
+.mcm-hud-frame--green {
+  --hud-rgb: 52, 211, 153;
+}
+
+.mcm-hud-frame__surface {
+  position: relative;
+  height: 100%;
+  background: linear-gradient(
+    165deg,
+    rgba(var(--hud-rgb), 0.07) 0%,
+    rgba(3, 7, 18, 0.24) 32%,
+    rgba(3, 7, 18, 0.38) 100%
+  );
+  border: 1px solid rgba(var(--hud-rgb), 0.45);
+  box-shadow:
+    0 0 22px rgba(var(--hud-rgb), 0.14),
+    inset 0 1px 0 rgba(var(--hud-rgb), 0.22);
+  backdrop-filter: blur(20px) saturate(1.12);
+  -webkit-backdrop-filter: blur(20px) saturate(1.12);
+}
+
+.mcm-hud-frame--bar .mcm-hud-frame__surface {
+  clip-path: polygon(
+    0 0,
+    calc(100% - 20px) 0,
+    100% 20px,
+    100% 100%,
+    20px 100%,
+    0 calc(100% - 10px)
+  );
+}
+
+.mcm-hud-frame--chip .mcm-hud-frame__surface {
+  clip-path: polygon(
+    10px 0,
+    100% 0,
+    100% calc(100% - 10px),
+    calc(100% - 10px) 100%,
+    0 100%,
+    0 10px
+  );
+}
+
+.mcm-hud-frame--panel .mcm-hud-frame__surface {
+  clip-path: polygon(
+    0 18px,
+    18px 0,
+    calc(100% - 28px) 0,
+    100% 28px,
+    100% calc(100% - 18px),
+    calc(100% - 18px) 100%,
+    28px 100%,
+    0 calc(100% - 28px)
+  );
+  min-height: 0;
+  background: linear-gradient(
+    165deg,
+    rgba(var(--hud-rgb), 0.04) 0%,
+    rgba(3, 7, 18, 0.16) 40%,
+    rgba(3, 7, 18, 0.3) 100%
+  );
+  backdrop-filter: blur(22px) saturate(1.15);
+  -webkit-backdrop-filter: blur(22px) saturate(1.15);
+}
+
+.mcm-hud-frame--bar .mcm-hud-frame__surface {
+  background: linear-gradient(
+    180deg,
+    rgba(3, 7, 18, 0.3) 0%,
+    rgba(3, 7, 18, 0.46) 100%
+  );
+}
+
+.mcm-hud-frame--chip .mcm-hud-frame__surface {
+  background: linear-gradient(
+    135deg,
+    rgba(var(--hud-rgb), 0.09) 0%,
+    rgba(3, 7, 18, 0.26) 100%
+  );
+  backdrop-filter: blur(16px) saturate(1.1);
+  -webkit-backdrop-filter: blur(16px) saturate(1.1);
+}
+
+.mcm-hud-frame--nav .mcm-hud-frame__surface {
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 14px),
+    calc(100% - 14px) 100%,
+    14px 100%,
+    0 calc(100% - 14px)
+  );
+  background: linear-gradient(
+    180deg,
+    rgba(3, 7, 18, 0.26) 0%,
+    rgba(3, 7, 18, 0.42) 100%
+  );
+  backdrop-filter: blur(18px) saturate(1.1);
+  -webkit-backdrop-filter: blur(18px) saturate(1.1);
+}
+
+.mcm-hud-frame--inline .mcm-hud-frame__surface {
+  clip-path: polygon(
+    8px 0,
+    calc(100% - 8px) 0,
+    100% 8px,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    8px 100%,
+    0 calc(100% - 8px),
+    0 8px
+  );
+}
+
+.mcm-hud-frame__corner {
+  position: absolute;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.mcm-hud-frame__corner--tl {
+  top: 5px;
+  left: 5px;
+  width: 16px;
+  height: 16px;
+  border-top: 2px solid rgba(var(--hud-rgb), 0.85);
+  border-left: 2px solid rgba(var(--hud-rgb), 0.85);
+}
+
+.mcm-hud-frame__corner--br {
+  right: 5px;
+  bottom: 5px;
+  width: 16px;
+  height: 16px;
+  border-right: 2px solid rgba(var(--hud-rgb), 0.55);
+  border-bottom: 2px solid rgba(var(--hud-rgb), 0.55);
+}
+
+.mcm-hud-frame__hatch {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  width: 22px;
+  height: 14px;
+  transform: translateY(-50%);
+  background: repeating-linear-gradient(
+    -52deg,
+    rgba(var(--hud-rgb), 0.55) 0 2px,
+    transparent 2px 6px
+  );
+  opacity: 0.7;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.mcm-hud-frame__rail {
+  position: absolute;
+  left: 0;
+  top: 18px;
+  bottom: 18px;
+  width: 3px;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    rgba(var(--hud-rgb), 0.75) 35%,
+    rgba(var(--hud-rgb), 0.75) 65%,
+    transparent
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+.mcm-hud-frame__dot {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(var(--hud-rgb), 0.95);
+  box-shadow: 0 0 8px rgba(var(--hud-rgb), 0.8);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.mcm-hud-frame__dot--tr {
+  top: 10px;
+  right: 28px;
+}
+
+.mcm-hud-frame--bar .mcm-hud-frame__dot--tr {
+  top: 8px;
+  right: 32px;
+}
+
+.mcm-hud-frame--panel .mcm-hud-frame__rail {
+  display: block;
+}
+
+.mcm-hud-frame--bar .mcm-hud-frame__hatch {
+  display: block;
+}
+
+.mcm-hud-frame--chip .mcm-hud-frame__corner--br,
+.mcm-hud-frame--inline .mcm-hud-frame__corner--br {
+  width: 10px;
+  height: 10px;
+}
+
+.mcm-hud-frame--chip .mcm-hud-frame__hatch,
+.mcm-hud-frame--chip .mcm-hud-frame__rail,
+.mcm-hud-frame--nav .mcm-hud-frame__hatch,
+.mcm-hud-frame--nav .mcm-hud-frame__rail,
+.mcm-hud-frame--inline .mcm-hud-frame__hatch,
+.mcm-hud-frame--inline .mcm-hud-frame__rail {
+  display: none;
+}
+
+.mcm-hud-frame--chip .mcm-hud-frame__surface,
+.mcm-hud-frame--inline .mcm-hud-frame__surface {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.mcm-dash-hud-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.mcm-dash-hud-overlay__bracket {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border-color: rgba(34, 211, 238, 0.22);
+  border-style: solid;
+  opacity: 0.65;
+}
+
+.mcm-dash-hud-overlay__bracket--tl {
+  top: 0.5rem;
+  left: 0.25rem;
+  border-width: 2px 0 0 2px;
+}
+
+.mcm-dash-hud-overlay__bracket--tr {
+  top: 0.5rem;
+  right: 0.25rem;
+  border-width: 2px 2px 0 0;
+}
+
+.mcm-dash-hud-overlay__bracket--bl {
+  bottom: 0.5rem;
+  left: 0.25rem;
+  border-width: 0 0 2px 2px;
+}
+
+.mcm-dash-hud-overlay__bracket--br {
+  bottom: 0.5rem;
+  right: 0.25rem;
+  border-width: 0 2px 2px 0;
+}
+
+.mcm-low-performance .mcm-hud-frame__surface {
+  clip-path: none;
+  border-radius: 0.75rem;
+}
+
+.mcm-low-performance .mcm-hud-frame__corner,
+.mcm-low-performance .mcm-hud-frame__hatch,
+.mcm-low-performance .mcm-hud-frame__rail,
+.mcm-low-performance .mcm-hud-frame__dot,
+.mcm-low-performance .mcm-dash-hud-overlay {
+  display: none;
+}
+
+.mcm-low-performance .mcm-hud-frame__surface {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+/* Desastre activo: el canvas/partículas animadas rompen backdrop-filter (parpadeo WebKit) */
+.mcm-disaster-active .mcm-hud-frame__surface {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: linear-gradient(
+    165deg,
+    rgba(var(--hud-rgb), 0.14) 0%,
+    rgba(3, 7, 18, 0.78) 42%,
+    rgba(3, 7, 18, 0.92) 100%
+  ) !important;
+}
+
+.mcm-disaster-active .mcm-hud-card-shell {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  background: linear-gradient(
+    165deg,
+    rgba(var(--card-glow), 0.12) 0%,
+    rgba(3, 7, 18, 0.76) 50%,
+    rgba(3, 7, 18, 0.9) 100%
+  ) !important;
+}
+
+/* ── Sci-fi game cards (machines, shop, marketplace) ── */
+.mcm-hud-card-shell {
+  --card-glow: 34, 211, 238;
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(
+    165deg,
+    rgba(var(--card-glow), 0.06) 0%,
+    rgba(3, 7, 18, 0.22) 50%,
+    rgba(3, 7, 18, 0.34) 100%
+  ) !important;
+  clip-path: polygon(
+    0 16px,
+    16px 0,
+    calc(100% - 22px) 0,
+    100% 22px,
+    100% calc(100% - 16px),
+    calc(100% - 16px) 100%,
+    16px 100%,
+    0 calc(100% - 16px)
+  );
+  border: 1px solid rgba(var(--card-glow), 0.42) !important;
+  backdrop-filter: blur(18px) saturate(1.1);
+  -webkit-backdrop-filter: blur(18px) saturate(1.1);
+  box-shadow:
+    0 0 22px rgba(var(--card-glow), 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  transition:
+    box-shadow 0.28s ease,
+    border-color 0.28s ease,
+    transform 0.28s ease;
+}
+
+.mcm-hud-card-shell::before,
+.mcm-hud-card-shell::after {
+  content: '';
+  position: absolute;
+  pointer-events: none;
+  z-index: 25;
+}
+
+.mcm-hud-card-shell::before {
+  top: 5px;
+  left: 5px;
+  width: 14px;
+  height: 14px;
+  border-top: 2px solid rgba(var(--card-glow), 0.8);
+  border-left: 2px solid rgba(var(--card-glow), 0.8);
+}
+
+.mcm-hud-card-shell::after {
+  right: 5px;
+  bottom: 5px;
+  width: 14px;
+  height: 14px;
+  border-right: 2px solid rgba(var(--card-glow), 0.45);
+  border-bottom: 2px solid rgba(var(--card-glow), 0.45);
+}
+
+.mcm-hud-card-shell--interactive:hover,
+.group:hover .mcm-hud-card-shell--interactive {
+  border-color: rgba(var(--card-glow), 0.65) !important;
+  box-shadow:
+    0 0 36px rgba(var(--card-glow), 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.mcm-hud-card-shell--dashed {
+  --card-glow: 100, 116, 139;
+  clip-path: polygon(
+    0 12px,
+    12px 0,
+    calc(100% - 12px) 0,
+    100% 12px,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    12px 100%,
+    0 calc(100% - 12px)
+  );
+  border-style: dashed !important;
+  border-color: rgba(var(--card-glow), 0.45) !important;
+  background: rgba(15, 23, 42, 0.35);
+  box-shadow: inset 0 0 24px rgba(var(--card-glow), 0.06);
+}
+
+.mcm-hud-card-shell--amber {
+  --card-glow: 245, 158, 11;
+}
+
+.mcm-hud-card--hover {
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.mcm-hud-card--hover:hover {
+  border-color: rgba(var(--hud-rgb, 34, 211, 238), 0.65);
+  box-shadow:
+    0 0 28px rgba(var(--hud-rgb, 34, 211, 238), 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.mcm-low-performance .mcm-hud-card-shell {
+  clip-path: none;
+  border-radius: 0.85rem;
+}
+
+.mcm-low-performance .mcm-hud-card-shell::before,
+.mcm-low-performance .mcm-hud-card-shell::after {
+  display: none;
+}
+
+.mcm-low-performance .mcm-hud-card-shell {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}

@@ -13,7 +13,7 @@
 
 | Parameter | Value |
 |-----------|-------|
-| Min | 20 MCM |
+| Min | 15 MCM |
 | Max | 50,000 MCM |
 | Fee | **10%** |
 | Processing | ~2 h (production) |

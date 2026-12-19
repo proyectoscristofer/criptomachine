@@ -15,6 +15,7 @@ import {
   FRAGMENTS_REQUIRED_FOR_EVOLUTION,
   getEvolutionFragmentLabel,
   getRequiredFragmentId,
+  seriesUsesFragments,
 } from '../config/fragments';
 import type { FragmentId } from '../config/fragments';
 import { effectiveNetDailyProfit, getMaxDurability, repairCountFromMaxDurability, repairCountFromMultiplier, WEAR_PER_CLAIM } from './asicEconomy';
@@ -34,6 +35,12 @@ const LINE_LABELS: Record<MachineLine, string> = {
   titangrid: 'TITAN-GRID',
   voidrunner: 'VOID-RUNNER',
   genesisprime: 'GENESIS-PRIME',
+  ironfoundry: 'IRON-FOUNDRY',
+  coredrill: 'CORE-DRILL',
+  fluxreactor: 'FLUX-REACTOR',
+  steelforge: 'STEEL-FORGE',
+  gridmaster: 'GRID-MASTER',
+  megahash: 'MEGA-HASH',
 };
 
 export interface MachineDetailStats {
@@ -116,10 +123,11 @@ export function getMachineDetailStats(
   const lineName = line ? LINE_LABELS[line] : 'desconocida';
   const fragId = getRequiredFragmentId(machine.type);
   const fragLabel = fragId ? getEvolutionFragmentLabel(machine.type) : null;
+  const needsFragments = Boolean(line && fragId && seriesUsesFragments(line));
   const fragmentOwned = fragId ? (fragments?.[fragId] ?? 0) : 0;
-  const fragmentsReady = fragId
+  const fragmentsReady = needsFragments
     ? fragmentOwned >= FRAGMENTS_REQUIRED_FOR_EVOLUTION
-    : false;
+    : true;
 
   let evolutionPossible = false;
   let evolutionReason = '';
@@ -135,7 +143,7 @@ export function getMachineDetailStats(
       name: getMachineDisplayName(machine.type),
       count: sameTierCount,
     });
-  } else if (!fragmentsReady && fragLabel) {
+  } else if (needsFragments && !fragmentsReady && fragLabel) {
     evolutionReason = i18n.t('machine.stats.needFragments', {
       required: FRAGMENTS_REQUIRED_FOR_EVOLUTION,
       fragment: fragLabel,

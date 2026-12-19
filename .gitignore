@@ -27,6 +27,7 @@ dist-ssr
 .env
 .env.*
 !.env.example
+!.env.media
 
 # Firebase local/cache
 .firebase/
@@ -36,3 +37,6 @@ Thumbs.db
 *.pem
 *credentials*.json
 *serviceAccount*.json
+
+# GLB sin optimizar (copia de respaldo local)
+public/farm/3d/_originals/

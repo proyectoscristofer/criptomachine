@@ -26,7 +26,7 @@ export const FarmSlotPurchaseCard: React.FC<FarmSlotPurchaseCardProps> = ({
     <motion.div
       initial={{ opacity: 0, y: 8 }}
       animate={{ opacity: 1, y: 0 }}
-      className="relative flex flex-col items-center justify-center min-h-[280px] rounded-2xl border border-amber-500/30 bg-gradient-to-b from-amber-950/20 to-[#050810]/80 ring-1 ring-amber-500/10 p-5 text-center gap-3"
+      className="mcm-hud-card-shell mcm-hud-card-shell--amber relative flex flex-col items-center justify-center min-h-[280px] bg-gradient-to-b from-amber-950/20 to-[#050810]/80 p-5 text-center gap-3"
     >
       <span className="text-3xl" aria-hidden>
         ➕

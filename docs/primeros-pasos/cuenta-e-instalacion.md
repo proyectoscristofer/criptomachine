@@ -69,19 +69,19 @@ Cripto Machine **no está en App Store ni Google Play**. En el móvil debes inst
 
 ### iPhone / iPad (Safari)
 
-#### Paso 1 — Abre el juego en Safari
+#### Paso 1 — Menú del navegador
 
 1. Abre **Safari** (no Chrome ni apps incrustadas).
 2. Ve a **https://criptomachine.com**
-3. Espera la pantalla de inicio de sesión.
+3. Pulsa el menú **⋯** abajo a la derecha.
 
-![iOS paso 1 — Abrir en Safari](https://criptomachine.com/docs/gitbook/install/ios-01-open.png)
+![iOS paso 1 — Menú Safari](https://criptomachine.com/docs/gitbook/install/ios-01-menu.png)
 
-#### Paso 2 — Pulsa Compartir
+#### Paso 2 — Compartir
 
-1. Pulsa el botón **Compartir** (cuadrado con flecha hacia arriba) en la **barra inferior** de Safari.
+1. En el menú, pulsa **Compartir**.
 
-![iOS paso 2 — Botón Compartir](https://criptomachine.com/docs/gitbook/install/ios-02-share.png)
+![iOS paso 2 — Compartir](https://criptomachine.com/docs/gitbook/install/ios-02-share.png)
 
 #### Paso 3 — Añadir a pantalla de inicio
 
@@ -90,23 +90,15 @@ Cripto Machine **no está en App Store ni Google Play**. En el móvil debes inst
 
 ![iOS paso 3 — Añadir a pantalla de inicio](https://criptomachine.com/docs/gitbook/install/ios-03-add-home.png)
 
-#### Paso 4 — Confirma el nombre
+#### Paso 4 — Confirma con Añadir
 
 1. Revisa que el nombre sea **Cripto Machine**.
 2. Pulsa **Añadir** arriba a la derecha.
 
 ![iOS paso 4 — Confirmar con Añadir](https://criptomachine.com/docs/gitbook/install/ios-04-confirm.png)
 
-#### Paso 5 — Abre desde el icono
-
-1. Sal a la **pantalla de inicio**.
-2. Pulsa el icono **Cripto Machine**.
-3. La primera vez puede pedirte permitir notificaciones u orientación — acepta si quieres la mejor experiencia.
-
-![iOS paso 5 — Icono instalado](https://criptomachine.com/docs/gitbook/install/ios-05-home.png)
-
 {% hint style="success" %}
-**Listo:** una vez instalada, entra **siempre** desde el icono de inicio. Así el juego ocupa toda la pantalla y guarda tu sesión correctamente.
+**Listo:** abre el juego desde el icono de inicio (no Safari) y pon el dispositivo en horizontal.
 {% endhint %}
 
 ### Problemas frecuentes

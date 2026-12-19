@@ -1,0 +1,202 @@
+﻿node.exe : npm warn Unknown env config "devdir". This will stop working in the next major version of npm. See `npm 
+help npmrc` for supported config options.
+En línea: 1 Carácter: 1
++ & "C:\Program Files\nodejs/node.exe" "C:\Program Files\nodejs/node_mo ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (npm warn Unknow...config options.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+src/components/branding/McmLogo.tsx(1,1): error TS6133: 'React' is declared but its value is never read.
+src/components/effects/SoundMenu.tsx(34,10): error TS2304: Cannot find name 'muted'.
+src/components/icons/CryptoNetworkIcons.tsx(1,1): error TS6133: 'React' is declared but its value is never read.
+src/components/loading/SponsorIntroScreen.tsx(241,13): error TS18048: 'e' is possibly 'undefined'.
+src/components/MachineCrossfadeImage.tsx(72,9): error TS2322: Type 'string | null' is not assignable to type 'string | undefined'.
+  Type 'null' is not assignable to type 'string | undefined'.
+src/components/onboarding/GameTutorialModal.tsx(7,10): error TS2305: Module '"../../services/userProfileService"' has no exported member 'markTutorialCompleted'.
+src/components/OpenLootRouletteModal.tsx(59,39): error TS2322: Type '{ fragmentId: string; label: string; step: FragmentStep; }' is not assignable to type 'BoxRollResult'.
+  Types of property 'fragmentId' are incompatible.
+    Type 'string' is not assignable to type '"ironfoundry-evo-3" | "ironfoundry-evo-2" | "ironfoundry-evo-1" | "ironfoundry-evo-4" | "ironfoundry-evo-5" | "coredrill-evo-3" | "coredrill-evo-2" | "coredrill-evo-1" | ... 51 more ... | "genesisprime-evo-5"'.
+src/components/OpenLootRouletteModal.tsx(149,17): error TS2322: Type 'string | null' is not assignable to type 'string | undefined'.
+  Type 'null' is not assignable to type 'string | undefined'.
+src/components/ShopMachineCard.tsx(183,17): error TS18048: 'e' is possibly 'undefined'.
+src/components/WithdrawAnimationStages.tsx(1,1): error TS6133: 'React' is declared but its value is never read.
+src/components/WithdrawPanel.tsx(25,8): error TS6133: 'WithdrawalNetworkId' is declared but its value is never read.
+src/config/appCheck.ts(8,11): error TS2339: Property 'app' does not exist on type 'typeof import("C:/Users/cristofer/Desktop/meta-crypto-machine/src/config/firebase")'.
+src/config/machineLines.ts(142,5): error TS2322: Type 'Partial<Record<string, "TitanGrid-V1" | "TitanGrid-V2" | "TitanGrid-V3" | "TitanGrid-V4" | "TitanGrid-V5">>' is not assignable to type 'Record<string, string>'.
+  'string' index signatures are incompatible.
+    Type 'string | undefined' is not assignable to type 'string'.
+      Type 'undefined' is not assignable to type 'string'.
+src/config/machineLines.ts(152,5): error TS2322: Type 'Partial<Record<string, "VoidRunner-V1" | "VoidRunner-V2" | "VoidRunner-V3" | "VoidRunner-V4" | "VoidRunner-V5">>' is not assignable to type 'Record<string, string>'.
+  'string' index signatures are incompatible.
+    Type 'string | undefined' is not assignable to type 'string'.
+      Type 'undefined' is not assignable to type 'string'.
+src/config/machineLines.ts(162,5): error TS2322: Type 'Partial<Record<string, "GenesisPrime-V1" | "GenesisPrime-V2" | "GenesisPrime-V3" | "GenesisPrime-V4" | "GenesisPrime-V5">>' is not assignable to type 'Record<string, string>'.
+  'string' index signatures are incompatible.
+    Type 'string | undefined' is not assignable to type 'string'.
+      Type 'undefined' is not assignable to type 'string'.
+src/dev/devAdminMock.ts(446,56): error TS2304: Cannot find name 'AdminDashboardData'.
+src/dev/devAdminMock.ts(515,53): error TS2304: Cannot find name 'AdminUserDetailData'.
+src/dev/devGameStore.ts(526,3): error TS2304: Cannot find name 'notify'.
+src/dev/devGameStore.ts(561,3): error TS2304: Cannot find name 'notify'.
+src/dev/devGameStore.ts(580,3): error TS2304: Cannot find name 'notify'.
+src/dev/devGameStore.ts(1704,5): error TS2322: Type '{ success: true; data: { isAdmin: boolean; }; }' is not assignable to type 'TransactionResponse & { data?: { isAdmin: boolean; } | undefined; }'.
+  Property 'message' is missing in type '{ success: true; data: { isAdmin: boolean; }; }' but required in type 'TransactionResponse'.
+src/dev/devGameStore.ts(1711,5): error TS2322: Type '{ success: true; data: AdminDashboardData; }' is not assignable to type 'TransactionResponse & { data?: AdminDashboardData | undefined; }'.
+  Property 'message' is missing in type '{ success: true; data: AdminDashboardData; }' but required in type 'TransactionResponse'.
+src/dev/devGameStore.ts(1720,5): error TS2322: Type '{ success: true; data: any; }' is not assignable to type 'TransactionResponse & { data?: AdminUserDetailData | undefined; }'.
+  Property 'message' is missing in type '{ success: true; data: any; }' but required in type 'TransactionResponse'.
+src/dev/devGameStore.ts(1730,5): error TS2322: Type '{ success: true; data: { uid: string; blocked: boolean; }; }' is not assignable to type 'TransactionResponse & { data?: { uid: string; blocked: boolean; } | undefined; }'.
+  Property 'message' is missing in type '{ success: true; data: { uid: string; blocked: boolean; }; }' but required in type 'TransactionResponse'.
+src/dev/devGameStore.ts(1787,5): error TS2322: Type '{ success: true; data: SimPlayersAdminData; }' is not assignable to type 'TransactionResponse & { data?: SimPlayersAdminData | undefined; }'.
+  Property 'message' is missing in type '{ success: true; data: SimPlayersAdminData; }' but required in type 'TransactionResponse'.
+src/dev/devGameStore.ts(1796,5): error TS2322: Type '{ success: true; data: SimPlayer | undefined; }' is not assignable to type 'TransactionResponse & { data?: SimPlayer | undefined; }'.
+  Property 'message' is missing in type '{ success: true; data: SimPlayer | undefined; }' but required in type 'TransactionResponse'.
+src/dev/devGameStore.ts(1805,5): error TS2322: Type '{ success: true; data: SimPlayer | undefined; }' is not assignable to type 'TransactionResponse & { data?: SimPlayer | undefined; }'.
+  Property 'message' is missing in type '{ success: true; data: SimPlayer | undefined; }' but required in type 'TransactionResponse'.
+src/dev/devGameStore.ts(1812,5): error TS2322: Type '{ success: true; data: { id: string; }; }' is not assignable to type 'TransactionResponse & { data?: { id: string; } | undefined; }'.
+  Property 'message' is missing in type '{ success: true; data: { id: string; }; }' but required in type 'TransactionResponse'.
+src/dev/devGameStore.ts(1823,5): error TS2322: Type '{ success: true; data: { deleted: string[]; notFound: string[]; count: number; } | undefined; }' is not assignable to type 'TransactionResponse & { data?: { deleted: string[]; notFound: string[]; count: number; } | undefined; }'.
+  Property 'message' is missing in type '{ success: true; data: { deleted: string[]; notFound: string[]; count: number; } | undefined; }' but required in type 'TransactionResponse'.
+src/dev/devGameStore.ts(1835,7): error TS2322: Type '{ success: true; data: { created: SimPlayer[]; count: number; }; }' is not assignable to type 'TransactionResponse & { data?: { created: SimPlayer[]; count: number; } | undefined; }'.
+  Property 'message' is missing in type '{ success: true; data: { created: SimPlayer[]; count: number; }; }' but required in type 'TransactionResponse'.
+src/dev/devGameStore.ts(1877,7): error TS2322: Type '{ success: true; data: { created: SimPlayer[]; count: number; }; }' is not assignable to type 'TransactionResponse & { data?: { created: SimPlayer[]; count: number; } | undefined; }'.
+  Property 'message' is missing in type '{ success: true; data: { created: SimPlayer[]; count: number; }; }' but required in type 'TransactionResponse'.
+src/dev/devGameStore.ts(1882,5): error TS2322: Type '{ success: true; data: { created: SimPlayer[]; count: number; }; }' is not assignable to type 'TransactionResponse & { data?: { created: SimPlayer[]; count: number; } | undefined; }'.
+  Property 'message' is missing in type '{ success: true; data: { created: SimPlayer[]; count: number; }; }' but required in type 'TransactionResponse'.
+src/dev/devGameStore.ts(1895,7): error TS2322: Type '{ success: true; data: { nickname: string; }; }' is not assignable to type 'TransactionResponse & { data?: { nickname: string; } | undefined; }'.
+  Property 'message' is missing in type '{ success: true; data: { nickname: string; }; }' but required in type 'TransactionResponse'.
+src/dev/devGameStore.ts(1905,5): error TS2322: Type '{ success: true; data: ServerPresenceData; }' is not assignable to type 'TransactionResponse & { data?: ServerPresenceData | undefined; }'.
+  Property 'message' is missing in type '{ success: true; data: ServerPresenceData; }' but required in type 'TransactionResponse'.
+src/hooks/useCryptoDeposits.ts(25,57): error TS2345: Argument of type 'Query<unknown, DocumentData> | undefined' is not assignable to parameter of type 'Query<DocumentData, DocumentData> | undefined'.
+  Type 'Query<unknown, DocumentData>' is not assignable to type 'Query<DocumentData, DocumentData>'.
+    Types of property 'converter' are incompatible.
+      Type 'FirestoreDataConverter<unknown, DocumentData> | null' is not assignable to type 'FirestoreDataConverter<DocumentData, DocumentData> | null'.
+        Type 'FirestoreDataConverter<unknown, DocumentData>' is not assignable to type 'FirestoreDataConverter<DocumentData, DocumentData>'.
+          The types returned by 'fromFirestore(...)' are incompatible between these types.
+            Type 'unknown' is not assignable to type 'DocumentData'.
+src/hooks/useTransactionHistory.ts(31,13): error TS2345: Argument of type '() => (() => boolean) | undefined' is not assignable to parameter of type 'EffectCallback'.
+  Type '(() => boolean) | undefined' is not assignable to type 'void | Destructor'.
+    Type '() => boolean' is not assignable to type 'void | Destructor'.
+      Type '() => boolean' is not assignable to type 'Destructor'.
+        Type 'boolean' is not assignable to type 'void | { [UNDEFINED_VOID_ONLY]: never; }'.
+src/pages/AdminDashboard.tsx(557,29): error TS18048: 'e' is possibly 'undefined'.
+src/pages/tabs/BankTab.tsx(19,3): error TS6133: 'isWithdrawalNetworkId' is declared but its value is never read.
+src/pages/tabs/FarmTab.tsx(10,1): error TS6133: 'Button' is declared but its value is never read.
+src/services/cloudFunctionsService.ts(116,19): error TS2322: Type 'Promise<HttpsCallableResult<unknown>>' is not assignable to type 'Promise<{ data: TransactionResponse; }>'.
+  Type 'HttpsCallableResult<unknown>' is not assignable to type '{ data: TransactionResponse; }'.
+    Types of property 'data' are incompatible.
+      Type 'unknown' is not assignable to type 'TransactionResponse'.
+src/services/cloudFunctionsService.ts(117,41): error TS2322: Type 'Promise<HttpsCallableResult<unknown>>' is not assignable to type 'Promise<{ data: TransactionResponse; }>'.
+  Type 'HttpsCallableResult<unknown>' is not assignable to type '{ data: TransactionResponse; }'.
+    Types of property 'data' are incompatible.
+      Type 'unknown' is not assignable to type 'TransactionResponse'.
+src/services/cloudFunctionsService.ts(119,19): error TS2322: Type 'Promise<HttpsCallableResult<unknown>>' is not assignable to type 'Promise<{ data: TransactionResponse; }>'.
+  Type 'HttpsCallableResult<unknown>' is not assignable to type '{ data: TransactionResponse; }'.
+    Types of property 'data' are incompatible.
+      Type 'unknown' is not assignable to type 'TransactionResponse'.
+src/services/cloudFunctionsService.ts(121,19): error TS2322: Type 'Promise<HttpsCallableResult<unknown>>' is not assignable to type 'Promise<{ data: TransactionResponse; }>'.
+  Type 'HttpsCallableResult<unknown>' is not assignable to type '{ data: TransactionResponse; }'.
+    Types of property 'data' are incompatible.
+      Type 'unknown' is not assignable to type 'TransactionResponse'.
+src/services/cloudFunctionsService.ts(123,19): error TS2322: Type 'Promise<HttpsCallableResult<unknown>>' is not assignable to type 'Promise<{ data: TransactionResponse; }>'.
+  Type 'HttpsCallableResult<unknown>' is not assignable to type '{ data: TransactionResponse; }'.
+    Types of property 'data' are incompatible.
+      Type 'unknown' is not assignable to type 'TransactionResponse'.
+src/services/cloudFunctionsService.ts(125,19): error TS2322: Type 'Promise<HttpsCallableResult<unknown>>' is not assignable to type 'Promise<{ data: TransactionResponse; }>'.
+  Type 'HttpsCallableResult<unknown>' is not assignable to type '{ data: TransactionResponse; }'.
+    Types of property 'data' are incompatible.
+      Type 'unknown' is not assignable to type 'TransactionResponse'.
+src/services/cloudFunctionsService.ts(127,19): error TS2322: Type 'Promise<HttpsCallableResult<unknown>>' is not assignable to type 'Promise<{ data: TransactionResponse; }>'.
+  Type 'HttpsCallableResult<unknown>' is not assignable to type '{ data: TransactionResponse; }'.
+    Types of property 'data' are incompatible.
+      Type 'unknown' is not assignable to type 'TransactionResponse'.
+src/services/cloudFunctionsService.ts(130,16): error TS2322: Type 'Promise<HttpsCallableResult<unknown>>' is not assignable to type 'Promise<{ data: TransactionResponse; }>'.
+  Type 'HttpsCallableResult<unknown>' is not assignable to type '{ data: TransactionResponse; }'.
+    Types of property 'data' are incompatible.
+      Type 'unknown' is not assignable to type 'TransactionResponse'.
+src/services/cloudFunctionsService.ts(135,19): error TS2322: Type 'Promise<HttpsCallableResult<unknown>>' is not assignable to type 'Promise<{ data: TransactionResponse; }>'.
+  Type 'HttpsCallableResult<unknown>' is not assignable to type '{ data: TransactionResponse; }'.
+    Types of property 'data' are incompatible.
+      Type 'unknown' is not assignable to type 'TransactionResponse'.
+src/services/cloudFunctionsService.ts(137,19): error TS2322: Type 'Promise<HttpsCallableResult<unknown>>' is not assignable to type 'Promise<{ data: TransactionResponse; }>'.
+  Type 'HttpsCallableResult<unknown>' is not assignable to type '{ data: TransactionResponse; }'.
+    Types of property 'data' are incompatible.
+      Type 'unknown' is not assignable to type 'TransactionResponse'.
+src/services/cloudFunctionsService.ts(140,16): error TS2322: Type 'Promise<HttpsCallableResult<unknown>>' is not assignable to type 'Promise<{ data: TransactionResponse; }>'.
+  Type 'HttpsCallableResult<unknown>' is not assignable to type '{ data: TransactionResponse; }'.
+    Types of property 'data' are incompatible.
+      Type 'unknown' is not assignable to type 'TransactionResponse'.
+src/services/cloudFunctionsService.ts(145,19): error TS2322: Type 'Promise<HttpsCallableResult<unknown>>' is not assignable to type 'Promise<{ data: TransactionResponse; }>'.
+  Type 'HttpsCallableResult<unknown>' is not assignable to type '{ data: TransactionResponse; }'.
+    Types of property 'data' are incompatible.
+      Type 'unknown' is not assignable to type 'TransactionResponse'.
+src/services/cloudFunctionsService.ts(153,19): error TS2322: Type 'Promise<HttpsCallableResult<unknown>>' is not assignable to type 'Promise<{ data: TransactionResponse; }>'.
+  Type 'HttpsCallableResult<unknown>' is not assignable to type '{ data: TransactionResponse; }'.
+    Types of property 'data' are incompatible.
+      Type 'unknown' is not assignable to type 'TransactionResponse'.
+src/services/cloudFunctionsService.ts(155,19): error TS2322: Type 'Promise<HttpsCallableResult<unknown>>' is not assignable to type 'Promise<{ data: TransactionResponse; }>'.
+  Type 'HttpsCallableResult<unknown>' is not assignable to type '{ data: TransactionResponse; }'.
+    Types of property 'data' are incompatible.
+      Type 'unknown' is not assignable to type 'TransactionResponse'.
+src/services/cloudFunctionsService.ts(157,19): error TS2322: Type 'Promise<HttpsCallableResult<unknown>>' is not assignable to type 'Promise<{ data: TransactionResponse; }>'.
+  Type 'HttpsCallableResult<unknown>' is not assignable to type '{ data: TransactionResponse; }'.
+    Types of property 'data' are incompatible.
+      Type 'unknown' is not assignable to type 'TransactionResponse'.
+src/services/cloudFunctionsService.ts(173,16): error TS2322: Type 'Promise<HttpsCallableResult<unknown>>' is not assignable to type 'Promise<{ data: TransactionResponse; }>'.
+  Type 'HttpsCallableResult<unknown>' is not assignable to type '{ data: TransactionResponse; }'.
+    Types of property 'data' are incompatible.
+      Type 'unknown' is not assignable to type 'TransactionResponse'.
+src/services/cloudFunctionsService.ts(179,16): error TS2322: Type 'Promise<HttpsCallableResult<unknown>>' is not assignable to type 'Promise<{ data: TransactionResponse; }>'.
+  Type 'HttpsCallableResult<unknown>' is not assignable to type '{ data: TransactionResponse; }'.
+    Types of property 'data' are incompatible.
+      Type 'unknown' is not assignable to type 'TransactionResponse'.
+src/services/cloudFunctionsService.ts(201,5): error TS1117: An object literal cannot have multiple properties with the same name.
+src/services/cloudFunctionsService.ts(204,16): error TS2322: Type 'Promise<HttpsCallableResult<unknown>>' is not assignable to type 'Promise<{ data: TransactionResponse; }>'.
+  Type 'HttpsCallableResult<unknown>' is not assignable to type '{ data: TransactionResponse; }'.
+    Types of property 'data' are incompatible.
+      Type 'unknown' is not assignable to type 'TransactionResponse'.
+src/services/cloudFunctionsService.ts(209,19): error TS2322: Type 'Promise<HttpsCallableResult<unknown>>' is not assignable to type 'Promise<{ data: TransactionResponse; }>'.
+  Type 'HttpsCallableResult<unknown>' is not assignable to type '{ data: TransactionResponse; }'.
+    Types of property 'data' are incompatible.
+      Type 'unknown' is not assignable to type 'TransactionResponse'.
+src/services/cloudFunctionsService.ts(212,16): error TS2322: Type 'Promise<HttpsCallableResult<unknown>>' is not assignable to type 'Promise<{ data: TransactionResponse; }>'.
+  Type 'HttpsCallableResult<unknown>' is not assignable to type '{ data: TransactionResponse; }'.
+    Types of property 'data' are incompatible.
+      Type 'unknown' is not assignable to type 'TransactionResponse'.
+src/services/cloudFunctionsService.ts(218,16): error TS2322: Type 'Promise<HttpsCallableResult<unknown>>' is not assignable to type 'Promise<{ data: TransactionResponse; }>'.
+  Type 'HttpsCallableResult<unknown>' is not assignable to type '{ data: TransactionResponse; }'.
+    Types of property 'data' are incompatible.
+      Type 'unknown' is not assignable to type 'TransactionResponse'.
+src/services/cloudFunctionsService.ts(222,5): error TS2322: Type '(payload: CreateCryptoDepositRequest) => Promise<TransactionResponse>' is not assignable to type '() => Promise<TransactionResponse>'.
+  Target signature provides too few arguments. Expected 1 or more, but got 0.
+src/services/cloudFunctionsService.ts(224,16): error TS2322: Type 'Promise<HttpsCallableResult<unknown>>' is not assignable to type 'Promise<{ data: TransactionResponse; }>'.
+  Type 'HttpsCallableResult<unknown>' is not assignable to type '{ data: TransactionResponse; }'.
+    Types of property 'data' are incompatible.
+      Type 'unknown' is not assignable to type 'TransactionResponse'.
+src/services/cloudFunctionsService.ts(228,5): error TS2322: Type '(payload: RegenerateCryptoDepositRequest) => Promise<TransactionResponse>' is not assignable to type '() => Promise<TransactionResponse>'.
+  Target signature provides too few arguments. Expected 1 or more, but got 0.
+src/services/cloudFunctionsService.ts(230,16): error TS2322: Type 'Promise<HttpsCallableResult<unknown>>' is not assignable to type 'Promise<{ data: TransactionResponse; }>'.
+  Type 'HttpsCallableResult<unknown>' is not assignable to type '{ data: TransactionResponse; }'.
+    Types of property 'data' are incompatible.
+      Type 'unknown' is not assignable to type 'TransactionResponse'.
+src/services/cloudFunctionsService.ts(236,16): error TS2322: Type 'Promise<HttpsCallableResult<unknown>>' is not assignable to type 'Promise<{ data: TransactionResponse; }>'.
+  Type 'HttpsCallableResult<unknown>' is not assignable to type '{ data: TransactionResponse; }'.
+    Types of property 'data' are incompatible.
+      Type 'unknown' is not assignable to type 'TransactionResponse'.
+src/services/cloudFunctionsService.ts(255,16): error TS2322: Type 'Promise<HttpsCallableResult<unknown>>' is not assignable to type 'Promise<{ data: TransactionResponse; }>'.
+  Type 'HttpsCallableResult<unknown>' is not assignable to type '{ data: TransactionResponse; }'.
+    Types of property 'data' are incompatible.
+      Type 'unknown' is not assignable to type 'TransactionResponse'.
+src/services/cloudFunctionsService.ts(265,16): error TS2322: Type 'Promise<HttpsCallableResult<unknown>>' is not assignable to type 'Promise<{ data: TransactionResponse; }>'.
+  Type 'HttpsCallableResult<unknown>' is not assignable to type '{ data: TransactionResponse; }'.
+    Types of property 'data' are incompatible.
+      Type 'unknown' is not assignable to type 'TransactionResponse'.
+src/services/cloudFunctionsService.ts(616,52): error TS2554: Expected 0 arguments, but got 1.
+src/services/cloudFunctionsService.ts(618,56): error TS2554: Expected 0 arguments, but got 1.
+src/services/cloudFunctionsService.ts(630,54): error TS2339: Property 'completeTutorial' does not exist on type '{ initializeUser(): Promise<TransactionResponse>; addDevMcm(amount: number): Promise<TransactionResponse>; ... 50 more ...; getPublicFarmByNickname(nickname: string): Promise<...>; }'.
+src/services/gameBulletinService.ts(1,1): error TS6133: 'CryptoNewsArticle' is declared but its value is never read.
+src/services/nftsFeedService.ts(374,42): error TS2339: Property 'base' does not exist on type 'never'.
+src/utils/disasterEffects.ts(76,29): error TS2367: This comparison appears to be unintentional because the types '"active" | "maintenance"' and '"broken"' have no overlap.
+src/utils/lootRouletteStrip.ts(36,5): error TS2322: Type 'string | null' is not assignable to type 'string'.
+  Type 'null' is not assignable to type 'string'.
+src/utils/nftsRssParser.ts(15,10): error TS6133: 'stripCdata' is declared but its value is never read.

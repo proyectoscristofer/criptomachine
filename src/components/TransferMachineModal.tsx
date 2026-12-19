@@ -11,9 +11,11 @@ import {
 } from '../config/machineLines';
 import { MachineCrossfadeImage } from './MachineCrossfadeImage';
 import { getCardTheme } from '../config/machineCardThemes';
+import { MachineHeroBackground } from './MachineHeroBackground';
 import {
   getMachineCatalogPrice,
   getMachineTransferFee,
+  isValidTransferRecipient,
   TRANSFER_FEE_RATE,
 } from '../config/machineTransfer';
 import { DEV_DEMO_RECIPIENT_EMAIL } from '../dev/devAccountRegistry';
@@ -61,7 +63,7 @@ export const TransferMachineModal: React.FC<TransferMachineModalProps> = ({
   const catalogPrice = getMachineCatalogPrice(machine.type);
   const fee = getMachineTransferFee(machine.type);
   const canAfford = senderBalance >= fee;
-  const validEmail = email.trim().includes('@');
+  const validRecipient = isValidTransferRecipient(email);
   const line = getMachineLine(machine.type) ?? 'andromeda';
   const tier = getMachineTierIndex(machine.type);
   const theme = getCardTheme(tier, machine.status, line);
@@ -109,6 +111,7 @@ export const TransferMachineModal: React.FC<TransferMachineModalProps> = ({
                     <div
                       className={`mcm-transfer-modal-hero mcm-modal-hero relative w-full h-[9.5rem] sm:h-44 rounded-xl border border-white/10 overflow-hidden ${theme.hero}`}
                     >
+                      <MachineHeroBackground line={line} theme={theme} />
                       <div
                         className={`absolute inset-0 mcm-card-grid tier-${tier} opacity-[0.08]`}
                         aria-hidden
@@ -159,8 +162,9 @@ export const TransferMachineModal: React.FC<TransferMachineModalProps> = ({
                         {t('modals.transfer.recipientEmail')}
                       </span>
                       <input
-                        type="email"
-                        autoComplete="email"
+                        type="text"
+                        autoComplete="off"
+                        spellCheck={false}
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder={t('modals.transfer.recipientPlaceholder')}
@@ -188,8 +192,8 @@ export const TransferMachineModal: React.FC<TransferMachineModalProps> = ({
                       fullWidth
                       variant="primary"
                       loading={loading}
-                      disabled={!validEmail || !canAfford}
-                      onClick={() => validEmail && canAfford && onConfirm(email.trim())}
+                      disabled={!validRecipient || !canAfford}
+                      onClick={() => validRecipient && canAfford && onConfirm(email.trim())}
                     >
                       {t('modals.transfer.send', { fee })}
                     </Button>

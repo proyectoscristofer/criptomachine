@@ -38,6 +38,7 @@
 ## Ecosystem
 
 * [Sponsors and MCM protocol partners](ecosistema/patrocinadores-y-alianzas.md)
+* [Internal system operation](ecosistema/funcionamiento-interno.md)
 
 ## Appendices
 

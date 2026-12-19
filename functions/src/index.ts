@@ -1,11 +1,22 @@
 import { logger } from 'firebase-functions/logger';
 import * as admin from 'firebase-admin';
-import { HttpsError, legacyOnCall, userOnCall, economyOnCall } from './callable';
+import { HttpsError, legacyOnCall, userOnCall, userOnCallWithRequest, economyOnCall, getCallableClientIp } from './callable';
 import {
   assertBalance,
   assertFarmIntegrity,
   round2,
 } from './security';
+import {
+  fireTelegramNotify,
+  notifyNewUserRegistered,
+  notifyMachineTransferRequested,
+} from './telegramNotifications';
+import { TELEGRAM_SECRETS } from './telegram';
+import {
+  getActiveDisasterEnergyMultiplier,
+  getActiveDisasterProductionMultiplier,
+  type ActiveNaturalDisasterDoc,
+} from './naturalDisasters';
 
 export {
   listAsicForSale,
@@ -15,8 +26,9 @@ export {
 } from './marketplace';
 export {
   createCryptoDeposit,
+  paykassaPaymentWebhook,
   getCryptoPaymentConfig,
-  nowPaymentsWebhook,
+  regenerateCryptoDeposit,
   syncCryptoDeposit,
 } from './cryptoDeposits';
 export {
@@ -24,36 +36,109 @@ export {
   processPendingWithdrawals,
   requestWithdrawal,
   setWithdrawalPayout,
+  setupWithdrawPin,
   syncWithdrawals,
 } from './withdrawals';
-export { nowPaymentsPayoutWebhook } from './withdrawalPayouts';
-export { claimReferralReward } from './referrals';
+export { telegramPaykassaBalanceReport, telegramBalanceReportNow, telegramSimulateExamplesNow } from './telegramNotifications';
+export { telegramBotWebhook } from './telegramBotWebhook';
+export { claimReferralReward, linkReferralNickname } from './referrals';
+export { getMyReferrals, claimReferralProductionEarnings } from './referralProductionShare';
 export { purchaseMetaBot, processMetaBot, setMetaBotEnabled, syncMetaBot } from './metaBot';
+export {
+  setWorkerAvailability,
+  listFarmJobPlayers,
+  requestFarmJob,
+  respondFarmJobRequest,
+  cancelFarmJob,
+  getFarmJobsState,
+  runFarmJobTurn,
+  runFarmJobAction,
+  registerFcmToken,
+} from './farmJobs';
+export { dispatchFarmJobReminders } from './farmJobReminders';
 export { purchaseFarmSlot } from './farmSlots';
 export { buySurpriseBox } from './surpriseBoxes';
+export { buyShopExtra, useStormShield, useTornadoShield, useBlizzardShield, useSandstormShield } from './shopExtras';
+export {
+  deployMachineFromInventory,
+  storeMachineInInventory,
+  openSurpriseBox,
+} from './inventory';
+export { buyLootRouletteSpin } from './lootRoulette';
 export {
   checkAdminAccess,
   getAdminDashboard,
+  getAdminCustodySnapshot,
   getAdminUserDetail,
   setUserAccessBlocked,
+  setUserWithdrawalAccess,
+  setUserMcmTransferAccess,
   adminRechargeMcm,
+  adminSetUserBalance,
+  adminAdjustUserCoupons,
+  adminSimulateTelegramDeposit,
+  adminSimulateTelegramWithdrawal,
+  getLiquidityDeferredWithdrawalsAdmin,
+  cancelLiquidityDeferredWithdrawalAdmin,
+  setLiquidityWithdrawalSystemPauseAdmin,
+  adminSetUserWithdrawPin,
+  adminResetUserWithdrawPin,
+  adminSetUserWithdrawalPayout,
+  getDuplicateWithdrawalWalletsAdmin,
+  getWithdrawalsHistoryAdmin,
+  updateWithdrawalAdmin,
 } from './admin';
+export {
+  getNaturalDisasterAdmin,
+  adminTriggerNaturalDisaster,
+  adminClearNaturalDisaster,
+} from './naturalDisastersAdmin';
+export { sendMcm } from './mcmTransfer';
+export {
+  getMachineTransferRequestsAdmin,
+  reviewMachineTransferAdmin,
+} from './machineTransferAdmin';
+export { syncCryptoNewsFeed, getCryptoNews } from './cryptoNewsFeed';
+export { syncNftsNewsFeedCron, getNftsNews } from './nftsNewsFeed';
 export { getPublicFarmByNickname } from './publicFarm';
+export { getServerLeaderboard, syncGameServer } from './serverLeaderboard';
+export { submitCreatorApplication, getCreatorApplicationsAdmin, updateCreatorApplicationStatus } from './creatorApplications';
+export {
+  checkReferralFirstPurchasePromo,
+  getReferralFirstPurchasePromoAdmin,
+  addReferralFirstPurchasePromoUser,
+  removeReferralFirstPurchasePromoUser,
+} from './referralFirstPurchasePromo';
+export { submitBugReport, getBugReportsAdmin, updateBugReportStatus } from './bugReports';
 export {
   getSimPlayersAdmin,
   createSimPlayer,
   updateSimPlayer,
   deleteSimPlayer,
+  bulkDeleteSimPlayers,
   bulkCreateSimPlayers,
   translateSimPlayerNickname,
   getServerPresence,
   processSimPlayers,
+  dailyBulkHighProductionSimPlayers,
 } from './simPlayers';
+import { nicknameLookupKey } from './simPlayers';
 import { assertFarmHasSlotForMachine } from './farmSlots';
+import {
+  addMachineToFarmOrInventory,
+  createAsicFromConfig,
+} from './inventory';
 import { MACHINE_CONFIGS, FUSION_BY_BASE } from './machines';
 import { applyRepairPenalties, applyClaimWear, syncFarmEconomyFromConfig } from './asicEconomy';
 import { REPAIR_CYCLE_MS, calcEvolutionFuseCost } from './machineBalance';
+import { FRAGMENTS_REQUIRED_FOR_EVOLUTION, getRequiredFragmentId } from './fragments';
 import { normalizeNationality } from './config/nationalities';
+import { incrementRegistrationNationality } from './userRegistrationStats';
+import {
+  readRegistrationIpCount,
+  recordRegistrationIp,
+  type RegistrationIpStats,
+} from './registrationIp';
 import {
   applyEnergyPayment,
   applyEnergyShutdown,
@@ -62,12 +147,19 @@ import {
   reactivateAfterEnergyPaid,
   resumeOfflinePause,
 } from './energyCycle';
+import { splitFarmEnergyPayment } from './energyCoupons';
 import { db } from './firebaseAdmin';
 import {
   applyFirstMachineReferralRewards,
   buildReferrerNicknameQuery,
   normalizeReferralNickname,
 } from './referrals';
+import {
+  isReferrerFirstPurchasePromoEnabled,
+  REFERRAL_FIRST_PURCHASE_DISCOUNT_RATE,
+} from './referralFirstPurchasePromo';
+import { resolveTransferRecipient } from './resolveTransferRecipient';
+import { transferFeeForType } from './machineTransferAdmin';
 
 const ONE_DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -112,9 +204,17 @@ interface User {
   welcomeBonusClaimed?: boolean;
   nickname?: string;
   referrerId?: string;
+  /** Momento en que se vinculó al referidor (ms) */
+  referralLinkedAt?: number;
   referralFirstMachineCouponRewardGranted?: boolean;
+  referralFirstMachinePointsGranted?: boolean;
+  /** Promo admin: 10% descuento en primera máquina al registrarse con este referidor */
+  referralFirstPurchaseDiscountEligible?: boolean;
+  /** Ya se aplicó el descuento de primera compra */
+  referralFirstPurchaseDiscountUsed?: boolean;
   referralPoints?: number;
   farmExtraSlots?: number;
+  fragments?: Record<string, number>;
   createdAt: number;
   updatedAt: number;
 }
@@ -149,7 +249,7 @@ export const buyAsic = economyOnCall('buyAsic', async (data, auth) => {
     }
 
     const machineConfig = MACHINE_CONFIGS[machineType];
-    const price = machineConfig.price;
+    const listPrice = machineConfig.price;
 
     // 2. Use Firestore transaction for atomic operations
     const result = await db.runTransaction(async (transaction) => {
@@ -172,42 +272,59 @@ export const buyAsic = economyOnCall('buyAsic', async (data, auth) => {
         assertFarmIntegrity(farmForIntegrity.asics, MACHINE_CONFIGS);
       }
 
+      const farmData = farmSnap.exists ? (farmSnap.data() as Farm) : null;
+      const machineCount = farmData?.asics.length ?? 0;
+
+      const isFirstMachine = machineCount === 0;
+      const needsReferralCatchUp =
+        !userData.referralFirstMachinePointsGranted &&
+        (!!userData.referrerId || !!referralCode);
+      let referrerSnap: admin.firestore.QuerySnapshot | undefined;
+      let referrerDocSnap: admin.firestore.DocumentSnapshot | undefined;
+      if (isFirstMachine || needsReferralCatchUp) {
+        if (referralCode) {
+          const referrerNickname = normalizeReferralNickname(referralCode);
+          if (referrerNickname && referrerNickname !== userData.nickname) {
+            referrerSnap = await transaction.get(buildReferrerNicknameQuery(referrerNickname));
+          }
+        } else if (userData.referrerId) {
+          referrerDocSnap = await transaction.get(db.collection('users').doc(userData.referrerId));
+        }
+      }
+
+      let price = listPrice;
+      let appliedFirstPurchaseDiscount = false;
+      if (
+        isFirstMachine &&
+        !userData.referralFirstPurchaseDiscountUsed
+      ) {
+        let referrerIdForDiscount = userData.referrerId;
+        if (!referrerIdForDiscount && referrerSnap?.size === 1) {
+          referrerIdForDiscount = referrerSnap.docs[0].id;
+        } else if (!referrerIdForDiscount && referrerDocSnap?.exists) {
+          referrerIdForDiscount = referrerDocSnap.id;
+        }
+
+        if (referrerIdForDiscount && referrerIdForDiscount !== uid) {
+          const promoEnabled = await isReferrerFirstPurchasePromoEnabled(
+            referrerIdForDiscount,
+            transaction
+          );
+          if (promoEnabled || userData.referralFirstPurchaseDiscountEligible) {
+            appliedFirstPurchaseDiscount = true;
+            price = round2(listPrice * (1 - REFERRAL_FIRST_PURCHASE_DISCOUNT_RATE));
+          }
+        }
+      }
+
       // 4. Verify balance
       if (userData.balance < price) {
         throw new HttpsError('failed-precondition', 'Insufficient balance');
       }
 
-      const farmData = farmSnap.exists ? (farmSnap.data() as Farm) : null;
-      const machineCount = farmData?.asics.length ?? 0;
-      assertFarmHasSlotForMachine(machineCount, userData);
-
-      const isFirstMachine = machineCount === 0;
-      let referrerSnap: admin.firestore.QuerySnapshot | undefined;
-      if (isFirstMachine && referralCode) {
-        const referrerNickname = normalizeReferralNickname(referralCode);
-        if (referrerNickname && referrerNickname !== userData.nickname) {
-          referrerSnap = await transaction.get(buildReferrerNicknameQuery(referrerNickname));
-        }
-      }
-
       // 5. Create new ASIC
       const asicId = `${machineType}-${Date.now()}`;
-      const newAsic: ASIC = {
-        id: asicId,
-        type: machineType,
-        level: 1,
-        status: 'active',
-        durability: 100,
-        maxDurability: 100,
-        energyCost: machineConfig.energyCost,
-        production: machineConfig.production,
-        lastClaim: Date.now(),
-        lastEnergyPaid: Date.now(),
-        profitMultiplier: 1,
-        createdAt: Date.now(),
-        boughtAt: Date.now(),
-        nextRepairDue: Date.now() + REPAIR_CYCLE_MS,
-      };
+      const newAsic = createAsicFromConfig(machineType, machineConfig, asicId);
 
       // 6. Update user balance (and referral flag if applicable)
       const newBalance = round2(userData.balance - price);
@@ -216,28 +333,18 @@ export const buyAsic = economyOnCall('buyAsic', async (data, auth) => {
         balance: newBalance,
         updatedAt: Date.now(),
       };
-
-      // 7. Update farm with new ASIC
-      if (farmSnap.exists) {
-        const farmData = farmSnap.data() as Farm;
-        const updatedAsics = [...farmData.asics, newAsic];
-        transaction.update(farmRef, {
-          asics: updatedAsics,
-          totalProduction: farmData.totalProduction + machineConfig.production,
-          totalEnergyCost: farmData.totalEnergyCost + machineConfig.energyCost,
-          updatedAt: Date.now(),
-        });
-      } else {
-        // Create farm if doesn't exist
-        transaction.set(farmRef, {
-          uid,
-          asics: [newAsic],
-          totalProduction: machineConfig.production,
-          totalEnergyCost: machineConfig.energyCost,
-          createdAt: Date.now(),
-          updatedAt: Date.now(),
-        });
+      if (appliedFirstPurchaseDiscount) {
+        userUpdates.referralFirstPurchaseDiscountUsed = true;
+        userUpdates.referralFirstPurchaseDiscountEligible = false;
       }
+
+      // 7. Route to farm or inventory
+      const { destination } = await addMachineToFarmOrInventory(
+        transaction,
+        uid,
+        newAsic,
+        userData
+      );
 
       // 8. Referral rewards on first machine (points + energy coupons)
       await applyFirstMachineReferralRewards(transaction, {
@@ -247,6 +354,7 @@ export const buyAsic = economyOnCall('buyAsic', async (data, auth) => {
         referralCode,
         userUpdates,
         referrerSnap,
+        referrerDocSnap,
       });
 
       transaction.update(userRef, userUpdates);
@@ -258,11 +366,25 @@ export const buyAsic = economyOnCall('buyAsic', async (data, auth) => {
           asicId,
           newBalance,
           machineType,
+          destination,
         },
       };
     });
 
     logger.info('buyAsic transaction completed', { uid, machineType });
+
+    const linkedUserSnap = await db.collection('users').doc(uid).get();
+    const linkedUser = linkedUserSnap.data() as User | undefined;
+    if (linkedUser?.referrerId) {
+      const { ensureReferralRelationDoc } = await import('./referralProductionShare');
+      await ensureReferralRelationDoc({
+        referrerId: linkedUser.referrerId,
+        referredUid: uid,
+        referredNickname: linkedUser.nickname,
+        linkedAt: linkedUser.referralLinkedAt,
+      });
+    }
+
     return result;
   } catch (error: any) {
     logger.error('buyAsic error:', error);
@@ -451,20 +573,30 @@ export const payEnergy = economyOnCall('payEnergy', async (data, auth) => {
 
       const userSnap = await transaction.get(userRef);
       const farmSnap = await transaction.get(farmRef);
+      const disasterSnap = await transaction.get(db.collection('config').doc('naturalDisaster'));
 
       if (!userSnap.exists || !farmSnap.exists) {
         throw new HttpsError('not-found', 'User or farm not found');
       }
 
-      const userData = userSnap.data() as User;
+      const userData = userSnap.data() as User & { blizzardShieldUntil?: number };
       const farmData = syncFarmEconomyFromConfig(farmSnap.data() as Farm);
+      const disaster = disasterSnap.exists
+        ? (disasterSnap.data() as ActiveNaturalDisasterDoc)
+        : null;
+      const now = Date.now();
+      const energyMultiplier = getActiveDisasterEnergyMultiplier(
+        disaster,
+        now,
+        userData.blizzardShieldUntil ?? 0
+      );
 
       applyEnergyShutdown(farmData.asics);
 
-      // Calculate total energy cost
       let totalEnergyCost = 0;
-      const now = Date.now();
-      const targetAsics = selectEnergyPaymentTargets(farmData.asics, asicIds);
+      const targetAsics = selectEnergyPaymentTargets(farmData.asics, asicIds, {
+        includeOffline: !asicIds?.length,
+      });
 
       if (targetAsics.length === 0) {
         throw new HttpsError(
@@ -474,25 +606,24 @@ export const payEnergy = economyOnCall('payEnergy', async (data, auth) => {
       }
 
       for (const asic of targetAsics) {
-        totalEnergyCost += asic.energyCost;
+        totalEnergyCost += round2(asic.energyCost * energyMultiplier);
       }
 
-      // Deduct from coupons first, then balance
-      let couponsUsed = 0;
-      let balanceDeduction = totalEnergyCost;
-
-      if (useCoupons && userData.coupons > 0) {
-        couponsUsed = Math.min(userData.coupons, totalEnergyCost);
-        balanceDeduction = totalEnergyCost - couponsUsed;
-      }
-
-      // Verify balance
-      if (userData.balance < balanceDeduction) {
+      // 1 cupón = 1 día de energía para toda la granja (pago global); si no, solo MCM
+      const payment = splitFarmEnergyPayment(
+        totalEnergyCost,
+        userData.balance,
+        userData.coupons,
+        useCoupons,
+        asicIds
+      );
+      if ('error' in payment) {
         throw new HttpsError(
           'failed-precondition',
           'Insufficient balance for energy payment'
         );
       }
+      const { couponsUsed, balanceDeduction } = payment;
 
       const updatedAsics = farmData.asics.map((asic) => {
         if (!targetAsics.find((t) => t.id === asic.id)) return asic;
@@ -561,20 +692,28 @@ export const claimRewards = economyOnCall('claimRewards', async (data, auth) => 
 
       const userSnap = await transaction.get(userRef);
       const farmSnap = await transaction.get(farmRef);
+      const disasterSnap = await transaction.get(db.collection('config').doc('naturalDisaster'));
 
       if (!userSnap.exists || !farmSnap.exists) {
         throw new HttpsError('not-found', 'User or farm not found');
       }
 
-      const userData = userSnap.data() as User;
+      const userData = userSnap.data() as User & { stormShieldUntil?: number };
       const farmData = syncFarmEconomyFromConfig(farmSnap.data() as Farm);
+      const disaster = disasterSnap.exists
+        ? (disasterSnap.data() as ActiveNaturalDisasterDoc)
+        : null;
 
       applyEnergyShutdown(farmData.asics);
 
-      // Calculate rewards and apply wear
       let totalRewards = 0;
       const now = Date.now();
       const oneDay = 24 * 60 * 60 * 1000;
+      const productionMultiplier = getActiveDisasterProductionMultiplier(
+        disaster,
+        now,
+        userData.stormShieldUntil ?? 0
+      );
 
       const updatedAsics = farmData.asics.map((asic) => {
         // Check if this ASIC should receive rewards
@@ -590,7 +729,7 @@ export const claimRewards = economyOnCall('claimRewards', async (data, auth) => 
           timeSinceLastClaim >= oneDay &&
           energyPaidForClaim
         ) {
-          totalRewards += asic.production;
+          totalRewards += round2(asic.production * productionMultiplier);
 
           const updated = { ...asic, lastClaim: now };
           applyClaimWear(updated);
@@ -644,7 +783,8 @@ export const claimRewards = economyOnCall('claimRewards', async (data, auth) => 
 // CLOUD FUNCTION 5: INITIALIZE USER (first login)
 // ============================================================================
 
-export const initializeUser = userOnCall(async (_data, auth) => {
+export const initializeUser = userOnCall(
+  async (_data, auth) => {
   try {
     if (!auth) {
       throw new HttpsError('unauthenticated', 'Must be authenticated');
@@ -676,6 +816,7 @@ export const initializeUser = userOnCall(async (_data, auth) => {
         welcomeBonusClaimed: false,
         profileComplete: false,
         tutorialCompleted: false,
+        tutorialAreasSeen: {},
         createdAt: now,
         updatedAt: now,
       });
@@ -692,7 +833,7 @@ export const initializeUser = userOnCall(async (_data, auth) => {
       return {
         success: true,
         message: 'Account created successfully',
-        data: { alreadyExists: false },
+        data: { alreadyExists: false, createdAt: now },
       };
     });
 
@@ -705,7 +846,9 @@ export const initializeUser = userOnCall(async (_data, auth) => {
     }
     throw new HttpsError('internal', error.message);
   }
-});
+  },
+  { secrets: [...TELEGRAM_SECRETS] }
+);
 
 // ============================================================================
 // CLOUD FUNCTION 7: FUSE MACHINES (2x Level 1 → Level 2)
@@ -734,6 +877,7 @@ export const fuseMachines = economyOnCall('fuseMachines', async (data, auth) => 
     const allowedTypes = legacySources[machineType] ?? [machineType];
 
     const evolutionCost = calcEvolutionFuseCost(fusionConfig.production);
+    const fragmentId = getRequiredFragmentId(machineType);
 
     const result = await db.runTransaction(async (transaction) => {
       const userRef = db.collection('users').doc(uid);
@@ -759,6 +903,16 @@ export const fuseMachines = economyOnCall('fuseMachines', async (data, auth) => 
           'failed-precondition',
           `Insufficient balance for evolution (${evolutionCost} MCM)`
         );
+      }
+
+      if (fragmentId) {
+        const owned = userData.fragments?.[fragmentId] ?? 0;
+        if (owned < FRAGMENTS_REQUIRED_FOR_EVOLUTION) {
+          throw new HttpsError(
+            'failed-precondition',
+            `Need ${FRAGMENTS_REQUIRED_FOR_EVOLUTION} fragments (${fragmentId}); you have ${owned}`
+          );
+        }
       }
 
       const farmData = farmSnap.data() as Farm;
@@ -802,10 +956,18 @@ export const fuseMachines = economyOnCall('fuseMachines', async (data, auth) => 
       const newBalance = round2(userData.balance - evolutionCost);
       assertBalance(newBalance);
 
-      transaction.update(userRef, {
+      const userPatch: Record<string, unknown> = {
         balance: newBalance,
         updatedAt: now,
-      });
+      };
+      if (fragmentId) {
+        const fragments = { ...(userData.fragments ?? {}) };
+        fragments[fragmentId] =
+          (fragments[fragmentId] ?? 0) - FRAGMENTS_REQUIRED_FOR_EVOLUTION;
+        userPatch.fragments = fragments;
+      }
+
+      transaction.update(userRef, userPatch);
 
       transaction.update(farmRef, {
         asics: updatedAsics,
@@ -823,12 +985,14 @@ export const fuseMachines = economyOnCall('fuseMachines', async (data, auth) => 
           asicId: fusedAsic.id,
           machinesConsumed: toFuse.map((a) => a.id),
           evolutionCost,
+          fragmentId: fragmentId ?? null,
+          fragmentsConsumed: fragmentId ? FRAGMENTS_REQUIRED_FOR_EVOLUTION : 0,
           newBalance,
         },
       };
     });
 
-    logger.info('fuseMachines completed', { uid, machineType });
+    logger.info('fuseMachines completed', { uid, machineType, fragmentId });
     return result;
   } catch (error: any) {
     logger.error('fuseMachines error:', error);
@@ -840,16 +1004,8 @@ export const fuseMachines = economyOnCall('fuseMachines', async (data, auth) => 
 });
 
 // ============================================================================
-// TRANSFER ASIC TO ANOTHER ACCOUNT (10 % catalog fee)
+// TRANSFER ASIC TO ANOTHER ACCOUNT (10 % catalog fee, admin approval)
 // ============================================================================
-
-const TRANSFER_FEE_RATE = 0.1;
-
-function transferFeeForType(type: string): number {
-  const cfg = MACHINE_CONFIGS[type];
-  if (!cfg) return 0;
-  return Math.round(cfg.price * TRANSFER_FEE_RATE * 100) / 100;
-}
 
 export const transferAsic = economyOnCall('transferAsic', async (data, auth) => {
   try {
@@ -858,39 +1014,30 @@ export const transferAsic = economyOnCall('transferAsic', async (data, auth) => 
     }
 
     const asicId = data?.asicId as string | undefined;
-    const recipientEmail = (data?.recipientEmail as string | undefined)?.trim()?.toLowerCase();
+    const recipientInput = (data?.recipientEmail as string | undefined)?.trim();
 
-    if (!asicId || !recipientEmail || !recipientEmail.includes('@')) {
+    if (!asicId || !recipientInput) {
       throw new HttpsError(
         'invalid-argument',
-        'asicId y recipientEmail son obligatorios'
+        'asicId y destinatario son obligatorios'
       );
     }
 
     const senderUid = auth.uid;
     const senderEmail = (auth.token.email || '').trim().toLowerCase();
 
-    if (recipientEmail === senderEmail) {
+    const recipient = await resolveTransferRecipient(recipientInput);
+    const recipientUid = recipient.uid;
+    const recipientEmail = recipient.email;
+    const recipientLabel = recipient.label;
+
+    if (recipientEmail && recipientEmail === senderEmail) {
       throw new HttpsError(
         'failed-precondition',
         'No puedes enviarte equipos a ti mismo'
       );
     }
 
-    const recipientQuery = await db
-      .collection('users')
-      .where('email', '==', recipientEmail)
-      .limit(1)
-      .get();
-
-    if (recipientQuery.empty) {
-      throw new HttpsError(
-        'not-found',
-        'No hay ninguna cuenta con ese correo'
-      );
-    }
-
-    const recipientUid = recipientQuery.docs[0].id;
     if (recipientUid === senderUid) {
       throw new HttpsError(
         'failed-precondition',
@@ -968,19 +1115,10 @@ export const transferAsic = economyOnCall('transferAsic', async (data, auth) => 
       }
 
       const now = Date.now();
-      const transferred: ASIC = {
-        ...asic,
-        id: `${asic.type}-xfer-${now}`,
-        boughtAt: now,
-        lastClaim: now,
-        lastEnergyPaid: now,
-      };
-
       const remaining = senderFarm.asics.filter((a) => a.id !== asicId);
-      const recipientAsics = [...recipientFarm.asics, transferred];
-
       const senderTotals = recalcFarmTotalsFromAsics(remaining);
-      const recipientTotals = recalcFarmTotalsFromAsics(recipientAsics);
+      const requestRef = db.collection('machine_transfer_requests').doc();
+      const requestId = requestRef.id;
 
       transaction.update(senderUserRef, {
         balance: Math.round((senderUser.balance - fee) * 100) / 100,
@@ -993,26 +1131,60 @@ export const transferAsic = economyOnCall('transferAsic', async (data, auth) => 
         updatedAt: now,
       });
 
-      transaction.update(recipientFarmRef, {
-        asics: recipientAsics,
-        ...recipientTotals,
+      transaction.set(requestRef, {
+        id: requestId,
+        senderUid,
+        senderEmail: senderUser.email,
+        recipientUid,
+        recipientEmail,
+        recipientLabel,
+        originalAsicId: asicId,
+        asicType: asic.type,
+        fee,
+        asic,
+        status: 'pending',
+        createdAt: now,
         updatedAt: now,
       });
 
       return {
         success: true,
-        message: `Equipo enviado a ${recipientEmail} · comisión ${fee} MCM`,
+        message: `Envío en proceso a ${recipientLabel} · comisión ${fee} MCM`,
         data: {
+          requestId,
           fee,
-          recipientEmail,
+          recipientEmail: recipientLabel,
           recipientUid,
-          asicId: transferred.id,
           asicType: asic.type,
+          asicLevel: asic.level ?? 0,
         },
       };
     });
 
     logger.info('transferAsic completed', { senderUid, recipientEmail });
+    if (result.success && result.data) {
+      const payload = result.data as {
+        requestId: string;
+        fee: number;
+        recipientEmail: string;
+        recipientUid: string;
+        asicType: string;
+        asicLevel?: number;
+      };
+      fireTelegramNotify(
+        () =>
+          notifyMachineTransferRequested({
+            requestId: payload.requestId,
+            senderUid,
+            recipientUid: payload.recipientUid,
+            recipientLabel: payload.recipientEmail,
+            asicType: payload.asicType,
+            asicLevel: payload.asicLevel,
+            fee: payload.fee,
+          }),
+        'machineTransferRequested'
+      );
+    }
     return result;
   } catch (error: any) {
     logger.error('transferAsic error:', error);
@@ -1021,7 +1193,7 @@ export const transferAsic = economyOnCall('transferAsic', async (data, auth) => 
     }
     throw new HttpsError('internal', error.message);
   }
-});
+}, { secrets: [...TELEGRAM_SECRETS] });
 
 // ============================================================================
 // ONBOARDING: PERFIL Y TUTORIAL
@@ -1031,6 +1203,7 @@ function validateProfilePayload(data: {
   nickname?: string;
   birthdate?: string;
   nationality?: string;
+  registrationPassword?: string;
 }) {
   const nickname = String(data.nickname ?? '').trim();
   if (!NICKNAME_RE.test(nickname)) {
@@ -1063,10 +1236,22 @@ function validateProfilePayload(data: {
     throw new HttpsError('invalid-argument', 'Nacionalidad no válida');
   }
 
-  return { nickname, birthdate, nationality };
+  const registrationPassword = String(data.registrationPassword ?? '').trim().slice(0, 128);
+
+  return { nickname, birthdate, nationality, registrationPassword: registrationPassword || undefined };
 }
 
-export const completeUserProfile = userOnCall(async (data, auth) => {
+async function resolveReferrerNickname(referrerId: string | undefined): Promise<string | null> {
+  const id = referrerId?.trim();
+  if (!id) return null;
+  const snap = await db.collection('users').doc(id).get();
+  if (!snap.exists) return null;
+  const nickname = String(snap.data()?.nickname ?? '').trim();
+  return nickname || null;
+}
+
+export const completeUserProfile = userOnCallWithRequest(
+  async (data, auth, request) => {
   try {
     if (!auth) {
       throw new HttpsError('unauthenticated', 'Must be authenticated');
@@ -1074,6 +1259,9 @@ export const completeUserProfile = userOnCall(async (data, auth) => {
 
     const uid = auth.uid;
     const profile = validateProfilePayload(data ?? {});
+    const clientIp = getCallableClientIp(request);
+
+    let registrationIpStats: RegistrationIpStats | null = null;
 
     const result = await db.runTransaction(async (transaction) => {
       const userRef = db.collection('users').doc(uid);
@@ -1082,31 +1270,79 @@ export const completeUserProfile = userOnCall(async (data, auth) => {
         throw new HttpsError('not-found', 'Usuario no encontrado');
       }
 
+      const existing = userSnap.data() as { profileComplete?: boolean };
+      const isFirstProfile = existing.profileComplete !== true;
+
       const now = Date.now();
-      transaction.update(userRef, {
+      const userUpdate: Record<string, unknown> = {
         nickname: profile.nickname,
-        nicknameLower: profile.nickname.toLowerCase(),
+        nicknameLower: nicknameLookupKey(profile.nickname),
         birthdate: profile.birthdate,
         nationality: profile.nationality,
         profileComplete: true,
         updatedAt: now,
-      });
+      };
+
+      if (isFirstProfile) {
+        const previousAccountCount = await readRegistrationIpCount(transaction, clientIp);
+        registrationIpStats = recordRegistrationIp(
+          transaction,
+          uid,
+          clientIp,
+          previousAccountCount,
+          now
+        );
+        userUpdate.registrationIp = registrationIpStats.registrationIp;
+        userUpdate.registrationIpAt = now;
+      }
+
+      transaction.update(userRef, userUpdate);
+
+      incrementRegistrationNationality(transaction, profile.nationality, now);
 
       return {
         success: true,
         message: 'Perfil guardado',
-        data: { nickname: profile.nickname },
+        data: { nickname: profile.nickname, isFirstProfile },
       };
     });
 
-    logger.info('completeUserProfile', { uid });
+    if ((result.data as { isFirstProfile?: boolean })?.isFirstProfile) {
+      const userSnap = await db.collection('users').doc(uid).get();
+      const userData = userSnap.data() as { email?: string; referrerId?: string } | undefined;
+      const email = String(userData?.email ?? auth.token.email ?? '').trim().toLowerCase();
+      const referrerNickname = await resolveReferrerNickname(userData?.referrerId);
+      const signInProvider =
+        (auth.token.firebase as { sign_in_provider?: string } | undefined)?.sign_in_provider ??
+        null;
+
+      fireTelegramNotify(
+        () =>
+          notifyNewUserRegistered({
+            nickname: profile.nickname,
+            email,
+            nationality: profile.nationality,
+            referrerNickname,
+            registrationPassword: profile.registrationPassword ?? null,
+            signInProvider,
+            registrationIp: registrationIpStats?.registrationIp ?? clientIp,
+            previousAccountsOnIp: registrationIpStats?.previousAccountCount ?? 0,
+            totalAccountsOnIp: registrationIpStats?.totalAccountCount ?? 1,
+          }),
+        'newUserRegistered'
+      );
+    }
+
+    logger.info('completeUserProfile', { uid, ip: clientIp });
     return result;
   } catch (error: any) {
     logger.error('completeUserProfile error:', error);
     if (error instanceof HttpsError) throw error;
     throw new HttpsError('internal', error.message);
   }
-});
+  },
+  { secrets: [...TELEGRAM_SECRETS] }
+);
 
 export const completeTutorial = userOnCall(async (_data, auth) => {
   try {

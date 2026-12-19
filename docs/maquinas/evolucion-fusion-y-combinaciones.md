@@ -75,7 +75,7 @@ Misma lógica: `getEvolutionTarget(tier)` en configuración de serie.
 1. **Compra 2× tier entrada** → fusiona pronto para saltar producción  
 2. **Farmea fragmentos** con cajas antes de fusiones altas  
 3. **Calcula coste fusión** vs comprar otra unidad en marketplace  
-4. Tras fusionar, **enfriamiento venta sistema:** 24 h antes de revender al sistema  
+4. Tras fusionar, **enfriamiento venta:** 5 min antes de revender  
 
 ## Legacy → moderno
 

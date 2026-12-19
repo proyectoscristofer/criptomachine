@@ -7,10 +7,14 @@ import { cloudFunctionsService } from '../../services/cloudFunctionsService';
 import { useToast } from '../../context/ToastContext';
 import {
   DISASTER_ICONS,
-  getDisasterEffect,
+  getDisasterBannerEffect,
   getDisasterLabel,
   hoursUntilDisasterEnds,
+  isDisasterProtocolActive,
+  isShopShieldActiveForDisaster,
+  type DisasterBannerUser,
 } from '../../config/naturalDisasters';
+import { DisasterCountermeasuresPanel } from '../disasters/DisasterCountermeasuresPanel';
 import {
   createDisasterCanvasState,
   drawDisasterFrame,
@@ -143,19 +147,47 @@ const TINT_CLASS: Record<NaturalDisasterType, string> = {
 const DisasterCanvas: React.FC<{ type: NaturalDisasterType; lite: boolean }> = ({ type, lite }) => {
   const canvasRef = useDisasterCanvas(type, lite);
   return (
-    <canvas ref={canvasRef} className="fixed inset-0 z-[5] pointer-events-none" aria-hidden />
+    <canvas
+      ref={canvasRef}
+      className="mcm-natural-disaster-canvas fixed inset-0 z-[5] pointer-events-none"
+      aria-hidden
+    />
   );
 };
 
-export const DisasterAlertBanner: React.FC = () => {
+const DISASTER_BANNER_FADE_MS = 450;
+
+export const DisasterAlertBanner: React.FC<{ userData?: DisasterBannerUser | null }> = ({
+  userData = null,
+}) => {
   const { t } = useTranslation();
   const disaster = useActiveDisaster();
   const [clearing, setClearing] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
   const { showToast } = useToast();
 
-  if (!disaster) return null;
+  const now = Date.now();
+  const protocolActive = disaster
+    ? isDisasterProtocolActive(disaster, userData, now)
+    : false;
 
-  const hours = hoursUntilDisasterEnds(disaster.endsAt);
+  useEffect(() => {
+    if (!disaster) {
+      setDismissed(false);
+      return;
+    }
+    if (!protocolActive) {
+      setDismissed(false);
+      return;
+    }
+    const timer = window.setTimeout(() => setDismissed(true), DISASTER_BANNER_FADE_MS);
+    return () => window.clearTimeout(timer);
+  }, [disaster, protocolActive, disaster?.startedAt]);
+
+  if (!disaster || dismissed) return null;
+
+  const hours = hoursUntilDisasterEnds(disaster.endsAt, now);
+  const effectText = getDisasterBannerEffect(disaster, userData, now);
 
   const handleDeactivate = async () => {
     setClearing(true);
@@ -172,7 +204,9 @@ export const DisasterAlertBanner: React.FC = () => {
 
   return (
     <div
-      className={`mcm-disaster-banner mcm-disaster-banner--${disaster.type}`}
+      className={`mcm-disaster-banner mcm-disaster-banner--${disaster.type}${
+        protocolActive ? ' mcm-disaster-banner--dismiss' : ''
+      }`}
       role="status"
     >
       <div className="flex flex-wrap items-center justify-center gap-2 text-sm py-2 px-4">
@@ -183,8 +217,14 @@ export const DisasterAlertBanner: React.FC = () => {
           {getDisasterLabel(disaster.type)}
         </span>
         <span className="text-white/60 hidden sm:inline">·</span>
-        <span className="text-white/70 text-xs sm:text-sm">
-          {getDisasterEffect(disaster.type)}
+        <span
+          className={`text-xs sm:text-sm ${
+            isShopShieldActiveForDisaster(disaster.type, userData, now)
+              ? 'text-emerald-300/95 font-display font-semibold'
+              : 'text-white/70'
+          }`}
+        >
+          {effectText}
         </span>
         <span className="text-white/50 text-xs font-mono ml-1">
           {t('disasters.hoursRemaining', { hours })}
@@ -200,6 +240,7 @@ export const DisasterAlertBanner: React.FC = () => {
           </button>
         )}
       </div>
+      <DisasterCountermeasuresPanel />
     </div>
   );
 };
@@ -209,8 +250,8 @@ export const NaturalDisasterOverlay: React.FC<{ lite?: boolean }> = ({ lite = fa
   if (!disaster) return null;
 
   return (
-    <div className="fixed inset-0 z-[4] pointer-events-none overflow-hidden" aria-hidden>
-      <div className={`fixed inset-0 ${TINT_CLASS[disaster.type]}`} />
+    <div className="mcm-natural-disaster-overlay fixed inset-0 z-[4] pointer-events-none overflow-hidden" aria-hidden>
+      <div className={`mcm-natural-disaster-tint fixed inset-0 ${TINT_CLASS[disaster.type]}`} />
       {!lite && (
         <>
           <DisasterCanvas type={disaster.type} lite={lite} />
@@ -220,12 +261,6 @@ export const NaturalDisasterOverlay: React.FC<{ lite?: boolean }> = ({ lite = fa
               <div className="fixed inset-0 mcm-ice-vignette z-[5]" />
               <div className="fixed inset-0 mcm-frost-crystals z-[5]" />
               <div className="fixed inset-0 mcm-blizzard-wind z-[5]" />
-            </>
-          )}
-          {disaster.type === 'sandstorm' && (
-            <>
-              <div className="fixed inset-0 mcm-sand-haze z-[5]" />
-              <div className="fixed inset-0 mcm-sand-wind z-[5]" />
             </>
           )}
           {disaster.type === 'tornado' && <div className="fixed inset-0 mcm-tornado-vignette z-[5]" />}

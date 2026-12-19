@@ -35,6 +35,7 @@ var __importStar = (this && this.__importStar) || (function () {
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.logUserTransaction = logUserTransaction;
 const admin = __importStar(require("firebase-admin"));
+const userNotifications_1 = require("./userNotifications");
 function getDb() {
     return admin.firestore();
 }
@@ -52,6 +53,14 @@ async function logUserTransaction(params) {
         createdAt: Date.now(),
         ts: Date.now(),
         createdAtServer: admin.firestore.FieldValue.serverTimestamp(),
+    });
+    await (0, userNotifications_1.createUserNotification)({
+        uid: params.uid,
+        type: params.type === 'marketplace_purchase' ? 'marketplace_purchase' : 'marketplace_sale',
+        params: {
+            amount: Math.abs(params.amountMcm),
+            machineType: params.machineType ?? '',
+        },
     });
 }
 //# sourceMappingURL=userTransactions.js.map

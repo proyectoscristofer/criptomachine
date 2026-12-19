@@ -38,6 +38,7 @@
 ## Экосистема
 
 * [Спонсоры и партнёры протокола MCM](ecosistema/patrocinadores-y-alianzas.md)
+* [Внутреннее устройство системы](ecosistema/funcionamiento-interno.md)
 
 ## Приложения
 
