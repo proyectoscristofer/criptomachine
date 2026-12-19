@@ -13,7 +13,7 @@ Supabase (Postgres + Auth + Edge Functions) + Vercel (Hosting).
 - Soporte adaptador: columna `data jsonb` + ids texto (`0002_adapter_support.sql`)
 - Conexión verificada vía pooler IPv4
 
-**Edge Functions (Deno) — 51 funciones compilando**
+**Edge Functions (Deno) — 54 funciones compilando**
 
 | Función | Equivalente Firebase | Estado |
 |---|---|---|
@@ -68,6 +68,9 @@ Supabase (Postgres + Auth + Edge Functions) + Vercel (Hosting).
 | `sync-crypto-news` | syncCryptoNewsFeed (cron) | ✅ |
 | `get-sim-players-admin` | getSimPlayersAdmin | ✅ |
 | `create-sim-player` | createSimPlayer | ✅ |
+| `claim-referral-reward` | claimReferralReward | ✅ |
+| `get-public-farm` | getPublicFarmByNickname | ✅ |
+| `sync-game-server` | syncGameServer (cron) | ✅ |
 
 **Helpers compartidos**
 - `_shared/db.ts` — Postgres (query, transaction, CRUD)
@@ -79,13 +82,10 @@ Supabase (Postgres + Auth + Edge Functions) + Vercel (Hosting).
 ### ⏳ Pendiente
 
 **Edge Functions restantes**
-- `claim-referral-reward` (recompensa de referido)
 - `admin-*` (update withdrawal, sim players bulk, machine transfer)
 - `telegram-*` (notificaciones, balance report)
-- `sim-players` (bulk, delete, update, translate)
 - `nfts-news` (feed)
-- `public-farm` (granja pública por nickname)
-- `sync-game-server` (cron de servidores)
+- `sim-players` (bulk, delete, update, translate)
 
 **Frontend (Vercel)**
 - Migrar AuthContext → Supabase Auth
