@@ -13,7 +13,7 @@ Supabase (Postgres + Auth + Edge Functions) + Vercel (Hosting).
 - Soporte adaptador: columna `data jsonb` + ids texto (`0002_adapter_support.sql`)
 - Conexión verificada vía pooler IPv4
 
-**Edge Functions (Deno) — 54 funciones compilando**
+**Edge Functions (Deno) — 61 funciones compilando**
 
 | Función | Equivalente Firebase | Estado |
 |---|---|---|
@@ -71,6 +71,13 @@ Supabase (Postgres + Auth + Edge Functions) + Vercel (Hosting).
 | `claim-referral-reward` | claimReferralReward | ✅ |
 | `get-public-farm` | getPublicFarmByNickname | ✅ |
 | `sync-game-server` | syncGameServer (cron) | ✅ |
+| `update-withdrawal-admin` | updateWithdrawalAdmin | ✅ |
+| `get-nfts-news` | getNftsNews | ✅ |
+| `sync-nfts-news` | syncNftsNewsFeedCron (cron) | ✅ |
+| `delete-sim-player` | deleteSimPlayer | ✅ |
+| `update-sim-player` | updateSimPlayer | ✅ |
+| `telegram-balance-report` | telegramBalanceReportNow | ✅ |
+| `telegram-notify` | telegramNotifications | ✅ |
 
 **Helpers compartidos**
 - `_shared/db.ts` — Postgres (query, transaction, CRUD)
@@ -82,10 +89,10 @@ Supabase (Postgres + Auth + Edge Functions) + Vercel (Hosting).
 ### ⏳ Pendiente
 
 **Edge Functions restantes**
-- `admin-*` (update withdrawal, sim players bulk, machine transfer)
-- `telegram-*` (notificaciones, balance report)
-- `nfts-news` (feed)
-- `sim-players` (bulk, delete, update, translate)
+- `bulk-create-sim-players`, `bulk-delete-sim-players` (sim players masivos)
+- `translate-sim-player-nickname` (traducción)
+- `machine-transfer-admin` (transferencia de máquinas)
+- `process-sim-players` (cron de sim players)
 
 **Frontend (Vercel)**
 - Migrar AuthContext → Supabase Auth
