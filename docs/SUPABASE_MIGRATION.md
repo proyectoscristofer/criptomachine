@@ -1,0 +1,109 @@
+# Migración a Supabase (Ruta A — cero Firebase)
+
+Migración completa de Firebase (Firestore + Auth + Hosting + Cloud Functions) a
+Supabase (Postgres + Auth + Edge Functions) + Vercel (Hosting).
+
+## Estado actual
+
+### ✅ Completado
+
+**Base de datos (Supabase)**
+- Proyecto: `hmtfrtxjybdygpciuzfs` (PostgreSQL 17, región us-west-2)
+- Schema: 13 tablas + RLS + trigger de auth (`supabase/migrations/0001_initial_schema.sql`)
+- Soporte adaptador: columna `data jsonb` + ids texto (`0002_adapter_support.sql`)
+- Conexión verificada vía pooler IPv4
+
+**Edge Functions (Deno) — 16 funciones compilando**
+
+| Función | Equivalente Firebase | Estado |
+|---|---|---|
+| `health` | — | ✅ |
+| `get-user-profile` | leer users/{uid} | ✅ |
+| `initialize-user` | initializeUser | ✅ |
+| `buy-asic` | buyAsic | ✅ |
+| `repair-asic` | repairAsic | ✅ |
+| `pay-energy` | payEnergy | ✅ |
+| `claim-rewards` | claimRewards | ✅ |
+| `create-crypto-deposit` | createCryptoDeposit | ✅ |
+| `paykassa-webhook` | paykassaPaymentWebhook | ✅ |
+| `request-withdrawal` | requestWithdrawal | ✅ |
+| `link-referral` | linkReferralNickname | ✅ |
+| `get-my-referrals` | getMyReferrals | ✅ |
+| `list-asic` | listAsicForSale | ✅ |
+| `buy-listing` | buyMarketplaceListing | ✅ |
+| `cancel-listing` | cancelMarketplaceListing | ✅ |
+| `buy-surprise-box` | buySurpriseBox | ✅ |
+| `open-surprise-box` | openSurpriseBox | ✅ |
+| `send-mcm` | sendMcm | ✅ |
+| `get-leaderboard` | getServerLeaderboard | ✅ |
+| `check-admin-access` | checkAdminAccess | ✅ |
+| `admin-recharge-mcm` | adminRechargeMcm | ✅ |
+
+**Helpers compartidos**
+- `_shared/db.ts` — Postgres (query, transaction, CRUD)
+- `_shared/auth.ts` — JWT + CORS
+- `_shared/economy.ts` — ciclo de energía, cupones, economía ASIC
+- `_shared/paykassa.ts` — PayKassa SCI/API
+- `_shared/admin.ts` — validación admin
+
+### ⏳ Pendiente
+
+**Edge Functions restantes**
+- `fuse-machines`, `resume-mining`, `purchase-farm-slot`
+- `deploy-machine`, `store-machine` (inventario)
+- `buy-shop-extra`, `use-shields` (shop extras)
+- `buy-loot-roulette` (ruleta)
+- `purchase-meta-bot`, `process-meta-bot` (Meta Bot)
+- `farm-jobs` (trabajos entre jugadores)
+- `claim-referral-reward`, `claim-referral-production` (referidos)
+- `admin-*` (dashboard, usuarios, retiros, desastres)
+- `telegram-*` (bot, notificaciones)
+- `sim-players` (jugadores simulados)
+- `news-feeds` (crypto/nfts news)
+
+**Frontend (Vercel)**
+- Migrar AuthContext → Supabase Auth
+- Migrar hooks → supabaseDataService
+- Migrar hosting a Vercel + dominio criptomachine.com
+
+## Credenciales
+
+**Supabase**
+- URL: `https://hmtfrtxjybdygpciuzfs.supabase.co`
+- Anon key: `sb_publishable_bHeXpKE5WkXBMCS3XA5DRA_V3qJ9VGQ`
+- DB host: `aws-0-us-west-2.pooler.supabase.com:6543`
+- DB user: `postgres.hmtfrtxjybdygpciuzfs`
+- DB password: (en Secret Manager / env vars)
+
+**PayKassa** (se mantiene igual)
+- SCI ID: `32692`, SCI Key: (secret)
+- API ID: `34417`, API Password: (secret)
+
+## Deploy de Edge Functions
+
+```bash
+# Configurar secrets (una vez)
+supabase secrets set PAYKASSA_SCI_ID=32692
+supabase secrets set PAYKASSA_SCI_KEY=...
+supabase secrets set PAYKASSA_API_ID=34417
+supabase secrets set PAYKASSA_API_PASSWORD=...
+supabase secrets set PAYKASSA_TEST_MODE=false
+supabase secrets set ADMIN_EMAILS=admin@criptomachine.com
+
+# Deploy todas las funciones
+supabase functions deploy --project-ref hmtfrtxjybdygpciuzfs
+
+# Deploy una función específica
+supabase functions deploy buy-asic --project-ref hmtfrtxjybdygpciuzfs
+```
+
+## Webhooks
+
+- **PayKassa**: apuntar a `https://hmtfrtxjybdygpciuzfs.functions.supabase.co/paykassa-webhook`
+- **Telegram**: apuntar a la función `telegram-bot-webhook` (pendiente)
+
+## Notas
+
+- El adaptador `functions/src/supabaseDb.ts` (Firestore→Postgres) queda como
+  referencia para la Ruta B (mantener Cloud Functions con datos en Supabase).
+- Los datos actuales de Firestore fueron reseteados; Supabase empieza vacío.
