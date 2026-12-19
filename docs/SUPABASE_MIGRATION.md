@@ -13,7 +13,7 @@ Supabase (Postgres + Auth + Edge Functions) + Vercel (Hosting).
 - Soporte adaptador: columna `data jsonb` + ids texto (`0002_adapter_support.sql`)
 - Conexión verificada vía pooler IPv4
 
-**Edge Functions (Deno) — 38 funciones compilando**
+**Edge Functions (Deno) — 51 funciones compilando**
 
 | Función | Equivalente Firebase | Estado |
 |---|---|---|
@@ -55,6 +55,19 @@ Supabase (Postgres + Auth + Edge Functions) + Vercel (Hosting).
 | `admin-set-user-balance` | adminSetUserBalance | ✅ |
 | `admin-set-user-access` | setUserAccessBlocked | ✅ |
 | `get-admin-dashboard` | getAdminDashboard | ✅ |
+| `get-admin-custody-snapshot` | getAdminCustodySnapshot | ✅ |
+| `admin-trigger-disaster` | adminTriggerNaturalDisaster | ✅ |
+| `get-withdrawals-history-admin` | getWithdrawalsHistoryAdmin | ✅ |
+| `respond-farm-job` | respondFarmJobRequest | ✅ |
+| `cancel-farm-job` | cancelFarmJob | ✅ |
+| `list-farm-job-players` | listFarmJobPlayers | ✅ |
+| `telegram-bot-webhook` | telegramBotWebhook | ✅ |
+| `process-meta-bot` | processMetaBot (cron) | ✅ |
+| `process-pending-withdrawals` | processPendingWithdrawals (cron) | ✅ |
+| `get-crypto-news` | getCryptoNews | ✅ |
+| `sync-crypto-news` | syncCryptoNewsFeed (cron) | ✅ |
+| `get-sim-players-admin` | getSimPlayersAdmin | ✅ |
+| `create-sim-player` | createSimPlayer | ✅ |
 
 **Helpers compartidos**
 - `_shared/db.ts` — Postgres (query, transaction, CRUD)
@@ -66,14 +79,13 @@ Supabase (Postgres + Auth + Edge Functions) + Vercel (Hosting).
 ### ⏳ Pendiente
 
 **Edge Functions restantes**
-- `respond-farm-job`, `cancel-farm-job`, `run-farm-job-turn` (trabajos)
 - `claim-referral-reward` (recompensa de referido)
-- `admin-*` (retiros, desastres, custody, sim players)
-- `telegram-*` (bot, notificaciones)
-- `sim-players` (jugadores simulados)
-- `news-feeds` (crypto/nfts news)
-- `process-meta-bot` (cron de Meta Bot)
-- `process-pending-withdrawals` (cron de retiros)
+- `admin-*` (update withdrawal, sim players bulk, machine transfer)
+- `telegram-*` (notificaciones, balance report)
+- `sim-players` (bulk, delete, update, translate)
+- `nfts-news` (feed)
+- `public-farm` (granja pública por nickname)
+- `sync-game-server` (cron de servidores)
 
 **Frontend (Vercel)**
 - Migrar AuthContext → Supabase Auth
