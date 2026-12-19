@@ -13,7 +13,7 @@ Supabase (Postgres + Auth + Edge Functions) + Vercel (Hosting).
 - Soporte adaptador: columna `data jsonb` + ids texto (`0002_adapter_support.sql`)
 - Conexión verificada vía pooler IPv4
 
-**Edge Functions (Deno) — 16 funciones compilando**
+**Edge Functions (Deno) — 38 funciones compilando**
 
 | Función | Equivalente Firebase | Estado |
 |---|---|---|
@@ -24,20 +24,37 @@ Supabase (Postgres + Auth + Edge Functions) + Vercel (Hosting).
 | `repair-asic` | repairAsic | ✅ |
 | `pay-energy` | payEnergy | ✅ |
 | `claim-rewards` | claimRewards | ✅ |
+| `fuse-machines` | fuseMachines | ✅ |
+| `resume-mining` | resumeMining | ✅ |
+| `purchase-farm-slot` | purchaseFarmSlot | ✅ |
+| `deploy-machine` | deployMachineFromInventory | ✅ |
+| `store-machine` | storeMachineInInventory | ✅ |
 | `create-crypto-deposit` | createCryptoDeposit | ✅ |
 | `paykassa-webhook` | paykassaPaymentWebhook | ✅ |
 | `request-withdrawal` | requestWithdrawal | ✅ |
 | `link-referral` | linkReferralNickname | ✅ |
 | `get-my-referrals` | getMyReferrals | ✅ |
+| `claim-referral-production` | claimReferralProductionEarnings | ✅ |
 | `list-asic` | listAsicForSale | ✅ |
 | `buy-listing` | buyMarketplaceListing | ✅ |
 | `cancel-listing` | cancelMarketplaceListing | ✅ |
 | `buy-surprise-box` | buySurpriseBox | ✅ |
 | `open-surprise-box` | openSurpriseBox | ✅ |
+| `buy-loot-roulette` | buyLootRouletteSpin | ✅ |
+| `buy-shop-extra` | buyShopExtra | ✅ |
+| `use-shield` | useStormShield/useTornadoShield/... | ✅ |
+| `purchase-meta-bot` | purchaseMetaBot | ✅ |
+| `set-meta-bot-enabled` | setMetaBotEnabled | ✅ |
+| `set-worker-availability` | setWorkerAvailability | ✅ |
+| `request-farm-job` | requestFarmJob | ✅ |
+| `get-farm-jobs-state` | getFarmJobsState | ✅ |
 | `send-mcm` | sendMcm | ✅ |
 | `get-leaderboard` | getServerLeaderboard | ✅ |
 | `check-admin-access` | checkAdminAccess | ✅ |
 | `admin-recharge-mcm` | adminRechargeMcm | ✅ |
+| `admin-set-user-balance` | adminSetUserBalance | ✅ |
+| `admin-set-user-access` | setUserAccessBlocked | ✅ |
+| `get-admin-dashboard` | getAdminDashboard | ✅ |
 
 **Helpers compartidos**
 - `_shared/db.ts` — Postgres (query, transaction, CRUD)
@@ -49,17 +66,14 @@ Supabase (Postgres + Auth + Edge Functions) + Vercel (Hosting).
 ### ⏳ Pendiente
 
 **Edge Functions restantes**
-- `fuse-machines`, `resume-mining`, `purchase-farm-slot`
-- `deploy-machine`, `store-machine` (inventario)
-- `buy-shop-extra`, `use-shields` (shop extras)
-- `buy-loot-roulette` (ruleta)
-- `purchase-meta-bot`, `process-meta-bot` (Meta Bot)
-- `farm-jobs` (trabajos entre jugadores)
-- `claim-referral-reward`, `claim-referral-production` (referidos)
-- `admin-*` (dashboard, usuarios, retiros, desastres)
+- `respond-farm-job`, `cancel-farm-job`, `run-farm-job-turn` (trabajos)
+- `claim-referral-reward` (recompensa de referido)
+- `admin-*` (retiros, desastres, custody, sim players)
 - `telegram-*` (bot, notificaciones)
 - `sim-players` (jugadores simulados)
 - `news-feeds` (crypto/nfts news)
+- `process-meta-bot` (cron de Meta Bot)
+- `process-pending-withdrawals` (cron de retiros)
 
 **Frontend (Vercel)**
 - Migrar AuthContext → Supabase Auth
