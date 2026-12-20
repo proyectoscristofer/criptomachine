@@ -62,7 +62,7 @@ export const LoginPage: React.FC = () => {
   const supabaseReady = isSupabaseConfigured();
   const showCloud = supabaseReady;
   const showDemo = true;
-  const showConfigHint = !firebaseReady;
+  const showConfigHint = !supabaseReady;
   const displayError = localError || authError;
   const busy = emailLoading;
   const isRegister = tab === 'register';
