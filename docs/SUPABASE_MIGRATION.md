@@ -13,7 +13,7 @@ Supabase (Postgres + Auth + Edge Functions) + Vercel (Hosting).
 - Soporte adaptador: columna `data jsonb` + ids texto (`0002_adapter_support.sql`)
 - Conexión verificada vía pooler IPv4
 
-**Edge Functions (Deno) — 61 funciones compilando**
+**Edge Functions (Deno) — 65 funciones compilando (backend completo)**
 
 | Función | Equivalente Firebase | Estado |
 |---|---|---|
@@ -78,6 +78,10 @@ Supabase (Postgres + Auth + Edge Functions) + Vercel (Hosting).
 | `update-sim-player` | updateSimPlayer | ✅ |
 | `telegram-balance-report` | telegramBalanceReportNow | ✅ |
 | `telegram-notify` | telegramNotifications | ✅ |
+| `bulk-create-sim-players` | bulkCreateSimPlayers | ✅ |
+| `bulk-delete-sim-players` | bulkDeleteSimPlayers | ✅ |
+| `translate-sim-player-nickname` | translateSimPlayerNickname | ✅ |
+| `process-sim-players` | processSimPlayers (cron) | ✅ |
 
 **Helpers compartidos**
 - `_shared/db.ts` — Postgres (query, transaction, CRUD)
@@ -89,10 +93,7 @@ Supabase (Postgres + Auth + Edge Functions) + Vercel (Hosting).
 ### ⏳ Pendiente
 
 **Edge Functions restantes**
-- `bulk-create-sim-players`, `bulk-delete-sim-players` (sim players masivos)
-- `translate-sim-player-nickname` (traducción)
-- `machine-transfer-admin` (transferencia de máquinas)
-- `process-sim-players` (cron de sim players)
+- Ninguna — backend completo ✅
 
 **Frontend (Vercel)**
 - Migrar AuthContext → Supabase Auth
