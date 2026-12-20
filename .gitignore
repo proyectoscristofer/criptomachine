@@ -40,3 +40,5 @@ Thumbs.db
 
 # GLB sin optimizar (copia de respaldo local)
 public/farm/3d/_originals/
+
+.vercel
