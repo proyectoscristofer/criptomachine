@@ -92,12 +92,20 @@ Supabase (Postgres + Auth + Edge Functions) + Vercel (Hosting).
 
 ### ✅ Completado (deploy)
 
-**Edge Functions desplegadas (65)**
+**Edge Functions desplegadas (97)**
 - `supabase functions deploy` — todas desplegadas en producción
 - `health` responde 200 (GET)
 - Webhooks sin JWT funcionan (`paykassa-webhook`, `telegram-bot-webhook`)
 - Funciones de negocio protegidas con JWT (401 sin token)
 - Funciones de cron protegidas con CRON_SECRET
+- 30 funciones adicionales portadas (pagos, retiros, farm jobs, admin, reportes)
+  — verificado: `get-crypto-payment-config`, `get-withdrawal-config`,
+  `get-server-presence`, `buy-asic` responden correctamente
+
+**Fix upsert_user**
+- El patrón `INSERT INTO users (id, data) ON CONFLICT` fallaba por columnas
+  NOT NULL sin default (email, created_at, updated_at). Se creó la función SQL
+  `public.upsert_user(id, data)` y se aplicó en 32 funciones que escriben en users.
 
 **Secrets configurados**
 - `PAYKASSA_SCI_ID`, `PAYKASSA_SCI_KEY`, `PAYKASSA_API_ID`, `PAYKASSA_API_PASSWORD`, `PAYKASSA_TEST_MODE`
