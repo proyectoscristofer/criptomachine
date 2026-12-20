@@ -1,5 +1,5 @@
-/// <reference lib="deno.ns" />
-// updateSimPlayer — actualiza un jugador simulado (solo admin).
+﻿/// <reference lib="deno.ns" />
+// updateSimPlayer â€” actualiza un jugador simulado (solo admin).
 // Equivalente a la Cloud Function updateSimPlayer de Firebase.
 
 import { withCors, requireUser, type AuthUser } from '../_shared/auth.ts';
@@ -54,8 +54,7 @@ Deno.serve(
         }
 
         await exec(
-          `INSERT INTO public.users (id, data) VALUES ($1, $2::jsonb)
-           ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = extract(epoch from now()) * 1000`,
+          `SELECT public.upsert_user($1, $2::jsonb)`,
           [simUid, JSON.stringify(updated)]
         );
 

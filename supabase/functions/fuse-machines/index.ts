@@ -1,5 +1,5 @@
-/// <reference lib="deno.ns" />
-// fuseMachines — fusiona 2 máquinas del mismo tipo en una superior.
+﻿/// <reference lib="deno.ns" />
+// fuseMachines â€” fusiona 2 mÃ¡quinas del mismo tipo en una superior.
 // Equivalente a la Cloud Function fuseMachines de Firebase.
 
 import { withCors, requireUser, type AuthUser } from '../_shared/auth.ts';
@@ -8,7 +8,7 @@ import { MACHINE_CONFIGS, REPAIR_CYCLE_MS, round2 } from '../_shared/economy.ts'
 
 const FRAGMENTS_REQUIRED_FOR_EVOLUTION = 5;
 
-// Mapa de fusión: base → fusionado
+// Mapa de fusiÃ³n: base â†’ fusionado
 const FUSION_BY_BASE: Record<string, string> = {
   'Andromeda-V0': 'Andromeda-V1',
   'Andromeda-V1': 'Andromeda-V2',
@@ -139,8 +139,7 @@ Deno.serve(
         fragments[fragmentId] = (fragments[fragmentId] ?? 0) - FRAGMENTS_REQUIRED_FOR_EVOLUTION;
 
         await exec(
-          `INSERT INTO public.users (id, data) VALUES ($1, $2::jsonb)
-           ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = extract(epoch from now()) * 1000`,
+          `SELECT public.upsert_user($1, $2::jsonb)`,
           [user.uid, JSON.stringify({ ...userData, balance: newBalance, fragments, updatedAt: now })]
         );
         await exec(
@@ -157,7 +156,7 @@ Deno.serve(
 
         return {
           success: true,
-          message: `Evolucionaste 2x ${machineType} → ${fusionType}`,
+          message: `Evolucionaste 2x ${machineType} â†’ ${fusionType}`,
           data: {
             fusionType,
             asicId: fusedAsic.id,

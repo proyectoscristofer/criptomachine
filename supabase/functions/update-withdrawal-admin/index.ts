@@ -1,5 +1,5 @@
-/// <reference lib="deno.ns" />
-// updateWithdrawalAdmin — edita un retiro (solo admin).
+﻿/// <reference lib="deno.ns" />
+// updateWithdrawalAdmin â€” edita un retiro (solo admin).
 // Equivalente a la Cloud Function updateWithdrawalAdmin de Firebase.
 
 import { withCors, requireUser, type AuthUser } from '../_shared/auth.ts';
@@ -65,12 +65,12 @@ Deno.serve(
     }
     if (!Number.isFinite(amountMcm) || amountMcm < MIN_WITHDRAW_MCM) {
       return new Response(
-        JSON.stringify({ error: `El monto mínimo es ${MIN_WITHDRAW_MCM} MCM` }),
+        JSON.stringify({ error: `El monto mÃ­nimo es ${MIN_WITHDRAW_MCM} MCM` }),
         { status: 400, headers: { 'Content-Type': 'application/json' } }
       );
     }
     if (!Number.isFinite(requestedAt) || requestedAt <= 0) {
-      return new Response(JSON.stringify({ error: 'requestedAt inválido' }), {
+      return new Response(JSON.stringify({ error: 'requestedAt invÃ¡lido' }), {
         status: 400, headers: { 'Content-Type': 'application/json' },
       });
     }
@@ -78,7 +78,7 @@ Deno.serve(
     const feeMcm = calcWithdrawFee(amountMcm);
     const netMcm = calcWithdrawNet(amountMcm);
     if (netMcm <= 0) {
-      return new Response(JSON.stringify({ error: 'Monto neto inválido tras comisión' }), {
+      return new Response(JSON.stringify({ error: 'Monto neto invÃ¡lido tras comisiÃ³n' }), {
         status: 400, headers: { 'Content-Type': 'application/json' },
       });
     }
@@ -129,8 +129,7 @@ Deno.serve(
           }
           newBalance = round2(balance + amountDelta);
           await exec(
-            `INSERT INTO public.users (id, data) VALUES ($1, $2::jsonb)
-             ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = extract(epoch from now()) * 1000`,
+            `SELECT public.upsert_user($1, $2::jsonb)`,
             [withdrawal.uid, JSON.stringify({ ...userData, balance: newBalance, updatedAt: now })]
           );
         }

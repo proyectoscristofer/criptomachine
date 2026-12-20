@@ -1,5 +1,5 @@
-/// <reference lib="deno.ns" />
-// payEnergy — paga la energía de las máquinas.
+﻿/// <reference lib="deno.ns" />
+// payEnergy â€” paga la energÃ­a de las mÃ¡quinas.
 // Equivalente a la Cloud Function payEnergy de Firebase.
 
 import { withCors, requireUser, type AuthUser } from '../_shared/auth.ts';
@@ -101,8 +101,7 @@ Deno.serve(
         );
 
         await exec(
-          `INSERT INTO public.users (id, data) VALUES ($1, $2::jsonb)
-           ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = extract(epoch from now()) * 1000`,
+          `SELECT public.upsert_user($1, $2::jsonb)`,
           [user.uid, JSON.stringify({
             ...userData,
             balance: (userData.balance ?? 0) - balanceDeduction,

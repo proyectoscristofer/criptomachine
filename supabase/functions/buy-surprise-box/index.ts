@@ -1,5 +1,5 @@
-/// <reference lib="deno.ns" />
-// buySurpriseBox — compra una caja sorpresa.
+﻿/// <reference lib="deno.ns" />
+// buySurpriseBox â€” compra una caja sorpresa.
 // Equivalente a la Cloud Function buySurpriseBox de Firebase.
 
 import { withCors, requireUser, type AuthUser } from '../_shared/auth.ts';
@@ -54,7 +54,7 @@ Deno.serve(
 
     const box = SURPRISE_BOXES[line];
     if (!box) {
-      return new Response(JSON.stringify({ error: 'Línea de caja inválida' }), {
+      return new Response(JSON.stringify({ error: 'LÃ­nea de caja invÃ¡lida' }), {
         status: 400, headers: { 'Content-Type': 'application/json' },
       });
     }
@@ -81,8 +81,7 @@ Deno.serve(
         const newBalance = round2((userData.balance ?? 0) - totalPrice);
 
         await exec(
-          `INSERT INTO public.users (id, data) VALUES ($1, $2::jsonb)
-           ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = extract(epoch from now()) * 1000`,
+          `SELECT public.upsert_user($1, $2::jsonb)`,
           [user.uid, JSON.stringify({ ...userData, balance: newBalance, updatedAt: Date.now() })]
         );
         await exec(

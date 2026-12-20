@@ -1,5 +1,5 @@
-/// <reference lib="deno.ns" />
-// adminSetUserBalance — establece el balance de un usuario (solo admin).
+﻿/// <reference lib="deno.ns" />
+// adminSetUserBalance â€” establece el balance de un usuario (solo admin).
 // Equivalente a la Cloud Function adminSetUserBalance de Firebase.
 
 import { withCors, requireUser, type AuthUser } from '../_shared/auth.ts';
@@ -46,8 +46,7 @@ Deno.serve(
         const target = rows[0].data as unknown as UserDoc;
 
         await exec(
-          `INSERT INTO public.users (id, data) VALUES ($1, $2::jsonb)
-           ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = extract(epoch from now()) * 1000`,
+          `SELECT public.upsert_user($1, $2::jsonb)`,
           [targetUid, JSON.stringify({ ...target, balance, updatedAt: Date.now() })]
         );
 

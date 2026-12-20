@@ -1,5 +1,5 @@
-/// <reference lib="deno.ns" />
-// processSimPlayers — cron que procesa la producción de jugadores simulados.
+﻿/// <reference lib="deno.ns" />
+// processSimPlayers â€” cron que procesa la producciÃ³n de jugadores simulados.
 // Equivalente a la Cloud Function processSimPlayers (onSchedule) de Firebase.
 
 import { withCors } from '../_shared/auth.ts';
@@ -54,7 +54,7 @@ Deno.serve(
             if (farmRows.length === 0) return;
             const farm = farmRows[0].data as unknown as FarmDoc;
 
-            // Reclamar producción de máquinas activas
+            // Reclamar producciÃ³n de mÃ¡quinas activas
             let rewards = 0;
             const updatedAsics = (farm.asics ?? []).map((asic) => {
               if (asic.status === 'active' && now - asic.lastClaim >= ONE_DAY_MS) {
@@ -67,8 +67,7 @@ Deno.serve(
             if (rewards > 0) {
               const newBalance = round2((sim.balance ?? 0) + rewards);
               await exec(
-                `INSERT INTO public.users (id, data) VALUES ($1, $2::jsonb)
-                 ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = extract(epoch from now()) * 1000`,
+                `SELECT public.upsert_user($1, $2::jsonb)`,
                 [sim.uid, JSON.stringify({ ...sim, balance: newBalance, lastSimRunAt: now, updatedAt: now })]
               );
               await exec(

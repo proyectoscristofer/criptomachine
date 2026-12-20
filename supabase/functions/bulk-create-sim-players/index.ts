@@ -1,5 +1,5 @@
-/// <reference lib="deno.ns" />
-// bulkCreateSimPlayers — crea varios jugadores simulados (solo admin).
+﻿/// <reference lib="deno.ns" />
+// bulkCreateSimPlayers â€” crea varios jugadores simulados (solo admin).
 // Equivalente a la Cloud Function bulkCreateSimPlayers de Firebase.
 
 import { withCors, requireUser, type AuthUser } from '../_shared/auth.ts';
@@ -49,7 +49,7 @@ Deno.serve(
     for (const nick of nicknames) {
       if (!NICKNAME_RE.test(nick)) {
         return new Response(
-          JSON.stringify({ error: `Nickname inválido: ${nick} (3-16 chars, letras/números/_)` }),
+          JSON.stringify({ error: `Nickname invÃ¡lido: ${nick} (3-16 chars, letras/nÃºmeros/_)` }),
           { status: 400, headers: { 'Content-Type': 'application/json' } }
         );
       }
@@ -82,8 +82,7 @@ Deno.serve(
             updatedAt: now,
           };
           await exec(
-            `INSERT INTO public.users (id, data) VALUES ($1, $2::jsonb)
-             ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = extract(epoch from now()) * 1000`,
+            `SELECT public.upsert_user($1, $2::jsonb)`,
             [uid, JSON.stringify(simPlayer)]
           );
           created.push({ uid, nickname });

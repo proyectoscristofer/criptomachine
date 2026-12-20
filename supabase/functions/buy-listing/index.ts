@@ -1,5 +1,5 @@
-/// <reference lib="deno.ns" />
-// buyMarketplaceListing — compra una máquina del marketplace.
+﻿/// <reference lib="deno.ns" />
+// buyMarketplaceListing â€” compra una mÃ¡quina del marketplace.
 // Equivalente a la Cloud Function buyMarketplaceListing de Firebase.
 
 import { withCors, requireUser, type AuthUser } from '../_shared/auth.ts';
@@ -73,7 +73,7 @@ Deno.serve(
         if (sellerRows.length === 0) throw new Error('Vendedor no encontrado');
         const seller = sellerRows[0].data as unknown as UserDoc;
 
-        // Añadir máquina al comprador
+        // AÃ±adir mÃ¡quina al comprador
         const buyerFarmRows = await exec('SELECT data FROM public.farms WHERE id = $1', [user.uid]);
         const buyerFarm = buyerFarmRows.length > 0
           ? (buyerFarmRows[0].data as unknown as FarmDoc)
@@ -91,13 +91,11 @@ Deno.serve(
         const sellerNewBalance = round2((seller.balance ?? 0) + listing.askingPrice);
 
         await exec(
-          `INSERT INTO public.users (id, data) VALUES ($1, $2::jsonb)
-           ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = extract(epoch from now()) * 1000`,
+          `SELECT public.upsert_user($1, $2::jsonb)`,
           [user.uid, JSON.stringify({ ...buyer, balance: buyerNewBalance, updatedAt: Date.now() })]
         );
         await exec(
-          `INSERT INTO public.users (id, data) VALUES ($1, $2::jsonb)
-           ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = extract(epoch from now()) * 1000`,
+          `SELECT public.upsert_user($1, $2::jsonb)`,
           [listing.sellerId, JSON.stringify({ ...seller, balance: sellerNewBalance, updatedAt: Date.now() })]
         );
         await exec(
@@ -109,7 +107,7 @@ Deno.serve(
 
         return {
           success: true,
-          message: 'Máquina comprada',
+          message: 'MÃ¡quina comprada',
           data: { asicId: listing.asic.id, newBalance: buyerNewBalance },
         };
       });

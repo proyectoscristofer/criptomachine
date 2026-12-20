@@ -1,5 +1,5 @@
-/// <reference lib="deno.ns" />
-// sendMcm — envía MCM a otro usuario.
+﻿/// <reference lib="deno.ns" />
+// sendMcm â€” envÃ­a MCM a otro usuario.
 // Equivalente a la Cloud Function sendMcm de Firebase.
 
 import { withCors, requireUser, type AuthUser } from '../_shared/auth.ts';
@@ -38,19 +38,19 @@ Deno.serve(
     const amountMcm = roundMcm(Number(body.amountMcm));
 
     if (!recipientInput) {
-      return new Response(JSON.stringify({ error: 'Indica un correo o nickname de destinatario válido' }), {
+      return new Response(JSON.stringify({ error: 'Indica un correo o nickname de destinatario vÃ¡lido' }), {
         status: 400, headers: { 'Content-Type': 'application/json' },
       });
     }
     if (!Number.isFinite(amountMcm) || amountMcm < MCM_TRANSFER_MIN_AMOUNT) {
       return new Response(
-        JSON.stringify({ error: `El monto mínimo para enviar es ${MCM_TRANSFER_MIN_AMOUNT} MCM` }),
+        JSON.stringify({ error: `El monto mÃ­nimo para enviar es ${MCM_TRANSFER_MIN_AMOUNT} MCM` }),
         { status: 400, headers: { 'Content-Type': 'application/json' } }
       );
     }
     if (amountMcm > MCM_TRANSFER_MAX_AMOUNT) {
       return new Response(
-        JSON.stringify({ error: `El monto máximo por envío es ${MCM_TRANSFER_MAX_AMOUNT} MCM` }),
+        JSON.stringify({ error: `El monto mÃ¡ximo por envÃ­o es ${MCM_TRANSFER_MAX_AMOUNT} MCM` }),
         { status: 400, headers: { 'Content-Type': 'application/json' } }
       );
     }
@@ -90,7 +90,7 @@ Deno.serve(
           throw new Error('El destinatario no puede recibir MCM en este momento');
         }
 
-        // Bloqueo de antigüedad (3 meses)
+        // Bloqueo de antigÃ¼edad (3 meses)
         const now = Date.now();
         if (!sender.mcmTransferBypassAgeLock && now - (sender.createdAt ?? 0) < MCM_TRANSFER_AGE_LOCK_MS) {
           throw new Error('Tu cuenta debe tener al menos 3 meses para enviar MCM');
@@ -105,13 +105,11 @@ Deno.serve(
         const transferId = crypto.randomUUID();
 
         await exec(
-          `INSERT INTO public.users (id, data) VALUES ($1, $2::jsonb)
-           ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = extract(epoch from now()) * 1000`,
+          `SELECT public.upsert_user($1, $2::jsonb)`,
           [user.uid, JSON.stringify({ ...sender, balance: senderNewBalance, updatedAt: now })]
         );
         await exec(
-          `INSERT INTO public.users (id, data) VALUES ($1, $2::jsonb)
-           ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = extract(epoch from now()) * 1000`,
+          `SELECT public.upsert_user($1, $2::jsonb)`,
           [recipientId, JSON.stringify({ ...recipientData, balance: recipientNewBalance, updatedAt: now })]
         );
 

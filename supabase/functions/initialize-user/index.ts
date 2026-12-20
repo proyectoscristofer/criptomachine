@@ -1,5 +1,5 @@
-/// <reference lib="deno.ns" />
-// initializeUser — crea el perfil del usuario al primer login.
+﻿/// <reference lib="deno.ns" />
+// initializeUser â€” crea el perfil del usuario al primer login.
 // Equivalente a la Cloud Function initializeUser de Firebase.
 
 import { withCors, requireUser, type AuthUser } from '../_shared/auth.ts';
@@ -50,8 +50,7 @@ Deno.serve(
         };
 
         await exec(
-          `INSERT INTO public.users (id, data) VALUES ($1, $2::jsonb)
-           ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = extract(epoch from now()) * 1000`,
+          `SELECT public.upsert_user($1, $2::jsonb)`,
           [user.uid, JSON.stringify(userDoc)]
         );
         await exec(

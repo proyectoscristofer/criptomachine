@@ -1,5 +1,5 @@
-/// <reference lib="deno.ns" />
-// setMetaBotEnabled — activa/pausa el Meta Bot.
+﻿/// <reference lib="deno.ns" />
+// setMetaBotEnabled â€” activa/pausa el Meta Bot.
 // Equivalente a la Cloud Function setMetaBotEnabled de Firebase.
 
 import { withCors, requireUser, type AuthUser } from '../_shared/auth.ts';
@@ -32,12 +32,11 @@ Deno.serve(
         const userData = userRows[0].data as unknown as UserDoc;
 
         if (enabled && (userData.metaBotExpiresAt ?? 0) <= Date.now()) {
-          throw new Error('Meta Bot no está activo. Cómpralo primero.');
+          throw new Error('Meta Bot no estÃ¡ activo. CÃ³mpralo primero.');
         }
 
         await exec(
-          `INSERT INTO public.users (id, data) VALUES ($1, $2::jsonb)
-           ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = extract(epoch from now()) * 1000`,
+          `SELECT public.upsert_user($1, $2::jsonb)`,
           [user.uid, JSON.stringify({ ...userData, metaBotEnabled: enabled, updatedAt: Date.now() })]
         );
 

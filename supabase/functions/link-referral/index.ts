@@ -1,5 +1,5 @@
-/// <reference lib="deno.ns" />
-// linkReferralNickname — vincula un referido por nickname.
+﻿/// <reference lib="deno.ns" />
+// linkReferralNickname â€” vincula un referido por nickname.
 // Equivalente a la Cloud Function linkReferralNickname de Firebase.
 
 import { withCors, requireUser, type AuthUser } from '../_shared/auth.ts';
@@ -36,7 +36,7 @@ Deno.serve(
 
     const referrerNickname = normalizeReferralNickname(referralCode);
     if (!referrerNickname) {
-      return new Response(JSON.stringify({ error: 'Código de referido inválido.' }), {
+      return new Response(JSON.stringify({ error: 'CÃ³digo de referido invÃ¡lido.' }), {
         status: 400, headers: { 'Content-Type': 'application/json' },
       });
     }
@@ -67,8 +67,7 @@ Deno.serve(
         }
 
         await exec(
-          `INSERT INTO public.users (id, data) VALUES ($1, $2::jsonb)
-           ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = extract(epoch from now()) * 1000`,
+          `SELECT public.upsert_user($1, $2::jsonb)`,
           [user.uid, JSON.stringify({
             ...userData,
             referrerId,

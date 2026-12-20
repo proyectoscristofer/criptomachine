@@ -1,5 +1,5 @@
-/// <reference lib="deno.ns" />
-// purchaseFarmSlot — compra un slot extra en la granja.
+﻿/// <reference lib="deno.ns" />
+// purchaseFarmSlot â€” compra un slot extra en la granja.
 // Equivalente a la Cloud Function purchaseFarmSlot de Firebase.
 
 import { withCors, requireUser, type AuthUser } from '../_shared/auth.ts';
@@ -38,7 +38,7 @@ Deno.serve(
 
         const currentSlots = BASE_FARM_SLOTS + (userData.farmExtraSlots ?? 0);
         if (currentSlots >= MAX_FARM_SLOTS) {
-          throw new Error('Máximo de slots alcanzado');
+          throw new Error('MÃ¡ximo de slots alcanzado');
         }
 
         if ((userData.balance ?? 0) < FARM_SLOT_PRICE) {
@@ -49,8 +49,7 @@ Deno.serve(
         const newExtraSlots = (userData.farmExtraSlots ?? 0) + 1;
 
         await exec(
-          `INSERT INTO public.users (id, data) VALUES ($1, $2::jsonb)
-           ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = extract(epoch from now()) * 1000`,
+          `SELECT public.upsert_user($1, $2::jsonb)`,
           [user.uid, JSON.stringify({
             ...userData,
             balance: newBalance,

@@ -1,5 +1,5 @@
-/// <reference lib="deno.ns" />
-// useShield — activa un escudo consumible (storm/tornado/blizzard/sandstorm).
+﻿/// <reference lib="deno.ns" />
+// useShield â€” activa un escudo consumible (storm/tornado/blizzard/sandstorm).
 // Equivalente a las Cloud Functions useStormShield/useTornadoShield/useBlizzardShield/useSandstormShield.
 
 import { withCors, requireUser, type AuthUser } from '../_shared/auth.ts';
@@ -7,7 +7,7 @@ import { transaction } from '../_shared/db.ts';
 
 const SHIELD_DURATION_MS = 24 * 60 * 60 * 1000; // 24h
 
-// Mapa: itemId → campo del usuario
+// Mapa: itemId â†’ campo del usuario
 const SHIELD_FIELD: Record<string, string> = {
   storm_shield: 'stormShieldUntil',
   tornado_shield: 'tornadoShieldUntil',
@@ -74,8 +74,7 @@ Deno.serve(
           [user.uid, JSON.stringify({ ...inventory, consumables, updatedAt: now })]
         );
         await exec(
-          `INSERT INTO public.users (id, data) VALUES ($1, $2::jsonb)
-           ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = extract(epoch from now()) * 1000`,
+          `SELECT public.upsert_user($1, $2::jsonb)`,
           [user.uid, JSON.stringify({ ...userData, [field]: until, updatedAt: now })]
         );
 

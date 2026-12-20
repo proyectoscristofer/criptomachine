@@ -1,5 +1,5 @@
-/// <reference lib="deno.ns" />
-// adminRechargeMcm — recarga MCM a un usuario (solo admin).
+﻿/// <reference lib="deno.ns" />
+// adminRechargeMcm â€” recarga MCM a un usuario (solo admin).
 // Equivalente a la Cloud Function adminRechargeMcm de Firebase.
 
 import { withCors, requireUser, type AuthUser } from '../_shared/auth.ts';
@@ -57,8 +57,7 @@ Deno.serve(
         };
 
         await exec(
-          `INSERT INTO public.users (id, data) VALUES ($1, $2::jsonb)
-           ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = extract(epoch from now()) * 1000`,
+          `SELECT public.upsert_user($1, $2::jsonb)`,
           [targetUid, JSON.stringify(updates)]
         );
 

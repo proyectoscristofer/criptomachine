@@ -1,5 +1,5 @@
-/// <reference lib="deno.ns" />
-// buyLootRouletteSpin — compra un giro de la ruleta de premios.
+﻿/// <reference lib="deno.ns" />
+// buyLootRouletteSpin â€” compra un giro de la ruleta de premios.
 // Equivalente a la Cloud Function buyLootRouletteSpin de Firebase.
 
 import { withCors, requireUser, type AuthUser } from '../_shared/auth.ts';
@@ -19,15 +19,15 @@ interface LootRewardDef {
 }
 
 const LOOT_POOL: LootRewardDef[] = [
-  { id: 'frag-spark-1', kind: 'fragment', label: 'SPARK · EVO 1', weight: 155, fragmentId: 'spark-evo-1' },
-  { id: 'frag-andromeda-1', kind: 'fragment', label: 'ANDROMEDA · EVO 1', weight: 135, fragmentId: 'andromeda-evo-1' },
-  { id: 'frag-nebula-1', kind: 'fragment', label: 'NEBULA · EVO 1', weight: 90, fragmentId: 'nebula-evo-1' },
-  { id: 'frag-spark-2', kind: 'fragment', label: 'SPARK · EVO 2', weight: 70, fragmentId: 'spark-evo-2' },
-  { id: 'frag-andromeda-2', kind: 'fragment', label: 'ANDROMEDA · EVO 2', weight: 60, fragmentId: 'andromeda-evo-2' },
-  { id: 'frag-titangrid-1', kind: 'fragment', label: 'TITAN-GRID · EVO 1', weight: 60, fragmentId: 'titangrid-evo-1' },
-  { id: 'frag-nebula-2', kind: 'fragment', label: 'NEBULA · EVO 2', weight: 50, fragmentId: 'nebula-evo-2' },
-  { id: 'frag-andromeda-3', kind: 'fragment', label: 'ANDROMEDA · EVO 3', weight: 30, fragmentId: 'andromeda-evo-3' },
-  { id: 'frag-andromeda-4', kind: 'fragment', label: 'ANDROMEDA · EVO 4', weight: 20, fragmentId: 'andromeda-evo-4' },
+  { id: 'frag-spark-1', kind: 'fragment', label: 'SPARK Â· EVO 1', weight: 155, fragmentId: 'spark-evo-1' },
+  { id: 'frag-andromeda-1', kind: 'fragment', label: 'ANDROMEDA Â· EVO 1', weight: 135, fragmentId: 'andromeda-evo-1' },
+  { id: 'frag-nebula-1', kind: 'fragment', label: 'NEBULA Â· EVO 1', weight: 90, fragmentId: 'nebula-evo-1' },
+  { id: 'frag-spark-2', kind: 'fragment', label: 'SPARK Â· EVO 2', weight: 70, fragmentId: 'spark-evo-2' },
+  { id: 'frag-andromeda-2', kind: 'fragment', label: 'ANDROMEDA Â· EVO 2', weight: 60, fragmentId: 'andromeda-evo-2' },
+  { id: 'frag-titangrid-1', kind: 'fragment', label: 'TITAN-GRID Â· EVO 1', weight: 60, fragmentId: 'titangrid-evo-1' },
+  { id: 'frag-nebula-2', kind: 'fragment', label: 'NEBULA Â· EVO 2', weight: 50, fragmentId: 'nebula-evo-2' },
+  { id: 'frag-andromeda-3', kind: 'fragment', label: 'ANDROMEDA Â· EVO 3', weight: 30, fragmentId: 'andromeda-evo-3' },
+  { id: 'frag-andromeda-4', kind: 'fragment', label: 'ANDROMEDA Â· EVO 4', weight: 20, fragmentId: 'andromeda-evo-4' },
   { id: 'box-spark', kind: 'box', label: 'Caja SPARK', weight: 110, boxLine: 'spark' },
   { id: 'box-andromeda', kind: 'box', label: 'Caja ANDROMEDA', weight: 90, boxLine: 'andromeda' },
   { id: 'box-nebula', kind: 'box', label: 'Caja NEBULA', weight: 65, boxLine: 'nebula' },
@@ -94,7 +94,7 @@ Deno.serve(
           fragments[reward.fragmentId] = (fragments[reward.fragmentId] ?? 0) + 1;
         }
 
-        // Actualizar inventario si es caja o máquina
+        // Actualizar inventario si es caja o mÃ¡quina
         if (reward.kind === 'box' || reward.kind === 'machine') {
           const invRows = await exec('SELECT data FROM public.inventory WHERE id = $1', [user.uid]);
           const inventory = invRows.length > 0
@@ -132,8 +132,7 @@ Deno.serve(
         }
 
         await exec(
-          `INSERT INTO public.users (id, data) VALUES ($1, $2::jsonb)
-           ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = extract(epoch from now()) * 1000`,
+          `SELECT public.upsert_user($1, $2::jsonb)`,
           [user.uid, JSON.stringify({ ...userData, balance: newBalance, fragments, updatedAt: now })]
         );
 

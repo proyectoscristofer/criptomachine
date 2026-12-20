@@ -1,5 +1,5 @@
-/// <reference lib="deno.ns" />
-// setUserAccessBlocked — bloquea/desbloquea un usuario (solo admin).
+﻿/// <reference lib="deno.ns" />
+// setUserAccessBlocked â€” bloquea/desbloquea un usuario (solo admin).
 // Equivalente a la Cloud Function setUserAccessBlocked de Firebase.
 
 import { withCors, requireUser, type AuthUser } from '../_shared/auth.ts';
@@ -50,7 +50,7 @@ Deno.serve(
         if (blocked) {
           updates.blocked = true;
           updates.blockedAt = now;
-          updates.blockedReason = reason || 'Bloqueado por administración';
+          updates.blockedReason = reason || 'Bloqueado por administraciÃ³n';
           updates.blockedBy = user.email ?? user.uid;
         } else {
           updates.blocked = false;
@@ -60,8 +60,7 @@ Deno.serve(
         }
 
         await exec(
-          `INSERT INTO public.users (id, data) VALUES ($1, $2::jsonb)
-           ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = extract(epoch from now()) * 1000`,
+          `SELECT public.upsert_user($1, $2::jsonb)`,
           [targetUid, JSON.stringify(updates)]
         );
 

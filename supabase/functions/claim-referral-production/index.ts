@@ -1,5 +1,5 @@
-/// <reference lib="deno.ns" />
-// claimReferralProductionEarnings — reclama las ganancias acumuladas de referidos.
+﻿/// <reference lib="deno.ns" />
+// claimReferralProductionEarnings â€” reclama las ganancias acumuladas de referidos.
 // Equivalente a la Cloud Function claimReferralProductionEarnings de Firebase.
 
 import { withCors, requireUser, type AuthUser } from '../_shared/auth.ts';
@@ -75,8 +75,7 @@ Deno.serve(
 
         const newBalance = round2((userData.balance ?? 0) + totalClaimed);
         await exec(
-          `INSERT INTO public.users (id, data) VALUES ($1, $2::jsonb)
-           ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = extract(epoch from now()) * 1000`,
+          `SELECT public.upsert_user($1, $2::jsonb)`,
           [user.uid, JSON.stringify({ ...userData, balance: newBalance, updatedAt: Date.now() })]
         );
 

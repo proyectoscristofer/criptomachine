@@ -1,5 +1,5 @@
-/// <reference lib="deno.ns" />
-// processMetaBot — cron que ejecuta el Meta Bot de todos los usuarios activos.
+﻿/// <reference lib="deno.ns" />
+// processMetaBot â€” cron que ejecuta el Meta Bot de todos los usuarios activos.
 // Equivalente a la Cloud Function processMetaBot (onSchedule) de Firebase.
 
 import { withCors } from '../_shared/auth.ts';
@@ -86,7 +86,7 @@ Deno.serve(
               return asic;
             });
 
-            // Pagar energía (si hay saldo)
+            // Pagar energÃ­a (si hay saldo)
             const activeAsics = updatedAsics.filter((a) => a.status === 'active');
             energyCost = round2(activeAsics.reduce((s, a) => s + a.energyCost, 0));
             const balance = userData.balance ?? 0;
@@ -112,8 +112,7 @@ Deno.serve(
             if (newBalance < 0) return { skipped: true };
 
             await exec(
-              `INSERT INTO public.users (id, data) VALUES ($1, $2::jsonb)
-               ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = extract(epoch from now()) * 1000`,
+              `SELECT public.upsert_user($1, $2::jsonb)`,
               [userData.uid, JSON.stringify({
                 ...userData,
                 balance: newBalance,

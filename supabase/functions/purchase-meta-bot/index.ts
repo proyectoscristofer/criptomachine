@@ -1,12 +1,12 @@
-/// <reference lib="deno.ns" />
-// purchaseMetaBot — compra/renueva el Meta Bot.
+﻿/// <reference lib="deno.ns" />
+// purchaseMetaBot â€” compra/renueva el Meta Bot.
 // Equivalente a la Cloud Function purchaseMetaBot de Firebase.
 
 import { withCors, requireUser, type AuthUser } from '../_shared/auth.ts';
 import { transaction } from '../_shared/db.ts';
 
 const META_BOT_PRICE = 100;
-const META_BOT_DURATION_MS = 30 * 24 * 60 * 60 * 1000; // 30 días
+const META_BOT_DURATION_MS = 30 * 24 * 60 * 60 * 1000; // 30 dÃ­as
 const META_BOT_PERMANENT_EXPIRY = 9999999999999;
 
 interface UserDoc {
@@ -51,8 +51,7 @@ Deno.serve(
         const newBalance = round2((userData.balance ?? 0) - META_BOT_PRICE);
 
         await exec(
-          `INSERT INTO public.users (id, data) VALUES ($1, $2::jsonb)
-           ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = extract(epoch from now()) * 1000`,
+          `SELECT public.upsert_user($1, $2::jsonb)`,
           [user.uid, JSON.stringify({
             ...userData,
             balance: newBalance,

@@ -1,5 +1,5 @@
-/// <reference lib="deno.ns" />
-// claimReferralReward — reclama la máquina de recompensa por puntos de referidos.
+﻿/// <reference lib="deno.ns" />
+// claimReferralReward â€” reclama la mÃ¡quina de recompensa por puntos de referidos.
 // Equivalente a la Cloud Function claimReferralReward de Firebase.
 
 import { withCors, requireUser, type AuthUser } from '../_shared/auth.ts';
@@ -79,7 +79,7 @@ Deno.serve(
         const points = userData.referralPoints ?? 0;
         if (points < REFERRAL_POINTS_FOR_REWARD) {
           throw new Error(
-            `Necesitas ${REFERRAL_POINTS_FOR_REWARD} puntos de referidos para reclamar la máquina Spark.`
+            `Necesitas ${REFERRAL_POINTS_FOR_REWARD} puntos de referidos para reclamar la mÃ¡quina Spark.`
           );
         }
 
@@ -88,7 +88,7 @@ Deno.serve(
         const newAsic = createAsic(machineType, machineConfig, asicId);
         const newPoints = points - REFERRAL_POINTS_FOR_REWARD;
 
-        // Añadir a farm o inventory
+        // AÃ±adir a farm o inventory
         const farmRows = await exec('SELECT data FROM public.farms WHERE id = $1', [user.uid]);
         const farm = farmRows.length > 0
           ? (farmRows[0].data as unknown as FarmDoc)
@@ -120,8 +120,7 @@ Deno.serve(
         }
 
         await exec(
-          `INSERT INTO public.users (id, data) VALUES ($1, $2::jsonb)
-           ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = extract(epoch from now()) * 1000`,
+          `SELECT public.upsert_user($1, $2::jsonb)`,
           [user.uid, JSON.stringify({ ...userData, referralPoints: newPoints, updatedAt: now })]
         );
 
@@ -131,7 +130,7 @@ Deno.serve(
       return new Response(
         JSON.stringify({
           success: true,
-          message: `¡Máquina ${machineType} reclamada! Se descontaron ${REFERRAL_POINTS_FOR_REWARD} puntos de referidos.`,
+          message: `Â¡MÃ¡quina ${machineType} reclamada! Se descontaron ${REFERRAL_POINTS_FOR_REWARD} puntos de referidos.`,
           data: result,
         }),
         { status: 200, headers: { 'Content-Type': 'application/json' } }

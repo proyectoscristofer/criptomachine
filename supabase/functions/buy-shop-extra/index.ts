@@ -1,5 +1,5 @@
-/// <reference lib="deno.ns" />
-// buyShopExtra — compra un extra de tienda (escudos).
+﻿/// <reference lib="deno.ns" />
+// buyShopExtra â€” compra un extra de tienda (escudos).
 // Equivalente a la Cloud Function buyShopExtra de Firebase.
 
 import { withCors, requireUser, type AuthUser } from '../_shared/auth.ts';
@@ -72,8 +72,7 @@ Deno.serve(
         consumables[itemId] = (consumables[itemId] ?? 0) + 1;
 
         await exec(
-          `INSERT INTO public.users (id, data) VALUES ($1, $2::jsonb)
-           ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = extract(epoch from now()) * 1000`,
+          `SELECT public.upsert_user($1, $2::jsonb)`,
           [user.uid, JSON.stringify({ ...userData, balance: newBalance, updatedAt: now })]
         );
         await exec(

@@ -1,5 +1,5 @@
-/// <reference lib="deno.ns" />
-// requestWithdrawal — solicita un retiro de MCM.
+﻿/// <reference lib="deno.ns" />
+// requestWithdrawal â€” solicita un retiro de MCM.
 // Equivalente a la Cloud Function requestWithdrawal de Firebase.
 
 import { withCors, requireUser, type AuthUser } from '../_shared/auth.ts';
@@ -17,7 +17,7 @@ const WITHDRAW_WINDOW_MS = WITHDRAW_WINDOW_DAYS * 24 * 60 * 60 * 1000;
 const MAX_DAILY_WITHDRAW_MCM = 800;
 const WITHDRAW_DAILY_WINDOW_MS = 24 * 60 * 60 * 1000;
 const WITHDRAW_DAILY_LIMIT_MESSAGE =
-  'No se pudo procesar el retiro en este momento. Inténtalo más tarde.';
+  'No se pudo procesar el retiro en este momento. IntÃ©ntalo mÃ¡s tarde.';
 
 function round2(n: number): number {
   return Math.round(n * 100) / 100;
@@ -32,7 +32,7 @@ function normalizeWithdrawPin(pin: unknown): string {
   return String(pin ?? '').replace(/\D/g, '').slice(0, 6);
 }
 function hashWithdrawPin(pin: string): string {
-  // Hash simple (en producción usar bcrypt/argon2)
+  // Hash simple (en producciÃ³n usar bcrypt/argon2)
   let hash = 0;
   for (let i = 0; i < pin.length; i++) {
     hash = ((hash << 5) - hash + pin.charCodeAt(i)) | 0;
@@ -94,19 +94,19 @@ Deno.serve(
     const pin = normalizeWithdrawPin(body.pin);
 
     if (!pin) {
-      return new Response(JSON.stringify({ error: 'Introduce tu PIN de retiro de 6 dígitos.' }), {
+      return new Response(JSON.stringify({ error: 'Introduce tu PIN de retiro de 6 dÃ­gitos.' }), {
         status: 400, headers: { 'Content-Type': 'application/json' },
       });
     }
     if (!Number.isFinite(amountMcm) || amountMcm < MIN_WITHDRAW_MCM) {
       return new Response(
-        JSON.stringify({ error: `El retiro mínimo es ${MIN_WITHDRAW_MCM} MCM ($${MIN_WITHDRAW_MCM} USD).` }),
+        JSON.stringify({ error: `El retiro mÃ­nimo es ${MIN_WITHDRAW_MCM} MCM ($${MIN_WITHDRAW_MCM} USD).` }),
         { status: 400, headers: { 'Content-Type': 'application/json' } }
       );
     }
     if (amountMcm > MAX_WITHDRAW_MCM) {
       return new Response(
-        JSON.stringify({ error: `El retiro máximo es ${MAX_WITHDRAW_MCM.toLocaleString()} MCM.` }),
+        JSON.stringify({ error: `El retiro mÃ¡ximo es ${MAX_WITHDRAW_MCM.toLocaleString()} MCM.` }),
         { status: 400, headers: { 'Content-Type': 'application/json' } }
       );
     }
@@ -114,7 +114,7 @@ Deno.serve(
     const feeMcm = calcWithdrawFee(amountMcm);
     const netMcm = calcWithdrawNet(amountMcm);
     if (netMcm <= 0) {
-      return new Response(JSON.stringify({ error: 'Monto neto inválido tras comisión.' }), {
+      return new Response(JSON.stringify({ error: 'Monto neto invÃ¡lido tras comisiÃ³n.' }), {
         status: 400, headers: { 'Content-Type': 'application/json' },
       });
     }
@@ -138,14 +138,14 @@ Deno.serve(
 
         // Bloqueo de cuenta nueva
         if (userData.withdrawalsBlocked) {
-          throw new Error('Los retiros están bloqueados para esta cuenta.');
+          throw new Error('Los retiros estÃ¡n bloqueados para esta cuenta.');
         }
         const createdAt = userData.createdAt ?? 0;
         const unlockAt = createdAt + WITHDRAW_NEW_ACCOUNT_LOCK_MS;
         if (!userData.withdrawBypassNewAccountLock && now < unlockAt) {
           const daysRemaining = Math.ceil((unlockAt - now) / (24 * 60 * 60 * 1000));
           throw new Error(
-            `Las cuentas nuevas pueden retirar tras ${WITHDRAW_NEW_ACCOUNT_LOCK_DAYS} días. Te faltan ${daysRemaining} día(s).`
+            `Las cuentas nuevas pueden retirar tras ${WITHDRAW_NEW_ACCOUNT_LOCK_DAYS} dÃ­as. Te faltan ${daysRemaining} dÃ­a(s).`
           );
         }
 
@@ -153,7 +153,7 @@ Deno.serve(
           throw new Error('Saldo insuficiente para este retiro.');
         }
 
-        // Límite de ventana
+        // LÃ­mite de ventana
         const windowStart = now - WITHDRAW_WINDOW_MS;
         const recentRows = await exec(
           "SELECT data FROM public.withdrawals WHERE data->>'uid' = $1 AND data->>'requestedAt' >= $2",
@@ -167,7 +167,7 @@ Deno.serve(
           const oldest = Math.min(...inWindow.map((w) => w.requestedAt));
           const nextDate = new Date(oldest + WITHDRAW_WINDOW_MS).toISOString().slice(0, 10);
           throw new Error(
-            `Límite de retiros alcanzado (${WITHDRAW_MAX_PER_WINDOW} cada ${WITHDRAW_WINDOW_DAYS} días). Próximo disponible: ${nextDate}.`
+            `LÃ­mite de retiros alcanzado (${WITHDRAW_MAX_PER_WINDOW} cada ${WITHDRAW_WINDOW_DAYS} dÃ­as). PrÃ³ximo disponible: ${nextDate}.`
           );
         }
 
@@ -180,7 +180,7 @@ Deno.serve(
           throw new Error(WITHDRAW_DAILY_LIMIT_MESSAGE);
         }
 
-        // Dirección de retiro
+        // DirecciÃ³n de retiro
         const payoutNetwork = userData.withdrawalNetwork;
         const payoutAddress = userData.withdrawalAddress?.trim();
         if (
@@ -189,7 +189,7 @@ Deno.serve(
           !validateWithdrawalAddress(payoutNetwork, payoutAddress)
         ) {
           throw new Error(
-            'Configura una dirección de retiro válida en tu cuenta antes de retirar.'
+            'Configura una direcciÃ³n de retiro vÃ¡lida en tu cuenta antes de retirar.'
           );
         }
 
@@ -217,8 +217,7 @@ Deno.serve(
           [withdrawalId, JSON.stringify(withdrawal)]
         );
         await exec(
-          `INSERT INTO public.users (id, data) VALUES ($1, $2::jsonb)
-           ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = extract(epoch from now()) * 1000`,
+          `SELECT public.upsert_user($1, $2::jsonb)`,
           [user.uid, JSON.stringify({
             ...userData,
             balance: newBalance,
@@ -240,7 +239,7 @@ Deno.serve(
     } catch (err) {
       const msg = err instanceof Error ? err.message : 'Error interno';
       const status = msg.includes('no encontrado') ? 404
-        : msg.includes('PIN') || msg.includes('mínimo') || msg.includes('máximo') ? 400
+        : msg.includes('PIN') || msg.includes('mÃ­nimo') || msg.includes('mÃ¡ximo') ? 400
         : 400;
       return new Response(JSON.stringify({ error: msg }), {
         status, headers: { 'Content-Type': 'application/json' },

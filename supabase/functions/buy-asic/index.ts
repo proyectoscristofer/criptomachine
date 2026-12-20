@@ -1,5 +1,5 @@
-/// <reference lib="deno.ns" />
-// buyAsic — compra una máquina ASIC.
+﻿/// <reference lib="deno.ns" />
+// buyAsic â€” compra una mÃ¡quina ASIC.
 // Equivalente a la Cloud Function buyAsic de Firebase.
 
 import { withCors, requireUser, type AuthUser } from '../_shared/auth.ts';
@@ -58,7 +58,7 @@ interface MachineConfig {
   level?: number;
 }
 
-// Configuración mínima de máquinas (se completa desde el frontend)
+// ConfiguraciÃ³n mÃ­nima de mÃ¡quinas (se completa desde el frontend)
 const MACHINE_CONFIGS: Record<string, MachineConfig> = {
   'Andromeda-V0': { price: 10, energyCost: 1, production: 1.2 },
   'Andromeda-V1': { price: 25, energyCost: 2, production: 3 },
@@ -205,7 +205,7 @@ Deno.serve(
           userUpdates.referralFirstPurchaseDiscountEligible = false;
         }
 
-        // Añadir a farm o inventory
+        // AÃ±adir a farm o inventory
         const farm = farmData ?? {
           uid: user.uid,
           asics: [],
@@ -225,8 +225,7 @@ Deno.serve(
 
         // Escribir
         await exec(
-          `INSERT INTO public.users (id, data) VALUES ($1, $2::jsonb)
-           ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = extract(epoch from now()) * 1000`,
+          `SELECT public.upsert_user($1, $2::jsonb)`,
           [user.uid, JSON.stringify(userUpdates)]
         );
         await exec(

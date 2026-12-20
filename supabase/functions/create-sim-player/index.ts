@@ -1,5 +1,5 @@
-/// <reference lib="deno.ns" />
-// createSimPlayer — crea un jugador simulado (solo admin).
+﻿/// <reference lib="deno.ns" />
+// createSimPlayer â€” crea un jugador simulado (solo admin).
 // Equivalente a la Cloud Function createSimPlayer de Firebase.
 
 import { withCors, requireUser, type AuthUser } from '../_shared/auth.ts';
@@ -40,7 +40,7 @@ Deno.serve(
     const serverId = String(body.serverId ?? 'europe');
 
     if (!NICKNAME_RE.test(nickname)) {
-      return new Response(JSON.stringify({ error: 'Nickname inválido (3-16 chars, letras/números/_)' }), {
+      return new Response(JSON.stringify({ error: 'Nickname invÃ¡lido (3-16 chars, letras/nÃºmeros/_)' }), {
         status: 400, headers: { 'Content-Type': 'application/json' },
       });
     }
@@ -73,8 +73,7 @@ Deno.serve(
         };
 
         await exec(
-          `INSERT INTO public.users (id, data) VALUES ($1, $2::jsonb)
-           ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = extract(epoch from now()) * 1000`,
+          `SELECT public.upsert_user($1, $2::jsonb)`,
           [uid, JSON.stringify(simPlayer)]
         );
 

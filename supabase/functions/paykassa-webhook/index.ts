@@ -1,5 +1,5 @@
-/// <reference lib="deno.ns" />
-// paykassaWebhook — recibe IPNs de PayKassa y acredita depósitos.
+﻿/// <reference lib="deno.ns" />
+// paykassaWebhook â€” recibe IPNs de PayKassa y acredita depÃ³sitos.
 // Equivalente a la Cloud Function paykassaPaymentWebhook de Firebase.
 // URL: https://<ref>.functions.supabase.co/paykassa-webhook
 
@@ -39,7 +39,7 @@ async function creditDepositIfEligible(
   if (deposit.credited) return false;
   if (!CREDIT_PAYMENT_STATUSES.has(paymentStatus)) return false;
 
-  // Releer dentro de la transacción para evitar doble crédito
+  // Releer dentro de la transacciÃ³n para evitar doble crÃ©dito
   const rows = await exec('SELECT data FROM public.crypto_deposits WHERE id = $1', [depositId]);
   if (rows.length === 0) return false;
   const fresh = rows[0].data as unknown as CryptoDepositDoc;
@@ -59,8 +59,7 @@ async function creditDepositIfEligible(
   };
 
   await exec(
-    `INSERT INTO public.users (id, data) VALUES ($1, $2::jsonb)
-     ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = extract(epoch from now()) * 1000`,
+    `SELECT public.upsert_user($1, $2::jsonb)`,
     [deposit.uid, JSON.stringify(userUpdates)]
   );
 
@@ -113,7 +112,7 @@ Deno.serve(
 
       if (paymentId || orderId) {
         await transaction(async (exec) => {
-          // Buscar depósito por paymentId o orderId
+          // Buscar depÃ³sito por paymentId o orderId
           let rows = await exec(
             "SELECT id, data FROM public.crypto_deposits WHERE data->>'paymentId' = $1 LIMIT 1",
             [paymentId]

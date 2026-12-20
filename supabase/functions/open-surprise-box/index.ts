@@ -1,5 +1,5 @@
-/// <reference lib="deno.ns" />
-// openSurpriseBox — abre una caja sorpresa y otorga fragmentos.
+﻿/// <reference lib="deno.ns" />
+// openSurpriseBox â€” abre una caja sorpresa y otorga fragmentos.
 // Equivalente a la Cloud Function openSurpriseBox de Firebase.
 
 import { withCors, requireUser, type AuthUser } from '../_shared/auth.ts';
@@ -73,7 +73,7 @@ Deno.serve(
     const line = String(body.line ?? '');
 
     if (!WEIGHTS[line]) {
-      return new Response(JSON.stringify({ error: 'Línea de caja inválida' }), {
+      return new Response(JSON.stringify({ error: 'LÃ­nea de caja invÃ¡lida' }), {
         status: 400, headers: { 'Content-Type': 'application/json' },
       });
     }
@@ -86,7 +86,7 @@ Deno.serve(
 
         const available = inv.unopenedBoxes?.[line] ?? 0;
         if (available <= 0) {
-          throw new Error('No tienes cajas de esta línea');
+          throw new Error('No tienes cajas de esta lÃ­nea');
         }
 
         const userRows = await exec('SELECT data FROM public.users WHERE id = $1', [user.uid]);
@@ -102,7 +102,7 @@ Deno.serve(
           fragments[fragmentId] = (fragments[fragmentId] ?? 0) + 1;
           results.push({
             fragmentId,
-            label: `${SERIES_LABELS[line]} · EVO ${step}`,
+            label: `${SERIES_LABELS[line]} Â· EVO ${step}`,
             step,
           });
         }
@@ -115,8 +115,7 @@ Deno.serve(
           [user.uid, JSON.stringify({ ...inv, updatedAt: Date.now() })]
         );
         await exec(
-          `INSERT INTO public.users (id, data) VALUES ($1, $2::jsonb)
-           ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = extract(epoch from now()) * 1000`,
+          `SELECT public.upsert_user($1, $2::jsonb)`,
           [user.uid, JSON.stringify({ ...userData, fragments, updatedAt: Date.now() })]
         );
 

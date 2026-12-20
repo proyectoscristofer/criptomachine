@@ -1,5 +1,5 @@
-/// <reference lib="deno.ns" />
-// claimRewards — reclama las recompensas de las máquinas.
+﻿/// <reference lib="deno.ns" />
+// claimRewards â€” reclama las recompensas de las mÃ¡quinas.
 // Equivalente a la Cloud Function claimRewards de Firebase.
 
 import { withCors, requireUser, type AuthUser } from '../_shared/auth.ts';
@@ -83,8 +83,7 @@ Deno.serve(
         const newBalance = round2((userData.balance ?? 0) + totalRewards);
 
         await exec(
-          `INSERT INTO public.users (id, data) VALUES ($1, $2::jsonb)
-           ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = extract(epoch from now()) * 1000`,
+          `SELECT public.upsert_user($1, $2::jsonb)`,
           [user.uid, JSON.stringify({ ...userData, balance: newBalance, updatedAt: now })]
         );
         await exec(
