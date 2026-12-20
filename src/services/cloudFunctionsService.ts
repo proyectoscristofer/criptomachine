@@ -49,143 +49,130 @@ import { ensureCallableAuth } from '../utils/callableAuth';
 import i18n from '../i18n';
 
 async function firebaseApi(): Promise<typeof devGameApi> {
-  const { functions } = await import('../config/firebase');
-  const { httpsCallable } = await import('firebase/functions');
+  const { supabaseCallable } = await import('../utils/supabaseCallable');
   const { getCallableErrorMessage } = await import('../utils/functionErrors');
 
-  const buyAsicFn = httpsCallable(functions, 'buyAsic');
-  const repairAsicFn = httpsCallable(functions, 'repairAsic');
-  const resumeMiningFn = httpsCallable(functions, 'resumeMining');
-  const payEnergyFn = httpsCallable(functions, 'payEnergy');
-  const claimRewardsFn = httpsCallable(functions, 'claimRewards');
-  const initializeUserFn = httpsCallable(functions, 'initializeUser');
-  const fuseMachinesFn = httpsCallable(functions, 'fuseMachines');
-  const buySurpriseBoxFn = httpsCallable(functions, 'buySurpriseBox');
-  const buyShopExtraFn = httpsCallable(functions, 'buyShopExtra');
-  const useStormShieldFn = httpsCallable(functions, 'useStormShield');
-  const useTornadoShieldFn = httpsCallable(functions, 'useTornadoShield');
-  const useBlizzardShieldFn = httpsCallable(functions, 'useBlizzardShield');
-  const useSandstormShieldFn = httpsCallable(functions, 'useSandstormShield');
-  const openSurpriseBoxFn = httpsCallable(functions, 'openSurpriseBox');
-  const deployMachineFromInventoryFn = httpsCallable(functions, 'deployMachineFromInventory');
-  const storeMachineInInventoryFn = httpsCallable(functions, 'storeMachineInInventory');
-  const buyLootRouletteSpinFn = httpsCallable(functions, 'buyLootRouletteSpin');
-  const transferAsicFn = httpsCallable(functions, 'transferAsic');
-  const sendMcmFn = httpsCallable(functions, 'sendMcm');
-  const completeUserProfileFn = httpsCallable(functions, 'completeUserProfile');
-  const completeTutorialFn = httpsCallable(functions, 'completeTutorial');
-  const listAsicForSaleFn = httpsCallable(functions, 'listAsicForSale');
-  const sellAsicToSystemFn = httpsCallable(functions, 'sellAsicToSystem');
-  const cancelMarketplaceListingFn = httpsCallable(functions, 'cancelMarketplaceListing');
-  const buyMarketplaceListingFn = httpsCallable(functions, 'buyMarketplaceListing');
-  const createCryptoDepositFn = httpsCallable(functions, 'createCryptoDeposit');
-  const regenerateCryptoDepositFn = httpsCallable(functions, 'regenerateCryptoDeposit');
-  const syncCryptoDepositFn = httpsCallable(functions, 'syncCryptoDeposit');
-  const getCryptoPaymentConfigFn = httpsCallable(functions, 'getCryptoPaymentConfig');
-  const requestWithdrawalFn = httpsCallable(functions, 'requestWithdrawal');
-  const setupWithdrawPinFn = httpsCallable(functions, 'setupWithdrawPin');
-  const syncWithdrawalsFn = httpsCallable(functions, 'syncWithdrawals');
-  const getWithdrawalConfigFn = httpsCallable(functions, 'getWithdrawalConfig');
-  const setWithdrawalPayoutFn = httpsCallable(functions, 'setWithdrawalPayout');
-  const claimReferralRewardFn = httpsCallable(functions, 'claimReferralReward');
-  const linkReferralNicknameFn = httpsCallable(functions, 'linkReferralNickname');
-  const getMyReferralsFn = httpsCallable(functions, 'getMyReferrals');
-  const claimReferralProductionEarningsFn = httpsCallable(
-    functions,
+  const buyAsicFn = supabaseCallable(null, 'buyAsic');
+  const repairAsicFn = supabaseCallable(null, 'repairAsic');
+  const resumeMiningFn = supabaseCallable(null, 'resumeMining');
+  const payEnergyFn = supabaseCallable(null, 'payEnergy');
+  const claimRewardsFn = supabaseCallable(null, 'claimRewards');
+  const initializeUserFn = supabaseCallable(null, 'initializeUser');
+  const fuseMachinesFn = supabaseCallable(null, 'fuseMachines');
+  const buySurpriseBoxFn = supabaseCallable(null, 'buySurpriseBox');
+  const buyShopExtraFn = supabaseCallable(null, 'buyShopExtra');
+  const useStormShieldFn = supabaseCallable(null, 'useStormShield');
+  const useTornadoShieldFn = supabaseCallable(null, 'useTornadoShield');
+  const useBlizzardShieldFn = supabaseCallable(null, 'useBlizzardShield');
+  const useSandstormShieldFn = supabaseCallable(null, 'useSandstormShield');
+  const openSurpriseBoxFn = supabaseCallable(null, 'openSurpriseBox');
+  const deployMachineFromInventoryFn = supabaseCallable(null, 'deployMachineFromInventory');
+  const storeMachineInInventoryFn = supabaseCallable(null, 'storeMachineInInventory');
+  const buyLootRouletteSpinFn = supabaseCallable(null, 'buyLootRouletteSpin');
+  const transferAsicFn = supabaseCallable(null, 'transferAsic');
+  const sendMcmFn = supabaseCallable(null, 'sendMcm');
+  const completeUserProfileFn = supabaseCallable(null, 'completeUserProfile');
+  const completeTutorialFn = supabaseCallable(null, 'completeTutorial');
+  const listAsicForSaleFn = supabaseCallable(null, 'listAsicForSale');
+  const sellAsicToSystemFn = supabaseCallable(null, 'sellAsicToSystem');
+  const cancelMarketplaceListingFn = supabaseCallable(null, 'cancelMarketplaceListing');
+  const buyMarketplaceListingFn = supabaseCallable(null, 'buyMarketplaceListing');
+  const createCryptoDepositFn = supabaseCallable(null, 'createCryptoDeposit');
+  const regenerateCryptoDepositFn = supabaseCallable(null, 'regenerateCryptoDeposit');
+  const syncCryptoDepositFn = supabaseCallable(null, 'syncCryptoDeposit');
+  const getCryptoPaymentConfigFn = supabaseCallable(null, 'getCryptoPaymentConfig');
+  const requestWithdrawalFn = supabaseCallable(null, 'requestWithdrawal');
+  const setupWithdrawPinFn = supabaseCallable(null, 'setupWithdrawPin');
+  const syncWithdrawalsFn = supabaseCallable(null, 'syncWithdrawals');
+  const getWithdrawalConfigFn = supabaseCallable(null, 'getWithdrawalConfig');
+  const setWithdrawalPayoutFn = supabaseCallable(null, 'setWithdrawalPayout');
+  const claimReferralRewardFn = supabaseCallable(null, 'claimReferralReward');
+  const linkReferralNicknameFn = supabaseCallable(null, 'linkReferralNickname');
+  const getMyReferralsFn = supabaseCallable(null, 'getMyReferrals');
+  const claimReferralProductionEarningsFn = supabaseCallable(null,
     'claimReferralProductionEarnings'
   );
-  const purchaseMetaBotFn = httpsCallable(functions, 'purchaseMetaBot');
-  const syncMetaBotFn = httpsCallable(functions, 'syncMetaBot');
-  const setMetaBotEnabledFn = httpsCallable(functions, 'setMetaBotEnabled');
-  const setWorkerAvailabilityFn = httpsCallable(functions, 'setWorkerAvailability');
-  const listFarmJobPlayersFn = httpsCallable(functions, 'listFarmJobPlayers');
-  const requestFarmJobFn = httpsCallable(functions, 'requestFarmJob');
-  const respondFarmJobRequestFn = httpsCallable(functions, 'respondFarmJobRequest');
-  const cancelFarmJobFn = httpsCallable(functions, 'cancelFarmJob');
-  const getFarmJobsStateFn = httpsCallable(functions, 'getFarmJobsState');
-  const runFarmJobTurnFn = httpsCallable(functions, 'runFarmJobTurn');
-  const runFarmJobActionFn = httpsCallable(functions, 'runFarmJobAction');
-  const registerFcmTokenFn = httpsCallable(functions, 'registerFcmToken');
-  const purchaseFarmSlotFn = httpsCallable(functions, 'purchaseFarmSlot');
-  const checkAdminAccessFn = httpsCallable(functions, 'checkAdminAccess');
-  const getAdminDashboardFn = httpsCallable(functions, 'getAdminDashboard');
-  const getAdminCustodySnapshotFn = httpsCallable(functions, 'getAdminCustodySnapshot');
-  const getAdminUserDetailFn = httpsCallable(functions, 'getAdminUserDetail');
-  const setUserAccessBlockedFn = httpsCallable(functions, 'setUserAccessBlocked');
-  const setUserWithdrawalAccessFn = httpsCallable(functions, 'setUserWithdrawalAccess');
-  const setUserMcmTransferAccessFn = httpsCallable(functions, 'setUserMcmTransferAccess');
-  const adminRechargeMcmFn = httpsCallable(functions, 'adminRechargeMcm');
-  const adminSetUserBalanceFn = httpsCallable(functions, 'adminSetUserBalance');
-  const adminAdjustUserCouponsFn = httpsCallable(functions, 'adminAdjustUserCoupons');
-  const adminSimulateTelegramDepositFn = httpsCallable(functions, 'adminSimulateTelegramDeposit');
-  const adminSimulateTelegramWithdrawalFn = httpsCallable(
-    functions,
+  const purchaseMetaBotFn = supabaseCallable(null, 'purchaseMetaBot');
+  const syncMetaBotFn = supabaseCallable(null, 'syncMetaBot');
+  const setMetaBotEnabledFn = supabaseCallable(null, 'setMetaBotEnabled');
+  const setWorkerAvailabilityFn = supabaseCallable(null, 'setWorkerAvailability');
+  const listFarmJobPlayersFn = supabaseCallable(null, 'listFarmJobPlayers');
+  const requestFarmJobFn = supabaseCallable(null, 'requestFarmJob');
+  const respondFarmJobRequestFn = supabaseCallable(null, 'respondFarmJobRequest');
+  const cancelFarmJobFn = supabaseCallable(null, 'cancelFarmJob');
+  const getFarmJobsStateFn = supabaseCallable(null, 'getFarmJobsState');
+  const runFarmJobTurnFn = supabaseCallable(null, 'runFarmJobTurn');
+  const runFarmJobActionFn = supabaseCallable(null, 'runFarmJobAction');
+  const registerFcmTokenFn = supabaseCallable(null, 'registerFcmToken');
+  const purchaseFarmSlotFn = supabaseCallable(null, 'purchaseFarmSlot');
+  const checkAdminAccessFn = supabaseCallable(null, 'checkAdminAccess');
+  const getAdminDashboardFn = supabaseCallable(null, 'getAdminDashboard');
+  const getAdminCustodySnapshotFn = supabaseCallable(null, 'getAdminCustodySnapshot');
+  const getAdminUserDetailFn = supabaseCallable(null, 'getAdminUserDetail');
+  const setUserAccessBlockedFn = supabaseCallable(null, 'setUserAccessBlocked');
+  const setUserWithdrawalAccessFn = supabaseCallable(null, 'setUserWithdrawalAccess');
+  const setUserMcmTransferAccessFn = supabaseCallable(null, 'setUserMcmTransferAccess');
+  const adminRechargeMcmFn = supabaseCallable(null, 'adminRechargeMcm');
+  const adminSetUserBalanceFn = supabaseCallable(null, 'adminSetUserBalance');
+  const adminAdjustUserCouponsFn = supabaseCallable(null, 'adminAdjustUserCoupons');
+  const adminSimulateTelegramDepositFn = supabaseCallable(null, 'adminSimulateTelegramDeposit');
+  const adminSimulateTelegramWithdrawalFn = supabaseCallable(null,
     'adminSimulateTelegramWithdrawal'
   );
-  const getPublicFarmByNicknameFn = httpsCallable(functions, 'getPublicFarmByNickname');
-  const getSimPlayersAdminFn = httpsCallable(functions, 'getSimPlayersAdmin');
-  const createSimPlayerFn = httpsCallable(functions, 'createSimPlayer');
-  const updateSimPlayerFn = httpsCallable(functions, 'updateSimPlayer');
-  const deleteSimPlayerFn = httpsCallable(functions, 'deleteSimPlayer');
-  const bulkDeleteSimPlayersFn = httpsCallable(functions, 'bulkDeleteSimPlayers');
-  const bulkCreateSimPlayersFn = httpsCallable(functions, 'bulkCreateSimPlayers');
-  const translateSimPlayerNicknameFn = httpsCallable(functions, 'translateSimPlayerNickname');
-  const getServerPresenceFn = httpsCallable(functions, 'getServerPresence');
-  const getServerLeaderboardFn = httpsCallable(functions, 'getServerLeaderboard');
-  const syncGameServerFn = httpsCallable(functions, 'syncGameServer');
-  const getCreatorApplicationsAdminFn = httpsCallable(functions, 'getCreatorApplicationsAdmin');
-  const updateCreatorApplicationStatusFn = httpsCallable(
-    functions,
+  const getPublicFarmByNicknameFn = supabaseCallable(null, 'getPublicFarmByNickname');
+  const getSimPlayersAdminFn = supabaseCallable(null, 'getSimPlayersAdmin');
+  const createSimPlayerFn = supabaseCallable(null, 'createSimPlayer');
+  const updateSimPlayerFn = supabaseCallable(null, 'updateSimPlayer');
+  const deleteSimPlayerFn = supabaseCallable(null, 'deleteSimPlayer');
+  const bulkDeleteSimPlayersFn = supabaseCallable(null, 'bulkDeleteSimPlayers');
+  const bulkCreateSimPlayersFn = supabaseCallable(null, 'bulkCreateSimPlayers');
+  const translateSimPlayerNicknameFn = supabaseCallable(null, 'translateSimPlayerNickname');
+  const getServerPresenceFn = supabaseCallable(null, 'getServerPresence');
+  const getServerLeaderboardFn = supabaseCallable(null, 'getServerLeaderboard');
+  const syncGameServerFn = supabaseCallable(null, 'syncGameServer');
+  const getCreatorApplicationsAdminFn = supabaseCallable(null, 'getCreatorApplicationsAdmin');
+  const updateCreatorApplicationStatusFn = supabaseCallable(null,
     'updateCreatorApplicationStatus'
   );
-  const checkReferralFirstPurchasePromoFn = httpsCallable(
-    functions,
+  const checkReferralFirstPurchasePromoFn = supabaseCallable(null,
     'checkReferralFirstPurchasePromo'
   );
-  const getReferralFirstPurchasePromoAdminFn = httpsCallable(
-    functions,
+  const getReferralFirstPurchasePromoAdminFn = supabaseCallable(null,
     'getReferralFirstPurchasePromoAdmin'
   );
-  const addReferralFirstPurchasePromoUserFn = httpsCallable(
-    functions,
+  const addReferralFirstPurchasePromoUserFn = supabaseCallable(null,
     'addReferralFirstPurchasePromoUser'
   );
-  const removeReferralFirstPurchasePromoUserFn = httpsCallable(
-    functions,
+  const removeReferralFirstPurchasePromoUserFn = supabaseCallable(null,
     'removeReferralFirstPurchasePromoUser'
   );
-  const submitBugReportFn = httpsCallable(functions, 'submitBugReport');
-  const getBugReportsAdminFn = httpsCallable(functions, 'getBugReportsAdmin');
-  const updateBugReportStatusFn = httpsCallable(functions, 'updateBugReportStatus');
-  const getLiquidityDeferredWithdrawalsAdminFn = httpsCallable(
-    functions,
+  const submitBugReportFn = supabaseCallable(null, 'submitBugReport');
+  const getBugReportsAdminFn = supabaseCallable(null, 'getBugReportsAdmin');
+  const updateBugReportStatusFn = supabaseCallable(null, 'updateBugReportStatus');
+  const getLiquidityDeferredWithdrawalsAdminFn = supabaseCallable(null,
     'getLiquidityDeferredWithdrawalsAdmin'
   );
-  const cancelLiquidityDeferredWithdrawalAdminFn = httpsCallable(
-    functions,
+  const cancelLiquidityDeferredWithdrawalAdminFn = supabaseCallable(null,
     'cancelLiquidityDeferredWithdrawalAdmin'
   );
-  const setLiquidityWithdrawalSystemPauseAdminFn = httpsCallable(
-    functions,
+  const setLiquidityWithdrawalSystemPauseAdminFn = supabaseCallable(null,
     'setLiquidityWithdrawalSystemPauseAdmin'
   );
-  const getNaturalDisasterAdminFn = httpsCallable(functions, 'getNaturalDisasterAdmin');
-  const adminTriggerNaturalDisasterFn = httpsCallable(functions, 'adminTriggerNaturalDisaster');
-  const adminClearNaturalDisasterFn = httpsCallable(functions, 'adminClearNaturalDisaster');
-  const adminSetUserWithdrawPinFn = httpsCallable(functions, 'adminSetUserWithdrawPin');
-  const adminResetUserWithdrawPinFn = httpsCallable(functions, 'adminResetUserWithdrawPin');
-  const adminSetUserWithdrawalPayoutFn = httpsCallable(functions, 'adminSetUserWithdrawalPayout');
-  const getDuplicateWithdrawalWalletsAdminFn = httpsCallable(
-    functions,
+  const getNaturalDisasterAdminFn = supabaseCallable(null, 'getNaturalDisasterAdmin');
+  const adminTriggerNaturalDisasterFn = supabaseCallable(null, 'adminTriggerNaturalDisaster');
+  const adminClearNaturalDisasterFn = supabaseCallable(null, 'adminClearNaturalDisaster');
+  const adminSetUserWithdrawPinFn = supabaseCallable(null, 'adminSetUserWithdrawPin');
+  const adminResetUserWithdrawPinFn = supabaseCallable(null, 'adminResetUserWithdrawPin');
+  const adminSetUserWithdrawalPayoutFn = supabaseCallable(null, 'adminSetUserWithdrawalPayout');
+  const getDuplicateWithdrawalWalletsAdminFn = supabaseCallable(null,
     'getDuplicateWithdrawalWalletsAdmin'
   );
-  const getWithdrawalsHistoryAdminFn = httpsCallable(functions, 'getWithdrawalsHistoryAdmin');
-  const updateWithdrawalAdminFn = httpsCallable(functions, 'updateWithdrawalAdmin');
-  const getMachineTransferRequestsAdminFn = httpsCallable(
-    functions,
+  const getWithdrawalsHistoryAdminFn = supabaseCallable(null, 'getWithdrawalsHistoryAdmin');
+  const updateWithdrawalAdminFn = supabaseCallable(null, 'updateWithdrawalAdmin');
+  const getMachineTransferRequestsAdminFn = supabaseCallable(null,
     'getMachineTransferRequestsAdmin'
   );
-  const reviewMachineTransferAdminFn = httpsCallable(functions, 'reviewMachineTransferAdmin');
+  const reviewMachineTransferAdminFn = supabaseCallable(null, 'reviewMachineTransferAdmin');
 
   async function call<T>(
     fn: (data: T) => Promise<{ data: unknown }>,
