@@ -92,13 +92,36 @@ Supabase (Postgres + Auth + Edge Functions) + Vercel (Hosting).
 
 ### ⏳ Pendiente
 
-**Edge Functions restantes**
-- Ninguna — backend completo ✅
+**Deploy en Supabase (requiere Personal Access Token del CLI)**
+- Deploy de las 65 Edge Functions (`supabase functions deploy`)
+- Configurar secrets (PayKassa, Telegram, CRON_SECRET, DATABASE_URL, ADMIN_EMAILS)
+- Apuntar webhooks (PayKassa, Telegram)
 
 **Frontend (Vercel)**
-- Migrar AuthContext → Supabase Auth
-- Migrar hooks → supabaseDataService
-- Migrar hosting a Vercel + dominio criptomachine.com
+- ✅ Migrado (AuthContext, hooks, servicios → Supabase)
+- ✅ Hosting en Vercel + dominio criptomachine.com (200 OK)
+
+### ✅ Frontend migrado a Supabase (cero Firebase en runtime)
+
+- `AuthContext` → Supabase Auth (interfaz compatible con FirebaseUser)
+- Hooks (`useUserData`, `useNotifications`, `useTransactionHistory`, `useCryptoDeposits`)
+  → `supabaseDataService` + Realtime
+- `useActiveDisaster` → lee `config/naturalDisaster` de la tabla `config`
+- `userInitService`, `userProfileService`, `cloudFunctionsService.markAreaTutorialSeen`
+  → sin Firestore
+- Feeds (news/nfts) → leen `config` desde Supabase (`newsFeed` / `nftsNewsFeed`)
+- `supabaseCallable.ts` → adaptador httpsCallable → Edge Functions (97 llamadas)
+- Eliminados `emailAuth`, `googleAuth`, `SupabaseAuthContext`, `useFirestore`
+  (quedan como `.bak`)
+
+### ✅ Fix crítico: GRANTs RLS
+
+El schema (0001/0002) creaba las políticas pero **no daba permisos a los roles**,
+por lo que todo devolvía `permission denied`. Se agregó `0003_grants.sql`:
+- `service_role`: full access (Edge Functions)
+- `anon`: SELECT en todas las tablas (RLS restringe filas)
+- `authenticated`: SELECT + INSERT/UPDATE en tablas de juego
+- Realtime publication idempotente
 
 ## Credenciales
 
@@ -115,20 +138,33 @@ Supabase (Postgres + Auth + Edge Functions) + Vercel (Hosting).
 
 ## Deploy de Edge Functions
 
-```bash
-# Configurar secrets (una vez)
-supabase secrets set PAYKASSA_SCI_ID=32692
-supabase secrets set PAYKASSA_SCI_KEY=...
-supabase secrets set PAYKASSA_API_ID=34417
-supabase secrets set PAYKASSA_API_PASSWORD=...
-supabase secrets set PAYKASSA_TEST_MODE=false
-supabase secrets set ADMIN_EMAILS=admin@criptomachine.com
+Requisito: iniciar sesión con el CLI (`supabase login`) usando un
+Personal Access Token de https://supabase.com/dashboard/account/tokens.
+El CLI local está en `node_modules/@supabase/cli-windows-x64/bin/supabase.exe`.
 
-# Deploy todas las funciones
+```bash
+# 0. Autenticarse
+supabase login
+# (o: export SUPABASE_ACCESS_TOKEN=...)
+
+# 1. Configurar secrets (una vez)
+supabase secrets set PAYKASSA_SCI_ID=32692 --project-ref hmtfrtxjybdygpciuzfs
+supabase secrets set PAYKASSA_SCI_KEY='iUz4ZLSYwcYSf76QRytUtLW9nl3HRkuL' --project-ref hmtfrtxjybdygpciuzfs
+supabase secrets set PAYKASSA_API_ID=34417 --project-ref hmtfrtxjybdygpciuzfs
+supabase secrets set PAYKASSA_API_PASSWORD='XzTpulYWeMvAq2HiiTKftWt9iv1wVAYp' --project-ref hmtfrtxjybdygpciuzfs
+supabase secrets set PAYKASSA_TEST_MODE=false --project-ref hmtfrtxjybdygpciuzfs
+supabase secrets set ADMIN_EMAILS='admin@criptomachine.com' --project-ref hmtfrtxjybdygpciuzfs
+supabase secrets set CRON_SECRET='<generar-un-secreto>' --project-ref hmtfrtxjybdygpciuzfs
+
+# DATABASE_URL: cadena de conexión del pooler con la contraseña de la BD
+# postgresql://postgres.hmtfrtxjybdygpciuzfs:CONTRA@aws-0-us-west-2.pooler.supabase.com:5432/postgres
+supabase secrets set DATABASE_URL='postgresql://...' --project-ref hmtfrtxjybdygpciuzfs
+
+# 2. Deploy de TODAS las funciones
 supabase functions deploy --project-ref hmtfrtxjybdygpciuzfs
 
-# Deploy una función específica
-supabase functions deploy buy-asic --project-ref hmtfrtxjybdygpciuzfs
+# 3. Verificar
+curl -X POST https://hmtfrtxjybdygpciuzfs.functions.supabase.co/health
 ```
 
 ## Webhooks
