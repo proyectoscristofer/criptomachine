@@ -6,7 +6,7 @@
 import { useEffect, useState } from 'react';
 import { useSupabaseAuth } from '../context/SupabaseAuthContext';
 import { isLocalSession } from '../config/devMode';
-import { getDevTransactionHistorySnapshot, subscribeDevGame } from '../dev/devGameStore';
+import { getDevUserTransactionsSnapshot, subscribeDevGame } from '../dev/devGameStore';
 import type { TransactionHistoryItem } from '../types';
 import { fetchTransactions, subscribeToTable } from '../services/supabaseDataService';
 
@@ -26,7 +26,7 @@ export function useSupabaseTransactionHistory() {
 
     if (isLocalSession()) {
       const sync = () => {
-        setTransactions(getDevTransactionHistorySnapshot());
+        setTransactions(getDevUserTransactionsSnapshot() as unknown as TransactionHistoryItem[]);
         setLoading(false);
       };
       sync();

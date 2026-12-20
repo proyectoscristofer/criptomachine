@@ -1,5 +1,10 @@
+/**
+ * Contexto de autenticación — Supabase Auth.
+ * Mantiene la misma interfaz que el AuthContext de Firebase para que
+ * los componentes no cambien. currentUser expone uid/email/displayName.
+ */
+
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import type { User as FirebaseUser } from 'firebase/auth';
 import type { User } from '../types';
 import {
   SKIP_AUTH,
@@ -9,21 +14,27 @@ import {
   enableLocalSession,
   disableLocalSession,
 } from '../config/devMode';
-import { ensureDevGame, resetDevGame } from '../dev/devGameStore';
-import { prepareServerSelectionAfterLogin, clearServerSessionConfirmation, confirmServerForSession, getStoredGameServer, isServerConfirmedForSession } from '../utils/gameServerStorage';
+import { ensureDevGame } from '../dev/devGameStore';
+import { isSupabaseConfigured } from '../config/supabase';
 import {
   registerWithEmailPassword,
   signInWithEmailPassword,
-} from '../auth/emailAuth';
-import { stashRegistrationPassword } from '../utils/registrationPasswordBridge';
-import { isFirebaseConfigured } from '../config/firebase';
-import { waitForAuthToken } from '../utils/firebaseAuthReady';
+  signOutSupabase,
+  onSupabaseAuthChange,
+  type SupabaseAuthUser,
+} from '../auth/supabaseAuth';
+import { fetchUser, upsertUser } from '../services/supabaseDataService';
 import i18n from '../i18n';
-import { getAccountBlockedMessage } from '../utils/accountBlockMessage';
-import { getFirestoreErrorMessage } from '../utils/firestoreErrors';
+
+/** Interfaz compatible con FirebaseUser (solo lo que usan los componentes). */
+export interface CompatUser {
+  uid: string;
+  email: string | null;
+  displayName?: string | null;
+}
 
 interface AuthContextType {
-  currentUser: FirebaseUser | null;
+  currentUser: CompatUser | null;
   userData: User | null;
   loading: boolean;
   isLocalMode: boolean;
@@ -37,102 +48,66 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | null>(null);
 
-const mockFirebaseUser = {
+const mockUser = {
   uid: DEV_PLAYER_UID,
   email: DEV_PLAYER_EMAIL,
   displayName: i18n.t('auth.context.localPlayerName'),
-} as FirebaseUser;
+} as CompatUser;
+
+function toCompatUser(user: SupabaseAuthUser): CompatUser {
+  return {
+    uid: user.uid,
+    email: user.email,
+    displayName: user.displayName,
+  };
+}
 
 async function loadUserProfile(uid: string): Promise<User | null> {
-  await waitForAuthToken(true, uid);
-  const { db } = await import('../config/firebase');
-  const { doc, getDoc } = await import('firebase/firestore');
   try {
-    const snap = await getDoc(doc(db, 'users', uid));
-    return snap.exists() ? (snap.data() as User) : null;
+    return await fetchUser(uid);
   } catch (error) {
-    throw new Error(getFirestoreErrorMessage(error, i18n.t('auth.context.loadProfileFailed')));
+    throw new Error(error instanceof Error ? error.message : i18n.t('auth.context.loadProfileFailed'));
   }
-}
-
-async function signOutBlockedUser(): Promise<void> {
-  const { auth } = await import('../config/firebase');
-  const { signOut } = await import('firebase/auth');
-  await signOut(auth);
-}
-
-async function applyProfileOrBlock(
-  uid: string,
-  setUserData: (u: User | null) => void,
-  setAuthError: (e: string | null) => void
-): Promise<boolean> {
-  const profile = await loadUserProfile(uid);
-  if (profile?.blocked) {
-    await signOutBlockedUser();
-    setUserData(null);
-    setAuthError(getAccountBlockedMessage(profile.blockedReason));
-    return true;
-  }
-  setUserData(profile);
-  return false;
 }
 
 async function bootstrapAuthenticatedUser(uid: string, email: string | null): Promise<void> {
-  await waitForAuthToken(true, uid);
-  const { ensureUserDocuments } = await import('../services/userInitService');
-  const init = await ensureUserDocuments(uid, email);
-  if (!init.ok && init.error) {
-    console.warn('ensureUserDocuments:', init.error);
-  }
-
-  const { getStoredReferralNickname } = await import('../utils/referralStorage');
-  const pendingReferral = getStoredReferralNickname();
-  if (pendingReferral) {
-    const { cloudFunctionsService } = await import('../services/cloudFunctionsService');
-    const linkResult = await cloudFunctionsService.linkReferralNickname(pendingReferral);
-    if (!linkResult.success) {
-      console.warn('linkReferralNickname:', linkResult.error ?? linkResult.message);
+  try {
+    const existing = await fetchUser(uid);
+    if (!existing) {
+      const now = Date.now();
+      await upsertUser({
+        uid,
+        email: email ?? '',
+        balance: 0,
+        coupons: 0,
+        hasRecharged: false,
+        welcomeBonusClaimed: false,
+        profileComplete: false,
+        tutorialCompleted: false,
+        tutorialAreasSeen: {},
+        createdAt: now,
+        updatedAt: now,
+      } as User);
     }
+  } catch (err) {
+    console.warn('bootstrapAuthenticatedUser:', err);
   }
 }
 
 function applyLocalSession(
-  setCurrentUser: (u: FirebaseUser | null) => void,
+  setCurrentUser: (u: CompatUser | null) => void,
   setUserData: (u: User | null) => void,
   setIsLocalMode: (v: boolean) => void
 ) {
   enableLocalSession();
   ensureDevGame();
-  setCurrentUser(mockFirebaseUser);
+  setCurrentUser(mockUser);
   setUserData(null);
   setIsLocalMode(true);
 }
 
-async function syncFirebaseUserToState(
-  setCurrentUser: (u: FirebaseUser | null) => void,
-  setUserData: (u: User | null) => void,
-  setIsLocalMode: (v: boolean) => void,
-  setAuthError: (e: string | null) => void
-) {
-  const { auth } = await import('../config/firebase');
-  const user = auth.currentUser;
-  if (!user) return;
-
-  disableLocalSession();
-  setCurrentUser(user);
-  setIsLocalMode(false);
-  setAuthError(null);
-
-  try {
-    await bootstrapAuthenticatedUser(user.uid, user.email);
-    await applyProfileOrBlock(user.uid, setUserData, setAuthError);
-  } catch (error) {
-    console.error('syncFirebaseUserToState:', error);
-  }
-}
-
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [currentUser, setCurrentUser] = useState<FirebaseUser | null>(null);
+  const [currentUser, setCurrentUser] = useState<CompatUser | null>(null);
   const [userData, setUserData] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   const [authError, setAuthError] = useState<string | null>(null);
@@ -149,12 +124,12 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     if (isLocalSession()) {
       applyLocalSession(setCurrentUser, setUserData, setIsLocalMode);
       finishLoading();
-      if (!isFirebaseConfigured() || SKIP_AUTH) {
+      if (!isSupabaseConfigured() || SKIP_AUTH) {
         return;
       }
     }
 
-    if (!isFirebaseConfigured()) {
+    if (!isSupabaseConfigured()) {
       if (!SKIP_AUTH && !isLocalSession()) {
         setAuthError(i18n.t('auth.context.firebaseConfig'));
       }
@@ -162,58 +137,34 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       return;
     }
 
-    const init = async () => {
-      const { initAppCheckIfConfigured } = await import('../config/appCheck');
-      await initAppCheckIfConfigured();
-      const { auth } = await import('../config/firebase');
-      const { onAuthStateChanged } = await import('firebase/auth');
+    unsubscribe = onSupabaseAuthChange(async (user) => {
+      if (cancelled) return;
 
-      let initialAuthEvent = true;
-
-      unsubscribe = onAuthStateChanged(auth, async (user) => {
-        if (cancelled) return;
-
-        if (isLocalSession()) {
-          finishLoading();
-          return;
-        }
-
-        setCurrentUser(user);
-        setIsLocalMode(false);
-
-        if (user) {
-          disableLocalSession();
-          setAuthError(null);
-          try {
-            await bootstrapAuthenticatedUser(user.uid, user.email);
-            if (!cancelled) {
-              await applyProfileOrBlock(user.uid, setUserData, setAuthError);
-            }
-            if (
-              initialAuthEvent &&
-              !isServerConfirmedForSession(user.uid) &&
-              getStoredGameServer(user.uid)
-            ) {
-              confirmServerForSession(user.uid);
-            }
-          } catch (error) {
-            console.error('Error loading user profile:', error);
-          }
-        } else {
-          setUserData(null);
-        }
-
-        initialAuthEvent = false;
+      if (isLocalSession()) {
         finishLoading();
-      });
-    };
-
-    init().catch((error) => {
-      console.error('Auth init failed:', error);
-      if (!cancelled) {
-        setAuthError(i18n.t('auth.context.authConnectFailed'));
-        finishLoading();
+        return;
       }
+
+      setCurrentUser(user ? toCompatUser(user) : null);
+      setIsLocalMode(false);
+
+      if (user) {
+        disableLocalSession();
+        setAuthError(null);
+        try {
+          await bootstrapAuthenticatedUser(user.uid, user.email);
+          if (!cancelled) {
+            const profile = await loadUserProfile(user.uid);
+            setUserData(profile);
+          }
+        } catch (error) {
+          console.error('Error loading user profile:', error);
+        }
+      } else {
+        setUserData(null);
+      }
+
+      finishLoading();
     });
 
     return () => {
@@ -224,83 +175,59 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const loginAsLocalDemo = () => {
     void (async () => {
-      if (isFirebaseConfigured()) {
+      if (isSupabaseConfigured()) {
         try {
-          const { auth } = await import('../config/firebase');
-          const { signOut } = await import('firebase/auth');
-          if (auth.currentUser) await signOut(auth);
+          await signOutSupabase();
         } catch {
-          /* sin sesión Firebase activa */
+          /* sin sesión activa */
         }
       }
     })();
-    prepareServerSelectionAfterLogin(DEV_PLAYER_UID);
     applyLocalSession(setCurrentUser, setUserData, setIsLocalMode);
     setAuthError(null);
     setLoading(false);
   };
 
   const loginWithEmailHandler = async (email: string, password: string) => {
-    if (!isFirebaseConfigured()) {
+    if (!isSupabaseConfigured()) {
       throw new Error(i18n.t('auth.context.firebaseNotConfigured'));
     }
     disableLocalSession();
     setAuthError(null);
-    await signInWithEmailPassword(email, password);
-    const { auth } = await import('../config/firebase');
-    if (auth.currentUser) {
-      prepareServerSelectionAfterLogin(auth.currentUser.uid);
+    const user = await signInWithEmailPassword(email, password);
+    setCurrentUser(toCompatUser(user));
+    setIsLocalMode(false);
+    try {
+      await bootstrapAuthenticatedUser(user.uid, user.email);
+      const profile = await loadUserProfile(user.uid);
+      setUserData(profile);
+    } catch (error) {
+      console.error('Error loading user profile:', error);
     }
-    await syncFirebaseUserToState(
-      setCurrentUser,
-      setUserData,
-      setIsLocalMode,
-      setAuthError
-    );
     setLoading(false);
   };
 
   const registerWithEmailHandler = async (email: string, password: string) => {
-    if (!isFirebaseConfigured()) {
+    if (!isSupabaseConfigured()) {
       throw new Error(i18n.t('auth.context.firebaseNotConfigured'));
     }
     disableLocalSession();
     setAuthError(null);
-    await registerWithEmailPassword(email, password);
-    stashRegistrationPassword(password);
-    const { auth } = await import('../config/firebase');
-    if (auth.currentUser) {
-      prepareServerSelectionAfterLogin(auth.currentUser.uid);
+    const user = await registerWithEmailPassword(email, password);
+    setCurrentUser(toCompatUser(user));
+    setIsLocalMode(false);
+    try {
+      await bootstrapAuthenticatedUser(user.uid, user.email);
+      const profile = await loadUserProfile(user.uid);
+      setUserData(profile);
+    } catch (error) {
+      console.error('Error loading user profile:', error);
     }
-    await syncFirebaseUserToState(
-      setCurrentUser,
-      setUserData,
-      setIsLocalMode,
-      setAuthError
-    );
     setLoading(false);
   };
 
-  const logout = async () => {
-    const { resetCloudFunctionsApi } = await import('../services/cloudFunctionsService');
-    resetCloudFunctionsApi();
-    const uidBeforeLogout = currentUser?.uid;
-
-    if (isLocalMode || isLocalSession()) {
-      disableLocalSession();
-      resetDevGame();
-      clearServerSessionConfirmation(uidBeforeLogout ?? DEV_PLAYER_UID);
-      setCurrentUser(null);
-      setUserData(null);
-      setIsLocalMode(false);
-      return;
-    }
-    const { auth } = await import('../config/firebase');
-    const { signOut } = await import('firebase/auth');
-    if (uidBeforeLogout) {
-      clearServerSessionConfirmation(uidBeforeLogout);
-    }
-    await signOut(auth);
+  const logoutHandler = async () => {
+    await signOutSupabase();
     setCurrentUser(null);
     setUserData(null);
     setIsLocalMode(false);
@@ -318,7 +245,7 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
         loginWithEmail: loginWithEmailHandler,
         registerWithEmail: registerWithEmailHandler,
         loginAsLocalDemo,
-        logout,
+        logout: logoutHandler,
       }}
     >
       {children}
@@ -326,10 +253,10 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   );
 };
 
-export const useAuth = () => {
-  const context = useContext(AuthContext);
-  if (!context) {
+export function useAuth(): AuthContextType {
+  const ctx = useContext(AuthContext);
+  if (!ctx) {
     throw new Error('useAuth must be used within AuthProvider');
   }
-  return context;
-};
+  return ctx;
+}
