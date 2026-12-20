@@ -90,16 +90,32 @@ Supabase (Postgres + Auth + Edge Functions) + Vercel (Hosting).
 - `_shared/paykassa.ts` — PayKassa SCI/API
 - `_shared/admin.ts` — validación admin
 
-### ⏳ Pendiente
+### ✅ Completado (deploy)
 
-**Deploy en Supabase (requiere Personal Access Token del CLI)**
-- Deploy de las 65 Edge Functions (`supabase functions deploy`)
-- Configurar secrets (PayKassa, Telegram, CRON_SECRET, DATABASE_URL, ADMIN_EMAILS)
-- Apuntar webhooks (PayKassa, Telegram)
+**Edge Functions desplegadas (65)**
+- `supabase functions deploy` — todas desplegadas en producción
+- `health` responde 200 (GET)
+- Webhooks sin JWT funcionan (`paykassa-webhook`, `telegram-bot-webhook`)
+- Funciones de negocio protegidas con JWT (401 sin token)
+- Funciones de cron protegidas con CRON_SECRET
+
+**Secrets configurados**
+- `PAYKASSA_SCI_ID`, `PAYKASSA_SCI_KEY`, `PAYKASSA_API_ID`, `PAYKASSA_API_PASSWORD`, `PAYKASSA_TEST_MODE`
+- `ADMIN_EMAILS`, `CRON_SECRET`, `DATABASE_URL`
+- Pendiente (opcional): `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID`
+
+**Webhooks**
+- PayKassa → `https://hmtfrtxjybdygpciuzfs.functions.supabase.co/paykassa-webhook` (verificado)
+- Telegram → pendiente (faltan secrets)
 
 **Frontend (Vercel)**
 - ✅ Migrado (AuthContext, hooks, servicios → Supabase)
 - ✅ Hosting en Vercel + dominio criptomachine.com (200 OK)
+
+**Fix trigger de usuario**
+- `0004_fix_user_trigger.sql`: el trigger `handle_new_user` insertaba `users`
+  sin `id` (NOT NULL, sin default). Ahora usa `new.id::text` como id del perfil
+  y rellena `data` jsonb. Verificado creando usuario de test.
 
 ### ✅ Frontend migrado a Supabase (cero Firebase en runtime)
 
