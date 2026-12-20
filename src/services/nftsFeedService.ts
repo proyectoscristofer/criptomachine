@@ -2,7 +2,7 @@ import type { CryptoNewsArticle, CryptoNewsFeed } from '../types/news';
 import { isMcmAllianceSlug, getMcmAllianceArticle, MCM_ALLIANCE_SLUG } from '../config/mcmAllianceEditorial';
 import { getMcmEditorialArticle, MCM_EDITORIAL_SLUG, isMcmEditorialSlug } from '../config/nftsEditorial';
 import { getNftsSiteLocale, resolveNftsSiteLocale } from '../config/nftsSiteLocale';
-import { FUNCTIONS_REGION, firebaseConfig } from '../config/firebase';
+import { fetchConfig } from './supabaseDataService';
 import {
   applyFeaturedImages,
   fetchGamingFeaturedImageMap,
@@ -17,7 +17,6 @@ import { mergeNftsRssArticles, parseNftsRssXml } from '../utils/nftsRssParser';
 const CACHE_TTL_MS = 20 * 60 * 1000;
 /** Mostrar caché antigua mientras se actualiza en segundo plano. */
 const STALE_DISPLAY_MS = 24 * 60 * 60 * 1000;
-const CLOUD_FETCH_TIMEOUT_MS = 4_500;
 const STORAGE_KEY = 'mcm-nfts-feed-base';
 const IMAGE_MAP_TTL_MS = 30 * 60 * 1000;
 
@@ -102,17 +101,10 @@ function toFeed(base: BaseFeed): NftsNewsFeed {
   return { ...base, tickers: [] };
 }
 
-function getCloudFeedUrl(): string | null {
-  const projectId = firebaseConfig.projectId?.trim();
-  if (!projectId) return null;
-  return `https://${FUNCTIONS_REGION}-${projectId}.cloudfunctions.net/getNftsNews`;
-}
-
 let earlyCloudFetch: Promise<BaseFeed | null> | null = null;
 
 function kickEarlyCloudFetch(): void {
   if (earlyCloudFetch || memoryCache) return;
-  if (!getCloudFeedUrl()) return;
   earlyCloudFetch = fetchFromCloud(false).catch(() => null);
 }
 
@@ -124,33 +116,22 @@ async function resolveCloudFeed(refresh: boolean): Promise<BaseFeed | null> {
   }
   return fetchFromCloud(refresh).catch(() => null);
 }
-async function fetchFromCloud(refresh = false): Promise<BaseFeed | null> {
-  const url = getCloudFeedUrl();
-  if (!url) return null;
-  const endpoint = refresh ? `${url}?refresh=1` : url;
-  const controller = new AbortController();
-  const timer = window.setTimeout(() => controller.abort(), CLOUD_FETCH_TIMEOUT_MS);
+async function fetchFromCloud(_refresh = false): Promise<BaseFeed | null> {
   try {
-    const res = await fetch(endpoint, {
-      signal: controller.signal,
-      headers: { Accept: 'application/json' },
-    });
-    if (!res.ok) return null;
-    const json = (await res.json()) as {
-      success?: boolean;
-      data?: { updatedAt: string; sourceUrl: string; articles: CryptoNewsArticle[] };
-    };
-    if (!json.success || !json.data) return null;
+    const feed = await fetchConfig<{
+      updatedAt: string;
+      sourceUrl: string;
+      articles: CryptoNewsArticle[];
+    }>('nftsNewsFeed');
+    if (!feed || !Array.isArray(feed.articles)) return null;
     return {
-      updatedAt: json.data.updatedAt,
+      updatedAt: feed.updatedAt,
       source: 'mixed',
-      sourceUrl: json.data.sourceUrl,
-      articles: json.data.articles,
+      sourceUrl: feed.sourceUrl,
+      articles: feed.articles,
     };
   } catch {
     return null;
-  } finally {
-    window.clearTimeout(timer);
   }
 }
 

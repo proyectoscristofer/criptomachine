@@ -1,41 +1,64 @@
 import { useEffect, useState } from 'react';
-import {
-  collection,
-  query,
-  where,
-  orderBy,
-  limit,
-  type DocumentData,
-  type Query,
-} from 'firebase/firestore';
-import { db } from '../config/firebase';
-import { useFirestore } from './useFirestore';
+import { useAuth } from '../context/AuthContext';
+import { isLocalSession } from '../config/devMode';
+import { getDevDepositsSnapshot, subscribeDevGame } from '../dev/devGameStore';
 import type { CryptoDeposit } from '../types';
+import { fetchCryptoDeposits, subscribeToTable } from '../services/supabaseDataService';
 
-export function useCryptoDeposits(uid: string | undefined) {
-  const [queryRef, setQueryRef] = useState<Query<DocumentData, DocumentData> | undefined>();
-  const [skipped, setSkipped] = useState(!uid);
+const DEPOSITS_LIMIT = 20;
+
+export function useCryptoDeposits(uid?: string) {
+  const { currentUser } = useAuth();
+  const activeUid = uid ?? currentUser?.uid;
+  const [data, setData] = useState<CryptoDeposit[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!uid) {
-      setQueryRef(undefined);
-      setSkipped(true);
+    if (!activeUid) {
+      setData([]);
+      setLoading(false);
       return;
     }
-    setSkipped(false);
-    setQueryRef(
-      query(
-        collection(db, 'crypto_deposits'),
-        where('uid', '==', uid),
-        orderBy('createdAt', 'desc'),
-        limit(20)
-      )
-    );
-  }, [uid]);
 
-  const snapshot = useFirestore<CryptoDeposit>('crypto_deposits', queryRef);
-  if (skipped) {
-    return { data: [], loading: false, error: null as string | null };
-  }
-  return snapshot;
+    if (isLocalSession()) {
+      const sync = () => {
+            setData(getDevDepositsSnapshot() as unknown as CryptoDeposit[]);
+        setLoading(false);
+      };
+      sync();
+      return subscribeDevGame(sync);
+    }
+
+    let cancelled = false;
+
+    const load = async () => {
+      try {
+        const rows = await fetchCryptoDeposits(activeUid);
+        if (!cancelled) {
+          setData(rows.slice(0, DEPOSITS_LIMIT));
+          setLoading(false);
+        }
+      } catch (err) {
+        console.error('useCryptoDeposits load failed:', err);
+        if (!cancelled) {
+          setError(err instanceof Error ? err.message : 'Error');
+          setLoading(false);
+        }
+      }
+    };
+
+    void load();
+
+    const unsub = subscribeToTable('crypto_deposits', 'data->>uid', activeUid, () => {
+      void load();
+    });
+
+    return () => {
+      cancelled = true;
+      unsub();
+    };
+  }, [activeUid]);
+
+  return { data, loading, error };
 }

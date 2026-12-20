@@ -1,20 +1,8 @@
-import { isFirebaseConfigured } from './firebase';
-
-/** App Check (reCAPTCHA v3). Activar con VITE_RECAPTCHA_SITE_KEY en .env.local */
+/**
+ * App Check estaba ligado a Firebase y no se usa en la migración a Supabase.
+ * Se mantiene la firma como no-op para no romper callers.
+ */
 export async function initAppCheckIfConfigured(): Promise<void> {
-  const siteKey = import.meta.env.VITE_RECAPTCHA_SITE_KEY as string | undefined;
-  if (!siteKey?.trim() || !isFirebaseConfigured()) return;
-
-  const { app } = await import('./firebase');
-  const { initializeAppCheck, ReCaptchaV3Provider } = await import('firebase/app-check');
-
-  if (import.meta.env.DEV && import.meta.env.VITE_APP_CHECK_DEBUG === 'true') {
-    (self as unknown as { FIREBASE_APPCHECK_DEBUG_TOKEN?: boolean }).FIREBASE_APPCHECK_DEBUG_TOKEN =
-      true;
-  }
-
-  initializeAppCheck(app, {
-    provider: new ReCaptchaV3Provider(siteKey.trim()),
-    isTokenAutoRefreshEnabled: true,
-  });
+  // No-op: Supabase no usa Firebase App Check.
+  return;
 }

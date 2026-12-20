@@ -171,6 +171,20 @@ export async function fetchCryptoDeposits(uid: string): Promise<CryptoDeposit[]>
 }
 
 // ---------------------------------------------------------------------------
+// Config (tabla clave-valor global)
+// ---------------------------------------------------------------------------
+
+export async function fetchConfig<T = unknown>(key: string): Promise<T | null> {
+  const { data, error } = await supabase
+    .from('config')
+    .select('value')
+    .eq('key', key)
+    .maybeSingle();
+  if (error) throw error;
+  return data ? (data.value as T) : null;
+}
+
+// ---------------------------------------------------------------------------
 // Suscripciones en tiempo real (Supabase Realtime)
 // ---------------------------------------------------------------------------
 
@@ -206,5 +220,6 @@ export default {
   fetchNotifications,
   fetchTransactions,
   fetchCryptoDeposits,
-  subscribeToTable,
-};
+    fetchConfig,
+    subscribeToTable,
+  };

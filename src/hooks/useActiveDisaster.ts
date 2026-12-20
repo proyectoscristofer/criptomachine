@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { isLocalSession } from '../config/devMode';
 import type { ActiveNaturalDisaster } from '../types';
 import { getActiveDisasterSnapshot, subscribeDevGame } from '../dev/devGameStore';
+import { fetchConfig } from '../services/supabaseDataService';
 
 const DISASTER_ROOT_CLASSES = [
   'mcm-disaster-active',
@@ -69,26 +70,32 @@ export function useActiveDisaster(): ActiveNaturalDisaster | null {
       };
     }
 
-    let unsub: (() => void) | undefined;
     let cancelled = false;
 
-    void (async () => {
-      const { db } = await import('../config/firebase');
-      const { doc, onSnapshot } = await import('firebase/firestore');
-      if (cancelled) return;
-      const ref = doc(db, 'config', 'naturalDisaster');
-      unsub = onSnapshot(ref, (snap) => {
-        const next = snap.exists()
-          ? normalizeActiveDisaster(snap.data() as ActiveNaturalDisaster)
-          : null;
-        setDisaster((prev) => (disasterUnchanged(prev, next) ? prev : next));
-      });
-    })();
+        const load = async () => {
+          try {
+            const next = normalizeActiveDisaster(
+              (await fetchConfig<ActiveNaturalDisaster>('naturalDisaster')) ?? null
+            );
+            if (!cancelled) {
+              setDisaster((prev) => (disasterUnchanged(prev, next) ? prev : next));
+            }
+          } catch (err) {
+            console.error('useActiveDisaster load failed:', err);
+          }
+        };
 
-    return () => {
-      cancelled = true;
-      unsub?.();
-    };
+        void load();
+
+        // Poll cada 15s como respaldo + actualización al volver al foco
+        const interval = setInterval(load, 15_000);
+        window.addEventListener('focus', load);
+
+        return () => {
+          cancelled = true;
+          clearInterval(interval);
+          window.removeEventListener('focus', load);
+        };
   }, []);
 
   return disaster;

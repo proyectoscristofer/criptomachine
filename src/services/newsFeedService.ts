@@ -7,7 +7,7 @@ import {
   MCM_ALLIANCE_SLUG,
 } from '../config/mcmAllianceEditorial';
 import { parseNewsRss } from '../utils/rssParser';
-import { FUNCTIONS_REGION, firebaseConfig } from '../config/firebase';
+import { fetchConfig } from './supabaseDataService';
 
 const CACHE_TTL_MS = 6 * 60 * 60 * 1000;
 
@@ -32,20 +32,13 @@ export function spotlightArticles(feed: CryptoNewsFeed): CryptoNewsFeed['article
   return feed.articles.filter((a) => !a.editorial);
 }
 
-function getCloudFeedUrl(): string | null {
-  const projectId = firebaseConfig.projectId?.trim();
-  if (!projectId) return null;
-  return `https://${FUNCTIONS_REGION}-${projectId}.cloudfunctions.net/getCryptoNews`;
-}
-
-async function fetchFromCloud(refresh = false): Promise<CryptoNewsFeed | null> {
-  const url = getCloudFeedUrl();
-  if (!url) return null;
-  const endpoint = refresh ? `${url}?refresh=1` : url;
-  const res = await fetch(endpoint, { headers: { Accept: 'application/json' } });
-  if (!res.ok) return null;
-  const json = (await res.json()) as { success?: boolean; data?: CryptoNewsFeed };
-  return json.success && json.data ? json.data : null;
+async function fetchFromCloud(_refresh = false): Promise<CryptoNewsFeed | null> {
+  try {
+    const feed = await fetchConfig<CryptoNewsFeed>('newsFeed');
+    return feed && Array.isArray(feed.articles) ? feed : null;
+  } catch {
+    return null;
+  }
 }
 
 async function fetchRssDirect(): Promise<CryptoNewsFeed> {

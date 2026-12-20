@@ -4,14 +4,14 @@
  */
 
 import { useEffect, useState } from 'react';
-import { useSupabaseAuth } from '../context/SupabaseAuthContext';
+import { useAuth } from '../context/AuthContext';
 import { isLocalSession } from '../config/devMode';
-import { getDevCryptoDepositsSnapshot, subscribeDevGame } from '../dev/devGameStore';
+import { getDevDepositsSnapshot, subscribeDevGame } from '../dev/devGameStore';
 import type { CryptoDeposit } from '../types';
 import { fetchCryptoDeposits, subscribeToTable } from '../services/supabaseDataService';
 
 export function useSupabaseCryptoDeposits() {
-  const { currentUser } = useSupabaseAuth();
+  const { currentUser } = useAuth();
   const [deposits, setDeposits] = useState<CryptoDeposit[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -24,7 +24,7 @@ export function useSupabaseCryptoDeposits() {
 
     if (isLocalSession()) {
       const sync = () => {
-        setDeposits(getDevCryptoDepositsSnapshot());
+            setDeposits(getDevDepositsSnapshot() as unknown as CryptoDeposit[]);
         setLoading(false);
       };
       sync();

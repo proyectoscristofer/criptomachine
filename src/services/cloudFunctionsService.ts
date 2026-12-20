@@ -6,6 +6,7 @@ import type {
   TransactionResponse,
   CreateCryptoDepositRequest,
   RegenerateCryptoDepositRequest,
+  User,
 } from '../types';
 import type { AdminDashboardData, AdminUserDetailData } from '../types/admin';
 import type {
@@ -526,12 +527,29 @@ async function firebaseApi(): Promise<typeof devGameApi> {
       try {
         const { resolveAuthUid } = await import('../utils/resolveAuthUid');
         const uid = await resolveAuthUid();
-        const { db } = await import('../config/firebase');
-        const { doc, updateDoc } = await import('firebase/firestore');
-        await updateDoc(doc(db, 'users', uid), {
-          [`tutorialAreasSeen.${areaId}`]: true,
-          updatedAt: Date.now(),
-        });
+        const { supabaseDataService } = await import('./supabaseDataService');
+        const user = await supabaseDataService.fetchUser(uid);
+        if (user) {
+          await supabaseDataService.upsertUser({
+            ...user,
+            tutorialAreasSeen: { ...(user.tutorialAreasSeen ?? {}), [areaId]: true },
+            updatedAt: Date.now(),
+          });
+        } else {
+          const now = Date.now();
+          await supabaseDataService.upsertUser({
+            uid,
+            email: '',
+            balance: 0,
+            coupons: 0,
+            hasRecharged: false,
+            welcomeBonusClaimed: false,
+            profileComplete: false,
+            tutorialAreasSeen: { [areaId]: true },
+            createdAt: now,
+            updatedAt: now,
+          } as User);
+        }
         return { success: true, message: i18n.t('errors.server.tutorialSaved') };
       } catch (error: unknown) {
         const { getFirestoreErrorMessage } = await import('../utils/firestoreErrors');

@@ -54,11 +54,23 @@ export async function transaction<T>(
   }
 }
 
+/** La tabla config usa key/value en lugar de id/data. */
+function isConfigTable(table: string): boolean {
+  return table.replace(/^public\./, '') === 'config';
+}
+
 /** Lee un documento por id (columna data jsonb). */
 export async function getDoc<T = Record<string, unknown>>(
   table: string,
   id: string
 ): Promise<T | null> {
+  if (isConfigTable(table)) {
+    const rows = await query<{ value: T }>(
+      `SELECT value FROM ${table} WHERE key = $1`,
+      [id]
+    );
+    return rows.length > 0 ? rows[0].value : null;
+  }
   const rows = await query<{ data: T }>(
     `SELECT data FROM ${table} WHERE id = $1`,
     [id]
@@ -72,6 +84,14 @@ export async function setDoc(
   id: string,
   data: Record<string, unknown>
 ): Promise<void> {
+  if (isConfigTable(table)) {
+    await query(
+      `INSERT INTO ${table} (key, value) VALUES ($1, $2::jsonb)
+       ON CONFLICT (key) DO UPDATE SET value = EXCLUDED.value, updated_at = extract(epoch from now()) * 1000`,
+      [id, JSON.stringify(data)]
+    );
+    return;
+  }
   await query(
     `INSERT INTO ${table} (id, data) VALUES ($1, $2::jsonb)
      ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = extract(epoch from now()) * 1000`,

@@ -4,7 +4,7 @@
  */
 
 import { useEffect, useState } from 'react';
-import { useSupabaseAuth } from '../context/SupabaseAuthContext';
+import { useAuth } from '../context/AuthContext';
 import { isLocalSession } from '../config/devMode';
 import { getDevUserTransactionsSnapshot, subscribeDevGame } from '../dev/devGameStore';
 import type { TransactionHistoryItem } from '../types';
@@ -13,7 +13,7 @@ import { fetchTransactions, subscribeToTable } from '../services/supabaseDataSer
 const HISTORY_LIMIT = 50;
 
 export function useSupabaseTransactionHistory() {
-  const { currentUser } = useSupabaseAuth();
+  const { currentUser } = useAuth();
   const [transactions, setTransactions] = useState<TransactionHistoryItem[]>([]);
   const [loading, setLoading] = useState(true);
 

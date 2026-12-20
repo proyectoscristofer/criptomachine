@@ -4,8 +4,8 @@ import { motion } from 'framer-motion';
 import { useAuth } from '../context/AuthContext';
 import { GameShell } from '../components/layout/GameShell';
 import { Button, HudSegmentButton } from '../components/Button';
-import { isFirebaseConfigured } from '../config/firebase';
-import { validateEmailPassword } from '../auth/emailAuth';
+import { isSupabaseConfigured } from '../config/supabase';
+import { validateEmailPassword } from '../auth/supabaseAuth';
 import { DeviceModeToggle } from '../components/ui/DeviceModeToggle';
 import { PerformanceModeToggle } from '../components/ui/PerformanceModeToggle';
 import { McmLogo } from '../components/branding/McmLogo';
@@ -59,8 +59,8 @@ export const LoginPage: React.FC = () => {
   const [referralPromoActive, setReferralPromoActive] = useState(false);
 
   const { isLow } = usePerformanceMode();
-  const firebaseReady = isFirebaseConfigured();
-  const showCloud = firebaseReady;
+  const supabaseReady = isSupabaseConfigured();
+  const showCloud = supabaseReady;
   const showDemo = true;
   const showConfigHint = !firebaseReady;
   const displayError = localError || authError;

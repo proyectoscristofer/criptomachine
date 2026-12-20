@@ -1,5 +1,6 @@
 import i18n from '../i18n';
-import { isFirebaseConfigured } from '../config/firebase';
+import { isSupabaseConfigured } from '../config/supabase';
+import { supabaseCallable } from '../utils/supabaseCallable';
 
 export interface CreatorApplicationInput {
   email: string;
@@ -18,7 +19,7 @@ export interface CreatorApplicationResult {
 export async function submitCreatorApplication(
   input: CreatorApplicationInput
 ): Promise<CreatorApplicationResult> {
-  if (!isFirebaseConfigured()) {
+  if (!isSupabaseConfigured()) {
     return {
       success: false,
       error: i18n.t('landing.creators.form.errors.unavailable'),
@@ -26,9 +27,10 @@ export async function submitCreatorApplication(
   }
 
   try {
-    const { functions } = await import('../config/firebase');
-    const { httpsCallable } = await import('firebase/functions');
-    const fn = httpsCallable(functions, 'submitCreatorApplication');
+    const fn = supabaseCallable<Record<string, unknown>, { success?: boolean; message?: string }>(
+      null,
+      'submitCreatorApplication'
+    );
     const result = await fn({
       email: input.email.trim(),
       telegram: input.telegram.trim(),
@@ -39,7 +41,7 @@ export async function submitCreatorApplication(
       website: '',
     });
 
-    const data = result.data as { success?: boolean; message?: string };
+    const data = result.data;
     if (data?.success) {
       return { success: true, message: i18n.t('landing.creators.form.success') };
     }

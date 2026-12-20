@@ -4,7 +4,7 @@
  */
 
 import { useEffect, useState } from 'react';
-import { useSupabaseAuth } from '../context/SupabaseAuthContext';
+import { useAuth } from '../context/AuthContext';
 import { isLocalSession } from '../config/devMode';
 import { getDevNotificationsSnapshot, subscribeDevGame } from '../dev/devGameStore';
 import type { UserNotification } from '../types';
@@ -13,7 +13,7 @@ import { fetchNotifications, subscribeToTable } from '../services/supabaseDataSe
 const NOTIFICATIONS_LIMIT = 40;
 
 export function useSupabaseNotifications() {
-  const { currentUser } = useSupabaseAuth();
+  const { currentUser } = useAuth();
   const [notifications, setNotifications] = useState<UserNotification[]>([]);
   const [loading, setLoading] = useState(true);
 

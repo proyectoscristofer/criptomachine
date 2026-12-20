@@ -1,4 +1,4 @@
-import type { TransactionResponse } from '../types';
+import type { TransactionResponse, User } from '../types';
 import { isLocalSession } from '../config/devMode';
 import { devGameApi } from '../dev/devGameStore';
 import { resolveAuthUid } from '../utils/resolveAuthUid';
@@ -55,19 +55,35 @@ export async function markAreaTutorialSeen(
 
   try {
     const uid = await resolveAuthUid(hintUid);
-    const { db } = await import('../config/firebase');
-    const { doc, updateDoc } = await import('firebase/firestore');
-
-    await updateDoc(doc(db, 'users', uid), {
-      [`tutorialAreasSeen.${areaId}`]: true,
-      updatedAt: Date.now(),
-    });
-
-    return { success: true, message: 'Tutorial guardado' };
-  } catch (error) {
-    const message = getFirestoreErrorMessage(error, 'No se pudo guardar el tutorial');
-    return { success: false, message, error: message };
-  }
+      const { supabaseDataService } = await import('./supabaseDataService');
+      const user = await supabaseDataService.fetchUser(uid);
+      if (user) {
+        const updated = {
+          ...user,
+          tutorialAreasSeen: { ...(user.tutorialAreasSeen ?? {}), [areaId]: true },
+          updatedAt: Date.now(),
+        };
+        await supabaseDataService.upsertUser(updated);
+      } else {
+        const now = Date.now();
+        await supabaseDataService.upsertUser({
+          uid,
+          email: '',
+          balance: 0,
+          coupons: 0,
+          hasRecharged: false,
+          welcomeBonusClaimed: false,
+          profileComplete: false,
+          tutorialAreasSeen: { [areaId]: true },
+          createdAt: now,
+          updatedAt: now,
+        } as User);
+      }
+      return { success: true, message: 'Tutorial guardado' };
+    } catch (error) {
+      const message = getFirestoreErrorMessage(error, 'No se pudo guardar el tutorial');
+      return { success: false, message, error: message };
+    }
 }
 
 export async function markTutorialCompleted(_hintUid?: string): Promise<TransactionResponse> {

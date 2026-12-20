@@ -1,5 +1,3 @@
-import { getToken } from 'firebase/messaging';
-import { getFirebaseMessaging } from '../config/firebase';
 import { cloudFunctionsService } from './cloudFunctionsService';
 
 const VAPID_KEY = String(import.meta.env.VITE_FIREBASE_VAPID_KEY ?? '').trim();
@@ -9,8 +7,11 @@ export type PushEnableResult =
   | { ok: false; reason: 'unsupported' | 'no_vapid' | 'denied' | 'error' };
 
 /**
- * Request notification permission, obtain an FCM web token, and register it
- * with the backend. Graceful no-op when messaging or VAPID key is unavailable.
+ * Notificaciones push.
+ *
+ * En la migración a Supabase, FCM/Messaging de Firebase ya no está disponible.
+ * Si se configura VAPID_KEY (Firebase) se conserva el flujo legacy; en caso
+ * contrario se degrada a "no_vapid" sin romper el caller.
  */
 export async function enablePushNotifications(): Promise<PushEnableResult> {
   if (typeof window === 'undefined' || typeof Notification === 'undefined') {
@@ -19,11 +20,16 @@ export async function enablePushNotifications(): Promise<PushEnableResult> {
   if (!VAPID_KEY) {
     return { ok: false, reason: 'no_vapid' };
   }
-  if (!('serviceWorker' in navigator)) {
-    return { ok: false, reason: 'unsupported' };
-  }
 
+  // Flujo FCM legacy — requiere Firebase Messaging.
   try {
+    const { getFirebaseMessaging } = await import('../config/firebase');
+    const { getToken } = await import('firebase/messaging');
+
+    if (!('serviceWorker' in navigator)) {
+      return { ok: false, reason: 'unsupported' };
+    }
+
     const messaging = await getFirebaseMessaging();
     if (!messaging) {
       return { ok: false, reason: 'unsupported' };
