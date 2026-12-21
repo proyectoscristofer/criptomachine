@@ -6,21 +6,6 @@ import { withCors, requireUser, type AuthUser } from '../_shared/auth.ts';
 import { requireAdmin } from '../_shared/admin.ts';
 import { query } from '../_shared/db.ts';
 
-interface WithdrawalDoc {
-  uid: string;
-  netMcm: number;
-  status: string;
-  payoutSystemPaused?: boolean;
-  payoutUserPaused?: boolean;
-  [key: string]: unknown;
-}
-
-interface UserDoc {
-  uid: string;
-  balance: number;
-  [key: string]: unknown;
-}
-
 Deno.serve(
   withCors(async (req) => {
     if (req.method !== 'GET' && req.method !== 'POST') {
@@ -35,18 +20,22 @@ Deno.serve(
     if (adminOrRes instanceof Response) return adminOrRes;
 
     try {
-      const [withdrawalRows, userRows] = await Promise.all([
-        query<{ data: WithdrawalDoc }>('SELECT data FROM public.withdrawals'),
-        query<{ data: UserDoc }>('SELECT data FROM public.users'),
-      ]);
+          const [withdrawalAgg, userAgg] = await Promise.all([
+            query<{ pending: string }>(
+              `SELECT COALESCE(sum((data->>'netMcm')::numeric), 0)::text AS pending
+               FROM public.withdrawals
+               WHERE data->>'status' IN ('pending', 'processing')
+                 AND NOT coalesce((data->>'payoutSystemPaused')::boolean, false)
+                 AND NOT coalesce((data->>'payoutUserPaused')::boolean, false)`
+            ),
+            query<{ circulation: string }>(
+              `SELECT COALESCE(sum((data->>'balance')::numeric), 0)::text AS circulation
+               FROM public.users`
+            ),
+          ]);
 
-      const openWithdrawals = withdrawalRows
-        .map((r) => r.data)
-        .filter((w) => ['pending', 'processing'].includes(w.status))
-        .filter((w) => !w.payoutSystemPaused && !w.payoutUserPaused);
-
-      const pendingUsd = openWithdrawals.reduce((s, w) => s + Number(w.netMcm ?? 0), 0);
-      const mcmInCirculation = userRows.reduce((s, u) => s + Number(u.data.balance ?? 0), 0);
+          const pendingUsd = Number(withdrawalAgg[0]?.pending ?? 0);
+          const mcmInCirculation = Number(userAgg[0]?.circulation ?? 0);
 
       return new Response(
         JSON.stringify({

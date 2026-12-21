@@ -105,11 +105,15 @@ export async function upsertInventory(inventory: UserInventory): Promise<void> {
 // Marketplace
 // ---------------------------------------------------------------------------
 
+const MARKETPLACE_MAX_ITEMS = 100;
+
 export async function fetchMarketplaceListings(): Promise<MarketplaceListing[]> {
   const { data, error } = await supabase
     .from('marketplace_listings')
     .select('data')
-    .order('data->>listedAt', { ascending: false });
+    .eq('data->>status', 'active')
+    .order('data->>listedAt', { ascending: false })
+    .limit(MARKETPLACE_MAX_ITEMS);
   if (error) throw error;
   return (data ?? []).map((row) => rowToDoc<MarketplaceListing>(row));
 }
@@ -190,6 +194,11 @@ export async function fetchConfig<T = unknown>(key: string): Promise<T | null> {
 
 let realtimeSeq = 0;
 
+/** Milisegundos de trailing debounce para refetch tras eventos Realtime.
+ *  Evita ráfagas de peticiones cuando hay cambios frecuentes (minería, MetaBot),
+ *  reduciendo egress sin sacrificar reactividad. */
+const REALTIME_DEBOUNCE_MS = 500;
+
 export function subscribeToTable(
   table: string,
   filterColumn: string,
@@ -199,15 +208,24 @@ export function subscribeToTable(
   // Nombre único por suscripción para evitar reutilizar un canal ya suscrito
   // (supabase.channel reutiliza el canal si existe el mismo topic).
   const name = `rt-${table}-${filterValue}-${++realtimeSeq}`;
+  let debounceTimer: ReturnType<typeof setTimeout> | null = null;
   const channel = supabase
     .channel(name)
     .on(
       'postgres_changes',
       { event: '*', schema: 'public', table, filter: `${filterColumn}=eq.${filterValue}` },
-      () => onChange()
+      () => {
+        // Trailing debounce: re-fetch una sola vez tras el último cambio.
+        if (debounceTimer) clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => {
+          debounceTimer = null;
+          onChange();
+        }, REALTIME_DEBOUNCE_MS);
+      }
     )
     .subscribe();
   return () => {
+    if (debounceTimer) clearTimeout(debounceTimer);
     void supabase.removeChannel(channel);
   };
 }

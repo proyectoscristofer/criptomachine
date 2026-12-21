@@ -205,109 +205,110 @@ Deno.serve(
     const pageSize = Number.isFinite(pageSizeRaw) && pageSizeRaw > 0 ? Math.min(pageSizeRaw, 200) : 50;
 
     try {
-      const [userRows, withdrawalRows, depositRows, allFarmRows] = await Promise.all([
-        query<{ id: string; data: UserDoc }>('SELECT id, data FROM public.users'),
-        query<{ data: Record<string, unknown> }>('SELECT data FROM public.withdrawals'),
-        query<{ data: Record<string, unknown> }>('SELECT data FROM public.crypto_deposits'),
-        query<{ id: string; data: FarmDoc }>('SELECT id, data FROM public.farms'),
-      ]);
+          // ---- Agregados con SQL (evita traer tablas completas al Edge Function) ----
+          const [userAgg, withdrawalAgg, depositAgg, farmAgg] = await Promise.all([
+            query<{ count: string; total_balance: string; recharged: string }>(
+              `SELECT count(*) AS count,
+                      COALESCE(sum((data->>'balance')::numeric), 0)::text AS total_balance,
+                      count(*) FILTER (WHERE (data->>'hasRecharged')::boolean)::text AS recharged
+               FROM public.users`
+            ),
+            query<{ total_withdrawn: string }>(
+              `SELECT COALESCE(sum((data->>'amountMcm')::numeric), 0)::text AS total_withdrawn
+               FROM public.withdrawals`
+            ),
+            query<{ total_deposited: string }>(
+              `SELECT COALESCE(sum((data->>'amountMcm')::numeric) FILTER (WHERE coalesce((data->>'credited')::boolean, false)), 0)::text AS total_deposited
+               FROM public.crypto_deposits`
+            ),
+            query<{ active: string; production: string; energy: string }>(
+              `SELECT count(*) FILTER (WHERE a->>'status' = 'active' AND NOT coalesce((a->>'disasterPaused')::boolean, false))::text AS active,
+                      COALESCE(sum((a->>'production')::numeric) FILTER (WHERE a->>'status' = 'active' AND NOT coalesce((a->>'disasterPaused')::boolean, false)), 0)::text AS production,
+                      COALESCE(sum((a->>'energyCost')::numeric) FILTER (WHERE a->>'status' = 'active' AND NOT coalesce((a->>'disasterPaused')::boolean, false)), 0)::text AS energy
+               FROM public.farms, jsonb_array_elements(coalesce(data->'asics', '[]'::jsonb)) AS a`
+            ),
+          ]);
 
-      // ---- Agregados ----
-      let totalUsers = 0;
-      let totalBalance = 0;
-      let totalMcmInCirculation = 0;
-      let rechargedUsers = 0;
-      let totalWithdrawn = 0;
-            let totalDepositedMcmTotal = 0;
-      let activeMachines = 0;
-      let totalDailyProduction = 0;
-      let totalDailyEnergyCost = 0;
+          const uAgg = userAgg[0];
+          const wAgg = withdrawalAgg[0];
+          const dAgg = depositAgg[0];
+          const fAgg = farmAgg[0];
 
-      for (const r of userRows) {
-        const d = r.data;
-        totalUsers++;
-        const bal = Number(d.balance ?? 0);
-        totalBalance += bal;
-        totalMcmInCirculation += bal;
-        if (d.hasRecharged === true) rechargedUsers++;
-      }
-      for (const r of withdrawalRows) {
-        totalWithdrawn += Number((r.data as { amountMcm?: number }).amountMcm ?? 0);
-      }
-      for (const r of depositRows) {
-              const dd = r.data as { amountMcm?: number; credited?: boolean };
-              if (dd.credited !== false) totalDepositedMcmTotal += Number(dd.amountMcm ?? 0);
-      }
-      for (const fr of allFarmRows) {
-        const stats = summarizeFarm(fr.data);
-        activeMachines += stats.active;
-        totalDailyProduction = round2(totalDailyProduction + stats.totalProduction);
-        totalDailyEnergyCost = round2(totalDailyEnergyCost + stats.totalEnergyCost);
-      }
+          const totalUsers = Number(uAgg?.count ?? 0);
+          const totalBalance = Number(uAgg?.total_balance ?? 0);
+          const totalWithdrawn = Number(wAgg?.total_withdrawn ?? 0);
+          const totalDepositedMcmTotal = Number(dAgg?.total_deposited ?? 0);
+          const activeMachines = Number(fAgg?.active ?? 0);
+          const totalDailyProduction = Number(fAgg?.production ?? 0);
+          const totalDailyEnergyCost = Number(fAgg?.energy ?? 0);
 
-      const aggregates = {
-        totalUsers,
-        totalMcmInCirculation: Math.round(totalMcmInCirculation * 100) / 100,
-        activeMachines,
-        totalDailyProduction,
-        totalDailyEnergyCost,
-        totalNetDailyProduction: round2(totalDailyProduction - totalDailyEnergyCost),
-        totalDepositedMcm: Math.round(totalDepositedMcmTotal * 100) / 100,
-      };
+          const aggregates = {
+            totalUsers,
+            totalMcmInCirculation: Math.round(totalBalance * 100) / 100,
+            activeMachines,
+            totalDailyProduction: round2(totalDailyProduction),
+            totalDailyEnergyCost: round2(totalDailyEnergyCost),
+            totalNetDailyProduction: round2(totalDailyProduction - totalDailyEnergyCost),
+            totalDepositedMcm: Math.round(totalDepositedMcmTotal * 100) / 100,
+          };
 
-      if (aggregatesOnly) {
-        return new Response(
-          JSON.stringify({
-            success: true,
-            data: { users: [], pageSize, hasMore: false, nextCursorDocId: null, aggregates },
-          }),
-          { status: 200, headers: { 'Content-Type': 'application/json' } }
-        );
-      }
+          if (aggregatesOnly) {
+            return new Response(
+              JSON.stringify({
+                success: true,
+                data: { users: [], pageSize, hasMore: false, nextCursorDocId: null, aggregates },
+              }),
+              { status: 200, headers: { 'Content-Type': 'application/json' } }
+            );
+          }
 
-      // ---- Lista de usuarios (búsqueda / paginación) ----
-      let filtered = userRows;
-      if (search) {
-        const term = search.toLowerCase();
-        filtered = userRows.filter((r) => {
-          const d = r.data;
-          const email = String(d.email ?? '').toLowerCase();
-          const nickname = String(d.nickname ?? '').toLowerCase();
-          const uid = String(d.uid ?? r.id).toLowerCase();
-          return email.includes(term) || nickname.includes(term) || uid.includes(term);
-        });
-      }
+          // ---- Lista de usuarios (búsqueda / paginación) ----
+          // Usar LIMIT/OFFSET en SQL en vez de cargar todos los usuarios en memoria.
+          let whereSql = '';
+          const params: unknown[] = [];
+          if (search) {
+            const term = `%${search.toLowerCase()}%`;
+            params.push(term, term, term);
+            whereSql = `WHERE lower(coalesce(data->>'email','')) LIKE $1
+                        OR lower(coalesce(data->>'nickname','')) LIKE $2
+                        OR lower(coalesce(data->>'uid', id::text)) LIKE $3`;
+          }
+          const orderSql = `ORDER BY (data->>'createdAt')::numeric DESC`;
 
-      // Ordenar por createdAt desc (más reciente primero).
-      filtered.sort((a, b) => (Number(b.data.createdAt ?? 0)) - (Number(a.data.createdAt ?? 0)));
+          // Contar total filtrado para hasMore/nextCursor.
+          const countRows = await query<{ count: string }>(
+            `SELECT count(*) AS count FROM public.users ${whereSql}`,
+            params
+          );
+          const totalFiltered = Number(countRows[0]?.count ?? 0);
+          const offset = cursorDocId ? Number(cursorDocId) : 0;
 
-      // Paginación por cursor (uid).
-      let pageUsers = filtered;
-      if (cursorDocId) {
-        const idx = filtered.findIndex((r) => String(r.data.uid ?? r.id) === cursorDocId);
-        pageUsers = idx >= 0 ? filtered.slice(idx + 1) : filtered;
-      }
-      const hasMore = pageUsers.length > pageSize;
-      const page = pageUsers.slice(0, pageSize);
-      const nextCursorDocId = hasMore ? String(page[page.length - 1].data.uid ?? page[page.length - 1].id) : null;
+          const pageRows = await query<{ id: string; data: UserDoc }>(
+            `SELECT id, data FROM public.users ${whereSql} ${orderSql} LIMIT $${params.length + 1} OFFSET $${params.length + 2}`,
+            [...params, pageSize, offset]
+          );
 
-      // Construir resúmenes en paralelo.
-      const summaries = await Promise.all(page.map((r) => buildSummary(r)));
+          const nextOffset = offset + pageRows.length;
+          const hasMore = nextOffset < totalFiltered;
+          const nextCursorDocId = hasMore ? String(nextOffset) : null;
 
-      return new Response(
-        JSON.stringify({
-          success: true,
-          data: {
-            users: summaries,
-            pageSize,
-            hasMore,
-            nextCursorDocId,
-            aggregates,
-          },
-        }),
-        { status: 200, headers: { 'Content-Type': 'application/json' } }
-      );
-    } catch (err) {
+          // Construir resúmenes en paralelo.
+          const summaries = await Promise.all(pageRows.map((r) => buildSummary(r)));
+
+          return new Response(
+            JSON.stringify({
+              success: true,
+              data: {
+                users: summaries,
+                pageSize,
+                hasMore,
+                nextCursorDocId,
+                aggregates,
+              },
+            }),
+            { status: 200, headers: { 'Content-Type': 'application/json' } }
+          );
+        } catch (err) {
       const msg = err instanceof Error ? err.message : 'Internal error';
       return new Response(JSON.stringify({ error: msg }), {
         status: 500,
