@@ -4,8 +4,8 @@ import { waitForAuthToken } from './firebaseAuthReady';
 
 /** Espera a que Supabase Auth tenga usuario (restaura sesión en PWA) */
 export async function resolveAuthUid(hintUid?: string): Promise<string> {
-  const existing = supabase.auth.getSession();
-  const user = existing?.session?.user;
+  const { data } = await supabase.auth.getSession();
+  const user = data.session?.user;
   if (user?.id) {
     await waitForAuthToken(true, user.id);
     return user.id;

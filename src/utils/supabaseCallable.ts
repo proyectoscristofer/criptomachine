@@ -85,8 +85,8 @@ export function supabaseCallable<T = unknown, R = unknown>(
   const fnName = FUNCTION_NAME_MAP[name] ?? toKebab(name);
 
   return async (data?: T): Promise<CallableResult<R>> => {
-    const { data: session } = await supabase.auth.getSession();
-    const token = session?.access_token ?? '';
+    const sessionRes = await supabase.auth.getSession();
+        const token = sessionRes.data.session?.access_token ?? '';
 
     const res = await fetch(`${FUNCTIONS_BASE}/${fnName}`, {
       method: 'POST',

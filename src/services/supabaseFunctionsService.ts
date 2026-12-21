@@ -23,8 +23,8 @@ async function callFunction<T = unknown>(
   name: string,
   payload: Record<string, unknown> = {}
 ): Promise<FunctionResponse<T>> {
-  const { data: session } = await supabase.auth.getSession();
-  const token = session?.access_token ?? '';
+  const { data } = await supabase.auth.getSession();
+    const token = data.session?.access_token ?? '';
 
   const res = await fetch(`${FUNCTIONS_BASE}/${name}`, {
     method: 'POST',
