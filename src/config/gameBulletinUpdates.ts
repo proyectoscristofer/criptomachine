@@ -19,6 +19,7 @@ export const BULLETIN_SLUGS = {
   creatorsProgram2026: 'creators-program-2026',
   inventory2026: 'inventory-storage-system-2026',
   securityIncident2026: 'security-incident-restoration-2026',
+  economyUpdate2026: 'economy-rebalance-upcoming-2026',
 } as const;
 
 const LEGACY_SLUG_REDIRECTS: Record<string, string> = {
@@ -1114,6 +1115,124 @@ ASIC в инвентаре **не добывают MCM** и **не потреб�
           'Мы приносим извинения от имени всей команды MCM. Наши серверы подверглись массированной атаке, и мы потеряли над ними контроль. Мы неустанно работали, чтобы вернуть контроль. На данный момент нам это удалось: безопасность восстановлена и усилена. 🛡️',
         body: `Мы приносим извинения от имени всей команды MCM. Наши серверы подверглись массированной атаке, и мы потеряли над ними контроль. Мы неустанно работали, чтобы вернуть контроль. На данный момент нам это удалось: безопасность восстановлена и усилена. 🛡️`,
         category: 'tech',
+        sentiment: 'neutral',
+        sourceUrl: 'https://criptomachine.com',
+        author: AUTHOR.ru,
+      },
+    },
+  },
+  {
+    id: 'bulletin-economy-rebalance-2026',
+    slug: BULLETIN_SLUGS.economyUpdate2026,
+    publishedAt: '2026-12-19T10:00:00.000Z',
+    tagKey: 'news.tags.update',
+    imageUrl: BULLETIN_IMAGES.economyUpdate2026,
+    copy: {
+      es: {
+        title:
+          'Próxima actualización: rebalanceo de la economía y nuevas reglas para ASIC',
+        excerpt:
+          'El equipo MCM anuncia su mayor actualización económica: costes de energía dinámicos, comisiones revisadas y nuevos incentivos para máquinas de gama alta. Sin reseteo: saldos y progreso se conservan.',
+        body: `El equipo de **Cripto Machine** anuncia una **próxima actualización** centrada en la economía del juego. El objetivo: una economía más estable, predecible y competitiva.
+
+## Qué cambia en la economía
+
+### 1. Coste de energía dinámico
+
+La tarifa de energía dejará de ser fija. Se introduce un sistema de **franjas de consumo** por servidor: cuantos más ASIC activos haya en una granja, mayor será el coste unitario de mantenerlos encendidos. Esto premia la eficiencia y desincentiva acumular máquinas ociosas.
+
+### 2. Comisiones revisadas en retiros y transferencias
+
+Las comisiones de retiro y de transferencia de máquinas se recalibrarán, separando claramente el coste de mover el dinero del coste de la red subyacente, con **topes por nivel de jugador**.
+
+### 3. Nuevos incentivos para ASIC de gama alta
+
+Las máquinas de mayor producción recibirán un **bonus de eficiencia** al operar a plena capacidad durante ciclos consecutivos. La progresión deja de ser solo "comprar más" y pasa a ser "operar mejor".
+
+## Por qué ahora
+
+La base de jugadores crece y la economía necesita **reglas más finas**. Esta actualización **rebalancea** lo existente: no introduce moneda nueva ni borra progreso.
+
+## Qué significa para el jugador
+
+- Menos incentivo a la acumulación pasiva sin uso.
+- Más valor a la gestión activa de energía y a la elección de hardware.
+- **Sin reseteo**: saldos, máquinas y progreso se conservan íntegros.
+
+Las fechas exactas y la tabla de comisiones se publicarán en el **próximo comunicado** dentro del juego y en el boletín. Mientras tanto, la pregunta deja de ser cuántas máquinas tienes, y empieza a ser **cómo las haces trabajar**.`,
+        category: 'press',
+        sentiment: 'neutral',
+        sourceUrl: 'https://criptomachine.com',
+        author: AUTHOR.es,
+      },
+      en: {
+        title: 'Upcoming update: economy rebalance and new rules for ASICs',
+        excerpt:
+          'The MCM team announces its biggest economy update yet: dynamic energy costs, revised fees, and new incentives for high-end machines. No reset: balances and progress are preserved.',
+        body: `The **Cripto Machine** team announces an **upcoming update** focused on the game economy. The goal: a more stable, predictable and competitive economy.
+
+## What changes in the economy
+
+### 1. Dynamic energy cost
+
+The energy rate will stop being flat. A **consumption-bracket** system per server is being introduced: the more ASICs running in one farm, the higher the unit cost to keep them on. This rewards efficiency and discourages hoarding idle machines.
+
+### 2. Revised withdrawal and transfer fees
+
+Withdrawal and machine-transfer fees will be recalibrated, clearly separating the cost of moving money from the underlying network cost, with **caps by player tier**.
+
+### 3. New incentives for high-end ASICs
+
+Higher-output machines will earn an **efficiency bonus** when running at full capacity for consecutive cycles. Progression becomes about "operating better", not just "buying more".
+
+## Why now
+
+The player base is growing and the economy needs **finer rules**. This update **rebalances** what exists: no new currency, no progress wipe.
+
+## What it means for players
+
+- Less incentive for passive hoarding.
+- More value on active energy management and hardware choice.
+- **No reset**: balances, machines and progress are fully preserved.
+
+Exact dates and the fee schedule will be published in the **next announcement** in-game and in the newsletter. Meanwhile, the question is no longer how many machines you have — it is **how well you put them to work**.`,
+        category: 'press',
+        sentiment: 'neutral',
+        sourceUrl: 'https://criptomachine.com',
+        author: AUTHOR.en,
+      },
+      ru: {
+        title: 'Грядущее обновление: ребаланс экономики и новые правила для ASIC',
+        excerpt:
+          'Команда MCM анонсирует крупнейшее экономическое обновление: динамические цены на энергию, пересмотренные комиссии и новые стимулы для машин высокого класса. Без сброса: балансы и прогресс сохраняются.',
+        body: `Команда **Cripto Machine** анонсирует **грядущее обновление**, сосредоточенное на экономике игры. Цель — более стабильная, предсказуемая и конкурентная экономика.
+
+## Что меняется в экономике
+
+### 1. Динамическая цена энергии
+
+Тариф на энергию перестанет быть фиксированным. Вводится система **диапазонов потребления** на сервер: чем больше активных ASIC на ферме, тем выше удельная стоимость их содержания. Это поощряет эффективность и сдерживает складирование простаивающих машин.
+
+### 2. Пересмотренные комиссии на вывод и переводы
+
+Комиссии на вывод средств и передачу машин будут откалиброваны заново, с чётким разделением стоимости движения денег и затрат сети, с **лимитами по уровню игрока**.
+
+### 3. Новые стимулы для ASIC высокого класса
+
+Машины с большей производительностью получат **бонус эффективности** при работе на полную мощность несколько циклов подряд. Прогресс становится не «купи больше», а «управляй лучше».
+
+## Почему сейчас
+
+База игроков растёт, и экономике нужны **более точные правила**. Это обновление **ребалансирует** существующее: без новой валюты и без сброса прогресса.
+
+## Что это значит для игрока
+
+- Меньше стимула к пассивному накоплению без использования.
+- Больше ценности активному управлению энергией и выбору железа.
+- **Без сброса**: балансы, машины и прогресс полностью сохраняются.
+
+Точные даты и таблица комиссий будут опубликованы в **следующем анонсе** в игре и в бюллетене. Тем временем вопрос уже не в том, сколько у тебя машин, а **насколько хорошо ты их используешь**.`,
+        category: 'press',
         sentiment: 'neutral',
         sourceUrl: 'https://criptomachine.com',
         author: AUTHOR.ru,

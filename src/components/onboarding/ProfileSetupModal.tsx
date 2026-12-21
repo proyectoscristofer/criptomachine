@@ -22,7 +22,7 @@ type SetupPhase = 'form' | 'success';
 
 export const ProfileSetupModal: React.FC<ProfileSetupModalProps> = ({ open }) => {
   const { t } = useTranslation();
-  const { currentUser } = useAuth();
+  const { currentUser, logout } = useAuth();
   const [phase, setPhase] = useState<SetupPhase>('form');
   const [dismissed, setDismissed] = useState(false);
   const [manualOpen, setManualOpen] = useState(false);
@@ -195,7 +195,18 @@ export const ProfileSetupModal: React.FC<ProfileSetupModalProps> = ({ open }) =>
                     <Button type="submit" fullWidth size="lg" loading={loading}>
                       {t('onboarding.profile.continue')}
                     </Button>
-                  </div>
+                                        <Button
+                                          type="button"
+                                          fullWidth
+                                          size="md"
+                                          variant="ghost"
+                                          className="mt-2 text-slate-500 hover:text-slate-300"
+                                          disabled={loading}
+                                          onClick={() => void logout()}
+                                        >
+                                          {t('dashboard.logout')}
+                                        </Button>
+                                      </div>
                 </form>
               </>
             ) : (

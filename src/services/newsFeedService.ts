@@ -6,6 +6,11 @@ import {
   isMcmAllianceSlug,
   MCM_ALLIANCE_SLUG,
 } from '../config/mcmAllianceEditorial';
+import {
+  getEconomyUpdateArticle,
+  isEconomyUpdateSlug,
+  ECONOMY_UPDATE_SLUG,
+} from '../config/economyUpdateEditorial';
 import { parseNewsRss } from '../utils/rssParser';
 import { fetchConfig } from './supabaseDataService';
 
@@ -14,11 +19,16 @@ const CACHE_TTL_MS = 6 * 60 * 60 * 1000;
 let memoryCache: { feed: CryptoNewsFeed; at: number; language: string } | null = null;
 
 function mergePolkanFeed(base: CryptoNewsFeed, language: string): CryptoNewsFeed {
-  const gameArticles = [getMcmAllianceArticle(language), getPolkanEditorialArticle(language)];
+  const gameArticles = [
+    getEconomyUpdateArticle(language),
+    getMcmAllianceArticle(language),
+    getPolkanEditorialArticle(language),
+  ];
   const editorialSlugs = new Set([
     ...gameArticles.map((a) => a.slug),
     POLKAN_EDITORIAL_SLUG,
     MCM_ALLIANCE_SLUG,
+    ECONOMY_UPDATE_SLUG,
   ]);
   const rest = base.articles.filter((a) => !editorialSlugs.has(a.slug));
   return {
@@ -95,6 +105,7 @@ export function findArticleBySlug(
 ): CryptoNewsFeed['articles'][number] | undefined {
   const found = feed.articles.find((a) => a.slug === slug);
   if (found) return found;
+  if (isEconomyUpdateSlug(slug)) return getEconomyUpdateArticle(language);
   if (isMcmAllianceSlug(slug)) return getMcmAllianceArticle(language);
   if (isPolkanEditorialSlug(slug)) return getPolkanEditorialArticle(language);
   return undefined;

@@ -16,4 +16,5 @@ export const BULLETIN_IMAGES = {
   creatorsProgram2026Ru: '/bulletin/creators-program-promo-ru.webp',
   inventoryUpdate2026: '/bulletin/inventory-update-es.png',
   securityIncident2026: '/bulletin/disaster-farm.png',
+  economyUpdate2026: '/bulletin/server-economy.png',
 } as const;
