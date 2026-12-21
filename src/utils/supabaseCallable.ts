@@ -85,8 +85,15 @@ export function supabaseCallable<T = unknown, R = unknown>(
   const fnName = FUNCTION_NAME_MAP[name] ?? toKebab(name);
 
   return async (data?: T): Promise<CallableResult<R>> => {
-    const sessionRes = await supabase.auth.getSession();
-        const token = sessionRes.data.session?.access_token ?? '';
+      // Esperar a que la sesión esté disponible (getSession lee la memoria del
+      // cliente, que se restaura desde localStorage de forma asíncrona).
+      let token = '';
+      for (let attempt = 0; attempt < 8; attempt++) {
+        const sessionRes = await supabase.auth.getSession();
+        token = sessionRes.data.session?.access_token ?? '';
+        if (token) break;
+        await new Promise((resolve) => setTimeout(resolve, 150));
+      }
 
     const res = await fetch(`${FUNCTIONS_BASE}/${fnName}`, {
       method: 'POST',
