@@ -412,3 +412,61 @@
 .mcm-low-performance .mcm-hud-btn__scan {
   display: none;
 }
+
+/* ============================================================
+   Tema navideño: nieve dentro de los botones HUD.
+   Solo se activa con la clase .mcm-christmas en <html> (config
+   seasonalTheme). Se desactiva con setSeasonalTheme('none').
+   ============================================================ */
+
+.mcm-christmas .mcm-hud-btn__surface::before,
+.mcm-christmas .mcm-hud-btn__surface::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Capa 1: copos grandes cayendo */
+.mcm-christmas .mcm-hud-btn__surface::before {
+  background-image:
+    radial-gradient(circle at 12% 20%, rgba(255, 255, 255, 0.95) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 38% 65%, rgba(255, 255, 255, 0.8) 0 1.2px, transparent 1.7px),
+    radial-gradient(circle at 62% 30%, rgba(255, 255, 255, 0.9) 0 1.4px, transparent 1.9px),
+    radial-gradient(circle at 85% 70%, rgba(255, 255, 255, 0.75) 0 1.1px, transparent 1.6px),
+    radial-gradient(circle at 25% 85%, rgba(255, 255, 255, 0.85) 0 1.3px, transparent 1.8px),
+    radial-gradient(circle at 72% 10%, rgba(255, 255, 255, 0.7) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 48% 45%, rgba(255, 255, 255, 0.65) 0 0.9px, transparent 1.4px);
+  background-size: 90px 90px;
+  animation: mcm-btn-snowfall 3.2s linear infinite;
+}
+
+/* Capa 2: copos pequeños, desfasados */
+.mcm-christmas .mcm-hud-btn__surface::after {
+  background-image:
+    radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.7) 0 0.9px, transparent 1.4px),
+    radial-gradient(circle at 55% 80%, rgba(255, 255, 255, 0.85) 0 1.1px, transparent 1.6px),
+    radial-gradient(circle at 80% 40%, rgba(255, 255, 255, 0.65) 0 0.8px, transparent 1.3px),
+    radial-gradient(circle at 35% 50%, rgba(255, 255, 255, 0.75) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 90% 85%, rgba(255, 255, 255, 0.6) 0 0.7px, transparent 1.2px);
+  background-size: 70px 70px;
+  animation: mcm-btn-snowfall 4.4s linear infinite;
+  animation-delay: -1.6s;
+}
+
+@keyframes mcm-btn-snowfall {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+/* En modo bajo rendimiento, nieve estática (sin animación) */
+.mcm-low-performance.mcm-christmas .mcm-hud-btn__surface::before,
+.mcm-low-performance.mcm-christmas .mcm-hud-btn__surface::after {
+  animation: none;
+  opacity: 0.5;
+}
