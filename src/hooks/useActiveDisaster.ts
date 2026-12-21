@@ -16,6 +16,9 @@ function normalizeActiveDisaster(
   data: ActiveNaturalDisaster | null | undefined
 ): ActiveNaturalDisaster | null {
   if (!data) return null;
+  // Validar que el documento tenga los campos mínimos (type + endsAt).
+  // Un objeto vacío {} o incompleto en la BD no debe tratarse como desastre activo.
+  if (!data.type || typeof data.endsAt !== 'number' || !Number.isFinite(data.endsAt)) return null;
   if (Date.now() >= data.endsAt) return null;
   return data;
 }
