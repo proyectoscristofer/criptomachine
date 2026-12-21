@@ -188,14 +188,19 @@ export async function fetchConfig<T = unknown>(key: string): Promise<T | null> {
 // Suscripciones en tiempo real (Supabase Realtime)
 // ---------------------------------------------------------------------------
 
+let realtimeSeq = 0;
+
 export function subscribeToTable(
   table: string,
   filterColumn: string,
   filterValue: string,
   onChange: () => void
 ): () => void {
+  // Nombre único por suscripción para evitar reutilizar un canal ya suscrito
+  // (supabase.channel reutiliza el canal si existe el mismo topic).
+  const name = `rt-${table}-${filterValue}-${++realtimeSeq}`;
   const channel = supabase
-    .channel(`realtime-${table}-${filterValue}`)
+    .channel(name)
     .on(
       'postgres_changes',
       { event: '*', schema: 'public', table, filter: `${filterColumn}=eq.${filterValue}` },
