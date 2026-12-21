@@ -1263,6 +1263,69 @@ html[data-mcm-embed='1'] #root {
     inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
+/* ============================================================
+   Tema navideño: copos de nieve DENTRO de los paneles glass.
+   Solo se activa con .mcm-christmas en <html> (config seasonalTheme).
+   Los copos caen dentro del recuadro, no en el fondo de la pantalla.
+   ============================================================ */
+
+.mcm-christmas .mcm-glass {
+  position: relative;
+  overflow: hidden;
+}
+
+.mcm-christmas .mcm-glass::before,
+.mcm-christmas .mcm-glass::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Capa 1: copos grandes cayendo dentro del panel */
+.mcm-christmas .mcm-glass::before {
+  background-image:
+    radial-gradient(circle at 8% 15%, rgba(255, 255, 255, 0.95) 0 1.6px, transparent 2.1px),
+    radial-gradient(circle at 30% 70%, rgba(255, 255, 255, 0.8) 0 1.3px, transparent 1.8px),
+    radial-gradient(circle at 55% 25%, rgba(255, 255, 255, 0.9) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 78% 60%, rgba(255, 255, 255, 0.75) 0 1.2px, transparent 1.7px),
+    radial-gradient(circle at 92% 35%, rgba(255, 255, 255, 0.85) 0 1.4px, transparent 1.9px),
+    radial-gradient(circle at 45% 85%, rgba(255, 255, 255, 0.7) 0 1.1px, transparent 1.6px),
+    radial-gradient(circle at 65% 10%, rgba(255, 255, 255, 0.65) 0 1px, transparent 1.5px);
+  background-size: 80px 80px;
+  animation: mcm-panel-snowfall 3.6s linear infinite;
+}
+
+/* Capa 2: copos pequeños, desfasados */
+.mcm-christmas .mcm-glass::after {
+  background-image:
+    radial-gradient(circle at 18% 40%, rgba(255, 255, 255, 0.7) 0 0.9px, transparent 1.4px),
+    radial-gradient(circle at 42% 15%, rgba(255, 255, 255, 0.85) 0 1.1px, transparent 1.6px),
+    radial-gradient(circle at 68% 80%, rgba(255, 255, 255, 0.65) 0 0.8px, transparent 1.3px),
+    radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.75) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 25% 90%, rgba(255, 255, 255, 0.6) 0 0.7px, transparent 1.2px);
+  background-size: 60px 60px;
+  animation: mcm-panel-snowfall 4.8s linear infinite;
+  animation-delay: -1.8s;
+}
+
+@keyframes mcm-panel-snowfall {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+/* En modo bajo rendimiento, nieve estática dentro de los paneles */
+.mcm-low-performance.mcm-christmas .mcm-glass::before,
+.mcm-low-performance.mcm-christmas .mcm-glass::after {
+  animation: none;
+  opacity: 0.5;
+}
+
 .mcm-glass-hover:hover {
   border-color: rgba(34, 211, 238, 0.35);
   box-shadow: var(--shadow-neon-cyan), inset 0 1px 0 rgba(255, 255, 255, 0.08);
