@@ -119,7 +119,9 @@ export function supabaseCallable<T = unknown, R = unknown>(
       throw err;
     }
 
-    // Las Edge Functions devuelven { success, data } — normalizar a { data }
-    return { data: (json.data ?? json) as R };
+    // Las Edge Functions devuelven { success, message, data }.
+        // Se devuelve la respuesta completa para que los callers accedan a
+        // res.data (contenido) y res.success (éxito).
+        return { data: json as R };
   };
 }
