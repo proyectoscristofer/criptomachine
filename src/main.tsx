@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { shutdownMobileSimulator } from './config/mobilePreview'
 import { initDeviceModeFromStorage } from './config/deviceMode'
 import { initPerformanceModeFromStorage } from './config/performanceMode'
+import { initSeasonalThemeFromStorage } from './config/seasonalTheme'
 import { applyEmbedPreviewBootstrap } from './utils/embedPreviewBootstrap'
 import { isGameAppRoute } from './config/siteUrls'
 import { isInstalledPwa, tryImmersiveAppMode } from './utils/mobilePwa'
@@ -18,6 +19,7 @@ import { usePathname } from './hooks/usePathname'
 shutdownMobileSimulator()
 initDeviceModeFromStorage()
 initPerformanceModeFromStorage()
+initSeasonalThemeFromStorage()
 applyEmbedPreviewBootstrap()
 
 function AppShell() {
