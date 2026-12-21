@@ -1283,39 +1283,60 @@ html[data-mcm-embed='1'] #root {
   z-index: 0;
 }
 
-/* Capa 1: copos grandes cayendo dentro del panel */
+/* Capa 1: copos grandes cayendo dentro del panel.
+   Posiciones irregulares + patrón grande (menos repetición) + caída lenta
+   con deriva horizontal para un movimiento aleatorio y orgánico. */
 .mcm-christmas .mcm-glass::before {
   background-image:
-    radial-gradient(circle at 8% 15%, rgba(255, 255, 255, 0.95) 0 1.6px, transparent 2.1px),
-    radial-gradient(circle at 30% 70%, rgba(255, 255, 255, 0.8) 0 1.3px, transparent 1.8px),
-    radial-gradient(circle at 55% 25%, rgba(255, 255, 255, 0.9) 0 1.5px, transparent 2px),
-    radial-gradient(circle at 78% 60%, rgba(255, 255, 255, 0.75) 0 1.2px, transparent 1.7px),
-    radial-gradient(circle at 92% 35%, rgba(255, 255, 255, 0.85) 0 1.4px, transparent 1.9px),
-    radial-gradient(circle at 45% 85%, rgba(255, 255, 255, 0.7) 0 1.1px, transparent 1.6px),
-    radial-gradient(circle at 65% 10%, rgba(255, 255, 255, 0.65) 0 1px, transparent 1.5px);
-  background-size: 80px 80px;
-  animation: mcm-panel-snowfall 3.6s linear infinite;
+    radial-gradient(circle at 7% 12%, rgba(255, 255, 255, 0.95) 0 1.7px, transparent 2.2px),
+    radial-gradient(circle at 23% 58%, rgba(255, 255, 255, 0.8) 0 1.2px, transparent 1.7px),
+    radial-gradient(circle at 41% 22%, rgba(255, 255, 255, 0.9) 0 1.5px, transparent 2px),
+    radial-gradient(circle at 58% 71%, rgba(255, 255, 255, 0.75) 0 1.1px, transparent 1.6px),
+    radial-gradient(circle at 74% 33%, rgba(255, 255, 255, 0.85) 0 1.4px, transparent 1.9px),
+    radial-gradient(circle at 89% 64%, rgba(255, 255, 255, 0.7) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 96% 18%, rgba(255, 255, 255, 0.65) 0 0.9px, transparent 1.4px),
+    radial-gradient(circle at 15% 88%, rgba(255, 255, 255, 0.6) 0 0.8px, transparent 1.3px),
+    radial-gradient(circle at 66% 92%, rgba(255, 255, 255, 0.55) 0 0.7px, transparent 1.2px);
+  background-size: 160px 160px;
+  animation:
+    mcm-panel-snowfall 11s linear infinite,
+    mcm-panel-snow-drift 7s ease-in-out infinite alternate;
 }
 
-/* Capa 2: copos pequeños, desfasados */
+/* Capa 2: copos pequeños, desfasados y con otra deriva */
 .mcm-christmas .mcm-glass::after {
   background-image:
-    radial-gradient(circle at 18% 40%, rgba(255, 255, 255, 0.7) 0 0.9px, transparent 1.4px),
-    radial-gradient(circle at 42% 15%, rgba(255, 255, 255, 0.85) 0 1.1px, transparent 1.6px),
-    radial-gradient(circle at 68% 80%, rgba(255, 255, 255, 0.65) 0 0.8px, transparent 1.3px),
-    radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.75) 0 1px, transparent 1.5px),
-    radial-gradient(circle at 25% 90%, rgba(255, 255, 255, 0.6) 0 0.7px, transparent 1.2px);
-  background-size: 60px 60px;
-  animation: mcm-panel-snowfall 4.8s linear infinite;
-  animation-delay: -1.8s;
+    radial-gradient(circle at 12% 34%, rgba(255, 255, 255, 0.7) 0 0.9px, transparent 1.4px),
+    radial-gradient(circle at 31% 9%, rgba(255, 255, 255, 0.85) 0 1.1px, transparent 1.6px),
+    radial-gradient(circle at 47% 82%, rgba(255, 255, 255, 0.65) 0 0.8px, transparent 1.3px),
+    radial-gradient(circle at 63% 26%, rgba(255, 255, 255, 0.75) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 79% 55%, rgba(255, 255, 255, 0.6) 0 0.7px, transparent 1.2px),
+    radial-gradient(circle at 91% 88%, rgba(255, 255, 255, 0.55) 0 0.6px, transparent 1.1px),
+    radial-gradient(circle at 37% 48%, rgba(255, 255, 255, 0.5) 0 0.6px, transparent 1.1px);
+  background-size: 130px 130px;
+  animation:
+    mcm-panel-snowfall 15s linear infinite,
+    mcm-panel-snow-drift 9s ease-in-out infinite alternate-reverse;
+  animation-delay: -3s, -2s;
 }
 
+/* Caída vertical lenta */
 @keyframes mcm-panel-snowfall {
   0% {
     transform: translateY(-100%);
   }
   100% {
     transform: translateY(100%);
+  }
+}
+
+/* Deriva horizontal (vaivén) para que no caiga en línea recta */
+@keyframes mcm-panel-snow-drift {
+  0% {
+    margin-left: 0;
+  }
+  100% {
+    margin-left: 14px;
   }
 }
 
