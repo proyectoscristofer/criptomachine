@@ -3,10 +3,16 @@
  * Reemplaza useNotifications.ts (Firestore).
  */
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { isLocalSession } from '../config/devMode';
-import { getDevNotificationsSnapshot, subscribeDevGame } from '../dev/devGameStore';
+import {
+  getDevNotificationsSnapshot,
+  markAllDevNotificationsRead,
+  markDevNotificationRead,
+  subscribeDevGame,
+} from '../dev/devGameStore';
+import { supabase } from '../config/supabase';
 import type { UserNotification } from '../types';
 import { fetchNotifications, subscribeToTable } from '../services/supabaseDataService';
 
@@ -60,5 +66,78 @@ export function useSupabaseNotifications() {
     };
   }, [currentUser]);
 
-  return { notifications, loading };
+  const unreadCount = useMemo(
+    () => notifications.filter((notification) => !notification.read).length,
+    [notifications]
+  );
+
+  const markRead = useCallback(
+    async (notificationId: string) => {
+      if (isLocalSession()) {
+        markDevNotificationRead(notificationId);
+        return;
+      }
+      if (!currentUser) return;
+      try {
+        const { data: rows } = await supabase
+          .from('user_notifications')
+          .select('data')
+          .eq('id', notificationId)
+          .maybeSingle();
+        if (rows?.data) {
+          await supabase.from('user_notifications').upsert(
+            {
+              id: notificationId,
+              data: { ...(rows.data as Record<string, unknown>), read: true, readAt: Date.now() },
+            },
+            { onConflict: 'id' }
+          );
+        }
+      } catch (err) {
+        console.error('markNotificationRead:', err);
+      }
+    },
+    [currentUser]
+  );
+
+  const markAllRead = useCallback(async () => {
+    const unread = notifications.filter((notification) => !notification.read);
+    if (!unread.length) return;
+
+    if (isLocalSession()) {
+      markAllDevNotificationsRead();
+      return;
+    }
+    if (!currentUser) return;
+
+    try {
+      const now = Date.now();
+      for (const notification of unread) {
+        const { data: rows } = await supabase
+          .from('user_notifications')
+          .select('data')
+          .eq('id', notification.id)
+          .maybeSingle();
+        if (rows?.data) {
+          await supabase.from('user_notifications').upsert(
+            {
+              id: notification.id,
+              data: { ...(rows.data as Record<string, unknown>), read: true, readAt: now },
+            },
+            { onConflict: 'id' }
+          );
+        }
+      }
+    } catch (err) {
+      console.error('markAllNotificationsRead:', err);
+    }
+  }, [currentUser, notifications]);
+
+  return {
+    notifications,
+    unreadCount,
+    loading,
+    markRead,
+    markAllRead,
+  };
 }
