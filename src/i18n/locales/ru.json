@@ -1053,7 +1053,9 @@
     "openInBrowser": "Открыть в браузере",
     "contents": "Содержание",
     "selectChapter": "Выберите раздел",
-    "notFound": "Раздел не найден."
+    "notFound": "Раздел не найден.",
+    "navAria": "Руководство",
+    "backToGame": "Вернуться в игру"
   },
   "ui": {
     "common": {

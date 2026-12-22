@@ -1516,7 +1516,9 @@
     "openInBrowser": "Open in browser",
     "contents": "Contents",
     "selectChapter": "Select a section",
-    "notFound": "Section not found."
+    "notFound": "Section not found.",
+    "navAria": "Manual",
+    "backToGame": "Back to game"
   },
   "ui": {
     "common": {

@@ -22,6 +22,8 @@ import { usePathname } from './hooks/usePathname'
 import { GAME_APP_PATH } from './config/siteUrls'
 import { isWhitepaperRoute } from './config/whitepaperRoute'
 import { WhitepaperPage } from './pages/WhitepaperPage'
+import { isManualRoute } from './config/manualRoute'
+import { ManualPage } from './pages/ManualPage'
 import { ShopExtraActivationProvider } from './context/ShopExtraActivationContext'
 
 export function GameApp() {
@@ -48,16 +50,19 @@ export function GameApp() {
     pathname === `${GAME_APP_PATH}/admin` || pathname.startsWith(`${GAME_APP_PATH}/admin/`)
 
   const isWhitepaper = isWhitepaperRoute(pathname)
+  const isManual = isManualRoute(pathname)
 
   const sessionLoading =
     authLoading || (Boolean(currentUser) && (!serverReady || userDataLoading))
 
-  const showIntroVideo = !isAdminRoute && !isWhitepaper && isGameIntroVideoEnabled() && !introVideoDone
-  const showSponsorIntro = !isAdminRoute && !isWhitepaper && !showIntroVideo && !sponsorIntroDone
+  const showIntroVideo = !isAdminRoute && !isWhitepaper && !isManual && isGameIntroVideoEnabled() && !introVideoDone
+  const showSponsorIntro = !isAdminRoute && !isWhitepaper && !isManual && !showIntroVideo && !sponsorIntroDone
 
   let content
 
-  if (isWhitepaper) {
+  if (isManual) {
+    content = <ManualPage />
+  } else if (isWhitepaper) {
     content = <WhitepaperPage />
   } else if (showIntroVideo) {
     content = <GameIntroVideoScreen onComplete={() => setIntroVideoDone(true)} />

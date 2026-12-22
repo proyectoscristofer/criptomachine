@@ -1053,7 +1053,9 @@
     "openInBrowser": "Otwórz w przeglądarce",
     "contents": "Spis treści",
     "selectChapter": "Wybierz sekcję",
-    "notFound": "Nie znaleziono sekcji."
+    "notFound": "Nie znaleziono sekcji.",
+    "navAria": "Podręcznik",
+    "backToGame": "Wróć do gry"
   },
   "ui": {
     "common": {

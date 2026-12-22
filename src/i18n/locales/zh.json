@@ -1053,7 +1053,9 @@
     "openInBrowser": "在浏览器中打开",
     "contents": "目录",
     "selectChapter": "选择章节",
-    "notFound": "未找到该章节。"
+    "notFound": "未找到该章节。",
+    "navAria": "手册",
+    "backToGame": "返回游戏"
   },
   "ui": {
     "common": {

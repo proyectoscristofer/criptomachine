@@ -22,10 +22,10 @@ export function getDocsPrefix(locale: ManualLocale): string {
   }
 }
 
-/** Public GitBook URLs for "open in browser". */
+/** Rutas "open in browser": apuntan a la página del manual dentro del juego. */
 export const MANUAL_EXTERNAL_URLS: Record<ManualLocale, string> = {
-  es: 'https://criptomachine.gitbook.io/criptomachine-docs/',
-  en: 'https://criptomachine.gitbook.io/criptomachine-docs/cripto-machine-manual-en',
-  pl: 'https://criptomachine.gitbook.io/criptomachine-docs/',
-  ru: 'https://criptomachine.gitbook.io/criptomachine-docs/',
+  es: '/game/manual',
+  en: '/game/manual',
+  pl: '/game/manual',
+  ru: '/game/manual',
 };
